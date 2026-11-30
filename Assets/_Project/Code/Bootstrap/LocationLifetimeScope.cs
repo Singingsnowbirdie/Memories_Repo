@@ -37,9 +37,9 @@ namespace Memories.Bootstrap
                 container.Resolve<PlayerMotor>().GetComponentInChildren<Camera>()), Lifetime.Singleton);
             builder.Register<IInteractionView>(container =>
             {
-                var hud = new GameObject("Interaction HUD", typeof(RectTransform));
-                hud.transform.SetParent(transform, false);
-                return hud.AddComponent<InteractionHud>();
+                var prefab = Resources.Load<InteractionHud>("InteractionHud");
+                if (prefab == null) throw new System.InvalidOperationException("InteractionHud prefab is missing.");
+                return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
             builder.Register<InteractionPresenter>(Lifetime.Singleton);
             builder.RegisterEntryPoint<InteractionEntryPoint>();
