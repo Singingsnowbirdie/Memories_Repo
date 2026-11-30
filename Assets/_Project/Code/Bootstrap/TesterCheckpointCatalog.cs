@@ -79,14 +79,52 @@ namespace Memories.Bootstrap
 
         public void ApplyScene(TesterCheckpoint checkpoint, Scene scene)
         {
-            if (checkpoint == TesterCheckpoint.SchoolCourtyardOpen && scene.path == TestLocationLauncher.SchoolPath) RestoreSchoolCourtyard(scene);
-            if (scene.path != TestLocationLauncher.HousePath) return;
+            if (scene.path == TestLocationLauncher.HousePath)
+                RestoreHouse(checkpoint, scene);
+            else if (scene.path == TestLocationLauncher.BackyardPath && HasCompletedBackyard(checkpoint))
+                RestoreBackyard(LocationBindings.For<BackyardBindings>(scene));
+            else if (scene.path == TestLocationLauncher.GaragePath && HasCompletedGarage(checkpoint))
+                RestoreGarage(LocationBindings.For<GarageBindings>(scene));
+            else if (scene.path == TestLocationLauncher.SchoolPath &&
+                (checkpoint == TesterCheckpoint.SchoolCourtyardOpen || checkpoint == TesterCheckpoint.ParkExitOpen))
+                RestoreSchoolCourtyard(scene);
+            else if (scene.path == "Assets/_Project/Locations/Park.unity" && checkpoint == TesterCheckpoint.ParkExitOpen)
+                RestoreParkExit(LocationBindings.For<ParkBindings>(scene));
+            else return;
+
+            // Чекпоинт создаёт снимки для дальнейшей обычной загрузки.
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                    tracker.Capture();
+            Physics.SyncTransforms();
+        }
+
+        private static bool HasCompletedBackyard(TesterCheckpoint checkpoint) =>
+            checkpoint == TesterCheckpoint.BackyardMemoryComplete || HasCompletedGarage(checkpoint);
+
+        private static bool HasCompletedGarage(TesterCheckpoint checkpoint) =>
+            checkpoint == TesterCheckpoint.GarageCorridorOpen ||
+            checkpoint == TesterCheckpoint.SchoolCourtyardOpen || checkpoint == TesterCheckpoint.ParkExitOpen;
+
+        private static void RestoreHouse(TesterCheckpoint checkpoint, Scene scene)
+        {
             bool completed = checkpoint != TesterCheckpoint.HouseEntrance;
             // Восстанавливаем результат завершённой реакции, включая привязки с локализованными названиями.
             var house = LocationBindings.For<HouseBindings>(scene);
             house.TvStaticScreen.gameObject.SetActive(!completed);
             house.TvBaseballScreen.gameObject.SetActive(completed);
             house.RemoteInHand.gameObject.SetActive(completed);
+            house.EntranceOpen.gameObject.SetActive(!completed);
+            house.EntranceClosed.gameObject.SetActive(completed);
+            house.StairOpen.gameObject.SetActive(!completed);
+            house.StairClosed.gameObject.SetActive(completed);
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var group in root.GetComponentsInChildren<LightingGroup>(true))
+                    group.RestoreBrightness(1);
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                    if (tracker.PersistentId == "house.remote_search_lighting")
+                        tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 1 : 0);
             if (completed)
                 foreach (var root in scene.GetRootGameObjects())
                     foreach (var clock in root.GetComponentsInChildren<ClockHandsAnimation>(true))
@@ -139,9 +177,77 @@ namespace Memories.Bootstrap
             State(bindings.CourtyardLeftOpen, true, false);
             State(bindings.CourtyardRightClosed, false, false);
             State(bindings.CourtyardRightOpen, true, false);
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true)) tracker.Capture();
-            Physics.SyncTransforms();
+        }
+
+        private static void RestoreBackyard(BackyardBindings bindings)
+        {
+            bindings.IntactBaseballWindow.SetActive(false);
+            bindings.BrokenBaseballWindow.SetActive(true);
+            bindings.BenPitcher.SetActive(false);
+            bindings.SeatedBen.SetActive(true);
+            bindings.BaseballAreaNormal.SetActive(true);
+            bindings.BaseballAreaReady.SetActive(false);
+        }
+
+        private static void RestoreGarage(GarageBindings bindings)
+        {
+            bindings.StandingGarageFather.SetActive(false);
+            bindings.KneelingGarageFather.SetActive(false);
+            bindings.HoodGarageFather.SetActive(false);
+            bindings.WorkingGarageFather.SetActive(false);
+            bindings.FinalGarageFather.SetActive(true);
+            bindings.GarageHood.RestoreState("open");
+            bindings.GarageGate.RestorePose(true);
+            foreach (var tracker in bindings.PickupItems)
+            {
+                tracker.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
+                tracker.gameObject.SetActive(false);
+            }
+        }
+
+        private static void RestoreParkExit(ParkBindings bindings)
+        {
+            var cinema = bindings.ParkCinema;
+            cinema.entranceLily.SetActive(false);
+            cinema.lily.SetActive(false);
+            cinema.cashier.SetActive(false);
+            cinema.approachLighting.RestoreBrightness(0);
+            cinema.cinemaLighting.RestoreBrightness(0);
+            cinema.benchLighting.RestoreBrightness(0);
+
+            var mimes = bindings.ParkMimes;
+            mimes.lily.SetActive(false);
+            mimes.suitcase.SetInteractionEnabled(false);
+            mimes.lighting.RestoreBrightness(0);
+            if (mimes.cafeLighting != null) mimes.cafeLighting.RestoreBrightness(0);
+            if (mimes.cafeLily != null) mimes.cafeLily.SetActive(false);
+
+            var cafe = bindings.ParkCafe;
+            cafe.lily.gameObject.SetActive(false);
+            cafe.lily.SetInteractionEnabled(false);
+            cafe.truck.SetInteractionEnabled(false);
+            cafe.order.SetActive(false);
+            cafe.coffeeOne.SetInteractionEnabled(false);
+            cafe.coffeeTwo.SetInteractionEnabled(false);
+            cafe.napkin.SetInteractionEnabled(false);
+            cafe.lighting.RestoreBrightness(0);
+            if (cafe.lakeLighting != null) cafe.lakeLighting.RestoreBrightness(0);
+            if (cafe.gazeboLighting != null) cafe.gazeboLighting.RestoreBrightness(0);
+            if (cafe.exitLighting != null) cafe.exitLighting.RestoreBrightness(1);
+            if (cafe.dockLily != null) cafe.dockLily.gameObject.SetActive(false);
+            if (cafe.dockBoat != null) cafe.dockBoat.SetInteractionEnabled(false);
+            if (cafe.gazeboLily != null) cafe.gazeboLily.gameObject.SetActive(false);
+            if (cafe.exitLily != null)
+            {
+                cafe.exitLily.gameObject.SetActive(false);
+                cafe.exitLily.SetInteractionEnabled(false);
+            }
+            if (cafe.exitBin != null) cafe.exitBin.SetInteractionEnabled(false);
+            if (cafe.bouquetBins != null)
+                foreach (var bin in cafe.bouquetBins)
+                    if (bin != null) bin.SetInteractionEnabled(false);
+            if (cafe.discardedBouquet != null) cafe.discardedBouquet.SetActive(true);
+            if (cafe.exitGate != null) cafe.exitGate.RestorePose(true);
         }
     }
 }

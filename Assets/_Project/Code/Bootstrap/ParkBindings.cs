@@ -63,7 +63,7 @@ namespace Memories.Bootstrap
             public LightingGroup exitLighting;
             public Memories.Gameplay.Interaction.QuestItem returnedBouquet;
             public GameObject discardedBouquet;
-            public OpenParkExitGateReaction exitGate;
+            public SceneAnimation exitGate;
         }
         [field: Header("КАФЕ И ПРОГУЛКА"), Space]
         [field: SerializeField]

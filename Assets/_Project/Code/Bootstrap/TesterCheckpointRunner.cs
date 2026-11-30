@@ -88,8 +88,8 @@ namespace Memories.Bootstrap
                 }
                 else if (checkpoint == TesterCheckpoint.GarageCorridorOpen)
                 {
-                    var gate = FindComponent<OpenGarageGateReaction>(getCurrentScene());
-                    await UniTask.WaitUntil(() => gate != null && gate.IsOpen, cancellationToken: shutdownToken).Timeout(TimeSpan.FromSeconds(30));
+                    var gate = LocationBindings.For<GarageBindings>(getCurrentScene()).GarageGate;
+                    await UniTask.WaitUntil(() => gate != null && gate.IsComplete, cancellationToken: shutdownToken).Timeout(TimeSpan.FromSeconds(30));
                 }
             }
             finally { IsJumping = false; }

@@ -149,7 +149,7 @@ namespace Memories.Bootstrap
             transitions = new LocationTransitions(application.Token, shutdown.Token,
                 () => disposed, () => lifecycleBusy, () => LocationScope, () => SessionScope,
                 BindLocation, CleanupAsync);
-            binder = new LocationBinder(transitions, this);
+            binder = new LocationBinder(transitions);
             checkpoints = new TesterCheckpointRunner(() => LocationScope, () => locationScene,
                 () => !disposed && !busy, PrepareTesterSessionAsync, path => StartAsync(path), shutdown.Token);
         }

@@ -53,6 +53,21 @@ namespace Memories.Gameplay.Reactions
                         await UniTask.Delay(TimeSpan.FromSeconds(action.PauseDuration), cancellationToken: token);
                     return true;
                 }
+                case ReactionKind.PlayAnimation:
+                {
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationObject) ||
+                        !animationObject.TryGetComponent<SceneAnimation>(out var sceneAnimation) || !sceneAnimation.isActiveAndEnabled)
+                        throw new InvalidOperationException("Анимация недоступна: " + action.ObjectKey);
+                    sceneAnimation.Play();
+                    if (action.WaitForAnimation)
+                    {
+                        await UniTask.WaitUntil(() => sceneAnimation == null || !sceneAnimation.isActiveAndEnabled || !sceneAnimation.IsPlaying,
+                            cancellationToken: token);
+                        if (sceneAnimation == null || !sceneAnimation.IsComplete)
+                            throw new InvalidOperationException("Анимация прервана: " + action.ObjectKey);
+                    }
+                    return true;
+                }
                 case ReactionKind.StopAnimation:
                 {
                     if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationTarget) ||

@@ -29,6 +29,7 @@ namespace Memories.Editor
             (ReactionKind.LoadSegment, "Подгрузить сегмент локации"),
             (ReactionKind.Pause, "Пауза"),
             (ReactionKind.StopAnimation, "Остановить анимацию"),
+            (ReactionKind.PlayAnimation, "Запустить анимацию"),
             (ReactionKind.SwitchEnvironment, "Переключить окружение"),
             (ReactionKind.ReleaseControls, "Освободить управление"),
             (ReactionKind.RunBoundGraph, "Вызвать граф с его привязками"),
@@ -305,6 +306,8 @@ namespace Memories.Editor
             DrawObjectSelector(interactivity);
             if (kind.intValue == (int)ReactionKind.ChangeLighting)
                 DrawLightingSettings();
+            else if (kind.intValue == (int)ReactionKind.PlayAnimation)
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("waitForAnimation"), new GUIContent("Ждать завершения"));
             else if (kind.intValue == (int)ReactionKind.StopAnimation)
             {
                 EditorGUILayout.HelpBox("Останавливает компонент анимации выбранного объекта. Следующая нода выполняется сразу.", MessageType.Info);
@@ -387,7 +390,7 @@ namespace Memories.Editor
             {
                 DrawCustomReaction((ReactionGraph)target.graph, serializedObject.FindProperty("objectKey"));
             }
-            else if (kind.intValue == (int)ReactionKind.ObjectActivity || kind.intValue == (int)ReactionKind.ObjectInteractivity || kind.intValue == (int)ReactionKind.LookAtObject || kind.intValue == (int)ReactionKind.ChangeLighting || kind.intValue == (int)ReactionKind.StopAnimation)
+            else if (kind.intValue == (int)ReactionKind.ObjectActivity || kind.intValue == (int)ReactionKind.ObjectInteractivity || kind.intValue == (int)ReactionKind.LookAtObject || kind.intValue == (int)ReactionKind.ChangeLighting || kind.intValue == (int)ReactionKind.StopAnimation || kind.intValue == (int)ReactionKind.PlayAnimation)
                 DrawObjectSettings(kind);
             else if (kind.intValue == (int)ReactionKind.StartHints || kind.intValue == (int)ReactionKind.StopHints)
                 DrawHintSettings(kind);

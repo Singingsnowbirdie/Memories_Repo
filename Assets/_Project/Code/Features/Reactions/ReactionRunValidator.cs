@@ -58,6 +58,10 @@ namespace Memories.Gameplay.Reactions
             {
                 if (action.Kind == ReactionKind.SwitchEnvironment && locations == null)
                 { Debug.LogWarning("Не подключены переключение окружения или управление игроком.", owner); return false; }
+                if (action.Kind == ReactionKind.PlayAnimation &&
+                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animatedObject) ||
+                     !animatedObject.TryGetComponent<SceneAnimation>(out var sceneAnimation) || !sceneAnimation.isActiveAndEnabled))
+                { Debug.LogWarning("Назначьте активный объект с SceneAnimation: " + action.ObjectKey, owner); return false; }
                 if (action.Kind == ReactionKind.StopAnimation &&
                     (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationTarget) ||
                      animationTarget.GetComponent<IStoppableAnimation>() == null))

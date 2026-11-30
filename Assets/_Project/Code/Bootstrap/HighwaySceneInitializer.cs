@@ -4,7 +4,7 @@ using Memories.Gameplay.Reactions;
 namespace Memories.Bootstrap
 {
     // Однократное восстановление локации при загрузке; игровые переходы выполняются графами.
-    internal static class HighwayStateRestorer
+    internal static class HighwaySceneInitializer
     {
         public static void RestoreLighting(HighwayBindings bindings, CustomVariableStore variables)
         {
@@ -12,7 +12,8 @@ namespace Memories.Bootstrap
             bool complete = variables.Get(bindings.HighwayVariables, "lighting_complete");
             foreach (var root in bindings.gameObject.scene.GetRootGameObjects())
                 foreach (var group in root.GetComponentsInChildren<LightingGroup>(true))
-                    group.RestoreBrightness(complete ? 1 : 0);
+                    if (group.GetComponent<ObjectStateTracker>()?.HasRestoredState != true)
+                        group.RestoreBrightness(complete ? 1 : 0);
             var sky = UnityEngine.Object.FindFirstObjectByType<Memories.Gameplay.GhostCosmosSky>();
             if (sky != null)
             {

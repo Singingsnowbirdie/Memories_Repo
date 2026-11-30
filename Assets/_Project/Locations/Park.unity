@@ -6771,9 +6771,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &31568184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48108,9 +48106,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &237452449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239514,9 +239510,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &1154191534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263523,9 +263517,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &1278869240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300018,9 +300010,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &1458414794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -393195,9 +393185,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &1908075339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -449211,9 +449199,7 @@ MonoBehaviour:
     target: {fileID: 1458414792}
   - key: "\u0423\u0440\u043D\u0430 \u043F\u0430\u0440\u043A\u0430 7"
     target: {fileID: 2920000102}
-  customReactions:
-  - key: "\u0412\u043E\u0440\u043E\u0442\u0430"
-    reaction: {fileID: 2930000102}
+  customReactions: []
 --- !u!114 &2920000105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -449646,6 +449632,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2930000101}
   - component: {fileID: 2930000102}
+  - component: {fileID: 2930000103}
   m_Layer: 0
   m_Name: "\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u0435 \u0432\u043E\u0440\u043E\u0442
     \u0432\u044B\u0445\u043E\u0434\u0430"
@@ -449678,12 +449665,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 2930000100}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de0863846446453e871473b8e538138f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.OpenParkExitGateReaction
-  leftLeaf: {fileID: 2930000110}
-  rightLeaf: {fileID: 2930000111}
-  duration: 4
+  m_Script: {fileID: 11500000, guid: eb1650ac2c13465fa252785632c52226, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.SceneAnimation
+  tracks:
+  - target: {fileID: 2930000110}
+    clip: {fileID: 7400000, guid: cdea259764be24949af1088c5473afa0, type: 2}
+  - target: {fileID: 2930000111}
+    clip: {fileID: 7400000, guid: 91adf8eba66684e4ba2d53dba9e0ce82, type: 2}
+--- !u!114 &2930000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2930000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: park.exit.gate
+  initiallyActive: 1
 --- !u!4 &2930000110 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8977153524154069308, guid: 67857fc3c03b1e54799cc92fbb1a2984, type: 3}

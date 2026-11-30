@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Memories.Gameplay.Memories;
 using Memories.Gameplay.Reactions;
 using Memories.Gameplay.Player;
 using VContainer;
@@ -201,8 +202,39 @@ namespace Memories.Bootstrap
                 if (section != null) section.SetActive(false);
         }
 
+        // Загружает двор перед открытием сохранённого прохода из дома.
+        public void RestoreCourtyard(HouseBindings house, MemoryCollection memories)
+        {
+            bool courtyardOpen = memories.Contains("house-tv-baseball");
+            house.CourtyardOpen.gameObject.SetActive(false);
+            house.CourtyardClosed.gameObject.SetActive(true);
+            house.CourtyardPlaceholders.gameObject.SetActive(true);
+            house.CourtyardCoverRoot.SetActive(true);
+            if (courtyardOpen) RestoreCourtyardAsync(house).Forget();
+        }
+
+        private async UniTask RestoreCourtyardAsync(HouseBindings house)
+        {
+            await UniTask.NextFrame();
+            if (house == null) return;
+            await LoadConnectedSceneAsync(TestLocationLauncher.BackyardPath, house.CourtyardConnection, "Вход из дома");
+            if (house == null) return;
+            house.CourtyardOpen.gameObject.SetActive(true);
+            house.CourtyardClosed.gameObject.SetActive(false);
+            house.CourtyardPlaceholders.gameObject.SetActive(false);
+            house.CourtyardCoverRoot.SetActive(false);
+        }
+
+        // Скрывает проход до загрузки соседней сцены при восстановлении локации.
+        public void RestoreSchoolConnection(GarageBindings bindings, CustomVariableStore variables)
+        {
+            bindings.SchoolPassage.SetActive(false);
+            if (variables.Get(bindings.GarageVariables, "father_final_items_delivered"))
+                RestoreGarageSchoolAsync(bindings.SchoolConnection, bindings.GarageGate).Forget();
+        }
+
         // Restore the saved passage once, without replaying gameplay graphs.
-        public async UniTask RestoreGarageSchoolAsync(Transform connection, OpenGarageGateReaction gate)
+        public async UniTask RestoreGarageSchoolAsync(Transform connection, SceneAnimation gate)
         {
             using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken,
                 shutdownToken, connection.GetCancellationTokenOnDestroy());
@@ -213,7 +245,7 @@ namespace Memories.Bootstrap
             await LoadConnectedSceneAsync(TestLocationLauncher.SchoolPath, connection, "Garage corridor entrance");
             cancellation.Token.ThrowIfCancellationRequested();
             LocationBindings.For<GarageBindings>(connection.gameObject.scene).SchoolPassage.SetActive(true);
-            gate.RestoreOpen();
+            gate.RestorePose(true);
         }
 
         public async UniTask<Scene> LoadConnectedSceneAsync(string path, Transform connection, string arrivalMarker)
@@ -239,6 +271,15 @@ namespace Memories.Bootstrap
                 if (arrival == null) throw new InvalidOperationException("Missing entrance marker: " + arrivalMarker);
                 ValidateConnection(arrival, connection);
                 DisableLocationCameras(scene);
+                // При подгрузке из гаража интерьер появится по действию входного графа.
+                // Подготовка выполняется до снимков, чтобы сохранённое состояние имело приоритет.
+                if (path == TestLocationLauncher.SchoolPath)
+                {
+                    var school = LocationBindings.For<SchoolBindings>(scene);
+                    school.EnvironmentInterior.gameObject.SetActive(false);
+                    school.EnvironmentLockerRooms.gameObject.SetActive(false);
+                    school.GymDoorClosed.gameObject.SetActive(false);
+                }
                 BindDoors(scene, LocationScope);
                 if (path == TestLocationLauncher.SchoolPath)
                 {

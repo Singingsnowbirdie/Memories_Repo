@@ -16,7 +16,7 @@ namespace Memories.Bootstrap
         public Memories.Gameplay.Triggers.SceneTrigger GymEntrance { get; private set; }
 
         [field: SerializeField, InspectorName("Гараж: ворота")]
-        public OpenGarageGateReaction GarageGate { get; private set; }
+        public SceneAnimation GarageGate { get; private set; }
 
         [field: Header("ВХОД ИЗ ДВОРА"), Space]
         [field: SerializeField]

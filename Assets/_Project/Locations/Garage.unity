@@ -2943,9 +2943,9 @@ MonoBehaviour:
     target: {fileID: 880320000}
   - key: school_connection
     target: {fileID: 880300001}
-  customReactions:
   - key: open_gate_after_final_memory
-    reaction: {fileID: 1402361889}
+    target: {fileID: 1402361886}
+  customReactions: []
 --- !u!114 &72671029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33299,12 +33299,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1402361886}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4396e3769c12bb42b4d0caf57114467, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.OpenGarageGateReaction
-  panel: {fileID: 710986425}
-  duration: 3.5
-  raisedPosition: {x: 0, y: 3.35, z: 1.65}
+  m_Script: {fileID: 11500000, guid: eb1650ac2c13465fa252785632c52226, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.SceneAnimation
+  tracks:
+  - target: {fileID: 710986425}
+    clip: {fileID: 7400000, guid: cbd53da59bdf2ba4c9dd28446ef19d3f, type: 2}
 --- !u!114 &1402361890
 MonoBehaviour:
   m_ObjectHideFlags: 0
