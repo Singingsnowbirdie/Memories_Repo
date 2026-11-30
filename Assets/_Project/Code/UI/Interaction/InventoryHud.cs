@@ -1,3 +1,5 @@
+using R3;
+using System;
 using System.Collections.Generic;
 using Memories.Gameplay.Interaction;
 using UnityEngine;
@@ -7,6 +9,7 @@ namespace Memories.Gameplay.UI
 {
     public sealed class InventoryHud : MonoBehaviour
     {
+        private IDisposable subscription;
         private QuestInventory inventory;
         private GameplayModeState mode;
         [SerializeField] private RectTransform panel;
@@ -19,7 +22,9 @@ namespace Memories.Gameplay.UI
             this.inventory = inventory;
             this.mode = mode;
             panel.anchoredPosition = new Vector2(-panel.sizeDelta.x, 0);
-            inventory.Changed += Refresh;
+            subscription?.Dispose();
+            subscription = Observable.FromEvent(h => inventory.Changed += h, h => inventory.Changed -= h)
+                .Subscribe(_ => Refresh());
             Refresh();
         }
 
@@ -73,7 +78,7 @@ namespace Memories.Gameplay.UI
 
         private void OnDestroy()
         {
-            if (inventory != null) inventory.Changed -= Refresh;
+            subscription?.Dispose();
         }
     }
 }

@@ -1,4 +1,4 @@
-using System;
+using R3;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -8,16 +8,16 @@ namespace Memories.Gameplay.UI
 {
     public sealed class PauseMenuView : MonoBehaviour, IPauseView
     {
-        public event Action ResumeRequested;
-        public event Action ReturnToStartRequested;
-        public event Action RestartRequested;
-        public event Action RestartConfirmed;
-        public event Action RestartCancelled;
-        public event Action QuitRequested;
-        public event Action SettingsRequested;
-        public event Action CreditsRequested;
-        public event Action MemoriesRequested;
-        public event Action BackRequested;
+        public Observable<Unit> ResumeRequested => resume.OnClickAsObservable();
+        public Observable<Unit> ReturnToStartRequested => returnToStart.OnClickAsObservable();
+        public Observable<Unit> RestartRequested => restart.OnClickAsObservable();
+        public Observable<Unit> RestartConfirmed => confirmRestart.OnClickAsObservable();
+        public Observable<Unit> RestartCancelled => cancelRestart.OnClickAsObservable();
+        public Observable<Unit> QuitRequested => quit.OnClickAsObservable();
+        public Observable<Unit> SettingsRequested => settingsButton.OnClickAsObservable();
+        public Observable<Unit> CreditsRequested => creditsButton.OnClickAsObservable();
+        public Observable<Unit> MemoriesRequested => memoriesButton.OnClickAsObservable();
+        public Observable<Unit> BackRequested => creditsBack.OnClickAsObservable();
         [SerializeField] private GameObject panel;
         [SerializeField] private GameObject menuContent;
         [SerializeField] private GameObject creditsContent;
@@ -40,16 +40,6 @@ namespace Memories.Gameplay.UI
         // Подключает действия к заранее настроенным элементам префаба.
         private void Awake()
         {
-            resume.onClick.AddListener(() => ResumeRequested?.Invoke());
-            memoriesButton.onClick.AddListener(() => MemoriesRequested?.Invoke());
-            settingsButton.onClick.AddListener(() => SettingsRequested?.Invoke());
-            returnToStart.onClick.AddListener(() => ReturnToStartRequested?.Invoke());
-            restart.onClick.AddListener(() => RestartRequested?.Invoke());
-            creditsButton.onClick.AddListener(() => CreditsRequested?.Invoke());
-            quit.onClick.AddListener(() => QuitRequested?.Invoke());
-            confirmRestart.onClick.AddListener(() => RestartConfirmed?.Invoke());
-            cancelRestart.onClick.AddListener(() => RestartCancelled?.Invoke());
-            creditsBack.onClick.AddListener(() => BackRequested?.Invoke());
             panel.SetActive(false);
         }
 

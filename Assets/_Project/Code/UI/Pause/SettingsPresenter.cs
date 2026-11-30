@@ -1,3 +1,4 @@
+using R3;
 using System;
 using Memories.Gameplay.Player;
 
@@ -5,6 +6,7 @@ namespace Memories.Gameplay.UI
 {
     public sealed class SettingsPresenter : IDisposable
     {
+        private readonly CompositeDisposable subscriptions = new CompositeDisposable();
         private readonly SettingsView view;
         private readonly IPauseView menu;
         private readonly PausePresenter pause;
@@ -20,13 +22,13 @@ namespace Memories.Gameplay.UI
             this.pause = pause;
             this.audio = audio;
             this.cursor = cursor;
-            menu.SettingsRequested += Open;
-            view.BackRequested += Close;
-            view.MasterChanged += audio.SetMaster;
-            view.MusicChanged += audio.SetMusic;
-            view.SoundsChanged += audio.SetSounds;
-            view.InvertXChanged += cursor.SetInvertX;
-            view.InvertYChanged += cursor.SetInvertY;
+            menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
+            view.BackRequested.Subscribe(_ => Close()).AddTo(subscriptions);
+            view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
+            view.MusicChanged.Subscribe(audio.SetMusic).AddTo(subscriptions);
+            view.SoundsChanged.Subscribe(audio.SetSounds).AddTo(subscriptions);
+            view.InvertXChanged.Subscribe(cursor.SetInvertX).AddTo(subscriptions);
+            view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
             view.Hide();
         }
 
@@ -52,13 +54,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed) return;
             disposed = true;
-            menu.SettingsRequested -= Open;
-            view.BackRequested -= Close;
-            view.MasterChanged -= audio.SetMaster;
-            view.MusicChanged -= audio.SetMusic;
-            view.SoundsChanged -= audio.SetSounds;
-            view.InvertXChanged -= cursor.SetInvertX;
-            view.InvertYChanged -= cursor.SetInvertY;
+            subscriptions.Dispose();
             audio.Save();
         }
     }

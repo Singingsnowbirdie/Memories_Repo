@@ -1,3 +1,4 @@
+using R3;
 using System;
 using Memories.Gameplay.Memories;
 
@@ -6,6 +7,7 @@ namespace Memories.Gameplay.UI
     // Управляет коллекцией и повторным просмотром независимо от меню паузы.
     public sealed class MemoryLibraryPresenter : IDisposable
     {
+        private readonly CompositeDisposable subscriptions = new CompositeDisposable();
         private readonly MemoryLibraryView view;
         private readonly IPauseView menu;
         private readonly PausePresenter pause;
@@ -21,11 +23,13 @@ namespace Memories.Gameplay.UI
             this.pause = pause;
             this.collection = collection;
             this.playback = playback;
-            menu.MemoriesRequested += Open;
-            view.BackRequested += Close;
-            view.MemoryRequested += Replay;
-            playback.Closed += OnPlaybackClosed;
-            collection.Collected += OnCollected;
+            menu.MemoriesRequested.Subscribe(_ => Open()).AddTo(subscriptions);
+            view.BackRequested.Subscribe(_ => Close()).AddTo(subscriptions);
+            view.MemoryRequested.Subscribe(Replay).AddTo(subscriptions);
+            Observable.FromEvent(h => playback.Closed += h, h => playback.Closed -= h)
+                .Subscribe(_ => OnPlaybackClosed()).AddTo(subscriptions);
+            Observable.FromEvent<string>(h => collection.Collected += h, h => collection.Collected -= h)
+                .Subscribe(OnCollected).AddTo(subscriptions);
             view.Hide();
             UpdateAvailability();
         }
@@ -66,11 +70,7 @@ namespace Memories.Gameplay.UI
         public void Dispose()
         {
             disposed = true;
-            menu.MemoriesRequested -= Open;
-            view.BackRequested -= Close;
-            view.MemoryRequested -= Replay;
-            playback.Closed -= OnPlaybackClosed;
-            collection.Collected -= OnCollected;
+            subscriptions.Dispose();
         }
     }
 }

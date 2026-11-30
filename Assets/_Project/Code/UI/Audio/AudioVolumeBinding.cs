@@ -1,3 +1,5 @@
+using R3;
+using System;
 using UnityEngine;
 
 namespace Memories.Gameplay.UI
@@ -6,6 +8,7 @@ namespace Memories.Gameplay.UI
     [RequireComponent(typeof(AudioSource))]
     public sealed class AudioVolumeBinding : MonoBehaviour
     {
+        private IDisposable subscription;
         private AudioSource source;
         private AudioVolumeSettings settings;
         private AudioChannel channel;
@@ -14,16 +17,16 @@ namespace Memories.Gameplay.UI
         private void Awake() { source = GetComponent<AudioSource>(); volume = source.volume; }
         public void Initialize(AudioVolumeSettings settings, AudioChannel channel)
         {
-            if (this.settings != null) this.settings.Changed -= Apply;
+            subscription?.Dispose();
             this.settings = settings;
             this.channel = channel;
-            settings.Changed += Apply;
+            subscription = settings.Changed.Subscribe(_ => Apply());
             Apply();
         }
         private void Apply()
         {
             if (source != null) source.volume = volume * (settings?.Gain(channel) ?? 1);
         }
-        private void OnDestroy() { if (settings != null) settings.Changed -= Apply; }
+        private void OnDestroy() { subscription?.Dispose(); }
     }
 }

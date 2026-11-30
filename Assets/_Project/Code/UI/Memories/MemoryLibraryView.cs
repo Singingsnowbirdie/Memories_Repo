@@ -1,3 +1,4 @@
+using R3;
 using System;
 using System.Collections.Generic;
 using Memories.Gameplay.Memories;
@@ -10,8 +11,9 @@ namespace Memories.Gameplay.UI
 {
     public sealed class MemoryLibraryView : MonoBehaviour
     {
-        public event Action BackRequested;
-        public event Action<string> MemoryRequested;
+        public Observable<Unit> BackRequested => memoriesBack.OnClickAsObservable();
+        private readonly Subject<string> memoryRequested = new Subject<string>();
+        public Observable<string> MemoryRequested => memoryRequested;
         [SerializeField] private GameObject panel;
         [SerializeField] private Button[] cards;
         [SerializeField] private TextMeshProUGUI[] cardTitles;
@@ -23,17 +25,17 @@ namespace Memories.Gameplay.UI
         private const int MemoriesPerPage = 4;
         private void Awake()
         {
-            memoriesBack.onClick.AddListener(() => BackRequested?.Invoke());
-            previousPage.onClick.AddListener(() => { memoryPage--; RefreshMemories(); });
-            nextPage.onClick.AddListener(() => { memoryPage++; RefreshMemories(); });
+            memoryRequested.AddTo(this);
+            previousPage.OnClickAsObservable().Subscribe(_ => { memoryPage--; RefreshMemories(); }).AddTo(this);
+            nextPage.OnClickAsObservable().Subscribe(_ => { memoryPage++; RefreshMemories(); }).AddTo(this);
             for (int i = 0; i < cards.Length; i++)
             {
                 int slot = i;
-                cards[i].onClick.AddListener(() =>
+                cards[i].OnClickAsObservable().Subscribe(_ =>
                 {
                     int index = memoryPage * MemoriesPerPage + slot;
-                    if (foundMemories != null && index < foundMemories.Count) MemoryRequested?.Invoke(foundMemories[index].Id);
-                });
+                    if (foundMemories != null && index < foundMemories.Count) memoryRequested.OnNext(foundMemories[index].Id);
+                }).AddTo(this);
             }
         }
 

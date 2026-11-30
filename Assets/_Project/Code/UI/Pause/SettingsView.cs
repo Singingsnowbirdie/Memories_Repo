@@ -1,3 +1,4 @@
+using R3;
 using System;
 using TMPro;
 using UnityEngine;
@@ -8,12 +9,17 @@ namespace Memories.Gameplay.UI
 {
     public sealed class SettingsView : MonoBehaviour
     {
-        public event Action<float> MasterChanged;
-        public event Action<float> MusicChanged;
-        public event Action<float> SoundsChanged;
-        public event Action<bool> InvertXChanged;
-        public event Action<bool> InvertYChanged;
-        public event Action BackRequested;
+        private readonly Subject<float> masterChanged = new Subject<float>();
+        public Observable<float> MasterChanged => masterChanged;
+        private readonly Subject<float> musicChanged = new Subject<float>();
+        public Observable<float> MusicChanged => musicChanged;
+        private readonly Subject<float> soundsChanged = new Subject<float>();
+        public Observable<float> SoundsChanged => soundsChanged;
+        private readonly Subject<bool> invertXChanged = new Subject<bool>();
+        public Observable<bool> InvertXChanged => invertXChanged;
+        private readonly Subject<bool> invertYChanged = new Subject<bool>();
+        public Observable<bool> InvertYChanged => invertYChanged;
+        public Observable<Unit> BackRequested => settingsBack.OnClickAsObservable();
         [SerializeField] private GameObject panel;
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
@@ -22,12 +28,16 @@ namespace Memories.Gameplay.UI
         // Подключает обработчики к готовым элементам панели.
         private void Awake()
         {
-            settingsBack.onClick.AddListener(() => BackRequested?.Invoke());
-            masterSlider.onValueChanged.AddListener(value => { SetSlider(masterSlider, value, "Общая громкость"); MasterChanged?.Invoke(value); });
-            musicSlider.onValueChanged.AddListener(value => { SetSlider(musicSlider, value, "Музыка"); MusicChanged?.Invoke(value); });
-            soundsSlider.onValueChanged.AddListener(value => { SetSlider(soundsSlider, value, "Другие звуки"); SoundsChanged?.Invoke(value); });
-            invertXButton.onClick.AddListener(() => { invertXValue = !invertXValue; SetInversionCaption(invertXButton, "X", invertXValue); InvertXChanged?.Invoke(invertXValue); });
-            invertYButton.onClick.AddListener(() => { invertYValue = !invertYValue; SetInversionCaption(invertYButton, "Y", invertYValue); InvertYChanged?.Invoke(invertYValue); });
+            masterChanged.AddTo(this);
+            musicChanged.AddTo(this);
+            soundsChanged.AddTo(this);
+            invertXChanged.AddTo(this);
+            invertYChanged.AddTo(this);
+            masterSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(masterSlider, value, "Общая громкость"); masterChanged.OnNext(value); }).AddTo(this);
+            musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, "Музыка"); musicChanged.OnNext(value); }).AddTo(this);
+            soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
+            invertXButton.OnClickAsObservable().Subscribe(_ => { invertXValue = !invertXValue; SetInversionCaption(invertXButton, "X", invertXValue); invertXChanged.OnNext(invertXValue); }).AddTo(this);
+            invertYButton.OnClickAsObservable().Subscribe(_ => { invertYValue = !invertYValue; SetInversionCaption(invertYButton, "Y", invertYValue); invertYChanged.OnNext(invertYValue); }).AddTo(this);
         }
 
         private static void SetSlider(Slider slider, float value, string caption)

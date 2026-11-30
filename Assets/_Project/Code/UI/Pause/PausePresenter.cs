@@ -1,3 +1,4 @@
+using R3;
 using Memories.Contracts;
 using System;
 
@@ -5,6 +6,7 @@ namespace Memories.Gameplay.UI
 {
     public sealed class PausePresenter : IDisposable
     {
+        private readonly CompositeDisposable subscriptions = new CompositeDisposable();
         private readonly IPauseInput input;
         private readonly IPauseView view;
         private readonly GameplayModeState state;
@@ -24,15 +26,16 @@ namespace Memories.Gameplay.UI
             this.state = state;
             this.returnToStart = returnToStart;
             this.restart = restart;
-            view.RestartRequested += Restart;
-            view.RestartConfirmed += ConfirmRestart;
-            view.RestartCancelled += CancelRestart;
-            view.ReturnToStartRequested += ReturnToStart;
-            view.CreditsRequested += OpenCredits;
-            view.BackRequested += Back;
-            input.PauseRequested += Toggle;
-            view.ResumeRequested += Resume;
-            view.QuitRequested += Quit;
+            view.RestartRequested.Subscribe(_ => Restart()).AddTo(subscriptions);
+            view.RestartConfirmed.Subscribe(_ => ConfirmRestart()).AddTo(subscriptions);
+            view.RestartCancelled.Subscribe(_ => CancelRestart()).AddTo(subscriptions);
+            view.ReturnToStartRequested.Subscribe(_ => ReturnToStart()).AddTo(subscriptions);
+            view.CreditsRequested.Subscribe(_ => OpenCredits()).AddTo(subscriptions);
+            view.BackRequested.Subscribe(_ => Back()).AddTo(subscriptions);
+            Observable.FromEvent(h => input.PauseRequested += h, h => input.PauseRequested -= h)
+                .Subscribe(_ => Toggle()).AddTo(subscriptions);
+            view.ResumeRequested.Subscribe(_ => Resume()).AddTo(subscriptions);
+            view.QuitRequested.Subscribe(_ => Quit()).AddTo(subscriptions);
             view.Show(false);
         }
 
@@ -128,15 +131,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed) return;
             disposed = true;
-            input.PauseRequested -= Toggle;
-            view.ResumeRequested -= Resume;
-            view.ReturnToStartRequested -= ReturnToStart;
-            view.RestartRequested -= Restart;
-            view.RestartConfirmed -= ConfirmRestart;
-            view.RestartCancelled -= CancelRestart;
-            view.QuitRequested -= Quit;
-            view.CreditsRequested -= OpenCredits;
-            view.BackRequested -= Back;
+            subscriptions.Dispose();
             // За освобождение курсора отвечает игрок; при выгрузке не захватываем его повторно.
             state.Exit(GameplayMode.Paused, false);
         }
