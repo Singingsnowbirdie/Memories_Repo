@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Memories.Gameplay.Interaction;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Memories.Contracts;
@@ -42,12 +41,28 @@ namespace Memories.Gameplay.Reactions
         }
 
         public bool IsRunning => playback != null;
-        internal ReactionRunner(ReactionManager manager, CancellationToken sessionToken, StoryTextPresenter texts, MemoryPresenter memories, UnityEngine.Object owner,
-            ILocationTransition locations = null, QuestInventory inventory = null, CustomVariableStore variables = null, ReactionObjectBinding[] objectBindings = null, CustomReactionBinding[] customReactions = null, PlayerLookAction playerLook = null, GameplayModeState gameplayMode = null)
-        { this.manager = manager; this.sessionToken = sessionToken; this.texts = texts; this.memories = memories; this.owner = owner; this.locations = locations; this.variables = variables; this.objectBindings = objectBindings; this.customReactions = customReactions; this.gameplayMode = gameplayMode; hints = new ReactionHints(this, manager, sessionToken, texts, memories, owner, objectBindings, customReactions);
-            actions = new ReactionActionExecutor(texts, owner, inventory, variables, objectBindings, customReactions, playerLook);
-            validator = new ReactionRunValidator(texts, memories, owner, locations, inventory, variables, objectBindings, customReactions, playerLook, gameplayMode);
+        internal ReactionRunner(ReactionManager manager, CancellationToken sessionToken,
+            StoryTextPresenter texts, MemoryPresenter memories, UnityEngine.Object owner,
+            ILocationTransition locations, CustomVariableStore variables,
+            ReactionObjectBinding[] objectBindings, CustomReactionBinding[] customReactions,
+            GameplayModeState gameplayMode, ReactionActionExecutor actions, ReactionRunValidator validator)
+        {
+            this.manager = manager;
+            this.sessionToken = sessionToken;
+            this.texts = texts;
+            this.memories = memories;
+            this.owner = owner;
+            this.locations = locations;
+            this.variables = variables;
+            this.objectBindings = objectBindings;
+            this.customReactions = customReactions;
+            this.gameplayMode = gameplayMode;
+            this.actions = actions;
+            this.validator = validator;
+            hints = new ReactionHints(this, manager, sessionToken, texts, memories, owner,
+                objectBindings, customReactions);
         }
+
         public bool CanRun(ReactionGraph graph, bool allowDuringMemory = false) => !sessionToken.IsCancellationRequested && graph != null && !IsRunning &&
             !(graph.RunOnce && fired) && (memories == null || memories.CanStartPlayback ||
                 (allowDuringMemory && memories.IsPlaying));

@@ -24,13 +24,7 @@ namespace Memories.Gameplay.Reactions
         private readonly Dictionary<ReactionGraph, ReactionGraphBinding> registeredGraphs = new();
         private readonly CancellationTokenSource shutdown = new();
         private readonly CancellationToken sessionToken;
-        private readonly StoryTextPresenter texts;
-        private readonly MemoryPresenter memories;
-        private readonly ILocationTransition locations;
-        private readonly QuestInventory inventory;
-        private readonly CustomVariableStore variables;
-        private readonly PlayerLookAction playerLook;
-        private readonly GameplayModeState gameplayMode;
+        private readonly ReactionRunnerFactory runnerFactory;
         private bool disposed;
 
         public int ActiveExecutionCount => executions.Count;
@@ -38,14 +32,9 @@ namespace Memories.Gameplay.Reactions
         public ReactionManager(StoryTextPresenter texts, MemoryPresenter memories, ILocationTransition locations,
             QuestInventory inventory, CustomVariableStore variables, PlayerLookAction playerLook, GameplayModeState gameplayMode)
         {
-            this.texts = texts;
-            this.memories = memories;
-            this.locations = locations;
-            this.inventory = inventory;
-            this.variables = variables;
-            this.playerLook = playerLook;
-            this.gameplayMode = gameplayMode;
             sessionToken = shutdown.Token;
+            runnerFactory = new ReactionRunnerFactory(this, sessionToken, texts, memories, locations,
+                inventory, variables, playerLook, gameplayMode);
         }
 
         public void Bind(UnityEngine.Object source, ReactionGraph graph,
@@ -105,7 +94,7 @@ namespace Memories.Gameplay.Reactions
         }
 
         internal ReactionRunner CreateRunner(UnityEngine.Object source, ReactionObjectBinding[] objects, CustomReactionBinding[] customReactions) =>
-            new ReactionRunner(this, sessionToken, texts, memories, source, locations, inventory, variables, objects, customReactions, playerLook, gameplayMode);
+            runnerFactory.Create(source, objects, customReactions);
         internal void Started(ReactionRunner execution) => executions.Add(execution);
         internal void Finished(ReactionRunner execution) => executions.Remove(execution);
 
