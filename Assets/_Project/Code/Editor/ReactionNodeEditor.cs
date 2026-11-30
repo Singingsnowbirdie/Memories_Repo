@@ -11,6 +11,32 @@ namespace Memories.Editor
     [CustomNodeEditor(typeof(ReactionNode))]
     public sealed class ReactionNodeEditor : NodeEditor
     {
+        private static readonly (ReactionKind Kind, string Label)[] ReactionOptions =
+        {
+            (ReactionKind.StoryText, "Показать текст"),
+            (ReactionKind.Memory, "Показать воспоминание"),
+            (ReactionKind.ChangeLocation, "Сменить сцену локации"),
+            (ReactionKind.CustomReaction, "Запустить реакцию объекта"),
+            (ReactionKind.SetCustomVariable, "Установить кастомную переменную"),
+            (ReactionKind.ObjectActivity, "Активность объекта"),
+            (ReactionKind.AddInventoryItem, "Инвентарный предмет"),
+            (ReactionKind.StartHints, "Запустить подсказки"),
+            (ReactionKind.StopHints, "Остановить подсказки"),
+            (ReactionKind.ObjectInteractivity, "Интерактивность предмета"),
+            (ReactionKind.RunGraph, "Запустить граф реакций"),
+            (ReactionKind.LookAtObject, "Посмотреть на объект"),
+            (ReactionKind.ChangeLighting, "Изменить освещение"),
+            (ReactionKind.LoadSegment, "Подгрузить сегмент локации"),
+            (ReactionKind.Pause, "Пауза"),
+            (ReactionKind.StopAnimation, "Остановить анимацию"),
+            (ReactionKind.SwitchEnvironment, "Переключить окружение"),
+            (ReactionKind.ReleaseControls, "Освободить управление"),
+            (ReactionKind.RunBoundGraph, "Вызвать граф с его привязками"),
+        };
+
+        private static readonly string[] ReactionLabels = ReactionOptions.Select(option => option.Label).ToArray();
+        private static readonly int[] ReactionValues = ReactionOptions.Select(option => (int)option.Kind).ToArray();
+
         private static void OpenHintGraph(ReactionGraph source, string hintId)
         {
             var matches = new System.Collections.Generic.HashSet<ReactionGraph>();
@@ -146,9 +172,7 @@ namespace Memories.Editor
             int displayedKind = kind.intValue == (int)ReactionKind.ConsumeInventoryItem
                 ? (int)ReactionKind.AddInventoryItem : kind.intValue;
             EditorGUI.BeginChangeCheck();
-            int chosenKind = EditorGUILayout.IntPopup(displayedKind,
-                new[] { "Показать текст", "Показать воспоминание", "Сменить сцену локации", "Запустить реакцию объекта", "Установить кастомную переменную", "Активность объекта", "Инвентарный предмет", "Запустить подсказки", "Остановить подсказки", "Интерактивность предмета", "Запустить граф реакций", "Посмотреть на объект", "Изменить освещение", "Подгрузить сегмент локации", "Пауза", "Остановить анимацию", "Переключить окружение", "Освободить управление", "Вызвать граф с его привязками" },
-                new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 });
+            int chosenKind = EditorGUILayout.IntPopup(displayedKind, ReactionLabels, ReactionValues);
             if (EditorGUI.EndChangeCheck()) kind.intValue = chosenKind;
             EditorGUILayout.Space(8);
         }
@@ -277,7 +301,7 @@ namespace Memories.Editor
         private void DrawObjectSettings(SerializedProperty kind)
         {
             bool lookAt = kind.intValue == (int)ReactionKind.LookAtObject;
-            bool interactivity = kind.enumValueIndex == 10;
+            bool interactivity = kind.intValue == (int)ReactionKind.ObjectInteractivity;
             DrawObjectSelector(interactivity);
             if (kind.intValue == (int)ReactionKind.ChangeLighting)
                 DrawLightingSettings();
@@ -295,7 +319,7 @@ namespace Memories.Editor
         {
             EditorGUILayout.LabelField("ID подсказки");
             EditorGUILayout.PropertyField(serializedObject.FindProperty("hintId"), GUIContent.none);
-            if (kind.enumValueIndex == 7)
+            if (kind.intValue == (int)ReactionKind.StartHints)
             {
                 EditorGUILayout.Space(8);
                 EditorGUILayout.LabelField("Граф подсказки");
@@ -309,7 +333,7 @@ namespace Memories.Editor
                 EditorGUILayout.Space(8);
                 EditorGUILayout.HelpBox("Первый запуск после таймаута; повтор — после завершения графа и нового таймаута. Условие завершения задаётся проверкой кастомной переменной внутри графа подсказки. Пауза останавливает отсчёт. Повторный запуск того же ID не сбрасывает таймер.", MessageType.Info);
             }
-            if (kind.enumValueIndex == 8)
+            if (kind.intValue == (int)ReactionKind.StopHints)
             {
                 EditorGUILayout.HelpBox("Допустимо только внутри графа самой подсказки, после проверки кастомной переменной. ID должен совпадать с ID запущенной подсказки.", MessageType.Info);
                 EditorGUILayout.Space(8);
@@ -349,25 +373,25 @@ namespace Memories.Editor
                 DrawBoundGraphSettings();
             else if (kind.intValue == (int)ReactionKind.RunGraph)
                 DrawGraphSettings();
-            else if (kind.enumValueIndex == 0)
+            else if (kind.intValue == (int)ReactionKind.StoryText)
                 DrawTextSettings();
-            else if (kind.enumValueIndex == 1)
+            else if (kind.intValue == (int)ReactionKind.Memory)
                 DrawMemorySettings();
             else if (kind.intValue == (int)ReactionKind.LoadSegment)
                 DrawSegmentSettings();
-            else if (kind.enumValueIndex == 2 || kind.intValue == (int)ReactionKind.SwitchEnvironment)
+            else if (kind.intValue == (int)ReactionKind.ChangeLocation || kind.intValue == (int)ReactionKind.SwitchEnvironment)
                 DrawLocationSettings(kind);
-            else if (kind.enumValueIndex == 4)
+            else if (kind.intValue == (int)ReactionKind.SetCustomVariable)
                 DrawVariableSettings();
-            else if (kind.enumValueIndex == 3)
+            else if (kind.intValue == (int)ReactionKind.CustomReaction)
             {
                 DrawCustomReaction((ReactionGraph)target.graph, serializedObject.FindProperty("objectKey"));
             }
-            else if (kind.enumValueIndex == 5 || kind.enumValueIndex == 10 || kind.intValue == (int)ReactionKind.LookAtObject || kind.intValue == (int)ReactionKind.ChangeLighting || kind.intValue == (int)ReactionKind.StopAnimation)
+            else if (kind.intValue == (int)ReactionKind.ObjectActivity || kind.intValue == (int)ReactionKind.ObjectInteractivity || kind.intValue == (int)ReactionKind.LookAtObject || kind.intValue == (int)ReactionKind.ChangeLighting || kind.intValue == (int)ReactionKind.StopAnimation)
                 DrawObjectSettings(kind);
-            else if (kind.enumValueIndex == 7 || kind.enumValueIndex == 8)
+            else if (kind.intValue == (int)ReactionKind.StartHints || kind.intValue == (int)ReactionKind.StopHints)
                 DrawHintSettings(kind);
-            else if (kind.enumValueIndex == 6 || kind.enumValueIndex == 9)
+            else if (kind.intValue == (int)ReactionKind.AddInventoryItem || kind.intValue == (int)ReactionKind.ConsumeInventoryItem)
                 DrawInventorySettings(kind);
             else EditorGUILayout.HelpBox("Запускает включённый компонент CustomReaction на том же объекте, который запустил граф. Нужен ровно один такой компонент. Следующая реакция запускается сразу.", MessageType.Info);
         }
