@@ -1,7 +1,6 @@
-using System;
 using Memories.Contracts;
 using Memories.Gameplay.Memories;
-using UnityEngine;
+using System;
 
 namespace Memories.Gameplay.UI
 {

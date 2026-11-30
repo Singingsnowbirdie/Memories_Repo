@@ -55,9 +55,9 @@ namespace Memories.Bootstrap
             builder.Register<StoryTextPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<IPauseView>(container =>
             {
-                var menu = new GameObject("Pause menu", typeof(RectTransform));
-                menu.transform.SetParent(transform, false);
-                return menu.AddComponent<PauseMenuView>();
+                var prefab = Resources.Load<PauseMenuView>("PauseMenuView");
+                if (prefab == null) throw new System.InvalidOperationException("PauseMenuView prefab is missing.");
+                return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
             builder.Register<PausePresenter>(container => new PausePresenter(
                 container.Resolve<IPauseInput>(), container.Resolve<IPauseView>(),
