@@ -5,28 +5,12 @@ using UnityEngine.SceneManagement;
 
 namespace Memories.Gameplay.Reactions
 {
-    // Реализуется компонентами с дополнительным сохраняемым состоянием.
-    public interface IObjectStateParticipant
-    {
-        string StateKey { get; }
-        string CaptureState();
-        void RestoreState(string state);
-    }
-
-    // Компоненты с необязательным состоянием могут указать, нужно ли сохранять эту конфигурацию.
-    public interface IConditionalObjectStateParticipant : IObjectStateParticipant
-    {
-        bool RequiresPersistence { get; }
-    }
-
     public sealed class ObjectStateStore : IDisposable
     {
         public static bool RequiresPersistence(IObjectStateParticipant participant) =>
             !(participant is IConditionalObjectStateParticipant conditional) || conditional.RequiresPersistence;
 
         public const string DefaultKey = "Memories.Progress.Objects.v1";
-        [Serializable] private sealed class Entry { public string id; public string state; }
-        [Serializable] private sealed class Data { public List<Entry> entries = new List<Entry>(); }
         private readonly Dictionary<string, string> states = new Dictionary<string, string>();
         private readonly Dictionary<string, ObjectStateTracker> trackers = new Dictionary<string, ObjectStateTracker>();
         private readonly string saveKey;
@@ -40,38 +24,12 @@ namespace Memories.Gameplay.Reactions
             if (!persist || !PlayerPrefs.HasKey(saveKey)) return;
             try
             {
-                var data = JsonUtility.FromJson<Data>(PlayerPrefs.GetString(saveKey));
+                var data = JsonUtility.FromJson<ObjectStateSaveData>(PlayerPrefs.GetString(saveKey));
                 if (data?.entries != null)
                     foreach (var entry in data.entries)
                         if (!string.IsNullOrEmpty(entry.id)) states[entry.id] = entry.state;
             }
             catch (ArgumentException) { Debug.LogWarning("Не удалось прочитать состояния объектов."); }
-        }
-
-        [Serializable] private sealed class SavedPart { public string key = null; public string value = null; }
-        [Serializable] private sealed class SavedParts
-        {
-            public bool active = false;
-            public bool interactionEnabled = false;
-            public List<SavedPart> parts = new List<SavedPart>();
-        }
-
-        public string GetSavedPart(string id, string key)
-        {
-            if (!states.TryGetValue(id, out var saved) || string.IsNullOrEmpty(saved)) return null;
-            var parts = JsonUtility.FromJson<SavedParts>(saved)?.parts;
-            if (parts != null)
-                foreach (var part in parts)
-                    if (part.key == key) return part.value;
-            return null;
-        }
-
-        public void RemoveSavedPart(string id, string key)
-        {
-            if (!states.TryGetValue(id, out var saved) || string.IsNullOrEmpty(saved)) return;
-            var state = JsonUtility.FromJson<SavedParts>(saved);
-            if (state?.parts != null && state.parts.RemoveAll(part => part.key == key) > 0)
-                Write(id, JsonUtility.ToJson(state));
         }
 
         public void RestoreScene(Scene scene)
@@ -136,8 +94,8 @@ namespace Memories.Gameplay.Reactions
             if (stopped) return;
             foreach (var tracker in trackers.Values) if (tracker != null) tracker.Capture();
             if (!dirty || !persist) return;
-            var data = new Data();
-            foreach (var pair in states) data.entries.Add(new Entry { id = pair.Key, state = pair.Value });
+            var data = new ObjectStateSaveData();
+            foreach (var pair in states) data.entries.Add(new ObjectStateSaveEntry { id = pair.Key, state = pair.Value });
             PlayerPrefs.SetString(saveKey, JsonUtility.ToJson(data));
             PlayerPrefs.Save();
             dirty = false;

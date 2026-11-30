@@ -95,7 +95,6 @@ namespace Memories.Bootstrap
             progress.Reset();
             QuestInventorySave.Clear();
             CustomVariableStore.Clear();
-            RevealPhotoReaction.ResetProgress();
             Memories.Gameplay.Memories.MemoryCollection.Clear();
             new ObjectStateStore().Reset();
         }
@@ -115,7 +114,6 @@ namespace Memories.Bootstrap
                 Memories.Gameplay.UI.StoryTextView.ClearProgress();
                 QuestInventorySave.Clear();
                 CustomVariableStore.Clear();
-                RevealPhotoReaction.ResetProgress();
                 Memories.Gameplay.Memories.MemoryCollection.Clear();
             }
             return true;

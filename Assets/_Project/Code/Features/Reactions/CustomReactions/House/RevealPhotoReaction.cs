@@ -15,7 +15,6 @@ namespace Memories.Gameplay.Reactions
     [AddComponentMenu("Memories/Reactions/Reveal Photo Reaction")]
     public sealed class RevealPhotoReaction : CustomReaction
     {
-        private const string SaveKey = "Memories.Progress.CouplePhoto.v1";
         [SerializeField] private CustomVariableBank variableBank;
         [SerializeField] private string revealedVariableId;
         [SerializeField] private Renderer photoRenderer;
@@ -27,20 +26,8 @@ namespace Memories.Gameplay.Reactions
         private bool initialized, revealed;
         private CancellationTokenSource revealCancellation;
 
-        public static void ResetProgress()
-        {
-            PlayerPrefs.DeleteKey(SaveKey);
-            PlayerPrefs.Save();
-        }
-
         public void Restore(CustomVariableStore variables)
         {
-            if (variables.PersistProgress && PlayerPrefs.HasKey(SaveKey))
-            {
-                if (!variables.HasSavedValue(variableBank, revealedVariableId))
-                    variables.Set(variableBank, revealedVariableId, PlayerPrefs.GetInt(SaveKey, 0) == 1);
-                ResetProgress();
-            }
             Initialize(variables.Get(variableBank, revealedVariableId));
         }
 

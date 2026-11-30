@@ -1,4 +1,3 @@
-using Memories.Gameplay.Interaction;
 using Memories.Gameplay.Reactions;
 
 namespace Memories.Bootstrap
@@ -6,14 +5,9 @@ namespace Memories.Bootstrap
     // Однократное восстановление локации при загрузке; игровые переходы выполняются графами.
     internal static class HighwaySceneInitializer
     {
-        public static void RestoreLighting(HighwayBindings bindings, CustomVariableStore variables)
+        public static void PrepareSky(HighwayBindings bindings, CustomVariableStore variables)
         {
-            // Restore completed presentation once; live lighting is invoked only by graph nodes.
             bool complete = variables.Get(bindings.HighwayVariables, "lighting_complete");
-            foreach (var root in bindings.gameObject.scene.GetRootGameObjects())
-                foreach (var group in root.GetComponentsInChildren<LightingGroup>(true))
-                    if (group.GetComponent<ObjectStateTracker>()?.HasRestoredState != true)
-                        group.RestoreBrightness(complete ? 1 : 0);
             var sky = UnityEngine.Object.FindFirstObjectByType<Memories.Gameplay.GhostCosmosSky>();
             if (sky != null)
             {

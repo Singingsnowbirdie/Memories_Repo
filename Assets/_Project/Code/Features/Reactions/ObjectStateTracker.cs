@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Memories.Gameplay.Interaction;
 using UnityEngine;
@@ -20,13 +19,6 @@ namespace Memories.Gameplay.Reactions
             if (Application.isPlaying && !initiallyActive) gameObject.SetActive(false);
         }
         public bool HasRestoredState { get; private set; }
-        [Serializable] private sealed class Part { public string key; public string value; }
-        [Serializable] private sealed class State
-        {
-            public bool active;
-            public bool interactionEnabled;
-            public List<Part> parts = new List<Part>();
-        }
         private ObjectStateStore store;
         private string id, previous;
         private ReactionInteractable interactable;
@@ -48,7 +40,7 @@ namespace Memories.Gameplay.Reactions
             {
                 if (!string.IsNullOrEmpty(saved))
                 {
-                    var state = JsonUtility.FromJson<State>(saved);
+                    var state = JsonUtility.FromJson<ObjectStateSnapshot>(saved);
                     if (interactable != null) interactable.SetInteractionEnabled(state.interactionEnabled);
                     foreach (var part in state.parts)
                         if (participants.TryGetValue(part.key, out var participant)) participant.RestoreState(part.value);
@@ -64,8 +56,8 @@ namespace Memories.Gameplay.Reactions
 
         private string Snapshot()
         {
-            var state = new State { active = gameObject.activeSelf, interactionEnabled = interactable == null || interactable.InteractionEnabled };
-            foreach (var pair in participants) state.parts.Add(new Part { key = pair.Key, value = pair.Value.CaptureState() });
+            var state = new ObjectStateSnapshot { active = gameObject.activeSelf, interactionEnabled = interactable == null || interactable.InteractionEnabled };
+            foreach (var pair in participants) state.parts.Add(new ObjectStatePart { key = pair.Key, value = pair.Value.CaptureState() });
             return JsonUtility.ToJson(state);
         }
 

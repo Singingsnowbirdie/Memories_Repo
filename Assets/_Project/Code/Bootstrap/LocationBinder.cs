@@ -50,9 +50,6 @@ namespace Memories.Bootstrap
             {
                 var bindings = LocationBindings.For<BackyardBindings>(scene);
                 bindings.BackyardEntrance.enabled = !isCurrentLocation;
-                if (isCurrentLocation)
-                    foreach (var group in bindings.BackyardEntranceLighting.GetComponentsInChildren<LightingGroup>(true))
-                        group.RestoreBrightness(1);
             }
         }
 
@@ -83,7 +80,7 @@ namespace Memories.Bootstrap
                 transitions.RestoreCourtyard(LocationBindings.For<HouseBindings>(scene),
                     scope.Container.Resolve<MemoryCollection>());
             if (scene.path == TestLocationLauncher.HighwayPath)
-                HighwaySceneInitializer.RestoreLighting(LocationBindings.For<HighwayBindings>(scene), scope.Container.Resolve<CustomVariableStore>());
+                HighwaySceneInitializer.PrepareSky(LocationBindings.For<HighwayBindings>(scene), scope.Container.Resolve<CustomVariableStore>());
             // Direct starts outside the highway skip its sky reveal.
             if (isCurrentLocation && scene.path != TestLocationLauncher.HighwayPath)
                 UnityEngine.Object.FindFirstObjectByType<Memories.Gameplay.GhostCosmosSky>()?.ShowImmediately();
