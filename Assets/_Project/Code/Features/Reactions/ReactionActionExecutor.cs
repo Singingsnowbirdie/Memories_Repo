@@ -1,0 +1,146 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using Memories.Gameplay.Interaction;
+using Memories.Gameplay.UI;
+using UnityEngine;
+
+namespace Memories.Gameplay.Reactions
+{
+    // Выполняет одно обычное действие; порядок узлов определяет ReactionRunner.
+    internal sealed class ReactionActionExecutor
+    {
+        private readonly StoryTextPresenter texts;
+        private readonly UnityEngine.Object owner;
+        private readonly QuestInventory inventory;
+        private readonly CustomVariableStore variables;
+        private readonly ReactionObjectBinding[] objectBindings;
+        private readonly CustomReactionBinding[] customReactions;
+        private readonly PlayerLookAction playerLook;
+
+        internal ReactionActionExecutor(StoryTextPresenter texts, UnityEngine.Object owner,
+            QuestInventory inventory, CustomVariableStore variables, ReactionObjectBinding[] objectBindings,
+            CustomReactionBinding[] customReactions, PlayerLookAction playerLook)
+        {
+            this.texts = texts;
+            this.owner = owner;
+            this.inventory = inventory;
+            this.variables = variables;
+            this.objectBindings = objectBindings;
+            this.customReactions = customReactions;
+            this.playerLook = playerLook;
+        }
+
+        // Возвращает false для узлов, которыми управляет сам исполнитель графа.
+        internal async UniTask<bool> TryExecuteAsync(ReactionNode action, CancellationToken token)
+        {
+            switch (action.Kind)
+            {
+                case ReactionKind.ObjectActivity:
+                {
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var target))
+                        throw new InvalidOperationException("Объект графа недоступен: " + action.ObjectKey);
+                    if (action.Active && !target.activeSelf && action.RevealDuration > 0 && action.RevealShader != null)
+                        ObjectReveal.Play(target, action.RevealShader, action.RevealDuration, action.RevealDelay);
+                    else if (!action.Active && target.activeInHierarchy && action.RevealDuration > 0 && action.RevealShader != null)
+                        await ObjectReveal.DissolveAsync(target, action.RevealShader, action.RevealDuration, action.RevealDelay, token);
+                    else target.SetActive(action.Active);
+                    return true;
+                }
+                case ReactionKind.Pause:
+                {
+                    if (action.PauseDuration > 0)
+                        await UniTask.Delay(TimeSpan.FromSeconds(action.PauseDuration), cancellationToken: token);
+                    return true;
+                }
+                case ReactionKind.StopAnimation:
+                {
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationTarget) ||
+                        !animationTarget.TryGetComponent<IStoppableAnimation>(out var animation))
+                        throw new InvalidOperationException("Анимация недоступна: " + action.ObjectKey);
+                    animation.StopAnimation();
+                    return true;
+                }
+                case ReactionKind.ChangeLighting:
+                {
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var lightingTarget) ||
+                        !lightingTarget.TryGetComponent<LightingGroup>(out var lighting) || !lighting.isActiveAndEnabled)
+                        throw new InvalidOperationException("Группа освещения недоступна: " + action.ObjectKey);
+                    lighting.Change(action.LightingBrightness, action.LightingDuration);
+                    if (action.WaitForLighting)
+                        await UniTask.WaitUntil(() => lighting == null || !lighting.IsTransitioning,
+                            cancellationToken: token);
+                    return true;
+                }
+                case ReactionKind.LookAtObject:
+                {
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var lookTarget))
+                        throw new InvalidOperationException("Look target is unavailable: " + action.ObjectKey);
+                    await playerLook.ExecuteAsync(lookTarget.transform, action.LookDuration, action.LookMaxSpeed, token);
+                    return true;
+                }
+                case ReactionKind.ObjectInteractivity:
+                {
+                    if (!TryGetInteractable(action, out var interactable))
+                        throw new InvalidOperationException("Интерактивный объект недоступен: " + action.ObjectKey);
+                    interactable.SetInteractionEnabled(action.InteractionEnabled);
+                    return true;
+                }
+                case ReactionKind.CustomReaction:
+                {
+                    if (!TryGetCustomReaction(action, out var customReaction))
+                        throw new InvalidOperationException("Компонент CustomReaction недоступен на объекте.");
+                    await customReaction.ExecuteAsync(token);
+                    if (customReaction is FocusCameraReaction focus)
+                        await UniTask.WaitUntil(() => focus == null || !focus.IsApproaching,
+                            cancellationToken: token);
+                    return true;
+                }
+                case ReactionKind.AddInventoryItem:
+                {
+                    inventory.TryAdd(action.Item);
+                    return true;
+                }
+                case ReactionKind.ConsumeInventoryItem:
+                {
+                    inventory.TryConsume(action.Item);
+                    return true;
+                }
+                case ReactionKind.SetCustomVariable:
+                {
+                    if (action.VariableBank.Find(action.VariableId).Type == CustomVariableType.Integer)
+                        variables.Set(action.VariableBank, action.VariableId, action.AddToIntValue
+                            ? checked(variables.GetInt(action.VariableBank, action.VariableId) + action.VariableIntValue)
+                            : action.VariableIntValue);
+                    else variables.Set(action.VariableBank, action.VariableId, action.VariableValue);
+                    return true;
+                }
+                case ReactionKind.StoryText:
+                {
+                    // Background text belongs to the presenter/location lifetime, not this graph run.
+                    // The interactable is released immediately, so another item can be handed over.
+                    texts.ShowAsync(action.TextGraph).Forget();
+                    return true;
+                }
+                default:
+                    return false;
+            }
+        }
+
+        private bool TryGetCustomReaction(ReactionNode action, out CustomReaction reaction)
+        {
+            return CustomReactionBinding.TryResolve(customReactions, action.ObjectKey, out reaction);
+        }
+
+        private bool TryGetInteractable(ReactionNode action, out ReactionInteractable interactable)
+        {
+            interactable = null;
+            if (string.IsNullOrEmpty(action.ObjectKey))
+                interactable = owner as ReactionInteractable;
+            else if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var target))
+                interactable = target.GetComponent<ReactionInteractable>();
+            return interactable != null;
+        }
+
+    }
+}
