@@ -59,6 +59,9 @@ namespace Memories.Bootstrap
                 if (prefab == null) throw new System.InvalidOperationException("PauseMenuView prefab is missing.");
                 return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
+            builder.Register<MemoryLibraryView>(container =>
+                ((PauseMenuView)container.Resolve<IPauseView>()).GetComponent<MemoryLibraryView>(), Lifetime.Singleton);
+            builder.Register<MemoryLibraryPresenter>(Lifetime.Singleton);
             builder.Register<PausePresenter>(container => new PausePresenter(
                 container.Resolve<IPauseInput>(), container.Resolve<IPauseView>(),
                 container.Resolve<GameplayModeState>(), container.Resolve<AudioVolumeSettings>(),
@@ -93,7 +96,7 @@ namespace Memories.Bootstrap
                 // Регистрируем обработку Escape после паузы: режим чтения перехватывает клавишу, закрывая своё окно.
                 container.Resolve<PausePresenter>();
                 var presenter = container.Resolve<MemoryPresenter>();
-                container.Resolve<PausePresenter>().ConnectMemories(container.Resolve<MemoryCollection>(), presenter);
+                container.Resolve<MemoryLibraryPresenter>();
             });
         }
     }

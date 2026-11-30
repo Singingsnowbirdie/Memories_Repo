@@ -1,5 +1,4 @@
 using Memories.Contracts;
-using Memories.Gameplay.Memories;
 using System;
 
 namespace Memories.Gameplay.UI
@@ -13,10 +12,7 @@ namespace Memories.Gameplay.UI
         private bool settingsOpen;
         private bool creditsOpen;
         private bool restartConfirmationOpen;
-        private bool memoriesOpen;
-        private bool replaying;
-        private MemoryCollection collection;
-        private MemoryPresenter memories;
+        private Action closePage;
         private readonly AudioVolumeSettings audio;
         private readonly Player.CursorSettings cursor;
         private readonly Func<bool> returnToStart;
@@ -39,8 +35,6 @@ namespace Memories.Gameplay.UI
             view.ReturnToStartRequested += ReturnToStart;
             view.SettingsRequested += OpenSettings;
             view.CreditsRequested += OpenCredits;
-            view.MemoriesRequested += OpenMemories;
-            view.MemoryRequested += ReplayMemory;
             view.BackRequested += Back;
             view.MasterChanged += audio.SetMaster;
             view.MusicChanged += audio.SetMusic;
@@ -50,16 +44,15 @@ namespace Memories.Gameplay.UI
             input.PauseRequested += Toggle;
             view.ResumeRequested += Resume;
             view.QuitRequested += Quit;
-            view.SetMemoriesAvailable(false);
             view.Show(false);
         }
 
         public void Toggle()
         {
             if (disposed) return;
-            if (IsPaused) { if (restartConfirmationOpen) CancelRestart(); else if (settingsOpen || creditsOpen || memoriesOpen) Back(); else Resume(); return; }
+            if (closePage != null) { closePage(); return; }
+            if (IsPaused) { if (restartConfirmationOpen) CancelRestart(); else if (settingsOpen || creditsOpen) Back(); else Resume(); return; }
             if (!state.TryEnter(GameplayMode.Paused)) return;
-            view.SetMemoriesAvailable(collection != null && collection.Memories.Count > 0);
             view.Show(true);
         }
 
@@ -69,7 +62,6 @@ namespace Memories.Gameplay.UI
             settingsOpen = false;
             creditsOpen = false;
             restartConfirmationOpen = false;
-            memoriesOpen = false;
             audio.Save();
             state.Exit(GameplayMode.Paused);
             view.Show(false);
@@ -118,12 +110,6 @@ namespace Memories.Gameplay.UI
         private void Back()
         {
             if (disposed) return;
-            if (memoriesOpen)
-            {
-                memoriesOpen = false;
-                view.ShowMemories(false, collection.Memories);
-                return;
-            }
             if (creditsOpen)
             {
                 creditsOpen = false;
@@ -136,36 +122,20 @@ namespace Memories.Gameplay.UI
             view.ShowSettings(false, audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY);
         }
 
-        // Подключаем после создания обоих презентеров, чтобы Escape сначала обрабатывался паузой, а затем чтением.
-        public void ConnectMemories(MemoryCollection collection, MemoryPresenter memories)
+        // Передаёт управление отдельной вкладке, сохраняя режим паузы.
+        public bool OpenPage(Action onBack)
         {
-            if (this.memories != null) this.memories.Closed -= OnMemoryClosed;
-            this.collection = collection;
-            this.memories = memories;
-            memories.Closed += OnMemoryClosed;
-        }
-
-        private void OpenMemories()
-        {
-            if (disposed || !IsPaused || settingsOpen || creditsOpen || restartConfirmationOpen || collection == null) return;
-            memoriesOpen = true;
-            view.ShowMemories(true, collection.Memories);
-        }
-
-        private void ReplayMemory(string id)
-        {
-            if (disposed || !IsPaused || !memoriesOpen || replaying || memories == null) return;
-            replaying = true;
+            if (disposed || !IsPaused || closePage != null || settingsOpen || creditsOpen || restartConfirmationOpen) return false;
+            closePage = onBack;
             view.Show(false);
-            if (!memories.ReplayFromCollection(id)) OnMemoryClosed();
+            return true;
         }
 
-        private void OnMemoryClosed()
+        public void ClosePage()
         {
-            if (disposed || !replaying) return;
-            replaying = false;
+            if (disposed) return;
+            closePage = null;
             view.Show(true);
-            view.ShowMemories(true, collection.Memories);
         }
 
         private void Quit()
@@ -192,9 +162,6 @@ namespace Memories.Gameplay.UI
             view.QuitRequested -= Quit;
             view.SettingsRequested -= OpenSettings;
             view.CreditsRequested -= OpenCredits;
-            view.MemoriesRequested -= OpenMemories;
-            view.MemoryRequested -= ReplayMemory;
-            if (memories != null) memories.Closed -= OnMemoryClosed;
             view.BackRequested -= Back;
             view.MasterChanged -= audio.SetMaster;
             view.MusicChanged -= audio.SetMusic;
