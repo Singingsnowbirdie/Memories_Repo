@@ -153,7 +153,6 @@ namespace Memories.Editor
             EditorGUILayout.Space(8);
         }
 
-        // Рисует настройки действия.
         private void DrawPauseSettings()
         {
             EditorGUILayout.LabelField("Длительность, сек.");
@@ -161,14 +160,12 @@ namespace Memories.Editor
             EditorGUILayout.HelpBox("Ожидание по игровому времени. После паузы граф продолжится; остановка графа отменяет ожидание.", MessageType.Info);
         }
 
-        // Рисует настройки действия.
         private void DrawBoundGraphSettings()
         {
             EditorGUILayout.PropertyField(serializedObject.FindProperty("reactionGraph"), new GUIContent("Вызываемый граф"));
             EditorGUILayout.HelpBox("Запускает отдельное выполнение через ReactionManager. Объекты и реакции берутся из компонента привязок вызываемого графа. Следующая нода выполняется сразу. Для графа должен быть зарегистрирован ровно один активный набор привязок.", MessageType.Info);
         }
 
-        // Рисует настройки действия.
         private void DrawGraphSettings()
         {
             EditorGUILayout.LabelField("Граф реакций");
@@ -177,14 +174,12 @@ namespace Memories.Editor
             EditorGUILayout.HelpBox("Выполняется до конца, затем продолжается текущая цепочка. Объекты передаются по именам из привязок вызывающего объекта.", MessageType.Info);
         }
 
-        // Рисует настройки действия.
         private void DrawTextSettings()
         {
             EditorGUILayout.LabelField("Граф текста");
             EditorGUILayout.PropertyField(serializedObject.FindProperty("textGraph"), GUIContent.none);
         }
 
-        // Рисует настройки действия.
         private void DrawMemorySettings()
         {
             EditorGUILayout.LabelField("Граф воспоминания");
@@ -201,7 +196,6 @@ namespace Memories.Editor
             EditorGUILayout.Space(8);
         }
 
-        // Рисует настройки действия.
         private void DrawSegmentSettings()
         {
             var path = serializedObject.FindProperty("locationScenePath");
@@ -224,7 +218,6 @@ namespace Memories.Editor
             EditorGUILayout.HelpBox("Подгружает сцену без переноса игрока. Следующее действие выполняется после готовности сегмента.", MessageType.Info);
         }
 
-        // Рисует настройки действия.
         private void DrawLocationSettings(SerializedProperty kind)
         {
             var path = serializedObject.FindProperty("locationScenePath");
@@ -240,7 +233,6 @@ namespace Memories.Editor
             else EditorGUILayout.HelpBox("Переход завершает цепочку. Сцена должна быть включена в Build Settings.", MessageType.Info);
         }
 
-        // Рисует настройки действия.
         private void DrawVariableSettings()
         {
             var bankProperty = serializedObject.FindProperty("variableBank");
@@ -282,7 +274,6 @@ namespace Memories.Editor
             }
         }
 
-        // Рисует настройки действия.
         private void DrawObjectSettings(SerializedProperty kind)
         {
             bool lookAt = kind.intValue == (int)ReactionKind.LookAtObject;
@@ -300,7 +291,6 @@ namespace Memories.Editor
                 DrawActivitySettings(interactivity);
         }
 
-        // Рисует настройки действия.
         private void DrawHintSettings(SerializedProperty kind)
         {
             EditorGUILayout.LabelField("ID подсказки");
@@ -335,7 +325,6 @@ namespace Memories.Editor
             EditorGUILayout.HelpBox("ID действует в пределах объекта, запустившего граф. При отключении объекта или выгрузке сцены таймеры прекращаются.", MessageType.Info);
         }
 
-        // Рисует настройки действия.
         private void DrawInventorySettings(SerializedProperty kind)
         {
             EditorGUILayout.LabelField("Предмет");
