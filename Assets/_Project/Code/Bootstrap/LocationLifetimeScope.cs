@@ -48,9 +48,9 @@ namespace Memories.Bootstrap
             builder.RegisterEntryPoint<InteractionEntryPoint>();
             builder.Register<IStoryTextView>(container =>
             {
-                var window = new GameObject("Story text", typeof(RectTransform));
-                window.transform.SetParent(transform, false);
-                return window.AddComponent<StoryTextView>();
+                var prefab = Resources.Load<StoryTextView>("StoryTextView");
+                if (prefab == null) throw new System.InvalidOperationException("StoryTextView prefab is missing.");
+                return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
             builder.Register<StoryTextPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<IPauseView>(container =>

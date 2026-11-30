@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
+using TMPro;
 
 namespace Memories.Gameplay.UI
 {
@@ -12,14 +12,13 @@ namespace Memories.Gameplay.UI
         [SerializeField, Min(0)] private float slideDuration = 1.5f;
         [SerializeField, Min(0)] private float initialTextDelay = .7f;
         [SerializeField, Min(0)] private float textFadeDuration = .15f;
-        private const float BottomMargin = 40f;
-        private const float PanelHeight = 100f;
-        private Canvas canvas;
-        private RectTransform panel;
-        private Text caption;
-        private CanvasGroup textGroup;
+        [SerializeField] private Canvas canvas;
+        [SerializeField] private RectTransform panel;
+        [SerializeField] private TextMeshProUGUI caption;
+        [SerializeField] private CanvasGroup textGroup;
         private CancellationTokenSource enabledLifetime;
         private int animationVersion;
+        private Vector2 visiblePosition;
         private static bool shownThisSession;
         private bool hasAppeared;
         private static bool immediateReticle;
@@ -52,43 +51,7 @@ namespace Memories.Gameplay.UI
 
         private void Awake()
         {
-            canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 30;
-            var scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = .5f;
-            var background = new GameObject("Story text panel", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
-            background.transform.SetParent(transform, false);
-            panel = (RectTransform)background.transform;
-            panel.anchorMin = new Vector2(.12f, 0);
-            panel.anchorMax = new Vector2(.88f, 0);
-            panel.pivot = new Vector2(.5f, 0);
-            panel.sizeDelta = new Vector2(0, PanelHeight);
-            background.GetComponent<Image>().color = new Color(0, 0, 0, .5f);
-            background.GetComponent<Image>().raycastTarget = false;
-            var group = background.GetComponent<CanvasGroup>();
-            group.blocksRaycasts = false;
-            group.interactable = false;
-            var label = new GameObject("Story text", typeof(RectTransform), typeof(CanvasGroup), typeof(Text));
-            label.transform.SetParent(panel, false);
-            var rect = (RectTransform)label.transform;
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(44, 5);
-            rect.offsetMax = new Vector2(-44, -5);
-            textGroup = label.GetComponent<CanvasGroup>();
-            textGroup.blocksRaycasts = false;
-            caption = label.GetComponent<Text>();
-            caption.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            caption.fontSize = 30;
-            caption.color = Color.white;
-            caption.alignment = TextAnchor.MiddleCenter;
-            caption.horizontalOverflow = HorizontalWrapMode.Wrap;
-            caption.verticalOverflow = VerticalWrapMode.Overflow;
-            caption.supportRichText = false;
-            caption.raycastTarget = false;
+            visiblePosition = panel.anchoredPosition;
             hasAppeared = shownThisSession;
             HideImmediately();
         }
@@ -123,9 +86,9 @@ namespace Memories.Gameplay.UI
             canvas.enabled = true;
             SetText(text);
             textGroup.alpha = 0;
-            float hidden = -panel.rect.height - 16;
-            panel.anchoredPosition = new Vector2(0, hidden);
-            await Animate(slideDuration, t => panel.anchoredPosition = new Vector2(0, Mathf.Lerp(hidden, BottomMargin, t)), version, token);
+            var hidden = HiddenPosition;
+            panel.anchoredPosition = hidden;
+            await Animate(slideDuration, t => panel.anchoredPosition = Vector2.Lerp(hidden, visiblePosition, t), version, token);
             await Animate(initialTextDelay, _ => { }, version, token);
             await Animate(textFadeDuration, t => textGroup.alpha = t, version, token);
         }
@@ -150,7 +113,6 @@ namespace Memories.Gameplay.UI
         {
             caption.text = text;
             Canvas.ForceUpdateCanvases();
-            panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, PanelHeight);
         }
 
         private async UniTask Animate(float duration, Action<float> update, int version, CancellationToken token)
@@ -176,7 +138,12 @@ namespace Memories.Gameplay.UI
             canvas.enabled = hasAppeared;
             caption.text = string.Empty;
             textGroup.alpha = 0;
-            panel.anchoredPosition = new Vector2(0, hasAppeared ? BottomMargin : -panel.rect.height - 16);
+            panel.anchoredPosition = hasAppeared ? visiblePosition : HiddenPosition;
         }
+
+        // Верхний край панели уходит за нижнюю границу родителя.
+        private Vector2 HiddenPosition => new Vector2(visiblePosition.x,
+            -((RectTransform)panel.parent).rect.height * Mathf.Lerp(panel.anchorMin.y, panel.anchorMax.y, panel.pivot.y)
+            - panel.rect.height * (1 - panel.pivot.y));
     }
 }
