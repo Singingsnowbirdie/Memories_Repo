@@ -1,7 +1,6 @@
+using Memories.Gameplay.Memories;
 using Memories.Gameplay.Interaction;
 using Memories.Gameplay.Reactions;
-using UnityEngine.SceneManagement;
-using VContainer;
 
 namespace Memories.Bootstrap
 {
@@ -9,18 +8,16 @@ namespace Memories.Bootstrap
     internal static class ParkStateRestorer
     {
         // Восстанавливает кинотеатр, мимов и кафе в прежнем порядке.
-        public static void Restore(Scene scene, LocationLifetimeScope scope)
+        public static void Restore(ParkBindings bindings, QuestInventory inventory, ObjectStateStore states,
+            CustomVariableStore variables, MemoryCollection memories)
         {
-            if (scene.path == "Assets/_Project/Locations/Park.unity")
-                RestoreParkCinema(LocationBindings.For<ParkBindings>(scene).ParkCinema,
-                    scope.Container.Resolve<QuestInventory>(), scope.Container.Resolve<ObjectStateStore>());
-            if (scene.path == "Assets/_Project/Locations/Park.unity")
-                RestoreParkMimes(LocationBindings.For<ParkBindings>(scene).ParkMimes,
-                    scope.Container.Resolve<QuestInventory>(), scope.Container.Resolve<ObjectStateStore>());
-            if (scene.path == "Assets/_Project/Locations/Park.unity")
-                RestoreParkCafe(LocationBindings.For<ParkBindings>(scene).ParkCafe,
-                    scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<QuestInventory>(),
-                    scope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>());
+            RestoreParkCinema(bindings.ParkCinema,
+                inventory, states);
+            RestoreParkMimes(bindings.ParkMimes,
+                inventory, states);
+            RestoreParkCafe(bindings.ParkCafe,
+                variables, inventory,
+                memories);
         }
 
         private static void RestoreParkCafe(ParkBindings.ParkCafeBindings bindings,

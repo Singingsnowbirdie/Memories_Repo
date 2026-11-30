@@ -1,3 +1,4 @@
+using Memories.Gameplay.Memories;
 using Memories.Contracts;
 using Memories.Gameplay.Interaction;
 using Memories.Gameplay.Reactions;
@@ -42,8 +43,10 @@ namespace Memories.Bootstrap
         // Настраивает входы с учётом того, является ли локация текущей.
         private static void PrepareEntrances(Scene scene, bool isCurrentLocation)
         {
-            GarageStateRestorer.PrepareEntrance(scene, isCurrentLocation);
-            BackyardStateRestorer.PrepareEntrance(scene, isCurrentLocation);
+            if (scene.path == TestLocationLauncher.GaragePath)
+                GarageStateRestorer.PrepareEntrance(LocationBindings.For<GarageBindings>(scene), isCurrentLocation);
+            if (scene.path == TestLocationLauncher.BackyardPath)
+                BackyardStateRestorer.PrepareEntrance(LocationBindings.For<BackyardBindings>(scene), isCurrentLocation);
         }
 
         // Восстанавливает проявленные фотографии до подключения взаимодействий.
@@ -60,12 +63,17 @@ namespace Memories.Bootstrap
             HintProgressRestoration.Restore(scope.Container.Resolve<QuestInventory>(),
                 scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>());
             scope.Container.Resolve<ObjectStateStore>().RestoreScene(scene);
-            SchoolStateRestorer.RestoreSavedState(scene, scope, isCurrentLocation);
-            GarageStateRestorer.RestorePickupInteractions(scene);
+            if (scene.path == TestLocationLauncher.SchoolPath)
+                SchoolStateRestorer.RestoreSavedState(LocationBindings.For<SchoolBindings>(scene),
+                    scope.Container.Resolve<ObjectStateStore>(), scope.Container.Resolve<MemoryCollection>(), isCurrentLocation);
+            if (scene.path == TestLocationLauncher.GaragePath)
+                GarageStateRestorer.RestorePickupInteractions(LocationBindings.For<GarageBindings>(scene));
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var interactable in root.GetComponentsInChildren<ReactionInteractable>(true))
                     interactable.RestoreInitialVisibility(scope.Container.Resolve<QuestInventory>());
-            GarageStateRestorer.RestoreFatherBeforeCheckpoint(scene, scope);
+            if (scene.path == TestLocationLauncher.GaragePath)
+                GarageStateRestorer.RestoreFatherBeforeCheckpoint(LocationBindings.For<GarageBindings>(scene),
+                    scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<MemoryCollection>());
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var visibility in root.GetComponentsInChildren<SavedObjectVisibility>(true))
                     visibility.Restore(scope.Container.Resolve<CustomVariableStore>());
@@ -75,15 +83,33 @@ namespace Memories.Bootstrap
         private void RestoreLocationState(Scene scene, LocationLifetimeScope scope, bool isCurrentLocation,
             TesterCheckpoint? testerCheckpoint)
         {
-            HouseStateRestorer.RestoreDoorsAndCourtyard(scene, scope, testerCheckpoint, locations);
-            HighwayStateRestorer.RestoreLighting(scene, scope.Container.Resolve<CustomVariableStore>());
+            if (scene.path == TestLocationLauncher.HousePath)
+                HouseStateRestorer.RestoreDoorsAndCourtyard(LocationBindings.For<HouseBindings>(scene),
+                    scope.Container.Resolve<MemoryCollection>(), testerCheckpoint, locations);
+            if (scene.path == TestLocationLauncher.HighwayPath)
+                HighwayStateRestorer.RestoreLighting(LocationBindings.For<HighwayBindings>(scene), scope.Container.Resolve<CustomVariableStore>());
             // Direct starts outside the highway skip its sky reveal.
             if (isCurrentLocation && scene.path != TestLocationLauncher.HighwayPath)
                 UnityEngine.Object.FindFirstObjectByType<Memories.Gameplay.GhostCosmosSky>()?.ShowImmediately();
-            HouseStateRestorer.RestoreLighting(scene, scope, isCurrentLocation);
-            ParkStateRestorer.Restore(scene, scope);
-            GarageStateRestorer.RestoreAfterCheckpoint(scene, scope, transitions);
-            BackyardStateRestorer.RestoreAfterCheckpoint(scene, scope);
+            if (scene.path == TestLocationLauncher.HousePath)
+            {
+                var highwayScene = SceneManager.GetSceneByPath(TestLocationLauncher.HighwayPath);
+                var highway = !isCurrentLocation && highwayScene.IsValid() && highwayScene.isLoaded
+                    ? LocationBindings.For<HighwayBindings>(highwayScene) : null;
+                HouseStateRestorer.RestoreLighting(LocationBindings.For<HouseBindings>(scene), highway,
+                    scope.Container.Resolve<CustomVariableStore>(), isCurrentLocation);
+            }
+            if (scene.path == "Assets/_Project/Locations/Park.unity")
+                ParkStateRestorer.Restore(LocationBindings.For<ParkBindings>(scene), scope.Container.Resolve<QuestInventory>(),
+                    scope.Container.Resolve<ObjectStateStore>(), scope.Container.Resolve<CustomVariableStore>(),
+                    scope.Container.Resolve<MemoryCollection>());
+            if (scene.path == TestLocationLauncher.GaragePath)
+                GarageStateRestorer.RestoreAfterCheckpoint(LocationBindings.For<GarageBindings>(scene),
+                    scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<MemoryCollection>(), transitions);
+            if (scene.path == TestLocationLauncher.BackyardPath)
+                BackyardStateRestorer.RestoreAfterCheckpoint(LocationBindings.For<BackyardBindings>(scene),
+                    scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<QuestInventory>(),
+                    scope.Container.Resolve<MemoryCollection>());
         }
     }
 }
