@@ -326,6 +326,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5460149559369349300}
+  - component: {fileID: 990000003}
+  - component: {fileID: 990000002}
   m_Layer: 0
   m_Name: Memory collection
   m_TagString: Untagged
@@ -352,12 +354,12 @@ RectTransform:
   - {fileID: 947875557616807041}
   - {fileID: 4911061494624299026}
   - {fileID: 268618403726066139}
-  m_Father: {fileID: 8429679595530235824}
+  m_Father: {fileID: 3611127999412466879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1158063824932404100
 GameObject:
@@ -4109,6 +4111,7 @@ GameObject:
   - component: {fileID: 9173825719453662521}
   - component: {fileID: 1427304698170832255}
   - component: {fileID: 1204579219770472497}
+  - component: {fileID: 990000001}
   m_Layer: 0
   m_Name: PauseMenuView
   m_TagString: Untagged
@@ -4129,6 +4132,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8429679595530235824}
+  - {fileID: 5460149559369349300}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4230,30 +4234,9 @@ MonoBehaviour:
   restart: {fileID: 1329138594160610737}
   quit: {fileID: 1984482043118017338}
   settingsBack: {fileID: 4552417557287838099}
-  cards:
-  - {fileID: 4178355549726567624}
-  - {fileID: 8498772375028387670}
-  - {fileID: 1895333669808868172}
-  - {fileID: 8019272683521293595}
-  cardTitles:
-  - {fileID: 2410418845446379970}
-  - {fileID: 7301716102221855028}
-  - {fileID: 2873449426930457731}
-  - {fileID: 5494324467317857366}
-  cardCovers:
-  - {fileID: 8069658425359860527}
-  - {fileID: 4240190404448468559}
-  - {fileID: 7921428540812028066}
-  - {fileID: 5709760489497795943}
   resume: {fileID: 6728393767393788359}
   hint: {fileID: 6346739492022927403}
-  memoriesContent: {fileID: 1045096964717386272}
   memoriesButton: {fileID: 1240878446441535677}
-  memoriesBack: {fileID: 2647220076819994560}
-  previousPage: {fileID: 5480875519436225857}
-  nextPage: {fileID: 3695065285603810340}
-  memoryPageLabel: {fileID: 5438399939756940331}
-  emptyMemories: {fileID: 3151413783888140765}
 --- !u!1 &5838735730565770162
 GameObject:
   m_ObjectHideFlags: 0
@@ -7773,7 +7756,6 @@ RectTransform:
   - {fileID: 7467342700039960576}
   - {fileID: 259166044993441842}
   - {fileID: 689169208341242232}
-  - {fileID: 5460149559369349300}
   - {fileID: 7312938873368398524}
   - {fileID: 6758249491698017685}
   m_Father: {fileID: 3611127999412466879}
@@ -8307,3 +8289,74 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &990000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5784800363095422394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaafdbb99b7d4e29918036b623709361, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.MemoryLibraryView
+  panel: {fileID: 1045096964717386272}
+  cards:
+  - {fileID: 4178355549726567624}
+  - {fileID: 8498772375028387670}
+  - {fileID: 1895333669808868172}
+  - {fileID: 8019272683521293595}
+  cardTitles:
+  - {fileID: 2410418845446379970}
+  - {fileID: 7301716102221855028}
+  - {fileID: 2873449426930457731}
+  - {fileID: 5494324467317857366}
+  cardCovers:
+  - {fileID: 8069658425359860527}
+  - {fileID: 4240190404448468559}
+  - {fileID: 7921428540812028066}
+  - {fileID: 5709760489497795943}
+  memoriesBack: {fileID: 2647220076819994560}
+  previousPage: {fileID: 5480875519436225857}
+  nextPage: {fileID: 3695065285603810340}
+  memoryPageLabel: {fileID: 5438399939756940331}
+  emptyMemories: {fileID: 3151413783888140765}
+--- !u!114 &990000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045096964717386272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.75}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &990000003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045096964717386272}
+  m_CullTransparentMesh: 1
