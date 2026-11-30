@@ -212,6 +212,7 @@ namespace Memories.Bootstrap
             if (disposed) throw new OperationCanceledException();
             await LoadConnectedSceneAsync(TestLocationLauncher.SchoolPath, connection, "Garage corridor entrance");
             cancellation.Token.ThrowIfCancellationRequested();
+            LocationBindings.For<GarageBindings>(connection.gameObject.scene).SchoolPassage.SetActive(true);
             gate.RestoreOpen();
         }
 
@@ -225,9 +226,12 @@ namespace Memories.Bootstrap
                 throw new InvalidOperationException("Cannot open connected scene: " + path);
             busy = true;
             Scene scene = default;
+            var loadingPriority = Application.backgroundLoadingPriority;
             using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
             try
             {
+                // Keep frame updates and comic input responsive while integrating the next location.
+                Application.backgroundLoadingPriority = UnityEngine.ThreadPriority.Low;
                 await SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
                 scene = SceneManager.GetSceneByPath(path);
                 cancellation.Token.ThrowIfCancellationRequested();
@@ -300,7 +304,11 @@ namespace Memories.Bootstrap
                 if (disposed) await CleanupAsync();
                 throw;
             }
-            finally { busy = false; }
+            finally
+            {
+                Application.backgroundLoadingPriority = loadingPriority;
+                busy = false;
+            }
         }
 
         public bool CanSwitchEnvironment(string scenePath)

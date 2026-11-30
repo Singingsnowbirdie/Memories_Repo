@@ -2939,6 +2939,8 @@ MonoBehaviour:
     target: {fileID: 1952435883}
   - key: working_father
     target: {fileID: 72671025}
+  - key: school_passage
+    target: {fileID: 880320000}
   - key: school_connection
     target: {fileID: 880300001}
   customReactions:
@@ -21773,7 +21775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: school.gym_entrance
-  initiallyActive: 1
+  initiallyActive: 0
 --- !u!1 &880320010
 GameObject:
   m_ObjectHideFlags: 0
@@ -24762,6 +24764,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Memories.Bootstrap::Memories.Bootstrap.GarageBindings
   <SchoolConnection>k__BackingField: {fileID: 880300002}
+  <SchoolPassage>k__BackingField: {fileID: 880320000}
   <GymEntrance>k__BackingField: {fileID: 880320034}
   <GarageGate>k__BackingField: {fileID: 1402361889}
   <GarageEntrance>k__BackingField: {fileID: 2032875913}

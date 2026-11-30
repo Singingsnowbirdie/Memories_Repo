@@ -205,6 +205,14 @@ namespace Memories.Bootstrap
                 var tracker = LocationBindings.For<HouseBindings>(scene).Lighting;
                 tracker.GetComponent<LightingGroup>().RestoreBrightness(complete ? 1 : 0);
                 tracker.gameObject.SetActive(true);
+                // These rooms unlock with the first sofa conversation, independently of the highway lighting.
+                // The props' visibility has already been restored from its variable, including tester checkpoints.
+                var houseTrackers = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<ObjectStateTracker>(true)).ToArray();
+                var roomLighting = houseTrackers.FirstOrDefault(value => value.PersistentId == "house.remote_search_lighting");
+                var remoteProps = houseTrackers.FirstOrDefault(value => value.PersistentId == "house.remote_search_objects");
+                if (roomLighting != null && remoteProps != null)
+                    roomLighting.GetComponent<LightingGroup>().RestoreBrightness(remoteProps.gameObject.activeSelf ? 1 : 0);
             }
             if (scene.path == "Assets/_Project/Locations/Park.unity")
                 RestoreParkCinema(LocationBindings.For<ParkBindings>(scene).ParkCinema,
@@ -235,6 +243,7 @@ namespace Memories.Bootstrap
                 var variables = scope.Container.Resolve<CustomVariableStore>();
                 bool completed = variables.Get(bindings.GarageVariables, "father_final_items_delivered") ||
                     scope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>().Contains("garage_final_memory");
+                bindings.SchoolPassage.SetActive(false);
                 bindings.FinalGarageFather.SetActive(completed);
                 if (completed)
                 {

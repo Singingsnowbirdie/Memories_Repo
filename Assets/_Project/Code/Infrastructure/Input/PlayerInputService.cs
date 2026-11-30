@@ -19,6 +19,7 @@ namespace Memories.Infrastructure.Input
         public bool InteractPressed => InteractionEnabled && Time.frameCount > captureFrame && interact.WasPressedThisFrame();
         private bool active;
         private bool paused;
+        private bool advancePending;
         public event Action PauseRequested;
         private bool captured;
         private int captureFrame;
@@ -33,6 +34,7 @@ namespace Memories.Infrastructure.Input
         {
             advance.AddBinding("<Keyboard>/numpadEnter");
             advance.AddBinding("<Keyboard>/space");
+            advance.performed += OnAdvance;
             sprint.AddBinding("<Keyboard>/rightShift");
             move.AddCompositeBinding("2DVector")
                 .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s")
@@ -65,14 +67,24 @@ namespace Memories.Infrastructure.Input
                 PauseRequested?.Invoke();
                 return;
             }
-            if (advance.WasPressedThisFrame()) AdvanceRequested?.Invoke();
+            if (advancePending)
+            {
+                advancePending = false;
+                AdvanceRequested?.Invoke();
+            }
             if (paused) return;
             if (captured && Cursor.lockState != CursorLockMode.Locked) SetCaptured(false);
             if (!captured && capture.WasPressedThisFrame()) SetCaptured(true);
         }
 
+        private void OnAdvance(InputAction.CallbackContext context)
+        {
+            if (active && Application.isFocused) advancePending = true;
+        }
+
         private void OnFocusChanged(bool focused)
         {
+            if (!focused) advancePending = false;
             if (active && !focused) SetCaptured(false);
         }
 
@@ -106,6 +118,7 @@ namespace Memories.Infrastructure.Input
 
         public void Disable()
         {
+            advancePending = false;
             if (!active) return;
             SetCaptured(false);
             release.Disable();
@@ -121,6 +134,7 @@ namespace Memories.Infrastructure.Input
         {
             Disable();
             Application.focusChanged -= OnFocusChanged;
+            advance.performed -= OnAdvance;
             move.Dispose();
             sprint.Dispose();
             look.Dispose();

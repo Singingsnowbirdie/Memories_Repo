@@ -10,6 +10,8 @@ namespace Memories.Bootstrap
         [field: SerializeField, InspectorName("Гараж: соединение со школой")]
         public Transform SchoolConnection { get; private set; }
 
+        [field: SerializeField] public GameObject SchoolPassage { get; private set; }
+
         [field: SerializeField]
         public Memories.Gameplay.Triggers.SceneTrigger GymEntrance { get; private set; }
 

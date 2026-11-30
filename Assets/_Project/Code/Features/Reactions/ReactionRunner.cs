@@ -393,6 +393,7 @@ namespace Memories.Gameplay.Reactions
                     {
                         if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var connection))
                             throw new InvalidOperationException("Точка соединения недоступна: " + action.ObjectKey);
+                        using var exitHold = memories.IsPlaying ? memories.HoldExit() : null;
                         await locations.LoadSegmentAsync(action.LocationScenePath, connection.transform, action.ArrivalMarker)
                             .AttachExternalCancellation(source.Token);
                     }
@@ -423,7 +424,7 @@ namespace Memories.Gameplay.Reactions
                                 return;
                             }
                         }
-                        // Continue the explicit graph behind the visible comic, without holding its last frame.
+                        // Continue the explicit graph behind the comic; navigation remains independent.
                         async UniTask ReleaseMemoryAsync()
                         {
                             await memoryFinished;

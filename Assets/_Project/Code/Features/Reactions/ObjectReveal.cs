@@ -46,7 +46,8 @@ namespace Memories.Gameplay.Reactions
                     for (int i = 0; i < source.Length; i++)
                     {
                         if (!source[i]) continue;
-                        var material = new Material(source[i]) { shader = dissolveShader, hideFlags = HideFlags.HideAndDontSave };
+                        var material = new Material(dissolveShader) { hideFlags = HideFlags.HideAndDontSave };
+                        material.CopyPropertiesFromMaterial(source[i]);
                         material.SetFloat("_Reveal", 1);
                         replacements[i] = material;
                         temporary.Add(material);
@@ -77,7 +78,9 @@ namespace Memories.Gameplay.Reactions
                 var replacements = originals.Select(original =>
                 {
                     if (original == null) return null;
-                    var material = new Material(original) { shader = shader, hideFlags = HideFlags.HideAndDontSave };
+                    // Copy resolved properties into an independent material, without inheriting variant parentage.
+                    var material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                    material.CopyPropertiesFromMaterial(original);
                     material.SetFloat("_Reveal", 0);
                     temporary.Add(material);
                     return material;

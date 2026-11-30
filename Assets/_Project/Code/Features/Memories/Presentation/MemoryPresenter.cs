@@ -27,6 +27,22 @@ namespace Memories.Gameplay.Memories
         private bool showingFrame, advanceRequested;
         private UniTaskCompletionSource firstFrame;
         private UniTaskCompletionSource finished;
+        private int exitHolds;
+
+        public IDisposable HoldExit()
+        {
+            var source = playback;
+            if (source == null) throw new InvalidOperationException("No comic is playing.");
+            exitHolds++;
+            return new ExitHold(() => { if (playback == source) exitHolds--; });
+        }
+
+        private sealed class ExitHold : IDisposable
+        {
+            private Action release;
+            public ExitHold(Action release) => this.release = release;
+            public void Dispose() { var action = release; release = null; action?.Invoke(); }
+        }
 
         public UniTask WaitForFirstFrameAsync(CancellationToken token) =>
             (firstFrame?.Task ?? UniTask.CompletedTask).AttachExternalCancellation(token);
@@ -78,6 +94,7 @@ namespace Memories.Gameplay.Memories
             currentGraph = graph;
             returnToPause = fromPause;
             playback = new CancellationTokenSource();
+            exitHolds = 0;
             firstFrame = new UniTaskCompletionSource();
             finished = new UniTaskCompletionSource();
             PlayAsync(frames, playback).Forget();
@@ -126,6 +143,8 @@ namespace Memories.Gameplay.Memories
                     showingFrame = false;
                 }
                 source.Token.ThrowIfCancellationRequested();
+                // Background graph work may delay closing, never navigation between frames.
+                await UniTask.WaitUntil(() => exitHolds == 0, cancellationToken: source.Token);
                 completed = true;
             }
             catch (OperationCanceledException) { }
@@ -153,7 +172,7 @@ namespace Memories.Gameplay.Memories
 
         private void OnEscape()
         {
-            if (IsPlaying && collection.Contains(currentId)) Close();
+            if (IsPlaying && exitHolds == 0 && collection.Contains(currentId)) Close();
         }
 
         private void AdvanceFrame()

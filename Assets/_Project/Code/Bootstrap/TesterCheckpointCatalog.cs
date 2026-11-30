@@ -87,6 +87,24 @@ namespace Memories.Bootstrap
             house.TvStaticScreen.gameObject.SetActive(!completed);
             house.TvBaseballScreen.gameObject.SetActive(completed);
             house.RemoteInHand.gameObject.SetActive(completed);
+            if (completed)
+                foreach (var root in scene.GetRootGameObjects())
+                    foreach (var clock in root.GetComponentsInChildren<ClockHandsAnimation>(true))
+                    {
+                        var tracker = clock.GetComponent<ObjectStateTracker>();
+                        if (tracker == null || tracker.PersistentId != "house.wall_clock") continue;
+                        clock.StopAnimation();
+                        clock.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
+                    }
+            if (completed)
+                foreach (var root in scene.GetRootGameObjects())
+                    foreach (var plane in root.GetComponentsInChildren<ToyPlanePropellerAnimation>(true))
+                    {
+                        var tracker = plane.GetComponent<ObjectStateTracker>();
+                        if (tracker == null || tracker.PersistentId != "house.toy_plane") continue;
+                        plane.StopAnimation();
+                        plane.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
+                    }
         }
 
         private static void RestoreSchoolCourtyard(Scene scene)
