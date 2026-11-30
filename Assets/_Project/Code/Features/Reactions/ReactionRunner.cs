@@ -189,11 +189,13 @@ namespace Memories.Gameplay.Reactions
                     await locations.ChangeLocationAsync(action.LocationScenePath);
                     return;
                 }
-                else
+                else if (action.Kind == ReactionKind.Memory)
                 {
                     await RunMemoryAsync(action, source, checkedCustomCondition, returns);
                     return;
                 }
+                else
+                    throw new InvalidOperationException("Неподдержанный тип действия реакции: " + action.Kind);
                 node = ReactionGraph.Next(node);
             }
         }
