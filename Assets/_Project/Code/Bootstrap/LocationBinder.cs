@@ -2,7 +2,6 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using Memories.Contracts;
 using Memories.Gameplay.Interaction;
-using Memories.Gameplay.Player;
 using Memories.Gameplay.Reactions;
 using UnityEngine.SceneManagement;
 using VContainer;
@@ -30,13 +29,28 @@ namespace Memories.Bootstrap
         public void Bind(Scene scene, LocationLifetimeScope scope, bool isCurrentLocation,
             TesterCheckpoint? testerCheckpoint, TesterCheckpointCatalog checkpointCatalog)
         {
+            ApplyInitialVisibility(scene);
+            LocationComponentBinder.BindTeleports(scene, scope);
+            PrepareEntrances(scene, isCurrentLocation);
+            RestorePhotos(scene, scope);
+            LocationComponentBinder.BindInteractions(scene, scope);
+            RestoreSavedState(scene, scope, isCurrentLocation);
+            if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);
+            RestoreLocationState(scene, scope, isCurrentLocation, testerCheckpoint);
+        }
+
+        // Применяет исходную видимость до подключения компонентов и загрузки состояния.
+        private static void ApplyInitialVisibility(Scene scene)
+        {
             // Apply authored runtime defaults before binding and restoring saved progress.
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     tracker.ApplyInitialVisibility();
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var teleport in root.GetComponentsInChildren<TeleportPlayerReaction>(true))
-                    teleport.Initialize(scope.Container.Resolve<PlayerMotor>(), scope.Container.Resolve<PlayerMovementModel>());
+        }
+
+        // Настраивает входы с учётом того, является ли локация текущей.
+        private static void PrepareEntrances(Scene scene, bool isCurrentLocation)
+        {
             if (scene.path == TestLocationLauncher.GaragePath)
             {
                 var bindings = LocationBindings.For<GarageBindings>(scene);
@@ -51,26 +65,19 @@ namespace Memories.Bootstrap
                     foreach (var group in bindings.BackyardEntranceLighting.GetComponentsInChildren<LightingGroup>(true))
                         group.RestoreBrightness(1);
             }
+        }
+
+        // Восстанавливает проявленные фотографии до подключения взаимодействий.
+        private static void RestorePhotos(Scene scene, LocationLifetimeScope scope)
+        {
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var photo in root.GetComponentsInChildren<RevealPhotoReaction>(true))
                     photo.Restore(scope.Container.Resolve<CustomVariableStore>());
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var focus in root.GetComponentsInChildren<FocusCameraReaction>(true))
-                    focus.Initialize(scope.Container.Resolve<PlayerMotor>(), scope.Container.Resolve<Memories.Gameplay.UI.GameplayModeState>());
-            foreach (var root in scene.GetRootGameObjects())
-            {
-                foreach (var graphBinding in root.GetComponentsInChildren<ReactionGraphBinding>(true))
-                    graphBinding.Initialize(scope.Container.Resolve<ReactionManager>());
-                foreach (var trigger in root.GetComponentsInChildren<Memories.Gameplay.Triggers.TriggerEvent>(true))
-                    trigger.Initialize(scope.Container.Resolve<Memories.Gameplay.UI.StoryTextPresenter>(),
-                        scope.Container.Resolve<Memories.Gameplay.Memories.MemoryPresenter>());
-                foreach (var trigger in root.GetComponentsInChildren<Memories.Gameplay.Triggers.SceneTrigger>(true))
-                    if (scene.path != TestLocationLauncher.GaragePath ||
-                        trigger != LocationBindings.For<GarageBindings>(scene).GymEntrance)
-                        trigger.Initialize(scope.Container.Resolve<ReactionManager>());
-                foreach (var interactable in root.GetComponentsInChildren<ReactionInteractable>(true))
-                    interactable.Initialize(scope.Container.Resolve<ReactionManager>(), scope.Container.Resolve<QuestInventory>());
-            }
+        }
+
+        // Восстанавливает снимки объектов и совместимость сохранений до применения чекпоинта.
+        private static void RestoreSavedState(Scene scene, LocationLifetimeScope scope, bool isCurrentLocation)
+        {
             HintProgressRestoration.Restore(scope.Container.Resolve<QuestInventory>(),
                 scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>());
             scope.Container.Resolve<ObjectStateStore>().RestoreScene(scene);
@@ -160,7 +167,12 @@ namespace Memories.Bootstrap
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var visibility in root.GetComponentsInChildren<SavedObjectVisibility>(true))
                     visibility.Restore(scope.Container.Resolve<CustomVariableStore>());
-            if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);
+        }
+
+        // Восстанавливает итоговое состояние локации после сохранения и тестового чекпоинта.
+        private void RestoreLocationState(Scene scene, LocationLifetimeScope scope, bool isCurrentLocation,
+            TesterCheckpoint? testerCheckpoint)
+        {
             // One-time restoration also covers old saves and tester checkpoints without object snapshots.
             if (scene.path == "Assets/_Project/Locations/House.unity")
             {
