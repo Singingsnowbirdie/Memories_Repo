@@ -3125,6 +3125,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 259166044993441842}
+  - component: {fileID: 990000006}
+  - component: {fileID: 990000005}
   m_Layer: 0
   m_Name: Audio settings
   m_TagString: Untagged
@@ -3154,12 +3156,12 @@ RectTransform:
   - {fileID: 5634894873676667714}
   - {fileID: 3224446045460271428}
   - {fileID: 1730317406551314317}
-  m_Father: {fileID: 8429679595530235824}
+  m_Father: {fileID: 3611127999412466879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4720100751355181290
 GameObject:
@@ -4112,6 +4114,7 @@ GameObject:
   - component: {fileID: 1427304698170832255}
   - component: {fileID: 1204579219770472497}
   - component: {fileID: 990000001}
+  - component: {fileID: 990000004}
   m_Layer: 0
   m_Name: PauseMenuView
   m_TagString: Untagged
@@ -4133,6 +4136,7 @@ RectTransform:
   m_Children:
   - {fileID: 8429679595530235824}
   - {fileID: 5460149559369349300}
+  - {fileID: 259166044993441842}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4217,23 +4221,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.PauseMenuView
   panel: {fileID: 8640000645007699265}
   menuContent: {fileID: 56174585775594116}
-  settingsContent: {fileID: 4676662817297411635}
   creditsContent: {fileID: 5573469454212643269}
   creditsButton: {fileID: 6396620260983632635}
   creditsBack: {fileID: 2737280911846050534}
   restartConfirmation: {fileID: 6972217714125772650}
   cancelRestart: {fileID: 9201787740522886707}
-  masterSlider: {fileID: 8158389497221003027}
-  musicSlider: {fileID: 9061696649704404875}
-  soundsSlider: {fileID: 6202175554983625309}
   settingsButton: {fileID: 1108218829360762313}
-  invertXButton: {fileID: 3443217288684634249}
-  invertYButton: {fileID: 4183008281990158276}
   confirmRestart: {fileID: 7226061863432494994}
   returnToStart: {fileID: 1676352568382038745}
   restart: {fileID: 1329138594160610737}
   quit: {fileID: 1984482043118017338}
-  settingsBack: {fileID: 4552417557287838099}
   resume: {fileID: 6728393767393788359}
   hint: {fileID: 6346739492022927403}
   memoriesButton: {fileID: 1240878446441535677}
@@ -7754,7 +7751,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7467342700039960576}
-  - {fileID: 259166044993441842}
   - {fileID: 689169208341242232}
   - {fileID: 7312938873368398524}
   - {fileID: 6758249491698017685}
@@ -8359,4 +8355,61 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1045096964717386272}
+  m_CullTransparentMesh: 1
+--- !u!114 &990000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5784800363095422394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a0001750e5b4ceba826e04cb5484f5c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.SettingsView
+  panel: {fileID: 4676662817297411635}
+  masterSlider: {fileID: 8158389497221003027}
+  musicSlider: {fileID: 9061696649704404875}
+  soundsSlider: {fileID: 6202175554983625309}
+  invertXButton: {fileID: 3443217288684634249}
+  invertYButton: {fileID: 4183008281990158276}
+  settingsBack: {fileID: 4552417557287838099}
+--- !u!114 &990000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4676662817297411635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.75}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &990000006
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4676662817297411635}
   m_CullTransparentMesh: 1

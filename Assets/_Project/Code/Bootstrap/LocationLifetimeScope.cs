@@ -62,11 +62,14 @@ namespace Memories.Bootstrap
             builder.Register<MemoryLibraryView>(container =>
                 ((PauseMenuView)container.Resolve<IPauseView>()).GetComponent<MemoryLibraryView>(), Lifetime.Singleton);
             builder.Register<MemoryLibraryPresenter>(Lifetime.Singleton);
+            builder.Register<SettingsView>(container =>
+                ((PauseMenuView)container.Resolve<IPauseView>()).GetComponent<SettingsView>(), Lifetime.Singleton);
+            builder.Register<SettingsPresenter>(Lifetime.Singleton);
             builder.Register<PausePresenter>(container => new PausePresenter(
                 container.Resolve<IPauseInput>(), container.Resolve<IPauseView>(),
-                container.Resolve<GameplayModeState>(), container.Resolve<AudioVolumeSettings>(),
+                container.Resolve<GameplayModeState>(),
                 container.Resolve<GameSession>().ReturnToLocationStart,
-                container.Resolve<GameSession>().RestartGame, container.Resolve<CursorSettings>()), Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+                container.Resolve<GameSession>().RestartGame), Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.RegisterBuildCallback(container => container.Resolve<PausePresenter>());
             builder.Register<IMemoryView>(container =>
             {
@@ -97,6 +100,7 @@ namespace Memories.Bootstrap
                 container.Resolve<PausePresenter>();
                 var presenter = container.Resolve<MemoryPresenter>();
                 container.Resolve<MemoryLibraryPresenter>();
+                container.Resolve<SettingsPresenter>();
             });
         }
     }

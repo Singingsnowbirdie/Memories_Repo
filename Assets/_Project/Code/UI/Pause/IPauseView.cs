@@ -14,15 +14,9 @@ namespace Memories.Gameplay.UI
         event Action CreditsRequested;
         event Action MemoriesRequested;
         event Action BackRequested;
-        event Action<float> MasterChanged;
-        event Action<float> MusicChanged;
-        event Action<float> SoundsChanged;
-        event Action<bool> InvertXChanged;
-        event Action<bool> InvertYChanged;
         void Show(bool visible);
         void SetMemoriesAvailable(bool available);
         void ShowRestartConfirmation(bool visible);
         void ShowCredits(bool visible);
-        void ShowSettings(bool visible, float master, float music, float sounds, bool invertX = false, bool invertY = false);
     }
 }
