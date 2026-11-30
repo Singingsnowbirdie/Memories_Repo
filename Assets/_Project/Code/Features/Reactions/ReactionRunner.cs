@@ -29,30 +29,22 @@ namespace Memories.Gameplay.Reactions
         private bool controlsHeld;
         private CancellationTokenSource playback;
         private bool fired;
-        private ReactionRunner hintOwner;
+        private readonly ReactionHints hints;
+        private ReactionHints hintOwner;
         private string currentHintId;
-        private readonly Dictionary<string, CancellationTokenSource> hintTimers = new Dictionary<string, CancellationTokenSource>();
-        private readonly HashSet<string> activeHints = new HashSet<string>();
-        private readonly HashSet<ReactionRunner> hintRuns = new HashSet<ReactionRunner>();
-        [Serializable] private sealed class HintState { public List<string> active = new List<string>(); }
+        public string CaptureHints() => hints.CaptureHints();
+        public void RestoreHints(ReactionGraph graph, string state) => hints.RestoreHints(graph, state);
 
-        public string CaptureHints() => JsonUtility.ToJson(new HintState { active = activeHints.ToList() });
-
-        // Возобновляем только сохранённые таймеры. Не повторяем диалог и не проверяем прогресс задания здесь.
-        public void RestoreHints(ReactionGraph graph, string state)
+        internal void SetHintContext(ReactionHints owner, string id)
         {
-            if (string.IsNullOrEmpty(state) || graph == null ||
-                !graph.TryGetSequence(out var actions, out _)) return;
-            var saved = JsonUtility.FromJson<HintState>(state);
-            if (saved?.active == null) return;
-            foreach (var action in actions)
-                if (action.Kind == ReactionKind.StartHints && saved.active.Contains(action.HintId))
-                    StartHint(action);
+            hintOwner = owner;
+            currentHintId = id;
         }
+
         public bool IsRunning => playback != null;
         internal ReactionRunner(ReactionManager manager, CancellationToken sessionToken, StoryTextPresenter texts, MemoryPresenter memories, UnityEngine.Object owner,
             ILocationTransition locations = null, QuestInventory inventory = null, CustomVariableStore variables = null, ReactionObjectBinding[] objectBindings = null, CustomReactionBinding[] customReactions = null, PlayerLookAction playerLook = null, GameplayModeState gameplayMode = null)
-        { this.manager = manager; this.sessionToken = sessionToken; this.texts = texts; this.memories = memories; this.owner = owner; this.locations = locations; this.inventory = inventory; this.variables = variables; this.objectBindings = objectBindings; this.customReactions = customReactions; this.playerLook = playerLook; this.gameplayMode = gameplayMode; hintOwner = this; }
+        { this.manager = manager; this.sessionToken = sessionToken; this.texts = texts; this.memories = memories; this.owner = owner; this.locations = locations; this.inventory = inventory; this.variables = variables; this.objectBindings = objectBindings; this.customReactions = customReactions; this.playerLook = playerLook; this.gameplayMode = gameplayMode; hints = new ReactionHints(this, manager, sessionToken, texts, memories, owner, objectBindings, customReactions); }
         public bool CanRun(ReactionGraph graph, bool allowDuringMemory = false) => !sessionToken.IsCancellationRequested && graph != null && !IsRunning &&
             !(graph.RunOnce && fired) && (memories == null || memories.CanStartPlayback ||
                 (allowDuringMemory && memories.IsPlaying));
@@ -87,7 +79,7 @@ namespace Memories.Gameplay.Reactions
                      !lightingTarget.TryGetComponent<LightingGroup>(out var lighting) || !lighting.isActiveAndEnabled))
                 { Debug.LogWarning("Назначьте активный объект с LightingGroup: " + action.ObjectKey, owner); return false; }
                 if (action.Kind == ReactionKind.StopHints &&
-                    (hintOwner == this || action.graph != graph || action.HintId != currentHintId))
+                    (hintOwner == null || action.graph != graph || action.HintId != currentHintId))
                 { Debug.LogWarning("Остановить подсказку можно только из её собственного графа.", owner); return false; }
                 if (action.Kind == ReactionKind.LookAtObject && (playerLook == null ||
                     !ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out _)))
@@ -134,71 +126,11 @@ namespace Memories.Gameplay.Reactions
         public void Stop()
         {
             playback?.Cancel();
-            if (hintOwner != this) return;
-            foreach (var child in hintRuns.ToArray()) child.Stop();
-            StopHintTimers();
+            if (hintOwner == null) hints.StopAll();
         }
 
-        private void StopHintTimers()
-        {
-            var timers = hintTimers.Values.ToArray();
-            hintTimers.Clear();
-            foreach (var timer in timers) timer.Cancel();
-        }
         public void Dispose() => Stop();
 
-        private void StopHint(string id)
-        {
-            activeHints.Remove(id);
-            if (owner is Component component && component != null) component.GetComponent<ObjectStateTracker>()?.Capture();
-            if (!hintTimers.TryGetValue(id, out var timer)) return;
-            hintTimers.Remove(id);
-            timer.Cancel();
-        }
-
-        private void StartHint(ReactionNode action)
-        {
-            if (sessionToken.IsCancellationRequested || hintTimers.ContainsKey(action.HintId)) return;
-            activeHints.Add(action.HintId);
-            var timer = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
-            hintTimers.Add(action.HintId, timer);
-            RunHintAsync(action.HintId, action.HintGraph, action.HintTimeout, action.RepeatHint, timer).Forget();
-        }
-
-        private async UniTask RunHintAsync(string id, ReactionGraph graph, float timeout, bool repeat,
-            CancellationTokenSource timer)
-        {
-            ReactionRunner child = null;
-            try
-            {
-                do
-                {
-                    // Масштабируемое время останавливается в паузе и при просмотре воспоминаний.
-                    await UniTask.Delay(TimeSpan.FromSeconds(timeout), cancellationToken: timer.Token);
-                    await UniTask.WaitUntil(() => !IsRunning && (texts == null || !texts.IsPlaying) &&
-                        (memories == null || memories.CanStartPlayback) && Time.timeScale > 0,
-                        cancellationToken: timer.Token);
-                    timer.Token.ThrowIfCancellationRequested();
-                    child = manager.CreateRunner(owner, objectBindings, customReactions);
-                    child.hintOwner = this;
-                    child.currentHintId = id;
-                    // Условия самого графа выбирают текст и завершают подсказку по кастомной переменной.
-                    hintRuns.Add(child);
-                    if (!child.TryRun(graph)) { hintRuns.Remove(child); return; }
-                    await UniTask.WaitUntil(() => !child.IsRunning, cancellationToken: timer.Token);
-                    hintRuns.Remove(child);
-                    child = null;
-                    if (!repeat) activeHints.Remove(id);
-                } while (repeat);
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception exception) { Debug.LogException(exception, owner); }
-            finally
-            {
-                if (hintTimers.TryGetValue(id, out var current) && current == timer) hintTimers.Remove(id);
-                timer.Dispose();
-            }
-        }
         private async UniTask RunAsync(ReactionGraph graph, CancellationTokenSource source)
         {
             try
@@ -221,7 +153,7 @@ namespace Memories.Gameplay.Reactions
                 }
                 if (playback == source) playback = null;
                 manager.Finished(this);
-                if (hintOwner != this) hintOwner.hintRuns.Remove(this);
+                hintOwner?.Finished(this);
                 source.Dispose();
             }
         }
@@ -355,12 +287,12 @@ namespace Memories.Gameplay.Reactions
                         interactable.SetInteractionEnabled(action.InteractionEnabled);
                     }
                     else if (action.Kind == ReactionKind.StartHints)
-                        hintOwner.StartHint(action);
+                        (hintOwner ?? hints).Start(action);
                     else if (action.Kind == ReactionKind.StopHints)
                     {
-                        if (!checkedCustomCondition || hintOwner == this || action.HintId != currentHintId)
+                        if (!checkedCustomCondition || hintOwner == null || action.HintId != currentHintId)
                             throw new InvalidOperationException("Завершение подсказки требует проверки кастомной переменной в её графе.");
-                        hintOwner.StopHint(currentHintId);
+                        hintOwner.Stop(currentHintId);
                     }
                     else if (action.Kind == ReactionKind.CustomReaction)
                     {
