@@ -1,11 +1,7 @@
-using Memories.Gameplay.Interaction;
-using System.Collections.Generic;
-using System.Linq;
-using Memories.Contracts;
-using Memories.Gameplay.Memories;
-using Memories.Gameplay.UI;
 using Memories.Gameplay.Player;
 using Memories.Gameplay.Reactions;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Memories.Gameplay.Triggers
