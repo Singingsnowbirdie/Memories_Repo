@@ -119,12 +119,28 @@ namespace Memories.Editor
         }
 
         public override void OnHeaderGUI() => GUILayout.Label("Реакция", NodeEditorResources.styles.nodeHeader, GUILayout.Height(30));
+        // Обновляет данные, рисует настройки и применяет изменения перед проверкой.
         public override void OnBodyGUI()
         {
             serializedObject.Update();
+            DrawPorts();
+            var kind = serializedObject.FindProperty("kind");
+            DrawReactionKind(kind);
+            DrawReactionSettings(kind);
+            serializedObject.ApplyModifiedProperties();
+            DrawValidation();
+        }
+
+        // Рисует входной и выходной порты.
+        private void DrawPorts()
+        {
             NodeEditorGUILayout.PortField(new GUIContent("Вход"), target.GetInputPort("previous"));
             NodeEditorGUILayout.PortField(new GUIContent("Далее"), target.GetOutputPort("next"));
-            var kind = serializedObject.FindProperty("kind");
+        }
+
+        // Рисует выбор действия с сохранением значений инвентарных операций.
+        private void DrawReactionKind(SerializedProperty kind)
+        {
             EditorGUILayout.LabelField("Действие");
             // Сохраняем сериализованные действия добавления и удаления, показывая единое действие инвентаря.
             int displayedKind = kind.intValue == (int)ReactionKind.ConsumeInventoryItem
@@ -135,242 +151,314 @@ namespace Memories.Editor
                 new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 });
             if (EditorGUI.EndChangeCheck()) kind.intValue = chosenKind;
             EditorGUILayout.Space(8);
+        }
+
+        // Рисует настройки действия.
+        private void DrawPauseSettings()
+        {
+            EditorGUILayout.LabelField("Длительность, сек.");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("pauseDuration"), GUIContent.none);
+            EditorGUILayout.HelpBox("Ожидание по игровому времени. После паузы граф продолжится; остановка графа отменяет ожидание.", MessageType.Info);
+        }
+
+        // Рисует настройки действия.
+        private void DrawBoundGraphSettings()
+        {
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("reactionGraph"), new GUIContent("Вызываемый граф"));
+            EditorGUILayout.HelpBox("Запускает отдельное выполнение через ReactionManager. Объекты и реакции берутся из компонента привязок вызываемого графа. Следующая нода выполняется сразу. Для графа должен быть зарегистрирован ровно один активный набор привязок.", MessageType.Info);
+        }
+
+        // Рисует настройки действия.
+        private void DrawGraphSettings()
+        {
+            EditorGUILayout.LabelField("Граф реакций");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("reactionGraph"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.HelpBox("Выполняется до конца, затем продолжается текущая цепочка. Объекты передаются по именам из привязок вызывающего объекта.", MessageType.Info);
+        }
+
+        // Рисует настройки действия.
+        private void DrawTextSettings()
+        {
+            EditorGUILayout.LabelField("Граф текста");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("textGraph"), GUIContent.none);
+        }
+
+        // Рисует настройки действия.
+        private void DrawMemorySettings()
+        {
+            EditorGUILayout.LabelField("Граф воспоминания");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryGraph"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("ID воспоминания");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryId"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Текст после первого просмотра");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("firstCompletionText"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Реакция при начале воспоминания");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryStartedReactionKey"), GUIContent.none);
+            EditorGUILayout.Space(8);
+        }
+
+        // Рисует настройки действия.
+        private void DrawSegmentSettings()
+        {
+            var path = serializedObject.FindProperty("locationScenePath");
+            var current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
+            EditorGUI.BeginChangeCheck();
+            EditorGUILayout.LabelField("Сцена сегмента");
+            var scene = (SceneAsset)EditorGUILayout.ObjectField(current, typeof(SceneAsset), false);
+            if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
+            EditorGUILayout.Space(8);
+            var key = serializedObject.FindProperty("objectKey");
+            var names = ((ReactionGraph)target.graph).ObjectKeys.ToArray();
+            EditorGUILayout.LabelField("Точка соединения");
+            EditorGUI.BeginChangeCheck();
+            int chosen = EditorGUILayout.Popup(System.Array.IndexOf(names, key.stringValue), names);
+            if (EditorGUI.EndChangeCheck() && chosen >= 0) key.stringValue = names[chosen];
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Входной маркер");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("arrivalMarker"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.HelpBox("Подгружает сцену без переноса игрока. Следующее действие выполняется после готовности сегмента.", MessageType.Info);
+        }
+
+        // Рисует настройки действия.
+        private void DrawLocationSettings(SerializedProperty kind)
+        {
+            var path = serializedObject.FindProperty("locationScenePath");
+            var current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
+            EditorGUI.BeginChangeCheck();
+            EditorGUILayout.LabelField("Сцена локации");
+            var scene = (SceneAsset)EditorGUILayout.ObjectField(GUIContent.none, current, typeof(SceneAsset), false);
+            if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
+            if (kind.intValue == (int)ReactionKind.SwitchEnvironment)
+            {
+                EditorGUILayout.HelpBox("Переключает на уже загруженный сегмент и выгружает прежнее окружение. Игрок и камера остаются в Bootstrap. Затем граф продолжается.", MessageType.Info);
+            }
+            else EditorGUILayout.HelpBox("Переход завершает цепочку. Сцена должна быть включена в Build Settings.", MessageType.Info);
+        }
+
+        // Рисует настройки действия.
+        private void DrawVariableSettings()
+        {
+            var bankProperty = serializedObject.FindProperty("variableBank");
+            EditorGUILayout.LabelField("Банк переменных");
+            EditorGUILayout.PropertyField(bankProperty, GUIContent.none);
+            EditorGUILayout.Space(6);
+            var bank = bankProperty.objectReferenceValue as CustomVariableBank;
+            if (bank != null)
+            {
+                var id = serializedObject.FindProperty("variableId");
+                var names = new string[bank.Variables.Count + 1];
+                names[0] = string.IsNullOrEmpty(id.stringValue) ? "Выберите переменную" : "Переменная не найдена";
+                int selected = 0;
+                for (int i = 0; i < bank.Variables.Count; i++)
+                {
+                    var variable = bank.Variables[i];
+                    names[i + 1] = (i + 1) + ". " + variable.Name;
+                    if (variable.Id == id.stringValue) selected = i + 1;
+                }
+                EditorGUILayout.LabelField("Переменная");
+                EditorGUI.BeginChangeCheck();
+                int chosen = EditorGUILayout.Popup(selected, names);
+                if (EditorGUI.EndChangeCheck()) id.stringValue = chosen == 0 ? "" : bank.Variables[chosen - 1].Id;
+            }
+            else EditorGUILayout.HelpBox("Создайте банк через Assets → Create → Memories → Custom Variable Bank или назначьте готовый.", MessageType.Info);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Значение");
+            if (bank?.Find(serializedObject.FindProperty("variableId").stringValue)?.Type == CustomVariableType.Integer)
+            {
+                var add = serializedObject.FindProperty("addToIntValue");
+                add.boolValue = EditorGUILayout.Popup("Операция", add.boolValue ? 1 : 0,
+                    new[] { "Присвоить", "Прибавить" }) == 1;
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("variableIntValue"), GUIContent.none);
+            }
+            else
+            {
+                var value = serializedObject.FindProperty("variableValue");
+                value.boolValue = EditorGUILayout.Popup(value.boolValue ? 1 : 0, new[] { "Нет", "Да" }) == 1;
+            }
+        }
+
+        // Рисует настройки действия.
+        private void DrawObjectSettings(SerializedProperty kind)
+        {
+            bool lookAt = kind.intValue == (int)ReactionKind.LookAtObject;
+            bool interactivity = kind.enumValueIndex == 10;
+            DrawObjectSelector(interactivity);
+            if (kind.intValue == (int)ReactionKind.ChangeLighting)
+                DrawLightingSettings();
+            else if (kind.intValue == (int)ReactionKind.StopAnimation)
+            {
+                EditorGUILayout.HelpBox("Останавливает компонент анимации выбранного объекта. Следующая нода выполняется сразу.", MessageType.Info);
+            }
+            else if (lookAt)
+                DrawLookSettings();
+            else
+                DrawActivitySettings(interactivity);
+        }
+
+        // Рисует настройки действия.
+        private void DrawHintSettings(SerializedProperty kind)
+        {
+            EditorGUILayout.LabelField("ID подсказки");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("hintId"), GUIContent.none);
+            if (kind.enumValueIndex == 7)
+            {
+                EditorGUILayout.Space(8);
+                EditorGUILayout.LabelField("Граф подсказки");
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("hintGraph"), GUIContent.none);
+                EditorGUILayout.Space(8);
+                EditorGUILayout.LabelField("Таймаут, сек.");
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("hintTimeout"), GUIContent.none);
+                EditorGUILayout.Space(8);
+                EditorGUILayout.LabelField("Повторять");
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("repeatHint"), GUIContent.none);
+                EditorGUILayout.Space(8);
+                EditorGUILayout.HelpBox("Первый запуск после таймаута; повтор — после завершения графа и нового таймаута. Условие завершения задаётся проверкой кастомной переменной внутри графа подсказки. Пауза останавливает отсчёт. Повторный запуск того же ID не сбрасывает таймер.", MessageType.Info);
+            }
+            if (kind.enumValueIndex == 8)
+            {
+                EditorGUILayout.HelpBox("Допустимо только внутри графа самой подсказки, после проверки кастомной переменной. ID должен совпадать с ID запущенной подсказки.", MessageType.Info);
+                EditorGUILayout.Space(8);
+                string hintId = serializedObject.FindProperty("hintId").stringValue;
+                using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(hintId)))
+                    if (GUILayout.Button("Открыть граф подсказки"))
+                    {
+                        var source = (ReactionGraph)target.graph;
+                        EditorApplication.delayCall += () => OpenHintGraph(source, hintId);
+                    }
+                EditorGUILayout.Space(8);
+            }
+            EditorGUILayout.HelpBox("ID действует в пределах объекта, запустившего граф. При отключении объекта или выгрузке сцены таймеры прекращаются.", MessageType.Info);
+        }
+
+        // Рисует настройки действия.
+        private void DrawInventorySettings(SerializedProperty kind)
+        {
+            EditorGUILayout.LabelField("Предмет");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("item"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Операция");
+            int operation = kind.intValue == (int)ReactionKind.ConsumeInventoryItem ? 1 : 0;
+            EditorGUI.BeginChangeCheck();
+            operation = EditorGUILayout.Popup(operation, new[] { "Добавить", "Убрать" });
+            if (EditorGUI.EndChangeCheck())
+                kind.intValue = (int)(operation == 0 ? ReactionKind.AddInventoryItem : ReactionKind.ConsumeInventoryItem);
+        }
+
+        // Выбирает настройки для текущего действия.
+        private void DrawReactionSettings(SerializedProperty kind)
+        {
             if (kind.intValue == (int)ReactionKind.ReleaseControls)
                 EditorGUILayout.HelpBox("Снимает блокировку текущего выполнения графа. При завершении, отмене или ошибке она снимается автоматически.", MessageType.Info);
             else if (kind.intValue == (int)ReactionKind.Pause)
-            {
-                EditorGUILayout.LabelField("Длительность, сек.");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("pauseDuration"), GUIContent.none);
-                EditorGUILayout.HelpBox("Ожидание по игровому времени. После паузы граф продолжится; остановка графа отменяет ожидание.", MessageType.Info);
-            }
+                DrawPauseSettings();
             else if (kind.intValue == (int)ReactionKind.RunBoundGraph)
-            {
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("reactionGraph"), new GUIContent("Вызываемый граф"));
-                EditorGUILayout.HelpBox("Запускает отдельное выполнение через ReactionManager. Объекты и реакции берутся из компонента привязок вызываемого графа. Следующая нода выполняется сразу. Для графа должен быть зарегистрирован ровно один активный набор привязок.", MessageType.Info);
-            }
+                DrawBoundGraphSettings();
             else if (kind.intValue == (int)ReactionKind.RunGraph)
-            {
-                EditorGUILayout.LabelField("Граф реакций");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("reactionGraph"), GUIContent.none);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.HelpBox("Выполняется до конца, затем продолжается текущая цепочка. Объекты передаются по именам из привязок вызывающего объекта.", MessageType.Info);
-            }
+                DrawGraphSettings();
             else if (kind.enumValueIndex == 0)
-            {
-                EditorGUILayout.LabelField("Граф текста");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("textGraph"), GUIContent.none);
-            }
+                DrawTextSettings();
             else if (kind.enumValueIndex == 1)
-            {
-                EditorGUILayout.LabelField("Граф воспоминания");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryGraph"), GUIContent.none);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("ID воспоминания");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryId"), GUIContent.none);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Текст после первого просмотра");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("firstCompletionText"), GUIContent.none);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Реакция при начале воспоминания");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryStartedReactionKey"), GUIContent.none);
-                EditorGUILayout.Space(8);
-            }
+                DrawMemorySettings();
             else if (kind.intValue == (int)ReactionKind.LoadSegment)
-            {
-                var path = serializedObject.FindProperty("locationScenePath");
-                var current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
-                EditorGUI.BeginChangeCheck();
-                EditorGUILayout.LabelField("Сцена сегмента");
-                var scene = (SceneAsset)EditorGUILayout.ObjectField(current, typeof(SceneAsset), false);
-                if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
-                EditorGUILayout.Space(8);
-                var key = serializedObject.FindProperty("objectKey");
-                var names = ((ReactionGraph)target.graph).ObjectKeys.ToArray();
-                EditorGUILayout.LabelField("Точка соединения");
-                EditorGUI.BeginChangeCheck();
-                int chosen = EditorGUILayout.Popup(System.Array.IndexOf(names, key.stringValue), names);
-                if (EditorGUI.EndChangeCheck() && chosen >= 0) key.stringValue = names[chosen];
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Входной маркер");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("arrivalMarker"), GUIContent.none);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.HelpBox("Подгружает сцену без переноса игрока. Следующее действие выполняется после готовности сегмента.", MessageType.Info);
-            }
+                DrawSegmentSettings();
             else if (kind.enumValueIndex == 2 || kind.intValue == (int)ReactionKind.SwitchEnvironment)
-            {
-                var path = serializedObject.FindProperty("locationScenePath");
-                var current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
-                EditorGUI.BeginChangeCheck();
-                EditorGUILayout.LabelField("Сцена локации");
-                var scene = (SceneAsset)EditorGUILayout.ObjectField(GUIContent.none, current, typeof(SceneAsset), false);
-                if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
-                if (kind.intValue == (int)ReactionKind.SwitchEnvironment)
-                {
-                    EditorGUILayout.HelpBox("Переключает на уже загруженный сегмент и выгружает прежнее окружение. Игрок и камера остаются в Bootstrap. Затем граф продолжается.", MessageType.Info);
-                }
-                else EditorGUILayout.HelpBox("Переход завершает цепочку. Сцена должна быть включена в Build Settings.", MessageType.Info);
-            }
+                DrawLocationSettings(kind);
             else if (kind.enumValueIndex == 4)
-            {
-                var bankProperty = serializedObject.FindProperty("variableBank");
-                EditorGUILayout.LabelField("Банк переменных");
-                EditorGUILayout.PropertyField(bankProperty, GUIContent.none);
-                EditorGUILayout.Space(6);
-                var bank = bankProperty.objectReferenceValue as CustomVariableBank;
-                if (bank != null)
-                {
-                    var id = serializedObject.FindProperty("variableId");
-                    var names = new string[bank.Variables.Count + 1];
-                    names[0] = string.IsNullOrEmpty(id.stringValue) ? "Выберите переменную" : "Переменная не найдена";
-                    int selected = 0;
-                    for (int i = 0; i < bank.Variables.Count; i++)
-                    {
-                        var variable = bank.Variables[i];
-                        names[i + 1] = (i + 1) + ". " + variable.Name;
-                        if (variable.Id == id.stringValue) selected = i + 1;
-                    }
-                    EditorGUILayout.LabelField("Переменная");
-                    EditorGUI.BeginChangeCheck();
-                    int chosen = EditorGUILayout.Popup(selected, names);
-                    if (EditorGUI.EndChangeCheck()) id.stringValue = chosen == 0 ? "" : bank.Variables[chosen - 1].Id;
-                }
-                else EditorGUILayout.HelpBox("Создайте банк через Assets → Create → Memories → Custom Variable Bank или назначьте готовый.", MessageType.Info);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Значение");
-                if (bank?.Find(serializedObject.FindProperty("variableId").stringValue)?.Type == CustomVariableType.Integer)
-                {
-                    var add = serializedObject.FindProperty("addToIntValue");
-                    add.boolValue = EditorGUILayout.Popup("Операция", add.boolValue ? 1 : 0,
-                        new[] { "Присвоить", "Прибавить" }) == 1;
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("variableIntValue"), GUIContent.none);
-                }
-                else
-                {
-                    var value = serializedObject.FindProperty("variableValue");
-                    value.boolValue = EditorGUILayout.Popup(value.boolValue ? 1 : 0, new[] { "Нет", "Да" }) == 1;
-                }
-            }
+                DrawVariableSettings();
             else if (kind.enumValueIndex == 3)
             {
                 DrawCustomReaction((ReactionGraph)target.graph, serializedObject.FindProperty("objectKey"));
             }
             else if (kind.enumValueIndex == 5 || kind.enumValueIndex == 10 || kind.intValue == (int)ReactionKind.LookAtObject || kind.intValue == (int)ReactionKind.ChangeLighting || kind.intValue == (int)ReactionKind.StopAnimation)
-            {
-                bool lookAt = kind.intValue == (int)ReactionKind.LookAtObject;
-                bool interactivity = kind.enumValueIndex == 10;
-                var graph = (ReactionGraph)target.graph;
-                var key = serializedObject.FindProperty("objectKey");
-                int offset = interactivity ? 1 : 0;
-                var names = new string[graph.ObjectKeys.Count + offset];
-                if (interactivity) names[0] = "Объект, запустивший граф";
-                int selected = interactivity && string.IsNullOrEmpty(key.stringValue) ? 0 : -1;
-                for (int i = 0; i < graph.ObjectKeys.Count; i++)
-                { names[i + offset] = graph.ObjectKeys[i]; if (names[i + offset] == key.stringValue) selected = i + offset; }
-                EditorGUILayout.LabelField("Объект");
-                using (new EditorGUI.DisabledScope(names.Length == 0))
-                {
-                    EditorGUI.BeginChangeCheck();
-                    int chosen = EditorGUILayout.Popup(selected, names);
-                    if (EditorGUI.EndChangeCheck() && chosen >= 0)
-                        key.stringValue = interactivity && chosen == 0 ? "" : names[chosen];
-                }
-                EditorGUILayout.Space(8);
-                if (kind.intValue == (int)ReactionKind.ChangeLighting)
-                {
-                    EditorGUILayout.LabelField("Яркость (1 — исходная)");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("lightingBrightness"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.LabelField("Переход, сек.");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("lightingDuration"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    var waitForLighting = serializedObject.FindProperty("waitForLighting");
-                    waitForLighting.boolValue = EditorGUILayout.ToggleLeft("Ждать завершения", waitForLighting.boolValue);
-                    EditorGUILayout.HelpBox("Объект должен иметь LightingGroup. 0 — погасить, 1 — исходная яркость. Без ожидания следующая нода запускается сразу. Перегоревшие лампы не включаются.", MessageType.Info);
-                }
-                else if (kind.intValue == (int)ReactionKind.StopAnimation)
-                {
-                    EditorGUILayout.HelpBox("Останавливает компонент анимации выбранного объекта. Следующая нода выполняется сразу.", MessageType.Info);
-                }
-                else if (lookAt)
-                {
-                    EditorGUILayout.LabelField("Длительность, сек.");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("lookDuration"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.LabelField("Макс. скорость, °/сек.");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("lookMaxSpeed"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.HelpBox("Поворачивает взгляд к позиции объекта без перемещения игрока. Ограничение скорости может увеличить длительность. Управление заблокировано до конца поворота; затем выполняется следующая нода.", MessageType.Info);
-                }
-                else
-                {
-                    EditorGUILayout.LabelField(interactivity ? "Интерактивность" : "Активность");
-                    var active = serializedObject.FindProperty(interactivity ? "interactionEnabled" : "active");
-                    active.boolValue = EditorGUILayout.Popup(active.boolValue ? 0 : 1, new[] { "Включить", "Выключить" }) == 0;
-                    if (!interactivity)
-                    {
-                        EditorGUILayout.Space(8);
-                        EditorGUILayout.LabelField(active.boolValue ? "Проявление, сек. (0 — сразу)" : "Растворение, сек. (0 — сразу)");
-                        EditorGUILayout.PropertyField(serializedObject.FindProperty("revealDuration"), GUIContent.none);
-                        if (serializedObject.FindProperty("revealDuration").floatValue > 0)
-                        {
-                            EditorGUILayout.Space(8);
-                            EditorGUILayout.LabelField("Задержка, сек.");
-                            EditorGUILayout.PropertyField(serializedObject.FindProperty("revealDelay"), GUIContent.none);
-                            EditorGUILayout.Space(8);
-                            EditorGUILayout.LabelField(active.boolValue ? "Шейдер проявления" : "Шейдер растворения");
-                            EditorGUILayout.PropertyField(serializedObject.FindProperty("revealShader"), GUIContent.none);
-                        }
-                    }
-                }
-            }
+                DrawObjectSettings(kind);
             else if (kind.enumValueIndex == 7 || kind.enumValueIndex == 8)
-            {
-                EditorGUILayout.LabelField("ID подсказки");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("hintId"), GUIContent.none);
-                if (kind.enumValueIndex == 7)
-                {
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.LabelField("Граф подсказки");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("hintGraph"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.LabelField("Таймаут, сек.");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("hintTimeout"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.LabelField("Повторять");
-                    EditorGUILayout.PropertyField(serializedObject.FindProperty("repeatHint"), GUIContent.none);
-                    EditorGUILayout.Space(8);
-                    EditorGUILayout.HelpBox("Первый запуск после таймаута; повтор — после завершения графа и нового таймаута. Условие завершения задаётся проверкой кастомной переменной внутри графа подсказки. Пауза останавливает отсчёт. Повторный запуск того же ID не сбрасывает таймер.", MessageType.Info);
-                }
-                if (kind.enumValueIndex == 8)
-                {
-                    EditorGUILayout.HelpBox("Допустимо только внутри графа самой подсказки, после проверки кастомной переменной. ID должен совпадать с ID запущенной подсказки.", MessageType.Info);
-                    EditorGUILayout.Space(8);
-                    string hintId = serializedObject.FindProperty("hintId").stringValue;
-                    using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(hintId)))
-                        if (GUILayout.Button("Открыть граф подсказки"))
-                        {
-                            var source = (ReactionGraph)target.graph;
-                            EditorApplication.delayCall += () => OpenHintGraph(source, hintId);
-                        }
-                    EditorGUILayout.Space(8);
-                }
-                EditorGUILayout.HelpBox("ID действует в пределах объекта, запустившего граф. При отключении объекта или выгрузке сцены таймеры прекращаются.", MessageType.Info);
-            }
+                DrawHintSettings(kind);
             else if (kind.enumValueIndex == 6 || kind.enumValueIndex == 9)
-            {
-                EditorGUILayout.LabelField("Предмет");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("item"), GUIContent.none);
-                EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Операция");
-                int operation = kind.intValue == (int)ReactionKind.ConsumeInventoryItem ? 1 : 0;
-                EditorGUI.BeginChangeCheck();
-                operation = EditorGUILayout.Popup(operation, new[] { "Добавить", "Убрать" });
-                if (EditorGUI.EndChangeCheck())
-                    kind.intValue = (int)(operation == 0 ? ReactionKind.AddInventoryItem : ReactionKind.ConsumeInventoryItem);
-            }
+                DrawInventorySettings(kind);
             else EditorGUILayout.HelpBox("Запускает включённый компонент CustomReaction на том же объекте, который запустил граф. Нужен ровно один такой компонент. Следующая реакция запускается сразу.", MessageType.Info);
-            serializedObject.ApplyModifiedProperties();
+        }
+
+        // Показывает результат проверки настроек ноды.
+        private void DrawValidation()
+        {
             if (!((ReactionNode)target).Validate(out var error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
         }
+
+        // Рисует выбор объекта из привязок графа.
+        private void DrawObjectSelector(bool interactivity)
+        {
+            var graph = (ReactionGraph)target.graph;
+            var key = serializedObject.FindProperty("objectKey");
+            int offset = interactivity ? 1 : 0;
+            var names = new string[graph.ObjectKeys.Count + offset];
+            if (interactivity) names[0] = "Объект, запустивший граф";
+            int selected = interactivity && string.IsNullOrEmpty(key.stringValue) ? 0 : -1;
+            for (int i = 0; i < graph.ObjectKeys.Count; i++)
+            { names[i + offset] = graph.ObjectKeys[i]; if (names[i + offset] == key.stringValue) selected = i + offset; }
+            EditorGUILayout.LabelField("Объект");
+            using (new EditorGUI.DisabledScope(names.Length == 0))
+            {
+                EditorGUI.BeginChangeCheck();
+                int chosen = EditorGUILayout.Popup(selected, names);
+                if (EditorGUI.EndChangeCheck() && chosen >= 0)
+                    key.stringValue = interactivity && chosen == 0 ? "" : names[chosen];
+            }
+            EditorGUILayout.Space(8);
+        }
+
+        // Рисует настройки освещения.
+        private void DrawLightingSettings()
+        {
+            EditorGUILayout.LabelField("Яркость (1 — исходная)");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("lightingBrightness"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Переход, сек.");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("lightingDuration"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            var waitForLighting = serializedObject.FindProperty("waitForLighting");
+            waitForLighting.boolValue = EditorGUILayout.ToggleLeft("Ждать завершения", waitForLighting.boolValue);
+            EditorGUILayout.HelpBox("Объект должен иметь LightingGroup. 0 — погасить, 1 — исходная яркость. Без ожидания следующая нода запускается сразу. Перегоревшие лампы не включаются.", MessageType.Info);
+        }
+
+        // Рисует настройки поворота камеры.
+        private void DrawLookSettings()
+        {
+            EditorGUILayout.LabelField("Длительность, сек.");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("lookDuration"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Макс. скорость, °/сек.");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("lookMaxSpeed"), GUIContent.none);
+            EditorGUILayout.Space(8);
+            EditorGUILayout.HelpBox("Поворачивает взгляд к позиции объекта без перемещения игрока. Ограничение скорости может увеличить длительность. Управление заблокировано до конца поворота; затем выполняется следующая нода.", MessageType.Info);
+        }
+
+        // Рисует настройки активности и проявления объекта.
+        private void DrawActivitySettings(bool interactivity)
+        {
+            EditorGUILayout.LabelField(interactivity ? "Интерактивность" : "Активность");
+            var active = serializedObject.FindProperty(interactivity ? "interactionEnabled" : "active");
+            active.boolValue = EditorGUILayout.Popup(active.boolValue ? 0 : 1, new[] { "Включить", "Выключить" }) == 0;
+            if (!interactivity)
+            {
+                EditorGUILayout.Space(8);
+                EditorGUILayout.LabelField(active.boolValue ? "Проявление, сек. (0 — сразу)" : "Растворение, сек. (0 — сразу)");
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("revealDuration"), GUIContent.none);
+                if (serializedObject.FindProperty("revealDuration").floatValue > 0)
+                {
+                    EditorGUILayout.Space(8);
+                    EditorGUILayout.LabelField("Задержка, сек.");
+                    EditorGUILayout.PropertyField(serializedObject.FindProperty("revealDelay"), GUIContent.none);
+                    EditorGUILayout.Space(8);
+                    EditorGUILayout.LabelField(active.boolValue ? "Шейдер проявления" : "Шейдер растворения");
+                    EditorGUILayout.PropertyField(serializedObject.FindProperty("revealShader"), GUIContent.none);
+                }
+            }
+        }
+
     }
 }
