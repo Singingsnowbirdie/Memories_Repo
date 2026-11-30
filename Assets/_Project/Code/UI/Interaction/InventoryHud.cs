@@ -9,8 +9,7 @@ namespace Memories.Gameplay.UI
     {
         private QuestInventory inventory;
         private GameplayModeState mode;
-        private Canvas canvas;
-        private RectTransform panel;
+        [SerializeField] private RectTransform panel;
         private const float SlideDuration = .8f;
         private float slideProgress;
         private readonly List<GameObject> rows = new List<GameObject>();
@@ -19,16 +18,6 @@ namespace Memories.Gameplay.UI
         {
             this.inventory = inventory;
             this.mode = mode;
-            canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 15;
-            var scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = .5f;
-            panel = Rect(transform, "Inventory panel", new Vector2(120, 136));
-            panel.anchorMin = panel.anchorMax = new Vector2(0, .5f);
-            panel.pivot = new Vector2(0, .5f);
             panel.anchoredPosition = new Vector2(-panel.sizeDelta.x, 0);
             inventory.Changed += Refresh;
             Refresh();
@@ -36,9 +25,9 @@ namespace Memories.Gameplay.UI
 
         private void LateUpdate()
         {
-            if (canvas == null) return;
-            canvas.enabled = inventory.Items.Count > 0 && mode.Mode == GameplayMode.Playing;
-            if (!canvas.enabled) return;
+            if (inventory == null || mode == null) return;
+            panel.gameObject.SetActive(inventory.Items.Count > 0 && mode.Mode == GameplayMode.Playing);
+            if (!panel.gameObject.activeSelf) return;
             slideProgress = Mathf.Min(1, slideProgress + Time.deltaTime / SlideDuration);
             panel.anchoredPosition = new Vector2(
                 Mathf.Lerp(-panel.sizeDelta.x, 24, Mathf.SmoothStep(0, 1, slideProgress)), 0);
@@ -48,7 +37,7 @@ namespace Memories.Gameplay.UI
         {
             foreach (var row in rows) { row.SetActive(false); Destroy(row); }
             rows.Clear();
-            canvas.enabled = inventory.Items.Count > 0 && mode.Mode == GameplayMode.Playing;
+            panel.gameObject.SetActive(inventory.Items.Count > 0 && mode.Mode == GameplayMode.Playing);
             if (inventory.Items.Count == 0)
             {
                 slideProgress = 0;

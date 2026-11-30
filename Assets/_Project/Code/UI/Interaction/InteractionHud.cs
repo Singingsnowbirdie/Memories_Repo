@@ -6,7 +6,6 @@ namespace Memories.Gameplay.UI
 {
     public sealed class InteractionHud : MonoBehaviour, IInteractionView
     {
-        [SerializeField] private Canvas canvas;
         [SerializeField] private TextMeshProUGUI reticle;
         [SerializeField] private TextMeshProUGUI hint;
 
@@ -17,8 +16,8 @@ namespace Memories.Gameplay.UI
 
         public void Show(bool visible, bool available, string prompt)
         {
-            canvas.enabled = visible;
-            reticle.enabled = StoryTextView.ReticleUnlocked;
+            reticle.enabled = visible && StoryTextView.ReticleUnlocked;
+            hint.enabled = visible;
             reticle.text = "•";
             reticle.color = Color.white;
             hint.text = prompt;

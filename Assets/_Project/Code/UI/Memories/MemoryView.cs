@@ -3,77 +3,24 @@ using Cysharp.Threading.Tasks;
 using Memories.Gameplay.Memories;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace Memories.Gameplay.UI
 {
     public sealed class MemoryView : MonoBehaviour, IMemoryView
     {
+        [System.Serializable]
         private sealed class Layer
         {
-            public CanvasGroup Group;
-            public RawImage Image;
-            public Text Text;
+            public CanvasGroup Group = null;
+            public RawImage Image = null;
+            public TextMeshProUGUI Text = null;
         }
-        private GameObject panel;
-        private Layer front, back;
+        [SerializeField] private GameObject panel;
+        [SerializeField] private Layer front, back;
         private bool hasFrame;
 
-        private void Awake()
-        {
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100;
-            var scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = .5f;
-            panel = new GameObject("Memory panel", typeof(RectTransform));
-            panel.transform.SetParent(transform, false);
-            Stretch((RectTransform)panel.transform);
-            panel.AddComponent<Image>().color = Color.black;
-            front = CreateLayer("Current frame");
-            back = CreateLayer("Incoming frame");
-            Hide();
-        }
-
-        private static void Stretch(RectTransform rect)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-        }
-
-        private Layer CreateLayer(string name)
-        {
-            var root = new GameObject(name, typeof(RectTransform), typeof(CanvasGroup));
-            root.transform.SetParent(panel.transform, false);
-            Stretch((RectTransform)root.transform);
-            root.AddComponent<Image>().color = Color.black;
-            var layer = new Layer { Group = root.GetComponent<CanvasGroup>() };
-            layer.Group.blocksRaycasts = false;
-            var art = Center(root.transform, "Image", 70, new Vector2(1760, 800));
-            layer.Image = art.gameObject.AddComponent<RawImage>();
-            layer.Image.raycastTarget = false;
-            var textRect = Center(root.transform, "Caption", -440, new Vector2(1640, 140));
-            layer.Text = textRect.gameObject.AddComponent<Text>();
-            layer.Text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            layer.Text.fontSize = 28;
-            layer.Text.alignment = TextAnchor.MiddleCenter;
-            layer.Text.raycastTarget = false;
-            layer.Text.supportRichText = false;
-            return layer;
-        }
-
-        private static RectTransform Center(Transform parent, string name, float y, Vector2 size)
-        {
-            var item = new GameObject(name, typeof(RectTransform));
-            item.transform.SetParent(parent, false);
-            var rect = (RectTransform)item.transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
-            rect.sizeDelta = size;
-            rect.anchoredPosition = new Vector2(0, y);
-            return rect;
-        }
+        private void Awake() => Hide();
 
         public void Show()
         {
@@ -102,7 +49,6 @@ namespace Memories.Gameplay.UI
             }
             else
             {
-                // Каждый слой включает собственные чёрный фон и подпись.
                 await CrossFade(duration, token);
             }
             token.ThrowIfCancellationRequested();

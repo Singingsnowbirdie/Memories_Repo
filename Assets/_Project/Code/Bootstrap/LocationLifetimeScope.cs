@@ -39,17 +39,13 @@ namespace Memories.Bootstrap
             {
                 var prefab = Resources.Load<InteractionHud>("InteractionHud");
                 if (prefab == null) throw new System.InvalidOperationException("InteractionHud prefab is missing.");
-                return Instantiate(prefab, transform, false);
+                var hud = Instantiate(prefab, transform, false);
+                hud.GetComponent<InventoryHud>().Initialize(container.Resolve<QuestInventory>(),
+                    container.Resolve<GameplayModeState>());
+                return hud;
             }, Lifetime.Singleton);
             builder.Register<InteractionPresenter>(Lifetime.Singleton);
             builder.RegisterEntryPoint<InteractionEntryPoint>();
-            builder.RegisterBuildCallback(container =>
-            {
-                var hud = new GameObject("Inventory HUD", typeof(RectTransform));
-                hud.transform.SetParent(transform, false);
-                hud.AddComponent<InventoryHud>().Initialize(container.Resolve<QuestInventory>(),
-                    container.Resolve<GameplayModeState>());
-            });
             builder.Register<IStoryTextView>(container =>
             {
                 var window = new GameObject("Story text", typeof(RectTransform));
@@ -71,9 +67,9 @@ namespace Memories.Bootstrap
             builder.RegisterBuildCallback(container => container.Resolve<PausePresenter>());
             builder.Register<IMemoryView>(container =>
             {
-                var window = new GameObject("Memory window", typeof(RectTransform));
-                window.transform.SetParent(transform, false);
-                return window.AddComponent<MemoryView>();
+                var prefab = Resources.Load<MemoryView>("MemoryView");
+                if (prefab == null) throw new System.InvalidOperationException("MemoryView prefab is missing.");
+                return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
             builder.Register<MemoryPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<IMemorySound>(container =>
