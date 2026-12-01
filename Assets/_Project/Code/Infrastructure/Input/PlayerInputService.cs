@@ -20,6 +20,7 @@ namespace Memories.Infrastructure.Input
         private bool active;
         private bool paused;
         private bool advancePending;
+        private double diagnosticLastPoll;
         public event Action PauseRequested;
         private bool captured;
         private int captureFrame;
@@ -44,6 +45,7 @@ namespace Memories.Infrastructure.Input
 
         public void Enable()
         {
+            TraceAdvance("Enable");
             if (active) return;
             previousLock = Cursor.lockState;
             previousVisibility = Cursor.visible;
@@ -56,6 +58,10 @@ namespace Memories.Infrastructure.Input
 
         public void Poll()
         {
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (diagnosticLastPoll > 0 && now - diagnosticLastPoll > .25)
+                TraceAdvance($"Poll gap={now - diagnosticLastPoll:F3}s focused={Application.isFocused}");
+            diagnosticLastPoll = now;
             if (!active) return;
             if (!Application.isFocused)
             {
@@ -69,6 +75,7 @@ namespace Memories.Infrastructure.Input
             }
             if (advancePending)
             {
+                TraceAdvance($"Dispatch subscribers={AdvanceRequested?.GetInvocationList().Length ?? 0}");
                 advancePending = false;
                 AdvanceRequested?.Invoke();
             }
@@ -79,11 +86,13 @@ namespace Memories.Infrastructure.Input
 
         private void OnAdvance(InputAction.CallbackContext context)
         {
+            TraceAdvance($"Key={context.control.path} inputTime={context.time:F3} focused={Application.isFocused} accepted={active && Application.isFocused}");
             if (active && Application.isFocused) advancePending = true;
         }
 
         private void OnFocusChanged(bool focused)
         {
+            TraceAdvance($"Focus={focused}");
             if (!focused) advancePending = false;
             if (active && !focused) SetCaptured(false);
         }
@@ -118,6 +127,7 @@ namespace Memories.Infrastructure.Input
 
         public void Disable()
         {
+            TraceAdvance("Disable");
             advancePending = false;
             if (!active) return;
             SetCaptured(false);
@@ -129,6 +139,9 @@ namespace Memories.Infrastructure.Input
             Cursor.lockState = previousLock;
             Cursor.visible = previousVisibility;
         }
+
+        private void TraceAdvance(string message) => Debug.Log(
+            $"[MemoryDiag][Input] t={Time.realtimeSinceStartupAsDouble:F3} frame={Time.frameCount} active={active} paused={paused} pending={advancePending} {message}");
 
         public void Dispose()
         {

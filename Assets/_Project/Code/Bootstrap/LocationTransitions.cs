@@ -29,6 +29,8 @@ namespace Memories.Bootstrap
         private SessionLifetimeScope SessionScope => getSessionScope();
         private bool IsRunning => LocationScope != null;
         public bool IsBusy => transitioning;
+        private static void TraceLoad(string path, string message) => Debug.Log(
+            $"[MemoryDiag][Load] t={Time.realtimeSinceStartupAsDouble:F3} frame={Time.frameCount} path={path} {message}");
         public Scene CurrentScene { get; private set; }
         private Scene locationScene { get => CurrentScene; set => CurrentScene = value; }
         private readonly List<Scene> additionalScenes = new List<Scene>();
@@ -136,7 +138,11 @@ namespace Memories.Bootstrap
             using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
             try
             {
-                await SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
+                TraceLoad(scenePath, "ChangeLocation LoadSceneAsync begin");
+                var operation = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
+                TraceLoad(scenePath, "ChangeLocation LoadSceneAsync returned operation");
+                await operation;
+                TraceLoad(scenePath, "ChangeLocation loaded and activated");
                 nextScene = SceneManager.GetSceneByPath(scenePath);
                 cancellation.Token.ThrowIfCancellationRequested();
                 DisableLocationCameras(nextScene);
@@ -264,7 +270,11 @@ namespace Memories.Bootstrap
             {
                 // Keep frame updates and comic input responsive while integrating the next location.
                 Application.backgroundLoadingPriority = UnityEngine.ThreadPriority.Low;
-                await SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+                TraceLoad(path, "Segment LoadSceneAsync begin");
+                var operation = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+                TraceLoad(path, "Segment LoadSceneAsync returned operation");
+                await operation;
+                TraceLoad(path, "Segment loaded and activated");
                 scene = SceneManager.GetSceneByPath(path);
                 cancellation.Token.ThrowIfCancellationRequested();
                 var arrival = GetArrivalMarker(scene);
@@ -280,7 +290,9 @@ namespace Memories.Bootstrap
                     school.EnvironmentLockerRooms.gameObject.SetActive(false);
                     school.GymDoorClosed.gameObject.SetActive(false);
                 }
+                TraceLoad(path, "BindDoors begin");
                 BindDoors(scene, LocationScope);
+                TraceLoad(path, "BindDoors end");
                 if (path == TestLocationLauncher.SchoolPath)
                 {
                     var school = LocationBindings.For<SchoolBindings>(scene);
@@ -347,6 +359,7 @@ namespace Memories.Bootstrap
             }
             finally
             {
+                TraceLoad(path, "Segment finally; releasing busy state");
                 Application.backgroundLoadingPriority = loadingPriority;
                 busy = false;
             }

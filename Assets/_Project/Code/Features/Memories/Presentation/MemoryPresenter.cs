@@ -28,13 +28,18 @@ namespace Memories.Gameplay.Memories
         private UniTaskCompletionSource firstFrame;
         private UniTaskCompletionSource finished;
         private int exitHolds;
+        private int diagnosticFrame;
+
+        private void TraceMemory(string message) => Debug.Log(
+            $"[MemoryDiag][Comic] t={Time.realtimeSinceStartupAsDouble:F3} frame={Time.frameCount} id={currentId} page={diagnosticFrame} showing={showingFrame} advance={advanceRequested} holds={exitHolds} {message}");
 
         public IDisposable HoldExit()
         {
             var source = playback;
             if (source == null) throw new InvalidOperationException("No comic is playing.");
             exitHolds++;
-            return new ExitHold(() => { if (playback == source) exitHolds--; });
+            TraceMemory("HoldExit acquired");
+            return new ExitHold(() => { if (playback == source) { exitHolds--; TraceMemory("HoldExit released"); } });
         }
 
         private sealed class ExitHold : IDisposable
@@ -97,6 +102,8 @@ namespace Memories.Gameplay.Memories
             exitHolds = 0;
             firstFrame = new UniTaskCompletionSource();
             finished = new UniTaskCompletionSource();
+            diagnosticFrame = 0;
+            TraceMemory($"Start graph={graph.name} advanceInput={input is IAdvanceInput}");
             PlayAsync(frames, playback).Forget();
             return true;
         }
@@ -119,38 +126,53 @@ namespace Memories.Gameplay.Memories
                     }
                     if (step is MemorySoundNode soundNode)
                     {
+                        TraceMemory($"Sound begin wait={soundNode.WaitForCompletion}");
                         var sound = sounds.PlayAsync(soundNode, source.Token);
                         if (soundNode.WaitForCompletion) await sound;
                         else sound.Forget();
+                        TraceMemory("Sound node passed");
                         continue;
                     }
                     var frame = (MemoryFrameNode)step;
+                    diagnosticFrame++;
                     advanceRequested = false;
                     showingFrame = true;
+                    double transitionStarted = Time.realtimeSinceStartupAsDouble;
+                    TraceMemory($"Transition begin type={frame.Transition} duration={frame.TransitionDuration} display={frame.DisplayDuration}");
                     await view.ShowFrameAsync(frame, source.Token);
+                    TraceMemory($"Transition end elapsed={Time.realtimeSinceStartupAsDouble - transitionStarted:F3}s");
                     // Let the completed first-frame transition reach the screen before scene work starts.
                     if (visible.Task.Status == UniTaskStatus.Pending)
                     {
                         await UniTask.NextFrame(cancellationToken: source.Token);
+                        TraceMemory("FirstFrame signal begin");
                         visible.TrySetResult();
+                        TraceMemory("FirstFrame signal returned");
                     }
                     float elapsed = 0;
                     while (!advanceRequested && elapsed < frame.DisplayDuration)
                     {
+                        double tickStarted = Time.realtimeSinceStartupAsDouble;
                         await UniTask.NextFrame(cancellationToken: source.Token);
+                        double gap = Time.realtimeSinceStartupAsDouble - tickStarted;
+                        if (gap > .25) TraceMemory($"Frame-loop gap={gap:F3}s focused={Application.isFocused} delta={Time.unscaledDeltaTime:F3}");
                         elapsed += Time.unscaledDeltaTime;
                     }
+                    TraceMemory($"Page finished reason={(advanceRequested ? "input" : "duration")} elapsed={elapsed:F3}");
                     showingFrame = false;
                 }
                 source.Token.ThrowIfCancellationRequested();
                 // Background graph work may delay closing, never navigation between frames.
+                TraceMemory("All pages finished; waiting for exit holds");
                 await UniTask.WaitUntil(() => exitHolds == 0, cancellationToken: source.Token);
+                TraceMemory("Exit ready");
                 completed = true;
             }
             catch (OperationCanceledException) { }
             catch (Exception exception) { Debug.LogException(exception); }
             finally
             {
+                TraceMemory($"Playback finally completed={completed} canceled={source.IsCancellationRequested}");
                 visible.TrySetCanceled();
                 showingFrame = false;
                 if (playback == source)
@@ -177,6 +199,7 @@ namespace Memories.Gameplay.Memories
 
         private void AdvanceFrame()
         {
+            TraceMemory($"Advance received accepted={IsPlaying && showingFrame}");
             if (IsPlaying && showingFrame) advanceRequested = true;
         }
 
@@ -185,6 +208,7 @@ namespace Memories.Gameplay.Memories
 
         private void Cancel(bool restoreControl)
         {
+            TraceMemory("Cancel requested");
             if (playback == null) return;
             var source = playback;
             playback = null;
