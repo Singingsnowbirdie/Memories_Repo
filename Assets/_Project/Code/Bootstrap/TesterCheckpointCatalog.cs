@@ -181,6 +181,8 @@ namespace Memories.Bootstrap
 
         private static void RestoreBackyard(BackyardBindings bindings)
         {
+            foreach (var lighting in bindings.BackyardEntranceLighting.GetComponentsInChildren<LightingGroup>(true))
+                lighting.RestoreBrightness(1);
             bindings.IntactBaseballWindow.SetActive(false);
             bindings.BrokenBaseballWindow.SetActive(true);
             bindings.BenPitcher.SetActive(false);
