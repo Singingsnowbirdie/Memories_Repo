@@ -24,14 +24,14 @@ namespace Memories.Editor
         {
             string path = EditorUtility.SaveFilePanelInProject("Создать граф реакций", "ReactionGraph", "asset", "Выберите папку для графа.");
             if (string.IsNullOrEmpty(path)) return;
-            var graph = ScriptableObject.CreateInstance<ReactionGraph>();
-            var start = graph.AddNode<ReactionStartNode>();
-            var action = graph.AddNode<ReactionNode>();
+            ReactionGraph graph = ScriptableObject.CreateInstance<ReactionGraph>();
+            ReactionStartNode start = graph.AddNode<ReactionStartNode>();
+            ReactionNode action = graph.AddNode<ReactionNode>();
             start.position = Vector2.zero;
             action.position = new Vector2(300, 0);
             start.GetOutputPort("next").Connect(action.GetInputPort("previous"));
             AssetDatabase.CreateAsset(graph, path);
-            foreach (var node in graph.nodes) AssetDatabase.AddObjectToAsset(node, graph);
+            foreach (XNode.Node node in graph.nodes) AssetDatabase.AddObjectToAsset(node, graph);
             EditorUtility.SetDirty(graph);
             AssetDatabase.SaveAssets();
             Selection.activeObject = graph;

@@ -40,7 +40,7 @@ namespace Memories.Gameplay
             float amplitude = fade * MotionAmplitudeMultiplier;
             for (int i = 0; i < objects.Length; i++)
             {
-                var target = objects[i];
+                Transform target = objects[i];
                 if (target == null || !target.gameObject.activeInHierarchy) continue;
                 float phase = phases[i];
                 float wave = time * (0.85f + 0.3f * phase / (2f * Mathf.PI));

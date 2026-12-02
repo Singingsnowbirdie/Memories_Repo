@@ -22,31 +22,31 @@ namespace Memories.Gameplay.Reactions
         public static void Play(GameObject target, Shader shader, float duration, float delay)
         {
             if (target.TryGetComponent<ObjectReveal>(out _)) { target.SetActive(true); return; }
-            var effect = target.AddComponent<ObjectReveal>();
+            ObjectReveal effect = target.AddComponent<ObjectReveal>();
             effect.Prepare(shader);
             target.SetActive(true);
             // OnEnable может настроить интерактивный объект, поэтому блокируем ввод и после активации.
-            foreach (var state in effect.interactions) if (state.item != null) state.item.enabled = false;
+            foreach ((ReactionInteractable item, bool enabled) state in effect.interactions) if (state.item != null) state.item.enabled = false;
             effect.StartCoroutine(effect.Animate(Mathf.Max(.01f, duration), Mathf.Max(0, delay)));
         }
 
         public static async UniTask DissolveAsync(GameObject target, Shader dissolveShader, float duration, float delay, CancellationToken cancellationToken)
         {
-            var originals = new List<(Renderer renderer, Material[] materials)>();
-            var temporary = new List<Material>();
+            List<(Renderer renderer, Material[] materials)> originals = new List<(Renderer renderer, Material[] materials)>();
+            List<Material> temporary = new List<Material>();
             try
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (delay > 0) await UniTask.Delay(System.TimeSpan.FromSeconds(delay), cancellationToken: cancellationToken);
-                foreach (var renderer in target.GetComponentsInChildren<Renderer>(true))
+                foreach (Renderer renderer in target.GetComponentsInChildren<Renderer>(true))
                 {
-                    var source = renderer.sharedMaterials;
+                    Material[] source = renderer.sharedMaterials;
                     originals.Add((renderer, source));
-                    var replacements = new Material[source.Length];
+                    Material[] replacements = new Material[source.Length];
                     for (int i = 0; i < source.Length; i++)
                     {
                         if (!source[i]) continue;
-                        var material = new Material(dissolveShader) { hideFlags = HideFlags.HideAndDontSave };
+                        Material material = new Material(dissolveShader) { hideFlags = HideFlags.HideAndDontSave };
                         material.CopyPropertiesFromMaterial(source[i]);
                         material.SetFloat("_Reveal", 1);
                         replacements[i] = material;
@@ -56,7 +56,7 @@ namespace Memories.Gameplay.Reactions
                 }
                 for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
                 {
-                    foreach (var material in temporary)
+                    foreach (Material material in temporary)
                         material.SetFloat("_Reveal", 1 - Mathf.SmoothStep(0, 1, elapsed / duration));
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
@@ -64,22 +64,22 @@ namespace Memories.Gameplay.Reactions
             }
             finally
             {
-                foreach (var entry in originals) if (entry.renderer) entry.renderer.sharedMaterials = entry.materials;
-                foreach (var material in temporary) if (material) Destroy(material);
+                foreach ((Renderer renderer, Material[] materials) entry in originals) if (entry.renderer) entry.renderer.sharedMaterials = entry.materials;
+                foreach (Material material in temporary) if (material) Destroy(material);
             }
         }
 
         void Prepare(Shader shader)
         {
-            foreach (var renderer in GetComponentsInChildren<Renderer>(true))
+            foreach (Renderer renderer in GetComponentsInChildren<Renderer>(true))
             {
-                var originals = renderer.sharedMaterials;
+                Material[] originals = renderer.sharedMaterials;
                 renderers.Add((renderer, originals, renderer.shadowCastingMode));
-                var replacements = originals.Select(original =>
+                Material[] replacements = originals.Select(original =>
                 {
                     if (original == null) return null;
                     // Copy resolved properties into an independent material, without inheriting variant parentage.
-                    var material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                    Material material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
                     material.CopyPropertiesFromMaterial(original);
                     material.SetFloat("_Reveal", 0);
                     temporary.Add(material);
@@ -89,8 +89,8 @@ namespace Memories.Gameplay.Reactions
                 // Не допускаем сплошной тени до появления самого объекта.
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
             }
-            foreach (var c in GetComponentsInChildren<Collider>(true)) { colliders.Add((c, c.enabled)); c.enabled = false; }
-            foreach (var item in GetComponentsInChildren<ReactionInteractable>(true))
+            foreach (Collider c in GetComponentsInChildren<Collider>(true)) { colliders.Add((c, c.enabled)); c.enabled = false; }
+            foreach (ReactionInteractable item in GetComponentsInChildren<ReactionInteractable>(true))
             { interactions.Add((item, item.enabled)); item.enabled = false; }
         }
 
@@ -101,7 +101,7 @@ namespace Memories.Gameplay.Reactions
             while (elapsed < duration)
             {
                 float value = Mathf.SmoothStep(0, 1, elapsed / duration);
-                foreach (var material in temporary) material.SetFloat("_Reveal", value);
+                foreach (Material material in temporary) material.SetFloat("_Reveal", value);
                 yield return null;
                 elapsed += Time.deltaTime;
             }
@@ -119,11 +119,11 @@ namespace Memories.Gameplay.Reactions
         {
             if (restored) return;
             restored = true;
-            foreach (var state in renderers) if (state.renderer != null)
+            foreach ((Renderer renderer, Material[] materials, ShadowCastingMode shadows) state in renderers) if (state.renderer != null)
             { state.renderer.sharedMaterials = state.materials; state.renderer.shadowCastingMode = state.shadows; }
-            foreach (var state in colliders) if (state.collider != null) state.collider.enabled = state.enabled;
-            foreach (var state in interactions) if (state.item != null) state.item.enabled = state.enabled;
-            foreach (var material in temporary) if (material != null)
+            foreach ((Collider collider, bool enabled) state in colliders) if (state.collider != null) state.collider.enabled = state.enabled;
+            foreach ((ReactionInteractable item, bool enabled) state in interactions) if (state.item != null) state.item.enabled = state.enabled;
+            foreach (Material material in temporary) if (material != null)
             {
                 if (Application.isPlaying) Destroy(material);
                 else DestroyImmediate(material);

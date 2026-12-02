@@ -30,24 +30,24 @@ namespace Memories.Gameplay.Reactions
             error = null;
             if (nodes == null || nodes.Any(n => n == null) || nodes.OfType<ReactionStartNode>().Count() != 1)
             { error = "Нужно ровно одно «Начало»."; return false; }
-            var visited = new HashSet<Node>();
-            var active = new HashSet<Node>();
+            HashSet<Node> visited = new HashSet<Node>();
+            HashSet<Node> active = new HashSet<Node>();
             if (!Visit(nodes.OfType<ReactionStartNode>().Single(), visited, active, actions, out error)) return false;
-            foreach (var hub in nodes.OfType<ReactionHubNode>())
+            foreach (ReactionHubNode hub in nodes.OfType<ReactionHubNode>())
             {
-                var occupied = new HashSet<Node>();
-                foreach (var port in hub.Branches)
+                HashSet<Node> occupied = new HashSet<Node>();
+                foreach (string port in hub.Branches)
                 {
-                    var branch = CollectPath(Next(hub, port));
+                    HashSet<Node> branch = CollectPath(Next(hub, port));
                     if (branch.Overlaps(occupied))
                     { error = "Ветки хаба должны быть независимыми: общие действия между ветками запрещены."; return false; }
                     occupied.UnionWith(branch);
-                    foreach (var action in branch.OfType<ReactionNode>())
+                    foreach (ReactionNode action in branch.OfType<ReactionNode>())
                     {
-                        var branchActions = new List<ReactionNode> { action };
+                        List<ReactionNode> branchActions = new List<ReactionNode> { action };
                         if (action.Kind == ReactionKind.RunGraph)
                         {
-                            if (!action.ReactionGraph.TryGetSequence(out var nested, out error)) return false;
+                            if (!action.ReactionGraph.TryGetSequence(out List<ReactionNode> nested, out error)) return false;
                             branchActions.AddRange(nested);
                         }
                         if (branchActions.Any(a => a.Kind == ReactionKind.ChangeLocation || a.Kind == ReactionKind.SwitchEnvironment))
@@ -62,21 +62,21 @@ namespace Memories.Gameplay.Reactions
 
         public static Node Next(Node node, string outputName = "next")
         {
-            var output = node.GetOutputPort(outputName);
+            NodePort output = node.GetOutputPort(outputName);
             return output != null && output.ConnectionCount > 0 ? output.GetConnection(0)?.node : null;
         }
 
         private static HashSet<Node> CollectPath(Node start)
         {
-            var result = new HashSet<Node>();
-            var pending = new Stack<Node>();
+            HashSet<Node> result = new HashSet<Node>();
+            Stack<Node> pending = new Stack<Node>();
             pending.Push(start);
             while (pending.Count > 0)
             {
-                var node = pending.Pop();
+                Node node = pending.Pop();
                 if (node == null || !result.Add(node)) continue;
-                foreach (var output in node.Outputs)
-                    foreach (var input in output.GetConnections()) pending.Push(input.node);
+                foreach (NodePort output in node.Outputs)
+                    foreach (NodePort input in output.GetConnections()) pending.Push(input.node);
             }
             return result;
         }
@@ -95,7 +95,7 @@ namespace Memories.Gameplay.Reactions
                 actions.Add(action);
                 if (action.Kind == ReactionKind.RunGraph)
                 {
-                    if (!action.ReactionGraph.TryGetSequence(out var nested, out error)) return false;
+                    if (!action.ReactionGraph.TryGetSequence(out List<ReactionNode> nested, out error)) return false;
                     actions.AddRange(nested);
                 }
             }
@@ -114,15 +114,15 @@ namespace Memories.Gameplay.Reactions
             else if (!(node is ReactionStartNode))
             { error = "Неподдерживаемая нода в графе реакций."; return false; }
 
-            var outputs = node is ReactionHubNode hubNode ? hubNode.Branches.ToArray()
+            string[] outputs = node is ReactionHubNode hubNode ? hubNode.Branches.ToArray()
                 : node is ReactionRandomNode randomNode
                 ? randomNode.Choices.Select(choice => choice.PortName).ToArray()
                 : node is ReactionConditionNode ? new[] { "ifPresent", "ifAbsent" } : new[] { "next" };
-            foreach (var field in outputs)
+            foreach (string field in outputs)
             {
-                var output = node.GetOutputPort(field);
+                NodePort output = node.GetOutputPort(field);
                 if (output != null && output.ConnectionCount == 0) continue;
-                var input = output?.ConnectionCount == 1 ? output.GetConnection(0) : null;
+                NodePort input = output?.ConnectionCount == 1 ? output.GetConnection(0) : null;
                 if (input == null || input.fieldName != "previous" || !input.IsInput || !input.GetConnections().Contains(output))
                 { error = "Выход должен быть свободен или соединён со входом одной следующей ноды."; return false; }
                 if (node is ReactionNode transition && transition.Kind == ReactionKind.ChangeLocation)

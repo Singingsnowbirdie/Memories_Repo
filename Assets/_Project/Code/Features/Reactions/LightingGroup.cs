@@ -23,29 +23,29 @@ namespace Memories.Gameplay.Reactions
         {
             this.owner = owner;
             this.affectBaseColor = affectBaseColor;
-            var seen = new HashSet<Light>();
+            HashSet<Light> seen = new HashSet<Light>();
             for (int i = 0; sources != null && i < sources.Length; i++)
             {
-                var light = sources[i];
+                Light light = sources[i];
                 if (!light || !seen.Add(light)) continue;
                 // Explicit baselines describe lights authored off for an initial dark stage.
                 float intensity = intensities != null && i < intensities.Length ? intensities[i] : light.intensity;
                 if (intensity <= 0 || (intensities == null && !light.enabled)) continue;
                 lights.Add((light, intensity));
             }
-            var seenRenderers = new HashSet<Renderer>();
-            foreach (var renderer in renderers ?? Array.Empty<Renderer>())
+            HashSet<Renderer> seenRenderers = new HashSet<Renderer>();
+            foreach (Renderer renderer in renderers ?? Array.Empty<Renderer>())
             {
                 if (!renderer || !seenRenderers.Add(renderer)) continue;
-                var materials = renderer.sharedMaterials;
+                Material[] materials = renderer.sharedMaterials;
                 for (int slot = 0; slot < materials.Length; slot++)
                 {
-                    var material = materials[slot];
+                    Material material = materials[slot];
                     if (!material || (glowMaterial != null && material != glowMaterial) ||
                         !material.HasProperty("_EmissionColor") ||
                         (!overrideEmission && !material.IsKeywordEnabled("_EMISSION")) ||
                         (affectBaseColor && !material.HasProperty("_BaseColor"))) continue;
-                    var sourceEmission = overrideEmission ? emission : material.GetColor("_EmissionColor");
+                    Color sourceEmission = overrideEmission ? emission : material.GetColor("_EmissionColor");
                     if (sourceEmission.maxColorComponent <= 0) continue;
                     glow.Add((renderer, slot, sourceEmission,
                         material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor") : Color.white));
@@ -87,14 +87,14 @@ namespace Memories.Gameplay.Reactions
         private void Apply(float brightness)
         {
             Brightness = Mathf.Max(0, brightness);
-            foreach (var entry in lights)
+            foreach ((Light light, float intensity) entry in lights)
                 if (entry.light)
                 {
                     entry.light.intensity = entry.intensity * Brightness;
                     entry.light.enabled = Brightness > 0;
                 }
             block ??= new MaterialPropertyBlock();
-            foreach (var entry in glow)
+            foreach ((Renderer renderer, int slot, Color emission, Color color) entry in glow)
             {
                 if (!entry.renderer) continue;
                 block.Clear();
@@ -144,7 +144,7 @@ namespace Memories.Gameplay.Reactions
         public string CaptureState() => targetBrightness.ToString(CultureInfo.InvariantCulture);
         public void RestoreState(string value)
         {
-            if (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var brightness) ||
+            if (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float brightness) ||
                 float.IsNaN(brightness) || float.IsInfinity(brightness) || brightness < 0) return;
             RestoreBrightness(brightness);
         }

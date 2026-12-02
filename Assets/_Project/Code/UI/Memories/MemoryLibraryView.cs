@@ -50,7 +50,7 @@ namespace Memories.Gameplay.UI
 
         private void RefreshMemories()
         {
-            foreach (var card in cards) card.gameObject.SetActive(false);
+            foreach (Button card in cards) card.gameObject.SetActive(false);
             int count = foundMemories?.Count ?? 0;
             int pages = Mathf.Max(1, (count + MemoriesPerPage - 1) / MemoriesPerPage);
             memoryPage = Mathf.Clamp(memoryPage, 0, pages - 1);
@@ -63,14 +63,14 @@ namespace Memories.Gameplay.UI
             Button first = null;
             for (int i = memoryPage * MemoriesPerPage; i < Mathf.Min(count, (memoryPage + 1) * MemoriesPerPage); i++)
             {
-                var memory = foundMemories[i];
+                MemoryCollection.FoundMemory memory = foundMemories[i];
                 int slot = i % MemoriesPerPage;
-                var card = cards[slot];
+                Button card = cards[slot];
                 card.gameObject.SetActive(true);
                 cardTitles[slot].text = memory.Title;
-                var image = cardCovers[slot];
+                RawImage image = cardCovers[slot];
                 image.texture = memory.Cover;
-                var cover = image.rectTransform;
+                RectTransform cover = image.rectTransform;
                 cover.sizeDelta = new Vector2(120, 90);
                 if (memory.Cover != null)
                 {

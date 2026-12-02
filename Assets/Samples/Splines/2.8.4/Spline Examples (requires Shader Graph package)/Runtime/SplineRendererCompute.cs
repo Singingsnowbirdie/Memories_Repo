@@ -93,7 +93,7 @@ namespace Unity.Splines.Examples
             // static, there is no need to call Upload every frame.
             m_SplineBuffers.Upload();
 
-            m_ComputeShader.GetKernelThreadGroupSizes(m_GetPositionsKernel, out var threadSize, out _, out _);
+            m_ComputeShader.GetKernelThreadGroupSizes(m_GetPositionsKernel, out uint threadSize, out _, out _);
             m_ComputeShader.Dispatch(m_GetPositionsKernel, (int)threadSize, 1, 1);
             m_PositionsBuffer.GetData(m_Positions);
 

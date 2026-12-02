@@ -16,9 +16,9 @@ namespace Measure
 		/// </summary>
 		public void DrawBounds()
 		{
-			var seenTransforms = new HashSet<Transform>();
+			HashSet<Transform> seenTransforms = new HashSet<Transform>();
 
-			foreach (var hit in MeasureEditor.hitListData.hits.Where(x => x.Transform != null))
+			foreach (RaycastHitData hit in MeasureEditor.hitListData.hits.Where(x => x.Transform != null))
 			{
 				if (seenTransforms.Contains(hit.Transform)) continue;
 
@@ -35,13 +35,13 @@ namespace Measure
 		/// </summary>
 		private void DrawMeshBounds(RaycastHitData hit)
 		{
-			var meshFilter = hit.Transform.GetComponent<MeshFilter>();
+			MeshFilter meshFilter = hit.Transform.GetComponent<MeshFilter>();
 			if (!meshFilter || !meshFilter.sharedMesh) return;
 
-			var meshBounds = meshFilter.sharedMesh.bounds;
+			Bounds meshBounds = meshFilter.sharedMesh.bounds;
 			Handles.color = MeasureEditor.ObjectSelectColor;
 
-			var prevMatrix = Handles.matrix;
+			Matrix4x4 prevMatrix = Handles.matrix;
 			Handles.matrix = hit.Transform.localToWorldMatrix;
 			Handles.DrawWireCube(meshBounds.center, meshBounds.size);
 			Handles.matrix = prevMatrix;
@@ -52,7 +52,7 @@ namespace Measure
 		/// </summary>
 		private void DrawColliderBounds(RaycastHitData hit)
 		{
-			var bounds = hit.Collider.bounds;
+			Bounds bounds = hit.Collider.bounds;
 			Handles.color = MeasureEditor.ObjectSelectColor;
 			Handles.DrawWireCube(bounds.center, bounds.size);
 		}
@@ -64,17 +64,17 @@ namespace Measure
 		{
 			HashSet<Bounds> boundsHash = new();
 
-			foreach (var hit in MeasureEditor.hitListData.hits.Where(hit => hit.Transform != null))
+			foreach (RaycastHitData hit in MeasureEditor.hitListData.hits.Where(hit => hit.Transform != null))
 			{
-				if (!hit.TryGetBoundsInWorld(MeasureEditor.InteractionType, out var bounds, out var isMesh)) return;
+				if (!hit.TryGetBoundsInWorld(MeasureEditor.InteractionType, out Bounds bounds, out bool isMesh)) return;
 
 				if (boundsHash.Contains(bounds)) continue;
 				boundsHash.Add(bounds);
 				if (bounds.size == Vector3.zero) continue;
 
-				var rotation = isMesh ? hit.Transform.rotation : Quaternion.identity;
+				Quaternion rotation = isMesh ? hit.Transform.rotation : Quaternion.identity;
 
-				var startCorner = CalculateStartCorner(bounds, rotation);
+				Vector3 startCorner = CalculateStartCorner(bounds, rotation);
 				DrawArrow(currentSceneView, startCorner, CalculateEndCornerX(bounds, rotation),
 					MeasureEditor.SizeXColor);
 				DrawArrow(currentSceneView, startCorner, CalculateEndCornerY(bounds, rotation),

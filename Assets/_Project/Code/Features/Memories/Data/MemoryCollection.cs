@@ -35,18 +35,18 @@ namespace Memories.Gameplay.Memories
             this.persistProgress = persistProgress;
             this.saveKey = saveKey;
             if (catalog != null)
-                foreach (var entry in catalog)
+                foreach (MemoryCatalog.Entry entry in catalog)
                     if (entry?.graph != null && !string.IsNullOrWhiteSpace(entry.key)) graphs[entry.key] = entry.graph;
             if (!persistProgress || !PlayerPrefs.HasKey(saveKey)) return;
             try
             {
-                var data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(saveKey));
+                SaveData data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(saveKey));
                 if (data?.version != 1 || data.memories == null) return;
-                foreach (var entry in data.memories)
+                foreach (SavedMemory entry in data.memories)
                 {
                     if (entry == null || string.IsNullOrWhiteSpace(entry.id) || !collected.Add(entry.id)) continue;
                     saved.memories.Add(entry);
-                    if (!string.IsNullOrEmpty(entry.graphKey) && graphs.TryGetValue(entry.graphKey, out var graph))
+                    if (!string.IsNullOrEmpty(entry.graphKey) && graphs.TryGetValue(entry.graphKey, out MemoryGraph graph))
                         memories.Add(new FoundMemory(entry.id, graph));
                 }
             }
@@ -58,7 +58,7 @@ namespace Memories.Gameplay.Memories
         {
             if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Memory ID is required.", nameof(id));
             bool added = collected.Add(id);
-            var entry = saved.memories.Find(item => item.id == id);
+            SavedMemory entry = saved.memories.Find(item => item.id == id);
             if (entry == null) { entry = new SavedMemory { id = id }; saved.memories.Add(entry); }
             if (graph != null)
             {

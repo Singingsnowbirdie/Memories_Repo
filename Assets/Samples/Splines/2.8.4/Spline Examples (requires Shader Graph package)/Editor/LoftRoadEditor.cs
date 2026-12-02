@@ -16,7 +16,7 @@ namespace Unity.Splines.Examples.Editor
             {
                 EditorApplication.delayCall += () =>
                 {
-                    foreach (var target in targets)
+                    foreach (UnityEngine.Object target in targets)
                         ((LoftRoadBehaviour)target).LoftAllRoads();
                 };
             }

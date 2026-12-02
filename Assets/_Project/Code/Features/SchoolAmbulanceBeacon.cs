@@ -21,9 +21,9 @@ namespace Memories.Gameplay
             for (int i = 0; i < lamps.Length; i++)
             {
                 if (lamps[i] == null) continue;
-                var lens = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                GameObject lens = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 lens.name = "Emergency beacon lens";
-                var collider = lens.GetComponent<Collider>();
+                Collider collider = lens.GetComponent<Collider>();
                 collider.enabled = false;
                 Destroy(collider);
                 lens.transform.SetParent(lamps[i].transform, false);
@@ -63,7 +63,7 @@ namespace Memories.Gameplay
 
         private void OnDisable()
         {
-            foreach (var lamp in lamps)
+            foreach (Light lamp in lamps)
                 if (lamp != null) lamp.intensity = 0;
         }
 

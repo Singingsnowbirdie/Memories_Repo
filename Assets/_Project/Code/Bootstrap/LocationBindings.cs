@@ -14,14 +14,14 @@ namespace Memories.Bootstrap
         protected virtual void OnEnable()
         {
             registeredScene = gameObject.scene.handle;
-            if (!registered.TryGetValue(registeredScene, out var configurations))
+            if (!registered.TryGetValue(registeredScene, out HashSet<LocationBindings> configurations))
                 registered.Add(registeredScene, configurations = new HashSet<LocationBindings>());
             configurations.Add(this);
         }
 
         protected virtual void OnDisable()
         {
-            if (!registered.TryGetValue(registeredScene, out var configurations)) return;
+            if (!registered.TryGetValue(registeredScene, out HashSet<LocationBindings> configurations)) return;
             configurations.Remove(this);
             if (configurations.Count == 0) registered.Remove(registeredScene);
         }
@@ -29,11 +29,11 @@ namespace Memories.Bootstrap
         // Конфигурация регистрируется сама; иерархию сцены для поиска зависимостей не обходим.
         public static T For<T>(Scene scene) where T : LocationBindings
         {
-            if (!registered.TryGetValue(scene.handle, out var configurations) || configurations.Count == 0)
+            if (!registered.TryGetValue(scene.handle, out HashSet<LocationBindings> configurations) || configurations.Count == 0)
                 throw new InvalidOperationException("В сцене «" + scene.name + "» отсутствует активная конфигурация LocationBindings.");
             if (configurations.Count != 1)
                 throw new InvalidOperationException("В сцене «" + scene.name + "» должна быть ровно одна конфигурация LocationBindings.");
-            foreach (var configuration in configurations)
+            foreach (LocationBindings configuration in configurations)
             {
                 if (configuration is T typed)
                 {
@@ -52,7 +52,7 @@ namespace Memories.Bootstrap
         {
             if (reference == null)
                 throw new InvalidOperationException("В конфигурации локации «" + gameObject.scene.name + "» не назначена ссылка: " + label);
-            var target = reference is Component component ? component.gameObject : reference as GameObject;
+            GameObject target = reference is Component component ? component.gameObject : reference as GameObject;
             if (target != null && target.scene != gameObject.scene)
                 throw new InvalidOperationException("Ссылка «" + label + "» должна принадлежать сцене «" + gameObject.scene.name + "».");
         }

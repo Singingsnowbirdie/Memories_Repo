@@ -31,10 +31,10 @@ namespace Unity.Splines.Examples.Editor
         {
             if (s_Request.IsCompleted)
             {
-                var found = false;
+                bool found = false;
                 if (s_Request.Status == StatusCode.Success)
                 {
-                    foreach (var package in s_Request.Result)
+                    foreach (UnityEditor.PackageManager.PackageInfo package in s_Request.Result)
                     {
                         if (s_PackageIDs.Contains(package.name))
                         {

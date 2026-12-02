@@ -23,7 +23,7 @@ namespace Memories.Gameplay
             this.meshes = meshes;
             this.material = material;
             rocks = new Rock[Mathf.Clamp(count, 16, 400)];
-            var random = new System.Random(7319);
+            System.Random random = new System.Random(7319);
             float Next(float min, float max) => min + (float)random.NextDouble() * (max - min);
             for (int i = 0; i < rocks.Length; i++)
                 rocks[i] = new Rock {

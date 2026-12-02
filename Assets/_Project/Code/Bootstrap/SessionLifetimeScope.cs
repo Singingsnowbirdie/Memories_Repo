@@ -30,7 +30,7 @@ namespace Memories.Bootstrap
                 // Обработка ввода интерфейса должна сохраняться при одновременной загрузке и выгрузке локаций.
                 if (EventSystem.current == null)
                 {
-                    var events = new GameObject("UI EventSystem");
+                    GameObject events = new GameObject("UI EventSystem");
                     events.transform.SetParent(transform, false);
                     events.AddComponent<EventSystem>();
                     events.AddComponent<InputSystemUIInputModule>();

@@ -11,10 +11,10 @@ namespace Memories.Editor
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             EditorGUI.BeginProperty(position, label, property);
-            var graphProperty = property.serializedObject.FindProperty("graph") ?? property.serializedObject.FindProperty("interactionGraph");
-            var graph = graphProperty?.objectReferenceValue as ReactionGraph;
-            var key = property.FindPropertyRelative("key");
-            var row = new Rect(position.x, position.y, position.width, 18);
+            SerializedProperty graphProperty = property.serializedObject.FindProperty("graph") ?? property.serializedObject.FindProperty("interactionGraph");
+            ReactionGraph graph = graphProperty?.objectReferenceValue as ReactionGraph;
+            SerializedProperty key = property.FindPropertyRelative("key");
+            Rect row = new Rect(position.x, position.y, position.width, 18);
             EditorGUI.BeginChangeCheck();
             string newName = EditorGUI.DelayedTextField(row, "Имя реакции", key.stringValue);
             if (EditorGUI.EndChangeCheck())
@@ -23,9 +23,9 @@ namespace Memories.Editor
                 key.stringValue = newName.Trim();
                 if (graph != null)
                 {
-                    using (var graphSettings = new SerializedObject(graph))
+                    using (SerializedObject graphSettings = new SerializedObject(graph))
                     {
-                        var names = graphSettings.FindProperty("objectKeys");
+                        SerializedProperty names = graphSettings.FindProperty("objectKeys");
                         bool oldNameUsedByObject = graph.nodes.Exists(node => node is ReactionNode action &&
                             (action.Kind == ReactionKind.ObjectActivity || action.Kind == ReactionKind.ObjectInteractivity || action.Kind == ReactionKind.LookAtObject || action.Kind == ReactionKind.ChangeLighting || action.Kind == ReactionKind.LoadSegment || action.Kind == ReactionKind.StopAnimation || action.Kind == ReactionKind.PlayAnimation) &&
                             action.ObjectKey == oldName);
@@ -43,11 +43,11 @@ namespace Memories.Editor
                         }
                         graphSettings.ApplyModifiedProperties();
                     }
-                    foreach (var node in graph.nodes)
+                    foreach (XNode.Node node in graph.nodes)
                     {
                         if (!(node is ReactionNode action) || action.Kind != ReactionKind.CustomReaction ||
                             (action.ObjectKey ?? "") != oldName) continue;
-                        using (var settings = new SerializedObject(action))
+                        using (SerializedObject settings = new SerializedObject(action))
                         {
                             settings.FindProperty("objectKey").stringValue = key.stringValue;
                             settings.ApplyModifiedProperties();
@@ -69,10 +69,10 @@ namespace Memories.Editor
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             EditorGUI.BeginProperty(position, label, property);
-            var graphProperty = property.serializedObject.FindProperty("graph") ?? property.serializedObject.FindProperty("interactionGraph");
-            var graph = graphProperty?.objectReferenceValue as ReactionGraph;
-            var key = property.FindPropertyRelative("key");
-            var row = new Rect(position.x, position.y, position.width, 18);
+            SerializedProperty graphProperty = property.serializedObject.FindProperty("graph") ?? property.serializedObject.FindProperty("interactionGraph");
+            ReactionGraph graph = graphProperty?.objectReferenceValue as ReactionGraph;
+            SerializedProperty key = property.FindPropertyRelative("key");
+            Rect row = new Rect(position.x, position.y, position.width, 18);
             EditorGUI.BeginChangeCheck();
             string newName = EditorGUI.DelayedTextField(row, "Имя объекта", key.stringValue);
             if (EditorGUI.EndChangeCheck())
@@ -90,9 +90,9 @@ namespace Memories.Editor
         private static void RenameObject(ReactionGraph graph, string oldName, string newName)
         {
             if (graph == null || oldName == newName) return;
-            using (var settings = new SerializedObject(graph))
+            using (SerializedObject settings = new SerializedObject(graph))
             {
-                var names = settings.FindProperty("objectKeys");
+                SerializedProperty names = settings.FindProperty("objectKeys");
                 bool usedByReaction = graph.nodes.Exists(node => node is ReactionNode action &&
                     action.Kind == ReactionKind.CustomReaction && action.ObjectKey == oldName);
                 if (!usedByReaction)
@@ -111,11 +111,11 @@ namespace Memories.Editor
             }
             // Пустой ключ означает вызывающий объект, а не новую привязку.
             if (string.IsNullOrEmpty(oldName)) return;
-            foreach (var node in graph.nodes)
+            foreach (XNode.Node node in graph.nodes)
             {
                 if (!(node is ReactionNode action) || action.ObjectKey != oldName ||
                     (action.Kind != ReactionKind.ObjectActivity && action.Kind != ReactionKind.ObjectInteractivity && action.Kind != ReactionKind.LookAtObject && action.Kind != ReactionKind.ChangeLighting && action.Kind != ReactionKind.LoadSegment && action.Kind != ReactionKind.StopAnimation && action.Kind != ReactionKind.PlayAnimation)) continue;
-                using (var settings = new SerializedObject(action))
+                using (SerializedObject settings = new SerializedObject(action))
                 {
                     settings.FindProperty("objectKey").stringValue = newName;
                     settings.ApplyModifiedProperties();

@@ -20,7 +20,7 @@ namespace Memories.Gameplay.Reactions
         {
             reaction = null;
             if (!(owner is Component component)) return false;
-            foreach (var candidate in component.GetComponents<CustomReaction>())
+            foreach (CustomReaction candidate in component.GetComponents<CustomReaction>())
             {
                 if (!candidate.isActiveAndEnabled) continue;
                 if (reaction != null) { reaction = null; return false; }

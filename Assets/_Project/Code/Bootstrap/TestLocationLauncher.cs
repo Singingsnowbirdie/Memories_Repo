@@ -42,26 +42,26 @@ namespace Memories.Bootstrap
             if (scene.path != ScenePath) return;
             if (location == Location.Highway)
             {
-                var boundary = new GameObject("Тестовая граница шоссе");
+                GameObject boundary = new GameObject("Тестовая граница шоссе");
                 SceneManager.MoveGameObjectToScene(boundary, scene);
                 boundary.transform.position = new Vector3(0, 2.5f, 300.5f);
                 boundary.AddComponent<BoxCollider>().size = new Vector3(13, 5, 1);
             }
             else if (location == Location.House)
             {
-                var spawn = PlayerSpawnPoint.Find(scene);
-                var view = new GameObject("Тестовая камера дома");
+                Transform spawn = PlayerSpawnPoint.Find(scene);
+                GameObject view = new GameObject("Тестовая камера дома");
                 SceneManager.MoveGameObjectToScene(view, scene);
                 view.tag = "MainCamera";
                 view.transform.position = spawn.position + Vector3.up * 1.65f;
-                var camera = view.AddComponent<Camera>();
+                Camera camera = view.AddComponent<Camera>();
                 camera.clearFlags = CameraClearFlags.SolidColor;
                 camera.backgroundColor = Color.black;
                 camera.nearClipPlane = 0.1f;
                 camera.farClipPlane = 1000;
                 view.AddComponent<AudioListener>();
                 // Обычно дорожка соединяется с шоссе; при отдельном запуске закрываем её свободный край.
-                var boundary = new GameObject("Тестовая граница перед домом");
+                GameObject boundary = new GameObject("Тестовая граница перед домом");
                 SceneManager.MoveGameObjectToScene(boundary, scene);
                 boundary.transform.position = new Vector3(0, 2.5f, 299.5f);
                 boundary.AddComponent<BoxCollider>().size = new Vector3(10, 5, 1);

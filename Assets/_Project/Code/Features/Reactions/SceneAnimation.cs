@@ -55,7 +55,7 @@ namespace Memories.Gameplay.Reactions
 
         private void Sample(float time)
         {
-            foreach (var track in tracks)
+            foreach (SceneAnimationTrack track in tracks)
                 track.clip.SampleAnimation(track.target.gameObject, Mathf.Min(time, track.clip.length));
         }
 
@@ -64,7 +64,7 @@ namespace Memories.Gameplay.Reactions
             if (tracks == null || tracks.Length == 0)
                 throw new InvalidOperationException("Не назначены клипы анимации: " + name);
             duration = 0;
-            foreach (var track in tracks)
+            foreach (SceneAnimationTrack track in tracks)
             {
                 if (track == null || track.target == null || track.clip == null)
                     throw new InvalidOperationException("Не назначен объект или клип анимации: " + name);

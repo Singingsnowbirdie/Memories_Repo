@@ -7,6 +7,9 @@ namespace Memories.Gameplay.Player
     {
         private CharacterController controller;
         private Transform cameraTransform;
+        private PlayerFootsteps footsteps;
+        public void InitializeFootsteps(PlayerMovementSettings settings, UI.AudioVolumeSettings volume) =>
+            footsteps = new PlayerFootsteps(transform, settings, volume);
         public Transform CameraTransform => cameraTransform;
         public bool CameraPoseControlled { get; set; }
         public float InitialYaw { get; private set; }
@@ -40,6 +43,7 @@ namespace Memories.Gameplay.Player
 
         public void Teleport(Vector3 position, float yaw)
         {
+            footsteps?.ResetStride();
             bool wasEnabled = controller.enabled;
             controller.enabled = false;
             transform.position = position;
@@ -48,6 +52,18 @@ namespace Memories.Gameplay.Player
             controller.enabled = wasEnabled;
         }
 
-        public CollisionFlags Move(Vector3 displacement) => controller.Move(displacement);
+        public CollisionFlags Move(Vector3 displacement)
+        {
+            Vector3 before = transform.position;
+            CollisionFlags flags = controller.Move(displacement);
+            FootstepProfile groundSurface = null;
+            if (controller.isGrounded && Physics.Raycast(transform.position + Vector3.up * .2f,
+                    Vector3.down, out RaycastHit ground, .2f + controller.stepOffset + controller.skinWidth,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                groundSurface = ground.collider.GetComponentInParent<FootstepSurface>()?.profile;
+            footsteps?.Moved(transform.position - before, controller.isGrounded && new Vector2(displacement.x, displacement.z).sqrMagnitude > .000001f, groundSurface, Time.deltaTime);
+            return flags;
+        }
+
     }
 }

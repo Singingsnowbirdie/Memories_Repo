@@ -59,7 +59,7 @@ namespace Memories.Bootstrap
             if (!useOpenScene) await SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
             locationScene = SceneManager.GetSceneByPath(path);
             cancellationToken.ThrowIfCancellationRequested();
-            foreach (var additionalPath in additionalPaths)
+            foreach (string additionalPath in additionalPaths)
             {
                 if (string.IsNullOrWhiteSpace(additionalPath) || !Application.CanStreamedLevelBeLoaded(additionalPath))
                     throw new ArgumentException("Additional scene must be enabled in Build Settings: " + additionalPath);
@@ -84,7 +84,7 @@ namespace Memories.Bootstrap
         public void UnloadWithoutWaiting()
         {
             if (Application.isPlaying)
-                foreach (var scene in additionalScenes)
+                foreach (Scene scene in additionalScenes)
                     if (scene.IsValid() && scene.isLoaded && SceneManager.sceneCount > 1)
                         SceneManager.UnloadSceneAsync(scene);
             additionalScenes.Clear();
@@ -99,15 +99,15 @@ namespace Memories.Bootstrap
             public readonly List<GameObject> TemporaryObjects = new List<GameObject>();
             public void Restore()
             {
-                foreach (var renderer in Renderers) if (renderer != null) renderer.enabled = true;
-                foreach (var collider in Colliders) if (collider != null) collider.enabled = true;
-                foreach (var target in TemporaryObjects) if (target != null) target.SetActive(false);
+                foreach (Renderer renderer in Renderers) if (renderer != null) renderer.enabled = true;
+                foreach (Collider collider in Colliders) if (collider != null) collider.enabled = true;
+                foreach (GameObject target in TemporaryObjects) if (target != null) target.SetActive(false);
             }
         }
 
         public void RestoreConnectionCovers()
         {
-            foreach (var cover in connectionCovers.Values) cover.Restore();
+            foreach (ConnectionCover cover in connectionCovers.Values) cover.Restore();
             connectionCovers.Clear();
         }
 
@@ -120,9 +120,9 @@ namespace Memories.Bootstrap
 
         internal static T FindComponent<T>(Scene scene) where T : Component
         {
-            foreach (var root in scene.GetRootGameObjects())
+            foreach (GameObject root in scene.GetRootGameObjects())
             {
-                var component = root.GetComponentInChildren<T>(true);
+                T component = root.GetComponentInChildren<T>(true);
                 if (component != null) return component;
             }
             return null;
@@ -135,11 +135,11 @@ namespace Memories.Bootstrap
             busy = true;
             Scene nextScene = default;
             bool committed = false;
-            using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
+            using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
             try
             {
                 TraceLoad(scenePath, "ChangeLocation LoadSceneAsync begin");
-                var operation = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
                 TraceLoad(scenePath, "ChangeLocation LoadSceneAsync returned operation");
                 await operation;
                 TraceLoad(scenePath, "ChangeLocation loaded and activated");
@@ -148,7 +148,7 @@ namespace Memories.Bootstrap
                 DisableLocationCameras(nextScene);
                 BindDoors(nextScene, LocationScope);
                 // Локации используют общие мировые координаты; игрок и камера в Bootstrap остаются на месте.
-                var previous = locationScene;
+                Scene previous = locationScene;
                 locationScene = nextScene;
                 SceneManager.SetActiveScene(nextScene);
                 committed = true;
@@ -188,10 +188,10 @@ namespace Memories.Bootstrap
 
         private static void DisableLocationCameras(Scene scene)
         {
-            foreach (var root in scene.GetRootGameObjects())
+            foreach (GameObject root in scene.GetRootGameObjects())
             {
-                foreach (var camera in root.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
-                foreach (var listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
+                foreach (Camera camera in root.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
+                foreach (AudioListener listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
             }
         }
 
@@ -201,10 +201,10 @@ namespace Memories.Bootstrap
             if (disposed || locationScene.path != TestLocationLauncher.BackyardPath ||
                 !SessionScope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>()
                     .Contains("backyard_baseball_second_memory")) return;
-            var bindings = LocationBindings.For<BackyardBindings>(locationScene);
+            BackyardBindings bindings = LocationBindings.For<BackyardBindings>(locationScene);
             await LoadConnectedSceneAsync(TestLocationLauncher.GaragePath, bindings.GarageAttachment, "Вход из двора");
             if (bindings == null) return;
-            foreach (var section in bindings.GarageFenceSections)
+            foreach (GameObject section in bindings.GarageFenceSections)
                 if (section != null) section.SetActive(false);
         }
 
@@ -242,7 +242,7 @@ namespace Memories.Bootstrap
         // Restore the saved passage once, without replaying gameplay graphs.
         public async UniTask RestoreGarageSchoolAsync(Transform connection, SceneAnimation gate)
         {
-            using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken,
+            using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken,
                 shutdownToken, connection.GetCancellationTokenOnDestroy());
             await UniTask.WaitUntil(() => disposed || (!busy && locationScene == connection.gameObject.scene),
                 cancellationToken: cancellation.Token);
@@ -258,26 +258,26 @@ namespace Memories.Bootstrap
         {
             if (connection == null || string.IsNullOrWhiteSpace(arrivalMarker))
                 throw new ArgumentException("Segment connection and arrival marker are required.");
-            var existing = SceneManager.GetSceneByPath(path);
+            Scene existing = SceneManager.GetSceneByPath(path);
             if (existing.isLoaded) return existing;
             if (disposed || busy || !Application.CanStreamedLevelBeLoaded(path))
                 throw new InvalidOperationException("Cannot open connected scene: " + path);
             busy = true;
             Scene scene = default;
-            var loadingPriority = Application.backgroundLoadingPriority;
-            using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
+            UnityEngine.ThreadPriority loadingPriority = Application.backgroundLoadingPriority;
+            using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
             try
             {
                 // Keep frame updates and comic input responsive while integrating the next location.
                 Application.backgroundLoadingPriority = UnityEngine.ThreadPriority.Low;
                 TraceLoad(path, "Segment LoadSceneAsync begin");
-                var operation = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+                AsyncOperation operation = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
                 TraceLoad(path, "Segment LoadSceneAsync returned operation");
                 await operation;
                 TraceLoad(path, "Segment loaded and activated");
                 scene = SceneManager.GetSceneByPath(path);
                 cancellation.Token.ThrowIfCancellationRequested();
-                var arrival = GetArrivalMarker(scene);
+                Transform arrival = GetArrivalMarker(scene);
                 if (arrival == null) throw new InvalidOperationException("Missing entrance marker: " + arrivalMarker);
                 ValidateConnection(arrival, connection);
                 DisableLocationCameras(scene);
@@ -285,7 +285,7 @@ namespace Memories.Bootstrap
                 // Подготовка выполняется до снимков, чтобы сохранённое состояние имело приоритет.
                 if (path == TestLocationLauncher.SchoolPath)
                 {
-                    var school = LocationBindings.For<SchoolBindings>(scene);
+                    SchoolBindings school = LocationBindings.For<SchoolBindings>(scene);
                     school.EnvironmentInterior.gameObject.SetActive(false);
                     school.EnvironmentLockerRooms.gameObject.SetActive(false);
                     school.GymDoorClosed.gameObject.SetActive(false);
@@ -295,8 +295,8 @@ namespace Memories.Bootstrap
                 TraceLoad(path, "BindDoors end");
                 if (path == TestLocationLauncher.SchoolPath)
                 {
-                    var school = LocationBindings.For<SchoolBindings>(scene);
-                    var garage = LocationBindings.For<GarageBindings>(connection.gameObject.scene);
+                    SchoolBindings school = LocationBindings.For<SchoolBindings>(scene);
+                    GarageBindings garage = LocationBindings.For<GarageBindings>(connection.gameObject.scene);
                     garage.GymEntrance.Initialize(LocationScope.Container.Resolve<ReactionManager>(), new[]
                     {
                         new ReactionObjectBinding("school_interior", school.EnvironmentInterior.gameObject),
@@ -305,26 +305,26 @@ namespace Memories.Bootstrap
                     });
                 }
                 additionalScenes.Add(scene);
-                var controller = LocationScope.Container.Resolve<PlayerMotor>().GetComponent<CharacterController>();
+                CharacterController controller = LocationScope.Container.Resolve<PlayerMotor>().GetComponent<CharacterController>();
                 float clearance = controller.radius + controller.skinWidth + .05f;
-                var cover = new ConnectionCover();
+                ConnectionCover cover = new ConnectionCover();
                 if (path == TestLocationLauncher.BackyardPath)
                 {
-                    var backyard = LocationBindings.For<BackyardBindings>(scene);
-                    foreach (var t in backyard.ConnectionIslands)
+                    BackyardBindings backyard = LocationBindings.For<BackyardBindings>(scene);
+                    foreach (Transform t in backyard.ConnectionIslands)
                     {
-                        foreach (var collider in t.GetComponentsInChildren<Collider>())
+                        foreach (Collider collider in t.GetComponentsInChildren<Collider>())
                             if (collider.enabled) { cover.Colliders.Add(collider); collider.enabled = false; }
-                        foreach (var renderer in t.GetComponentsInChildren<Renderer>())
+                        foreach (Renderer renderer in t.GetComponentsInChildren<Renderer>())
                             if (renderer.enabled) { cover.Renderers.Add(renderer); renderer.enabled = false; }
                     }
-                    foreach (var t in backyard.ConnectionHouses)
+                    foreach (Transform t in backyard.ConnectionHouses)
                     {
-                        foreach (var collider in t.GetComponentsInChildren<Collider>())
+                        foreach (Collider collider in t.GetComponentsInChildren<Collider>())
                         {
                             if (!collider.enabled) continue;
-                            var bounds = collider.bounds;
-                            var forward = connection.forward;
+                            Bounds bounds = collider.bounds;
+                            Vector3 forward = connection.forward;
                             float extent = Vector3.Dot(bounds.extents,
                                 new Vector3(Mathf.Abs(forward.x), Mathf.Abs(forward.y), Mathf.Abs(forward.z)));
                             if (bounds.max.y > connection.position.y + controller.radius &&
@@ -335,7 +335,7 @@ namespace Memories.Bootstrap
                             cover.Colliders.Add(collider);
                             collider.enabled = false;
                         }
-                        foreach (var renderer in t.GetComponentsInChildren<Renderer>())
+                        foreach (Renderer renderer in t.GetComponentsInChildren<Renderer>())
                             if (renderer.enabled) { cover.Renderers.Add(renderer); renderer.enabled = false; }
                     }
                 }
@@ -343,7 +343,7 @@ namespace Memories.Bootstrap
                 if (path == TestLocationLauncher.BackyardPath)
                 {
                     // Контакт с триггером начинается только после того, как капсула игрока минует старый фасад.
-                    var trigger = LocationBindings.For<BackyardBindings>(scene).BackyardEntrance;
+                    Gameplay.Triggers.SceneTrigger trigger = LocationBindings.For<BackyardBindings>(scene).BackyardEntrance;
                     trigger.transform.SetPositionAndRotation(
                         connection.position + connection.forward * (clearance + controller.radius + .2f),
                         connection.rotation);
@@ -367,7 +367,7 @@ namespace Memories.Bootstrap
 
         public bool CanSwitchEnvironment(string scenePath)
         {
-            var scene = SceneManager.GetSceneByPath(scenePath);
+            Scene scene = SceneManager.GetSceneByPath(scenePath);
             return !disposed && !busy && scene.IsValid() && scene.isLoaded && additionalScenes.Contains(scene);
         }
 
@@ -393,16 +393,16 @@ namespace Memories.Bootstrap
 
         private async UniTask ReplaceConnectedHouseAsync(Scene scene)
         {
-            var previous = locationScene;
+            Scene previous = locationScene;
             additionalScenes.Remove(scene);
             locationScene = scene;
             SceneManager.SetActiveScene(scene);
             SessionScope.Container.Resolve<ObjectStateStore>().UnloadScene(previous);
-            foreach (var root in previous.GetRootGameObjects()) root.SetActive(false);
+            foreach (GameObject root in previous.GetRootGameObjects()) root.SetActive(false);
             await SceneManager.UnloadSceneAsync(previous);
             await UnloadAdditionalScenesAsync();
             // Восстанавливаем перекрывающуюся геометрию двора только после выгрузки дома.
-            if (connectionCovers.TryGetValue(scene.handle, out var cover))
+            if (connectionCovers.TryGetValue(scene.handle, out ConnectionCover cover))
             {
                 cover.Restore();
                 connectionCovers.Remove(scene.handle);
@@ -413,7 +413,7 @@ namespace Memories.Bootstrap
 
         private async UniTask UnloadAdditionalScenesAsync()
         {
-            foreach (var scene in additionalScenes)
+            foreach (Scene scene in additionalScenes)
                 if (scene.IsValid() && scene.isLoaded)
                 {
                     if (SessionScope != null) SessionScope.Container.Resolve<ObjectStateStore>().UnloadScene(scene);

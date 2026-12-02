@@ -50,9 +50,9 @@ namespace Memories.Bootstrap
         public void UpdateHouseCheckpoint()
         {
             if (!trackHouseCheckpoint || busy || disposed || !IsRunning) return;
-            var house = SceneManager.GetSceneByPath(TestLocationLauncher.HousePath);
+            Scene house = SceneManager.GetSceneByPath(TestLocationLauncher.HousePath);
             if (!house.isLoaded) return;
-            var player = LocationScope.Container.Resolve<PlayerMotor>();
+            PlayerMotor player = LocationScope.Container.Resolve<PlayerMotor>();
             if (houseEntrance == null)
             {
                 houseEntrance = LocationBindings.For<HouseBindings>(house).EntranceFrame;
@@ -60,7 +60,7 @@ namespace Memories.Bootstrap
                 previousEntrancePosition = houseEntrance.InverseTransformPoint(player.transform.position);
                 return;
             }
-            var current = houseEntrance.InverseTransformPoint(player.transform.position);
+            Vector3 current = houseEntrance.InverseTransformPoint(player.transform.position);
             if (HouseCheckpointEntryPoint.CrossedEntrance(previousEntrancePosition, current))
             {
                 progress.SaveHouse();
@@ -102,7 +102,7 @@ namespace Memories.Bootstrap
         {
             const string bootstrap = "Assets/_Project/Scenes/Bootstrap.unity";
             if (disposed || busy || !IsRunning || !Application.CanStreamedLevelBeLoaded(bootstrap)) return false;
-            var loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
+            AsyncOperation loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
             if (loading == null) return false;
             trackHouseCheckpoint = false;
             busy = true;
@@ -122,16 +122,16 @@ namespace Memories.Bootstrap
         public bool ReturnToLocationStart()
         {
             if (disposed || busy || !IsRunning) return false;
-            var player = LocationScope.Container.Resolve<PlayerMotor>();
-            var spawn = locationScene == LocationScope.InitialScene ? LocationScope.SpawnPoint : PlayerSpawnPoint.Find(locationScene);
-            var position = spawn != null ? spawn.position : player.InitialPosition;
+            PlayerMotor player = LocationScope.Container.Resolve<PlayerMotor>();
+            Transform spawn = locationScene == LocationScope.InitialScene ? LocationScope.SpawnPoint : PlayerSpawnPoint.Find(locationScene);
+            Vector3 position = spawn != null ? spawn.position : player.InitialPosition;
             float yaw = spawn != null ? spawn.eulerAngles.y : player.InitialYaw;
             // Дом и шоссе используют одного игрока до следующего перехода через дверной проём.
-            var house = SceneManager.GetSceneByPath(TestLocationLauncher.HousePath);
+            Scene house = SceneManager.GetSceneByPath(TestLocationLauncher.HousePath);
             if (house.isLoaded && (locationScene == house ||
                 (locationScene.path == TestLocationLauncher.HighwayPath && player.transform.position.z >= 300f)))
             {
-                var houseSpawn = house == LocationScope.InitialScene ? LocationScope.SpawnPoint : PlayerSpawnPoint.Find(house);
+                Transform houseSpawn = house == LocationScope.InitialScene ? LocationScope.SpawnPoint : PlayerSpawnPoint.Find(house);
                 position = houseSpawn.position;
                 yaw = houseSpawn.eulerAngles.y;
             }
@@ -168,7 +168,7 @@ namespace Memories.Bootstrap
                 throw new InvalidOperationException("Location is already loaded. Start the game from Bootstrap.");
 
             busy = true;
-            using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, application.Token, shutdown.Token);
+            using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, application.Token, shutdown.Token);
             try
             {
                 // Контрольные точки обходят вступление: прицел доступен сразу, без ожидания сюжетного текста.
@@ -189,7 +189,7 @@ namespace Memories.Bootstrap
                 if (!checkpoints.HasSelection) applicationScope.TestLauncher?.Prepare(locationScene);
                 if (resumeHouse || (checkpoints.HasSelection && scenePath == TestLocationLauncher.HousePath)) PrepareHouseStart(locationScene);
 
-                var root = new GameObject("Persistent gameplay");
+                GameObject root = new GameObject("Persistent gameplay");
                 root.SetActive(false);
                 root.transform.SetParent(SessionScope.transform, false);
                 LocationScope = root.AddComponent<LocationLifetimeScope>();
@@ -197,16 +197,16 @@ namespace Memories.Bootstrap
                 LocationScope.SpawnPoint = checkpoints.GetSpawn(locationScene);
                 LocationScope.parentReference.Object = SessionScope;
                 root.SetActive(true);
-                foreach (var graphBinding in applicationScope.GetComponentsInChildren<ReactionGraphBinding>(true))
+                foreach (ReactionGraphBinding graphBinding in applicationScope.GetComponentsInChildren<ReactionGraphBinding>(true))
                     graphBinding.Initialize(LocationScope.Container.Resolve<ReactionManager>());
                 BindLocation(locationScene, LocationScope);
-                foreach (var additional in transitions.AdditionalScenes) BindLocation(additional, LocationScope);
+                foreach (Scene additional in transitions.AdditionalScenes) BindLocation(additional, LocationScope);
                 transitions.ActivateCurrentScene();
                 busy = false;
                 await transitions.RestoreBackyardGarageAsync();
                 if (locationScene.path == TestLocationLauncher.HighwayPath)
                 {
-                    var bindings = LocationBindings.For<HighwayBindings>(locationScene);
+                    HighwayBindings bindings = LocationBindings.For<HighwayBindings>(locationScene);
                     if (!SessionScope.Container.Resolve<CustomVariableStore>().Get(bindings.HighwayVariables, "lighting_complete") &&
                         !LocationScope.Container.Resolve<ReactionManager>().TryRun(bindings.HighwayIntro))
                         throw new InvalidOperationException("Не удалось запустить вступительный граф шоссе.");
@@ -236,19 +236,19 @@ namespace Memories.Bootstrap
 
         private static void PrepareHouseStart(Scene scene)
         {
-            var spawn = PlayerSpawnPoint.Find(scene);
-            var view = new GameObject("House start camera");
+            Transform spawn = PlayerSpawnPoint.Find(scene);
+            GameObject view = new GameObject("House start camera");
             SceneManager.MoveGameObjectToScene(view, scene);
             view.tag = "MainCamera";
             view.transform.position = spawn.position + Vector3.up * 1.65f;
-            var camera = view.AddComponent<Camera>();
+            Camera camera = view.AddComponent<Camera>();
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
             camera.nearClipPlane = .1f;
             camera.farClipPlane = 1000;
             view.AddComponent<AudioListener>();
             // При продолжении с контрольной точки дома шоссе не загружается.
-            var boundary = new GameObject("House start boundary");
+            GameObject boundary = new GameObject("House start boundary");
             SceneManager.MoveGameObjectToScene(boundary, scene);
             boundary.transform.position = new Vector3(0, 2.5f, 299.5f);
             boundary.AddComponent<BoxCollider>().size = new Vector3(10, 5, 1);

@@ -20,12 +20,12 @@ namespace Unity.Splines.Examples
             for(int n = 0; ; ++n)
             {
                 t = 0f;
-                var path = paths[n % 4];
+                SplinePath path = paths[n % 4];
 
                 while (t <= 1f)
                 {
-                    var pos = path.EvaluatePosition(t);
-                    var direction = path.EvaluateTangent(t);
+                    Mathematics.float3 pos = path.EvaluatePosition(t);
+                    Mathematics.float3 direction = path.EvaluateTangent(t);
                     transform.position = pos;
                     transform.LookAt(pos + direction);
                     t += speed * Time.deltaTime;
@@ -36,7 +36,7 @@ namespace Unity.Splines.Examples
 
         void Start()
         {
-            var localToWorldMatrix = container.transform.localToWorldMatrix;
+            Matrix4x4 localToWorldMatrix = container.transform.localToWorldMatrix;
             paths[0] = new SplinePath(new[]
             {
                 new SplineSlice<Spline>(container.Splines[0], new SplineRange(0, 3), localToWorldMatrix),

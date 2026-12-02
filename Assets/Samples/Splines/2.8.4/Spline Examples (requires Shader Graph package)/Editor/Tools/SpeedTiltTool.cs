@@ -43,15 +43,15 @@ namespace Unity.Splines.Examples
 
         static VisualElement CreateToolbar()
         {
-            var target = new VisualElement();
-            var path = k_StyleSheetsPath + "EditorToolbar";
+            VisualElement target = new VisualElement();
+            string path = k_StyleSheetsPath + "EditorToolbar";
 
-            var common = EditorGUIUtility.Load($"{path}Common.uss") as StyleSheet;
+            StyleSheet common = EditorGUIUtility.Load($"{path}Common.uss") as StyleSheet;
             if (common != null)
                 target.styleSheets.Add(common);
 
-            var themeSpecificName = EditorGUIUtility.isProSkin ? "Dark" : "Light";
-            var themeSpecific = EditorGUIUtility.Load($"{path}{themeSpecificName}.uss") as StyleSheet;
+            string themeSpecificName = EditorGUIUtility.isProSkin ? "Dark" : "Light";
+            StyleSheet themeSpecific = EditorGUIUtility.Load($"{path}{themeSpecificName}.uss") as StyleSheet;
             if (themeSpecific != null)
                 target.styleSheets.Add(themeSpecific);
 
@@ -62,15 +62,15 @@ namespace Unity.Splines.Examples
 
         public override VisualElement CreateInspectorGUI()
         {
-            var root = CreateToolbar();
+            VisualElement root = CreateToolbar();
 
-            var elements = TypeCache.GetTypesWithAttribute(typeof(EditorToolbarElementAttribute));
+            TypeCache.TypeCollection elements = TypeCache.GetTypesWithAttribute(typeof(EditorToolbarElementAttribute));
 
-            foreach (var element in toolbarElements)
+            foreach (string element in toolbarElements)
             {
-                var type = elements.FirstOrDefault(x =>
+                Type type = elements.FirstOrDefault(x =>
                 {
-                    var attrib = x.GetCustomAttribute<EditorToolbarElementAttribute>();
+                    EditorToolbarElementAttribute attrib = x.GetCustomAttribute<EditorToolbarElementAttribute>();
                     return attrib != null && attrib.id == element;
                 });
 
@@ -83,7 +83,7 @@ namespace Unity.Splines.Examples
                             BindingFlags.NonPublic |
                             BindingFlags.CreateInstance;
 
-                        var ve = (VisualElement)Activator.CreateInstance(type, flags, null, null, null, null);
+                        VisualElement ve = (VisualElement)Activator.CreateInstance(type, flags, null, null, null, null);
                         ve.AddToClassList(k_ElementClassName);
                         root.Add(ve);
                     }
@@ -148,11 +148,11 @@ namespace Unity.Splines.Examples
 
         public override void OnToolGUI(EditorWindow window)
         {
-            var splineDataTarget = target as AnimateCarAlongSpline;
+            AnimateCarAlongSpline splineDataTarget = target as AnimateCarAlongSpline;
             if (splineDataTarget == null || splineDataTarget.Container == null)
                 return;
 
-            var nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
+            NativeSpline nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
 
             Undo.RecordObject(splineDataTarget, "Modifying Speed and Tilt SplineData");
 
@@ -182,7 +182,7 @@ namespace Unity.Splines.Examples
 
         public void OnDrawHandles()
         {
-            var splineDataTarget = target as AnimateCarAlongSpline;
+            AnimateCarAlongSpline splineDataTarget = target as AnimateCarAlongSpline;
             if (ToolManager.IsActiveTool(this) || splineDataTarget.Container == null)
                 return;
 
@@ -191,7 +191,7 @@ namespace Unity.Splines.Examples
 
             m_DisableHandles = true;
 
-            var nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
+            NativeSpline nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
             Color color = m_HandlesColors[(int)SplineDataType.SpeedData];
             color.a = 0.5f;
             Handles.color = color;
@@ -206,15 +206,15 @@ namespace Unity.Splines.Examples
 
         bool DrawSpeedDataPoints(NativeSpline spline, SplineData<float> speedSplineData, float maxSpeed, bool drawLabel)
         {
-            var inUse = false;
+            bool inUse = false;
             for (int dataFrameIndex = 0; dataFrameIndex < speedSplineData.Count; dataFrameIndex++)
             {
-                var dataPoint = speedSplineData[dataFrameIndex];
+                DataPoint<float> dataPoint = speedSplineData[dataFrameIndex];
 
-                var normalizedT = SplineUtility.GetNormalizedInterpolation(spline, dataPoint.Index, speedSplineData.PathIndexUnit);
-                var position = spline.EvaluatePosition(normalizedT);
+                float normalizedT = SplineUtility.GetNormalizedInterpolation(spline, dataPoint.Index, speedSplineData.PathIndexUnit);
+                float3 position = spline.EvaluatePosition(normalizedT);
 
-                var speedValue = dataPoint.Value;
+                float speedValue = dataPoint.Value;
                 if (speedValue > maxSpeed)
                 {
                     speedValue = maxSpeed;
@@ -222,8 +222,8 @@ namespace Unity.Splines.Examples
                     speedSplineData[dataFrameIndex] = dataPoint;
                 }
 
-                var id = m_DisableHandles ? -1 : GUIUtility.GetControlID(FocusType.Passive);
-                if (DrawSpeedDataPoint(id, position, speedValue, drawLabel, out var result))
+                int id = m_DisableHandles ? -1 : GUIUtility.GetControlID(FocusType.Passive);
+                if (DrawSpeedDataPoint(id, position, speedValue, drawLabel, out float result))
                 {
                     dataPoint.Value = Mathf.Clamp(result, 0.01f, maxSpeed);
                     speedSplineData[dataFrameIndex] = dataPoint;
@@ -242,18 +242,18 @@ namespace Unity.Splines.Examples
             out float outValue)
         {
             outValue = 0f;
-            var handleColor = Handles.color;
+            Color handleColor = Handles.color;
             if (GUIUtility.hotControl == controlID)
                 handleColor = Handles.selectedColor;
             else if (GUIUtility.hotControl == 0 && HandleUtility.nearestControl == controlID)
                 handleColor = Handles.preselectionColor;
 
-            var extremity = position + (inValue / k_SpeedScaleFactor) * Vector3.up;
+            Vector3 extremity = position + (inValue / k_SpeedScaleFactor) * Vector3.up;
             using (new Handles.DrawingScope(handleColor))
             {
-                var size = k_HandleSize * HandleUtility.GetHandleSize(position);
+                float size = k_HandleSize * HandleUtility.GetHandleSize(position);
                 Handles.DrawLine(position, extremity);
-                var val = Handles.Slider(controlID, extremity, Vector3.up, size, Handles.SphereHandleCap, 0);
+                Vector3 val = Handles.Slider(controlID, extremity, Vector3.up, size, Handles.SphereHandleCap, 0);
                 if (drawLabel)
                     Handles.Label(extremity + 2f * size * Vector3.up, inValue.ToString());
 
@@ -269,16 +269,16 @@ namespace Unity.Splines.Examples
 
         bool DrawTiltDataPoints(NativeSpline spline, SplineData<float3> tiltSplineData)
         {
-            var inUse = false;
+            bool inUse = false;
             for (int dataFrameIndex = 0; dataFrameIndex < tiltSplineData.Count; dataFrameIndex++)
             {
-                var dataPoint = tiltSplineData[dataFrameIndex];
+                DataPoint<float3> dataPoint = tiltSplineData[dataFrameIndex];
 
-                var normalizedT = SplineUtility.GetNormalizedInterpolation(spline, dataPoint.Index, tiltSplineData.PathIndexUnit);
-                spline.Evaluate(normalizedT, out var position, out var tangent, out var up);
+                float normalizedT = SplineUtility.GetNormalizedInterpolation(spline, dataPoint.Index, tiltSplineData.PathIndexUnit);
+                spline.Evaluate(normalizedT, out float3 position, out float3 tangent, out float3 up);
 
-                var id = m_DisableHandles ? -1 : GUIUtility.GetControlID(FocusType.Passive);
-                if (DrawTiltDataPoint(id, position, tangent, up, dataPoint.Value, out var result))
+                int id = m_DisableHandles ? -1 : GUIUtility.GetControlID(FocusType.Passive);
+                if (DrawTiltDataPoint(id, position, tangent, up, dataPoint.Value, out float3 result))
                 {
                     dataPoint.Value = result;
                     tiltSplineData[dataFrameIndex] = dataPoint;
@@ -303,15 +303,15 @@ namespace Unity.Splines.Examples
             Matrix4x4 localMatrix = Matrix4x4.identity;
             localMatrix.SetTRS(position, Quaternion.LookRotation(tangent, up), Vector3.one);
 
-            var matrix = Handles.matrix * localMatrix;
+            Matrix4x4 matrix = Handles.matrix * localMatrix;
             using (new Handles.DrawingScope(matrix))
             {
-                var dataPointRotation = Quaternion.FromToRotation(Vector3.up, inValue);
+                Quaternion dataPointRotation = Quaternion.FromToRotation(Vector3.up, inValue);
 
                 if (GUIUtility.hotControl == 0)
                     m_StartingRotation = dataPointRotation;
 
-                var color = Handles.color;
+                Color color = Handles.color;
                 if (!m_TiltInUse)
                     color.a = 0.33f;
 
@@ -321,11 +321,11 @@ namespace Unity.Splines.Examples
                         Handles.ArrowHandleCap(-1, Vector3.zero, Quaternion.FromToRotation(Vector3.forward, inValue), 1f, EventType.Repaint);
                 }
 
-                var rotation = Handles.Disc(controlID, dataPointRotation, Vector3.zero, Vector3.forward, 1, false, 0);
+                Quaternion rotation = Handles.Disc(controlID, dataPointRotation, Vector3.zero, Vector3.forward, 1, false, 0);
 
                 if (GUIUtility.hotControl == controlID)
                 {
-                    var deltaRot = Quaternion.Inverse(m_StartingRotation) * rotation;
+                    Quaternion deltaRot = Quaternion.Inverse(m_StartingRotation) * rotation;
                     outValue = deltaRot * m_StartingRotation * Vector3.up;
                     return true;
                 }
@@ -342,18 +342,18 @@ namespace Unity.Splines.Examples
                 || !ToolManager.IsActiveTool(this)
                 || Tools.viewToolActive)
             {
-                var data = splineData.Evaluate(spline, 0, PathIndexUnit.Distance, new Interpolators.LerpFloat());
-                var position = spline.EvaluatePosition(0);
-                var previousExtremity = (Vector3)position + (data / k_SpeedScaleFactor) * Vector3.up;
+                float data = splineData.Evaluate(spline, 0, PathIndexUnit.Distance, new Interpolators.LerpFloat());
+                float3 position = spline.EvaluatePosition(0);
+                Vector3 previousExtremity = (Vector3)position + (data / k_SpeedScaleFactor) * Vector3.up;
 
-                var currentOffset = k_DisplaySpace;
+                float currentOffset = k_DisplaySpace;
                 while (currentOffset < spline.GetLength())
                 {
-                    var t = currentOffset / spline.GetLength();
+                    float t = currentOffset / spline.GetLength();
                     position = spline.EvaluatePosition(t);
                     data = splineData.Evaluate(spline, currentOffset, PathIndexUnit.Distance, new Interpolators.LerpFloat());
 
-                    var extremity = (Vector3)position + (data / k_SpeedScaleFactor) * Vector3.up;
+                    Vector3 extremity = (Vector3)position + (data / k_SpeedScaleFactor) * Vector3.up;
 
                     m_LineSegments.Add(previousExtremity);
                     m_LineSegments.Add(extremity);
@@ -365,7 +365,7 @@ namespace Unity.Splines.Examples
                 position = spline.EvaluatePosition(1);
                 data = splineData.Evaluate(spline, spline.GetLength(), PathIndexUnit.Distance, new Interpolators.LerpFloat());
 
-                var lastExtremity = (Vector3)position + (data / k_SpeedScaleFactor) * Vector3.up;
+                Vector3 lastExtremity = (Vector3)position + (data / k_SpeedScaleFactor) * Vector3.up;
 
                 m_LineSegments.Add(previousExtremity);
                 m_LineSegments.Add(lastExtremity);
@@ -381,12 +381,12 @@ namespace Unity.Splines.Examples
                 || !ToolManager.IsActiveTool(this)
                 || Tools.viewToolActive)
             {
-                var currentOffset = k_DisplaySpace;
+                float currentOffset = k_DisplaySpace;
                 while (currentOffset < spline.GetLength())
                 {
-                    var t = currentOffset / spline.GetLength();
+                    float t = currentOffset / spline.GetLength();
                     spline.Evaluate(t, out float3 position, out float3 direction, out float3 up);
-                    var data = splineData.Evaluate(spline, t, PathIndexUnit.Normalized,
+                    float3 data = splineData.Evaluate(spline, t, PathIndexUnit.Normalized,
                         new Interpolators.LerpFloat3());
 
                     Matrix4x4 localMatrix = Matrix4x4.identity;
@@ -398,7 +398,7 @@ namespace Unity.Splines.Examples
                 }
             }
 
-            var color = Handles.color;
+            Color color = Handles.color;
             if (!m_TiltInUse)
                 color.a = 0.33f;
 

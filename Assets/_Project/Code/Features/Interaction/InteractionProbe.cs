@@ -11,7 +11,7 @@ namespace Memories.Gameplay.Interaction
         public InteractionProbe(Camera camera)
         {
             this.camera = camera;
-            var controller = camera != null ? camera.GetComponentInParent<CharacterController>() : null;
+            CharacterController controller = camera != null ? camera.GetComponentInParent<CharacterController>() : null;
             playerRoot = controller != null ? controller.transform : null;
         }
 
@@ -19,12 +19,12 @@ namespace Memories.Gameplay.Interaction
         {
             if (camera == null || !camera.isActiveAndEnabled)
                 return null;
-            var ray = camera.ViewportPointToRay(new Vector3(.5f, .5f, 0));
+            Ray ray = camera.ViewportPointToRay(new Vector3(.5f, .5f, 0));
             // Пускаем луч от позиции камеры, чтобы не пропустить препятствие перед ближней плоскостью отсечения.
             ray.origin = camera.transform.position;
-            if (!FindNearestHit(ray, out var hit))
+            if (!FindNearestHit(ray, out RaycastHit hit))
                 return null;
-            var target = hit.collider.GetComponentInParent<ReactionInteractable>();
+            ReactionInteractable target = hit.collider.GetComponentInParent<ReactionInteractable>();
             bool available = target != null && target.CanInteract;
             return available ? target : null;
         }
@@ -41,7 +41,7 @@ namespace Memories.Gameplay.Interaction
             float distance = float.PositiveInfinity;
             for (int i = 0; i < count; i++)
             {
-                var hit = hits[i];
+                RaycastHit hit = hits[i];
                 if (playerRoot != null && hit.collider.transform.IsChildOf(playerRoot)) continue;
                 if (hit.distance >= distance) continue;
                 nearest = hit;

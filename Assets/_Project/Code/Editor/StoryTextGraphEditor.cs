@@ -23,7 +23,7 @@ namespace Memories.Editor
 
         internal static void OpenGraph(StoryTextGraph graph)
         {
-            var editorWindow = EditorWindow.GetWindow<NodeEditorWindow>();
+            NodeEditorWindow editorWindow = EditorWindow.GetWindow<NodeEditorWindow>();
             string key = NavigationKey(editorWindow);
             if (editorWindow.graph is ReactionGraph reaction)
             {
@@ -44,7 +44,7 @@ namespace Memories.Editor
         {
             string key = NavigationKey(window);
             if (SessionState.GetInt(key + ".text", 0) != target.GetInstanceID()) return;
-            var parent = EditorUtility.EntityIdToObject(SessionState.GetInt(key + ".parent", 0)) as ReactionGraph;
+            ReactionGraph parent = EditorUtility.EntityIdToObject(SessionState.GetInt(key + ".parent", 0)) as ReactionGraph;
             if (parent == null) return;
             if (GUI.Button(new Rect(10, 10, 90, 24), new GUIContent("← Назад", parent.name)))
             {
@@ -53,7 +53,7 @@ namespace Memories.Editor
                 EditorApplication.delayCall += () =>
                 {
                     if (parent == null) return;
-                    var editorWindow = NodeEditorWindow.Open(parent);
+                    NodeEditorWindow editorWindow = NodeEditorWindow.Open(parent);
                     editorWindow.panOffset = pan;
                     editorWindow.zoom = zoom;
                     Selection.activeObject = parent;
@@ -74,17 +74,17 @@ namespace Memories.Editor
         {
             string path = EditorUtility.SaveFilePanelInProject("Создать граф текста", "TextGraph", "asset", "Выберите место для графа текста.");
             if (string.IsNullOrEmpty(path)) return;
-            var graph = ScriptableObject.CreateInstance<StoryTextGraph>();
-            var start = graph.AddNode<StoryTextStartNode>();
-            var text = graph.AddNode<StoryTextNode>();
-            var end = graph.AddNode<StoryTextEndNode>();
+            StoryTextGraph graph = ScriptableObject.CreateInstance<StoryTextGraph>();
+            StoryTextStartNode start = graph.AddNode<StoryTextStartNode>();
+            StoryTextNode text = graph.AddNode<StoryTextNode>();
+            StoryTextEndNode end = graph.AddNode<StoryTextEndNode>();
             start.position = Vector2.zero;
             text.position = new Vector2(220, 0);
             end.position = new Vector2(640, 0);
             start.GetOutputPort("next").Connect(text.GetInputPort("previous"));
             text.GetOutputPort("next").Connect(end.GetInputPort("previous"));
             AssetDatabase.CreateAsset(graph, path);
-            foreach (var node in graph.nodes) AssetDatabase.AddObjectToAsset(node, graph);
+            foreach (XNode.Node node in graph.nodes) AssetDatabase.AddObjectToAsset(node, graph);
             EditorUtility.SetDirty(graph);
             AssetDatabase.SaveAssets();
             Selection.activeObject = graph;
@@ -98,7 +98,7 @@ namespace Memories.Editor
         public override void OnHeaderGUI() => GUILayout.Label("Начало", NodeEditorResources.styles.nodeHeader, GUILayout.Height(30));
         public override void OnBodyGUI()
         {
-            using (var settings = new SerializedObject(target.graph))
+            using (SerializedObject settings = new SerializedObject(target.graph))
                 StoryTextGraphInspector.DrawPlaybackSettings(settings);
             NodeEditorGUILayout.PortField(new GUIContent("Далее"), target.GetOutputPort("next"));
         }
@@ -123,7 +123,7 @@ namespace Memories.Editor
             EditorGUILayout.PropertyField(serializedObject.FindProperty("text"), new GUIContent("Текст"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("duration"), new GUIContent("Показ, сек.", "Время чтения после появления текста. Следующий фрагмент сменит его через фейд."));
             serializedObject.ApplyModifiedProperties();
-            var node = (StoryTextNode)target;
+            StoryTextNode node = (StoryTextNode)target;
             if (string.IsNullOrWhiteSpace(node.Text)) EditorGUILayout.HelpBox("Введите текст фрагмента.", MessageType.Warning);
             if (float.IsNaN(node.Duration) || float.IsInfinity(node.Duration) || node.Duration <= 0)
                 EditorGUILayout.HelpBox("Укажите положительное время показа.", MessageType.Warning);
@@ -138,7 +138,7 @@ namespace Memories.Editor
             settings.Update();
             EditorGUILayout.LabelField("Пауза между фразами, сек.");
             EditorGUILayout.PropertyField(settings.FindProperty("pauseBetweenFragments"), GUIContent.none);
-            var blockInteractions = settings.FindProperty("blockInteractionsForWholeSequence");
+            SerializedProperty blockInteractions = settings.FindProperty("blockInteractionsForWholeSequence");
             blockInteractions.boolValue = EditorGUILayout.ToggleLeft(
                 new GUIContent("Непрерываемая история", "Включено: взаимодействия запрещены до конца цепочки. Выключено: взаимодействия разрешены всегда; после минимум двух секунд чтения текущая фраза может смениться текстом интеракции на той же плашке. Таймер паузы исходной цепочки приостанавливается."), blockInteractions.boolValue);
             settings.ApplyModifiedProperties();
@@ -146,11 +146,11 @@ namespace Memories.Editor
 
         public override void OnInspectorGUI()
         {
-            var graph = (StoryTextGraph)target;
+            StoryTextGraph graph = (StoryTextGraph)target;
             DrawPlaybackSettings(serializedObject);
             EditorGUILayout.HelpBox("Соедините ноды: Начало → Текст → … → Конец. Тексты автоматически сменяются через фейд в нижней плашке.", MessageType.Info);
             if (GUILayout.Button("Открыть граф текста")) StoryTextGraphEditor.OpenGraph(graph);
-            if (graph.TryGetSequence(out var fragments, out var error))
+            if (graph.TryGetSequence(out System.Collections.Generic.List<Gameplay.UI.StoryTextFragment> fragments, out string error))
                 EditorGUILayout.HelpBox("Граф готов. Фрагментов: " + fragments.Count, MessageType.Info);
             else EditorGUILayout.HelpBox(error, MessageType.Warning);
         }

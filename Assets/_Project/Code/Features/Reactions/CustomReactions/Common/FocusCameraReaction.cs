@@ -44,26 +44,26 @@ namespace Memories.Gameplay.Reactions
             state?.BlockControls(this);
             try
             {
-                var bounds = target.bounds;
+                Bounds bounds = target.bounds;
                 if (!target.gameObject.activeInHierarchy)
                 {
-                    var localBounds = target.localBounds;
-                    var matrix = target.localToWorldMatrix;
-                    var x = matrix.MultiplyVector(new Vector3(localBounds.extents.x, 0, 0));
-                    var y = matrix.MultiplyVector(new Vector3(0, localBounds.extents.y, 0));
-                    var z = matrix.MultiplyVector(new Vector3(0, 0, localBounds.extents.z));
-                    var extents = new Vector3(Mathf.Abs(x.x) + Mathf.Abs(y.x) + Mathf.Abs(z.x),
+                    Bounds localBounds = target.localBounds;
+                    Matrix4x4 matrix = target.localToWorldMatrix;
+                    Vector3 x = matrix.MultiplyVector(new Vector3(localBounds.extents.x, 0, 0));
+                    Vector3 y = matrix.MultiplyVector(new Vector3(0, localBounds.extents.y, 0));
+                    Vector3 z = matrix.MultiplyVector(new Vector3(0, 0, localBounds.extents.z));
+                    Vector3 extents = new Vector3(Mathf.Abs(x.x) + Mathf.Abs(y.x) + Mathf.Abs(z.x),
                         Mathf.Abs(x.y) + Mathf.Abs(y.y) + Mathf.Abs(z.y),
                         Mathf.Abs(x.z) + Mathf.Abs(y.z) + Mathf.Abs(z.z));
                     bounds = new Bounds(matrix.MultiplyPoint3x4(localBounds.center), extents * 2);
                 }
-                var center = bounds.center;
-                var offset = cameraTransform.position - center;
+                Vector3 center = bounds.center;
+                Vector3 offset = cameraTransform.position - center;
                 if (offset.sqrMagnitude > .001f)
                 {
                     float distance = Mathf.Min(offset.magnitude, Mathf.Max(.75f, bounds.size.magnitude));
-                    var position = center + offset.normalized * distance;
-                    var rotation = Quaternion.LookRotation(center - position, Vector3.up);
+                    Vector3 position = center + offset.normalized * distance;
+                    Quaternion rotation = Quaternion.LookRotation(center - position, Vector3.up);
                     yield return Move(cameraTransform.parent.InverseTransformPoint(position),
                         Quaternion.Inverse(cameraTransform.parent.rotation) * rotation);
                     IsApproaching = false;
@@ -76,8 +76,8 @@ namespace Memories.Gameplay.Reactions
 
         private IEnumerator Move(Vector3 position, Quaternion rotation)
         {
-            var fromPosition = cameraTransform.localPosition;
-            var fromRotation = cameraTransform.localRotation;
+            Vector3 fromPosition = cameraTransform.localPosition;
+            Quaternion fromRotation = cameraTransform.localRotation;
             float elapsed = 0;
             while (elapsed < travelDuration && cameraTransform != null)
             {

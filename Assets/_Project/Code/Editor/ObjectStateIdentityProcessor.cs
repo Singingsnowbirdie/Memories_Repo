@@ -18,18 +18,18 @@ namespace Memories.Editor
         [MenuItem("Tools/Memories/Validate Persistent IDs")]
         public static void ValidateProject()
         {
-            var ids = new Dictionary<string, string>();
-            foreach (var guid in AssetDatabase.FindAssets("t:Scene", new[] { "Assets/_Project/Locations" }))
+            Dictionary<string, string> ids = new Dictionary<string, string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:Scene", new[] { "Assets/_Project/Locations" }))
             {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                var scene = EditorSceneManager.OpenPreviewScene(path);
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                Scene scene = EditorSceneManager.OpenPreviewScene(path);
                 try
                 {
                     new ObjectStateIdentityProcessor().OnProcessScene(scene, null);
-                    foreach (var root in scene.GetRootGameObjects())
-                    foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                    foreach (GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     {
-                        if (ids.TryGetValue(tracker.PersistentId, out var other))
+                        if (ids.TryGetValue(tracker.PersistentId, out string other))
                             throw new BuildFailedException($"Duplicate persistent ID '{tracker.PersistentId}': {other} and {path}/{tracker.name}");
                         ids.Add(tracker.PersistentId, path + "/" + tracker.name);
                     }
@@ -40,17 +40,17 @@ namespace Memories.Editor
         }
         public void OnProcessScene(Scene scene, BuildReport report)
         {
-            var ids = new Dictionary<string, ObjectStateTracker>();
-            foreach (var root in scene.GetRootGameObjects())
-            foreach (var component in root.GetComponentsInChildren<MonoBehaviour>(true))
+            Dictionary<string, ObjectStateTracker> ids = new Dictionary<string, ObjectStateTracker>();
+            foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (MonoBehaviour component in root.GetComponentsInChildren<MonoBehaviour>(true))
                 if (component is IObjectStateParticipant participant && ObjectStateStore.RequiresPersistence(participant) &&
                     component.GetComponent<ObjectStateTracker>() == null)
                     throw new BuildFailedException($"Missing ObjectStateTracker and explicit persistent ID: {scene.path}/{component.name}");
-            foreach (var root in scene.GetRootGameObjects())
-            foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+            foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
             {
                 ObjectStateStore.ValidateIdentity(tracker.gameObject, tracker.PersistentId);
-                if (ids.TryGetValue(tracker.PersistentId, out var other))
+                if (ids.TryGetValue(tracker.PersistentId, out ObjectStateTracker other))
                     throw new BuildFailedException($"Duplicate persistent ID '{tracker.PersistentId}' in {scene.path}: {other.name} and {tracker.name}");
                 ids.Add(tracker.PersistentId, tracker);
             }

@@ -40,12 +40,12 @@ namespace Memories.Editor
 
         private static void OpenHintGraph(ReactionGraph source, string hintId)
         {
-            var matches = new System.Collections.Generic.HashSet<ReactionGraph>();
-            var visited = new System.Collections.Generic.HashSet<ReactionGraph>();
+            System.Collections.Generic.HashSet<ReactionGraph> matches = new System.Collections.Generic.HashSet<ReactionGraph>();
+            System.Collections.Generic.HashSet<ReactionGraph> visited = new System.Collections.Generic.HashSet<ReactionGraph>();
             void Collect(ReactionGraph graph)
             {
                 if (graph == null || !visited.Add(graph)) return;
-                foreach (var node in graph.nodes)
+                foreach (XNode.Node node in graph.nodes)
                 {
                     if (!(node is ReactionNode action)) continue;
                     if (action.Kind == ReactionKind.StartHints && action.HintId == hintId && action.HintGraph != null)
@@ -57,7 +57,7 @@ namespace Memories.Editor
             // Сначала ищем в вызывающем графе и его подграфах: ID подсказок относятся к их владельцу.
             Collect(source);
             if (matches.Count == 0)
-                foreach (var guid in AssetDatabase.FindAssets("t:ReactionGraph", new[] { "Assets" }))
+                foreach (string guid in AssetDatabase.FindAssets("t:ReactionGraph", new[] { "Assets" }))
                     Collect(AssetDatabase.LoadAssetAtPath<ReactionGraph>(AssetDatabase.GUIDToAssetPath(guid)));
 
             if (matches.Count == 0)
@@ -68,16 +68,16 @@ namespace Memories.Editor
             }
             if (matches.Count == 1)
             {
-                foreach (var graph in matches) NodeEditorWindow.Open(graph);
+                foreach (ReactionGraph graph in matches) NodeEditorWindow.Open(graph);
                 return;
             }
             // Один ID может использоваться разными владельцами. Даём дизайнеру выбрать граф.
-            var choices = new System.Collections.Generic.List<ReactionGraph>(matches);
+            System.Collections.Generic.List<ReactionGraph> choices = new System.Collections.Generic.List<ReactionGraph>(matches);
             choices.Sort((a, b) => string.CompareOrdinal(AssetDatabase.GetAssetPath(a), AssetDatabase.GetAssetPath(b)));
-            var menu = new GenericMenu();
-            foreach (var graph in choices)
+            GenericMenu menu = new GenericMenu();
+            foreach (ReactionGraph graph in choices)
             {
-                var destination = graph;
+                ReactionGraph destination = graph;
                 menu.AddItem(new GUIContent(AssetDatabase.GetAssetPath(graph)), false,
                     () => { if (destination != null) NodeEditorWindow.Open(destination); });
             }
@@ -86,31 +86,31 @@ namespace Memories.Editor
 
         private void DrawCustomReaction(ReactionGraph graph, SerializedProperty key)
         {
-            var names = new System.Collections.Generic.List<string>();
-            var prefabNames = new System.Collections.Generic.List<string>();
+            System.Collections.Generic.List<string> names = new System.Collections.Generic.List<string>();
+            System.Collections.Generic.List<string> prefabNames = new System.Collections.Generic.List<string>();
             bool ownerFound = false;
             void Collect(Component owner)
             {
-                using (var settings = new SerializedObject(owner))
+                using (SerializedObject settings = new SerializedObject(owner))
                 {
-                    var graphProperty = settings.FindProperty("graph") ?? settings.FindProperty("interactionGraph");
+                    SerializedProperty graphProperty = settings.FindProperty("graph") ?? settings.FindProperty("interactionGraph");
                     if (graphProperty?.objectReferenceValue != graph) return;
                     ownerFound = true;
-                    var bindings = settings.FindProperty("customReactions");
+                    SerializedProperty bindings = settings.FindProperty("customReactions");
                     if (bindings == null) return;
-                    var result = EditorUtility.IsPersistent(owner) ? prefabNames : names;
+                    System.Collections.Generic.List<string> result = EditorUtility.IsPersistent(owner) ? prefabNames : names;
                     for (int i = 0; i < bindings.arraySize; i++)
                     {
-                        var binding = bindings.GetArrayElementAtIndex(i);
+                        SerializedProperty binding = bindings.GetArrayElementAtIndex(i);
                         if (binding.FindPropertyRelative("reaction").objectReferenceValue == null) continue;
                         string name = binding.FindPropertyRelative("key").stringValue;
                         if (!result.Contains(name)) result.Add(name);
                     }
                 }
             }
-            foreach (var owner in Resources.FindObjectsOfTypeAll<ReactionInteractable>()) Collect(owner);
-            foreach (var owner in Resources.FindObjectsOfTypeAll<SceneTrigger>()) Collect(owner);
-            foreach (var owner in Resources.FindObjectsOfTypeAll<ReactionGraphBinding>()) Collect(owner);
+            foreach (ReactionInteractable owner in Resources.FindObjectsOfTypeAll<ReactionInteractable>()) Collect(owner);
+            foreach (SceneTrigger owner in Resources.FindObjectsOfTypeAll<SceneTrigger>()) Collect(owner);
+            foreach (ReactionGraphBinding owner in Resources.FindObjectsOfTypeAll<ReactionGraphBinding>()) Collect(owner);
             if (names.Count == 0) names = prefabNames;
 
             EditorGUILayout.LabelField("Кастомная реакция");
@@ -120,14 +120,14 @@ namespace Memories.Editor
             using (new EditorGUI.DisabledScope(names.Count == 0))
                 if (EditorGUILayout.DropdownButton(new GUIContent(label), FocusType.Keyboard))
                 {
-                    var menu = new GenericMenu();
+                    GenericMenu menu = new GenericMenu();
                     foreach (string name in names)
                     {
                         string chosen = name;
                         menu.AddItem(new GUIContent(string.IsNullOrEmpty(name) ? "Основная реакция" : name), name == selected, () =>
                         {
                             if (target == null) return;
-                            using (var settings = new SerializedObject(target))
+                            using (SerializedObject settings = new SerializedObject(target))
                             {
                                 settings.FindProperty("objectKey").stringValue = chosen;
                                 settings.ApplyModifiedProperties();
@@ -151,7 +151,7 @@ namespace Memories.Editor
         {
             serializedObject.Update();
             DrawPorts();
-            var kind = serializedObject.FindProperty("kind");
+            SerializedProperty kind = serializedObject.FindProperty("kind");
             DrawReactionKind(kind);
             DrawReactionSettings(kind);
             serializedObject.ApplyModifiedProperties();
@@ -223,15 +223,15 @@ namespace Memories.Editor
 
         private void DrawSegmentSettings()
         {
-            var path = serializedObject.FindProperty("locationScenePath");
-            var current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
+            SerializedProperty path = serializedObject.FindProperty("locationScenePath");
+            SceneAsset current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.LabelField("Сцена сегмента");
-            var scene = (SceneAsset)EditorGUILayout.ObjectField(current, typeof(SceneAsset), false);
+            SceneAsset scene = (SceneAsset)EditorGUILayout.ObjectField(current, typeof(SceneAsset), false);
             if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
             EditorGUILayout.Space(8);
-            var key = serializedObject.FindProperty("objectKey");
-            var names = ((ReactionGraph)target.graph).ObjectKeys.ToArray();
+            SerializedProperty key = serializedObject.FindProperty("objectKey");
+            string[] names = ((ReactionGraph)target.graph).ObjectKeys.ToArray();
             EditorGUILayout.LabelField("Точка соединения");
             EditorGUI.BeginChangeCheck();
             int chosen = EditorGUILayout.Popup(System.Array.IndexOf(names, key.stringValue), names);
@@ -245,11 +245,11 @@ namespace Memories.Editor
 
         private void DrawLocationSettings(SerializedProperty kind)
         {
-            var path = serializedObject.FindProperty("locationScenePath");
-            var current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
+            SerializedProperty path = serializedObject.FindProperty("locationScenePath");
+            SceneAsset current = AssetDatabase.LoadAssetAtPath<SceneAsset>(path.stringValue);
             EditorGUI.BeginChangeCheck();
             EditorGUILayout.LabelField("Сцена локации");
-            var scene = (SceneAsset)EditorGUILayout.ObjectField(GUIContent.none, current, typeof(SceneAsset), false);
+            SceneAsset scene = (SceneAsset)EditorGUILayout.ObjectField(GUIContent.none, current, typeof(SceneAsset), false);
             if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
             if (kind.intValue == (int)ReactionKind.SwitchEnvironment)
             {
@@ -260,20 +260,20 @@ namespace Memories.Editor
 
         private void DrawVariableSettings()
         {
-            var bankProperty = serializedObject.FindProperty("variableBank");
+            SerializedProperty bankProperty = serializedObject.FindProperty("variableBank");
             EditorGUILayout.LabelField("Банк переменных");
             EditorGUILayout.PropertyField(bankProperty, GUIContent.none);
             EditorGUILayout.Space(6);
-            var bank = bankProperty.objectReferenceValue as CustomVariableBank;
+            CustomVariableBank bank = bankProperty.objectReferenceValue as CustomVariableBank;
             if (bank != null)
             {
-                var id = serializedObject.FindProperty("variableId");
-                var names = new string[bank.Variables.Count + 1];
+                SerializedProperty id = serializedObject.FindProperty("variableId");
+                string[] names = new string[bank.Variables.Count + 1];
                 names[0] = string.IsNullOrEmpty(id.stringValue) ? "Выберите переменную" : "Переменная не найдена";
                 int selected = 0;
                 for (int i = 0; i < bank.Variables.Count; i++)
                 {
-                    var variable = bank.Variables[i];
+                    CustomVariableBank.Variable variable = bank.Variables[i];
                     names[i + 1] = (i + 1) + ". " + variable.Name;
                     if (variable.Id == id.stringValue) selected = i + 1;
                 }
@@ -287,14 +287,14 @@ namespace Memories.Editor
             EditorGUILayout.LabelField("Значение");
             if (bank?.Find(serializedObject.FindProperty("variableId").stringValue)?.Type == CustomVariableType.Integer)
             {
-                var add = serializedObject.FindProperty("addToIntValue");
+                SerializedProperty add = serializedObject.FindProperty("addToIntValue");
                 add.boolValue = EditorGUILayout.Popup("Операция", add.boolValue ? 1 : 0,
                     new[] { "Присвоить", "Прибавить" }) == 1;
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("variableIntValue"), GUIContent.none);
             }
             else
             {
-                var value = serializedObject.FindProperty("variableValue");
+                SerializedProperty value = serializedObject.FindProperty("variableValue");
                 value.boolValue = EditorGUILayout.Popup(value.boolValue ? 1 : 0, new[] { "Нет", "Да" }) == 1;
             }
         }
@@ -344,7 +344,7 @@ namespace Memories.Editor
                 using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(hintId)))
                     if (GUILayout.Button("Открыть граф подсказки"))
                     {
-                        var source = (ReactionGraph)target.graph;
+                        ReactionGraph source = (ReactionGraph)target.graph;
                         EditorApplication.delayCall += () => OpenHintGraph(source, hintId);
                     }
                 EditorGUILayout.Space(8);
@@ -402,16 +402,16 @@ namespace Memories.Editor
         // Показывает результат проверки настроек ноды.
         private void DrawValidation()
         {
-            if (!((ReactionNode)target).Validate(out var error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
+            if (!((ReactionNode)target).Validate(out string error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
         }
 
         // Рисует выбор объекта из привязок графа.
         private void DrawObjectSelector(bool interactivity)
         {
-            var graph = (ReactionGraph)target.graph;
-            var key = serializedObject.FindProperty("objectKey");
+            ReactionGraph graph = (ReactionGraph)target.graph;
+            SerializedProperty key = serializedObject.FindProperty("objectKey");
             int offset = interactivity ? 1 : 0;
-            var names = new string[graph.ObjectKeys.Count + offset];
+            string[] names = new string[graph.ObjectKeys.Count + offset];
             if (interactivity) names[0] = "Объект, запустивший граф";
             int selected = interactivity && string.IsNullOrEmpty(key.stringValue) ? 0 : -1;
             for (int i = 0; i < graph.ObjectKeys.Count; i++)
@@ -436,7 +436,7 @@ namespace Memories.Editor
             EditorGUILayout.LabelField("Переход, сек.");
             EditorGUILayout.PropertyField(serializedObject.FindProperty("lightingDuration"), GUIContent.none);
             EditorGUILayout.Space(8);
-            var waitForLighting = serializedObject.FindProperty("waitForLighting");
+            SerializedProperty waitForLighting = serializedObject.FindProperty("waitForLighting");
             waitForLighting.boolValue = EditorGUILayout.ToggleLeft("Ждать завершения", waitForLighting.boolValue);
             EditorGUILayout.HelpBox("Объект должен иметь LightingGroup. 0 — погасить, 1 — исходная яркость. Без ожидания следующая нода запускается сразу. Перегоревшие лампы не включаются.", MessageType.Info);
         }
@@ -457,7 +457,7 @@ namespace Memories.Editor
         private void DrawActivitySettings(bool interactivity)
         {
             EditorGUILayout.LabelField(interactivity ? "Интерактивность" : "Активность");
-            var active = serializedObject.FindProperty(interactivity ? "interactionEnabled" : "active");
+            SerializedProperty active = serializedObject.FindProperty(interactivity ? "interactionEnabled" : "active");
             active.boolValue = EditorGUILayout.Popup(active.boolValue ? 0 : 1, new[] { "Включить", "Выключить" }) == 0;
             if (!interactivity)
             {

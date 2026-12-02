@@ -38,9 +38,9 @@ namespace Memories.Gameplay.Reactions
         internal ReactionRunner Create(UnityEngine.Object owner, ReactionObjectBinding[] objectBindings,
             CustomReactionBinding[] customReactions)
         {
-            var actions = new ReactionActionExecutor(texts, owner, inventory, variables,
+            ReactionActionExecutor actions = new ReactionActionExecutor(texts, owner, inventory, variables,
                 objectBindings, customReactions, playerLook);
-            var validator = new ReactionRunValidator(texts, memories, owner, locations, inventory,
+            ReactionRunValidator validator = new ReactionRunValidator(texts, memories, owner, locations, inventory,
                 variables, objectBindings, customReactions, playerLook, gameplayMode);
             return new ReactionRunner(manager, sessionToken, texts, memories, owner, locations,
                 variables, objectBindings, customReactions, gameplayMode, actions, validator);

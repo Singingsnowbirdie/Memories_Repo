@@ -54,7 +54,7 @@ namespace Memories.Gameplay
         public static void Bind(Camera camera)
         {
             if (shared == null || shared.instance == null || camera == null) return;
-            var sky = camera.GetComponent<Skybox>();
+            Skybox sky = camera.GetComponent<Skybox>();
             if (sky == null) sky = camera.gameObject.AddComponent<Skybox>();
             sky.enabled = true;
             sky.material = shared.instance;
@@ -64,9 +64,9 @@ namespace Memories.Gameplay
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            foreach (var root in scene.GetRootGameObjects())
+            foreach (GameObject root in scene.GetRootGameObjects())
             {
-                foreach (var camera in root.GetComponentsInChildren<Camera>(true))
+                foreach (Camera camera in root.GetComponentsInChildren<Camera>(true))
                     if (camera.CompareTag("MainCamera")) Bind(camera);
             }
         }
@@ -112,7 +112,7 @@ namespace Memories.Gameplay
                 RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
                 RenderSettings.ambientIntensity = 1;
                 RenderSettings.ambientLight = ambientColor;
-                var probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
+                UnityEngine.Rendering.SphericalHarmonicsL2 probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
                 probe.AddAmbientLight(ambientColor.linear);
                 RenderSettings.ambientProbe = probe;
             }

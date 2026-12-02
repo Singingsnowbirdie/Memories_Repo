@@ -35,7 +35,7 @@ namespace Memories.Gameplay.Memories
 
         public IDisposable HoldExit()
         {
-            var source = playback;
+            CancellationTokenSource source = playback;
             if (source == null) throw new InvalidOperationException("No comic is playing.");
             exitHolds++;
             TraceMemory("HoldExit acquired");
@@ -46,7 +46,7 @@ namespace Memories.Gameplay.Memories
         {
             private Action release;
             public ExitHold(Action release) => this.release = release;
-            public void Dispose() { var action = release; release = null; action?.Invoke(); }
+            public void Dispose() { Action action = release; release = null; action?.Invoke(); }
         }
 
         public UniTask WaitForFirstFrameAsync(CancellationToken token) =>
@@ -83,7 +83,7 @@ namespace Memories.Gameplay.Memories
         public bool ReplayFromCollection(string id)
         {
             if (disposed || IsPlaying || state.Mode != GameplayMode.Paused) return false;
-            foreach (var memory in collection.Memories)
+            foreach (MemoryCollection.FoundMemory memory in collection.Memories)
                 if (memory.Id == id) return StartPlayback(id, memory.Graph, true);
             return false;
         }
@@ -91,7 +91,7 @@ namespace Memories.Gameplay.Memories
         private bool StartPlayback(string id, MemoryGraph graph, bool fromPause)
         {
             if (graph == null) { Debug.LogWarning("Осколку не назначен граф воспоминания."); return false; }
-            if (!graph.TryGetSequence(out var frames, out var error))
+            if (!graph.TryGetSequence(out List<Node> frames, out string error))
             { Debug.LogWarning("Воспоминание не запущено: " + error, graph); return false; }
             if (fromPause ? !state.TrySwitch(GameplayMode.Paused, GameplayMode.Reading) : !state.TryEnter(GameplayMode.Reading)) return false;
             if (!fromPause) texts?.Stop();
@@ -110,13 +110,13 @@ namespace Memories.Gameplay.Memories
 
         private async UniTask PlayAsync(List<Node> frames, CancellationTokenSource source)
         {
-            var visible = firstFrame;
-            var completion = finished;
+            UniTaskCompletionSource visible = firstFrame;
+            UniTaskCompletionSource completion = finished;
             bool completed = false;
             try
             {
                 view.Show();
-                foreach (var step in frames)
+                foreach (Node step in frames)
                 {
                     source.Token.ThrowIfCancellationRequested();
                     if (step is MemoryMusicNode musicNode)
@@ -127,13 +127,13 @@ namespace Memories.Gameplay.Memories
                     if (step is MemorySoundNode soundNode)
                     {
                         TraceMemory($"Sound begin wait={soundNode.WaitForCompletion}");
-                        var sound = sounds.PlayAsync(soundNode, source.Token);
+                        UniTask sound = sounds.PlayAsync(soundNode, source.Token);
                         if (soundNode.WaitForCompletion) await sound;
                         else sound.Forget();
                         TraceMemory("Sound node passed");
                         continue;
                     }
-                    var frame = (MemoryFrameNode)step;
+                    MemoryFrameNode frame = (MemoryFrameNode)step;
                     diagnosticFrame++;
                     advanceRequested = false;
                     showingFrame = true;
@@ -210,7 +210,7 @@ namespace Memories.Gameplay.Memories
         {
             TraceMemory("Cancel requested");
             if (playback == null) return;
-            var source = playback;
+            CancellationTokenSource source = playback;
             playback = null;
             currentId = null;
             currentGraph = null;

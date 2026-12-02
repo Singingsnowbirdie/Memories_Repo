@@ -28,11 +28,11 @@ namespace Unity.Splines.Examples
 
         void OpenContextMenu()
         {
-            var menu = new GenericMenu();
+            GenericMenu menu = new GenericMenu();
             for (int i = 0; i < m_SplineDataTypes.Length; i++)
             {
-                var index = i;
-                var component = m_SplineDataTypes[i];
+                int index = i;
+                string component = m_SplineDataTypes[i];
                 menu.AddItem(new GUIContent(component, Tooltip), text == component,
                     () => SetSelectedComponent(index));
             }

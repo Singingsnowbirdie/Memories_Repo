@@ -24,7 +24,7 @@ namespace Unity.Splines.Examples
         {
             get
             {
-                foreach (var width in m_Widths)
+                foreach (SplineData<float> width in m_Widths)
                 {
                     if (width.DefaultValue == 0)
                         width.DefaultValue = 1f;
@@ -162,8 +162,8 @@ namespace Unity.Splines.Examples
 
             if (m_Widths.Count < LoftSplines.Count)
             {
-                var delta = LoftSplines.Count - m_Widths.Count;
-                for (var i = 0; i < delta; i++)
+                int delta = LoftSplines.Count - m_Widths.Count;
+                for (int i = 0; i < delta; i++)
                 {
 #if  UNITY_EDITOR
                     Undo.RecordObject(this, "Modifying Widths SplineData");
@@ -204,7 +204,7 @@ namespace Unity.Splines.Examples
             if (LoftSplines == null)
                 return;
 
-            foreach (var spline in LoftSplines)
+            foreach (Spline spline in LoftSplines)
             {
                 if (s == spline)
                 {
@@ -221,7 +221,7 @@ namespace Unity.Splines.Examples
 
         void OnAfterSplineDataWasModified(SplineData<float> splineData)
         {
-            foreach (var width in m_Widths)
+            foreach (SplineData<float> width in m_Widths)
             {
                 if (splineData == width)
                 {
@@ -243,7 +243,7 @@ namespace Unity.Splines.Examples
             m_Textures.Capacity = 0;
             m_Indices.Capacity = 0;
 
-            for (var i = 0; i < LoftSplines.Count; i++)
+            for (int i = 0; i < LoftSplines.Count; i++)
                 Loft(LoftSplines[i], i);
 
             LoftMesh.SetVertices(m_Positions);
@@ -268,29 +268,29 @@ namespace Unity.Splines.Examples
             if (length <= 0.001f)
                 return;
 
-            var segmentsPerLength = SegmentsPerMeter * length;
-            var segments = Mathf.CeilToInt(segmentsPerLength);
-            var segmentStepT = (1f / SegmentsPerMeter) / length;
-            var steps = segments + 1;
-            var vertexCount = steps * 2;
-            var triangleCount = segments * 6;
-            var prevVertexCount = m_Positions.Count;
+            float segmentsPerLength = SegmentsPerMeter * length;
+            int segments = Mathf.CeilToInt(segmentsPerLength);
+            float segmentStepT = (1f / SegmentsPerMeter) / length;
+            int steps = segments + 1;
+            int vertexCount = steps * 2;
+            int triangleCount = segments * 6;
+            int prevVertexCount = m_Positions.Count;
 
             m_Positions.Capacity += vertexCount;
             m_Normals.Capacity += vertexCount;
             m_Textures.Capacity += vertexCount;
             m_Indices.Capacity += triangleCount;
 
-            var t = 0f;
+            float t = 0f;
             for (int i = 0; i < steps; i++)
             {
-                SplineUtility.Evaluate(spline, t, out var pos, out var dir, out var up);
+                SplineUtility.Evaluate(spline, t, out float3 pos, out float3 dir, out float3 up);
 
                 // If dir evaluates to zero (linear or broken zero length tangents?)
                 // then attempt to advance forward by a small amount and build direction to that point
                 if (math.length(dir) == 0)
                 {
-                    var nextPos = spline.GetPointAtLinearDistance(t, 0.01f, out _);
+                    float3 nextPos = spline.GetPointAtLinearDistance(t, 0.01f, out _);
                     dir = math.normalizesafe(nextPos - pos);
 
                     if (math.length(dir) == 0)
@@ -303,10 +303,10 @@ namespace Unity.Splines.Examples
                         dir = new float3(0, 0, 1);
                 }
 
-                var scale = transform.lossyScale;
-                var tangent = math.normalizesafe(math.cross(up, dir)) * new float3(1f / scale.x, 1f / scale.y, 1f / scale.z);
+                Vector3 scale = transform.lossyScale;
+                float3 tangent = math.normalizesafe(math.cross(up, dir)) * new float3(1f / scale.x, 1f / scale.y, 1f / scale.z);
 
-                var w = 1f;
+                float w = 1f;
                 if (widthDataIndex < m_Widths.Count)
                 {
                     w = m_Widths[widthDataIndex].DefaultValue;

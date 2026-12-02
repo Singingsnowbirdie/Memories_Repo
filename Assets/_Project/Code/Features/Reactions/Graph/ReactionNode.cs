@@ -150,7 +150,7 @@ namespace Memories.Gameplay.Reactions
                 if (hintGraph == null || hintGraph == graph || hintTimeout <= 0 ||
                     float.IsNaN(hintTimeout) || float.IsInfinity(hintTimeout))
                 { error = "Назначьте отдельный граф подсказки и положительный таймаут в секундах."; return false; }
-                foreach (var node in hintGraph.nodes)
+                foreach (Node node in hintGraph.nodes)
                     if (node is ReactionNode action && (action.Kind == ReactionKind.StartHints || action.Kind == ReactionKind.ChangeLocation || action.Kind == ReactionKind.LoadSegment || action.Kind == ReactionKind.SwitchEnvironment))
                     { error = "Граф подсказки не должен запускать таймеры или менять локацию."; return false; }
                 return hintGraph.TryGetSequence(out _, out error);

@@ -38,7 +38,7 @@ namespace Memories.Gameplay.Reactions
             {
                 case ReactionKind.ObjectActivity:
                 {
-                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var target))
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject target))
                         throw new InvalidOperationException("Объект графа недоступен: " + action.ObjectKey);
                     if (action.Active && !target.activeSelf && action.RevealDuration > 0 && action.RevealShader != null)
                         ObjectReveal.Play(target, action.RevealShader, action.RevealDuration, action.RevealDelay);
@@ -55,8 +55,8 @@ namespace Memories.Gameplay.Reactions
                 }
                 case ReactionKind.PlayAnimation:
                 {
-                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationObject) ||
-                        !animationObject.TryGetComponent<SceneAnimation>(out var sceneAnimation) || !sceneAnimation.isActiveAndEnabled)
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject animationObject) ||
+                        !animationObject.TryGetComponent<SceneAnimation>(out SceneAnimation sceneAnimation) || !sceneAnimation.isActiveAndEnabled)
                         throw new InvalidOperationException("Анимация недоступна: " + action.ObjectKey);
                     sceneAnimation.Play();
                     if (action.WaitForAnimation)
@@ -70,16 +70,16 @@ namespace Memories.Gameplay.Reactions
                 }
                 case ReactionKind.StopAnimation:
                 {
-                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationTarget) ||
-                        !animationTarget.TryGetComponent<IStoppableAnimation>(out var animation))
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject animationTarget) ||
+                        !animationTarget.TryGetComponent<IStoppableAnimation>(out IStoppableAnimation animation))
                         throw new InvalidOperationException("Анимация недоступна: " + action.ObjectKey);
                     animation.StopAnimation();
                     return true;
                 }
                 case ReactionKind.ChangeLighting:
                 {
-                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var lightingTarget) ||
-                        !lightingTarget.TryGetComponent<LightingGroup>(out var lighting) || !lighting.isActiveAndEnabled)
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject lightingTarget) ||
+                        !lightingTarget.TryGetComponent<LightingGroup>(out LightingGroup lighting) || !lighting.isActiveAndEnabled)
                         throw new InvalidOperationException("Группа освещения недоступна: " + action.ObjectKey);
                     lighting.Change(action.LightingBrightness, action.LightingDuration);
                     if (action.WaitForLighting)
@@ -89,21 +89,21 @@ namespace Memories.Gameplay.Reactions
                 }
                 case ReactionKind.LookAtObject:
                 {
-                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var lookTarget))
+                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject lookTarget))
                         throw new InvalidOperationException("Look target is unavailable: " + action.ObjectKey);
                     await playerLook.ExecuteAsync(lookTarget.transform, action.LookDuration, action.LookMaxSpeed, token);
                     return true;
                 }
                 case ReactionKind.ObjectInteractivity:
                 {
-                    if (!TryGetInteractable(action, out var interactable))
+                    if (!TryGetInteractable(action, out ReactionInteractable interactable))
                         throw new InvalidOperationException("Интерактивный объект недоступен: " + action.ObjectKey);
                     interactable.SetInteractionEnabled(action.InteractionEnabled);
                     return true;
                 }
                 case ReactionKind.CustomReaction:
                 {
-                    if (!TryGetCustomReaction(action, out var customReaction))
+                    if (!TryGetCustomReaction(action, out CustomReaction customReaction))
                         throw new InvalidOperationException("Компонент CustomReaction недоступен на объекте.");
                     await customReaction.ExecuteAsync(token);
                     if (customReaction is FocusCameraReaction focus)
@@ -152,7 +152,7 @@ namespace Memories.Gameplay.Reactions
             interactable = null;
             if (string.IsNullOrEmpty(action.ObjectKey))
                 interactable = owner as ReactionInteractable;
-            else if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var target))
+            else if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject target))
                 interactable = target.GetComponent<ReactionInteractable>();
             return interactable != null;
         }

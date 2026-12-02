@@ -26,21 +26,21 @@ namespace Memories.Gameplay.Interaction
             this.key = key;
             persist = persistProgress;
             if (!persistProgress) return;
-            var itemsById = new Dictionary<string, QuestItem>(StringComparer.Ordinal);
-            foreach (var item in catalog)
+            Dictionary<string, QuestItem> itemsById = new Dictionary<string, QuestItem>(StringComparer.Ordinal);
+            foreach (QuestItem item in catalog)
                 if (item != null && item.IsValid) itemsById[item.Id] = item;
             if (PlayerPrefs.HasKey(key))
             {
                 try
                 {
-                    var saved = JsonUtility.FromJson<SavedInventory>(PlayerPrefs.GetString(key));
+                    SavedInventory saved = JsonUtility.FromJson<SavedInventory>(PlayerPrefs.GetString(key));
                     if (saved != null && saved.version == 1 && saved.consumedIds != null)
-                        foreach (var id in saved.consumedIds) inventory.RestoreConsumed(id);
+                        foreach (string id in saved.consumedIds) inventory.RestoreConsumed(id);
                     if (saved != null && saved.version == 1 && saved.ids != null)
                         foreach (string id in saved.ids)
                         {
                             if (string.IsNullOrWhiteSpace(id)) continue;
-                            if (itemsById.TryGetValue(id, out var item)) inventory.TryAdd(item);
+                            if (itemsById.TryGetValue(id, out QuestItem item)) inventory.TryAdd(item);
                             else if (!unresolved.Contains(id)) unresolved.Add(id);
                         }
                 }
@@ -55,9 +55,9 @@ namespace Memories.Gameplay.Interaction
         private void Save()
         {
             if (!persist) return;
-            var saved = new SavedInventory();
-            foreach (var item in inventory.Items) saved.ids.Add(item.Id);
-            foreach (var id in inventory.ConsumedIds) saved.consumedIds.Add(id);
+            SavedInventory saved = new SavedInventory();
+            foreach (QuestItem item in inventory.Items) saved.ids.Add(item.Id);
+            foreach (string id in inventory.ConsumedIds) saved.consumedIds.Add(id);
             foreach (string id in unresolved)
                 if (!saved.ids.Contains(id)) saved.ids.Add(id);
             PlayerPrefs.SetString(key, JsonUtility.ToJson(saved));

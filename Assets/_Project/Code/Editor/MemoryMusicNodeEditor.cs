@@ -16,12 +16,12 @@ namespace Memories.Editor
             serializedObject.Update();
             NodeEditorGUILayout.PortField(new GUIContent("Вход"), target.GetInputPort("previous"));
             NodeEditorGUILayout.PortField(new GUIContent("Далее"), target.GetOutputPort("next"));
-            var action = serializedObject.FindProperty("action");
+            SerializedProperty action = serializedObject.FindProperty("action");
             action.enumValueIndex = EditorGUILayout.Popup("Действие", action.enumValueIndex, Actions);
             if (action.enumValueIndex == (int)MemoryMusicAction.Play)
             {
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("clip"), new GUIContent("Аудиоклип"));
-                var loop = serializedObject.FindProperty("loop");
+                SerializedProperty loop = serializedObject.FindProperty("loop");
                 loop.boolValue = EditorGUILayout.ToggleLeft("Зацикливание", loop.boolValue);
                 if (serializedObject.FindProperty("clip").objectReferenceValue == null)
                     EditorGUILayout.HelpBox("Клип не назначен. Нода будет пропущена, воспоминание продолжится без новой музыки.", MessageType.Info);

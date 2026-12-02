@@ -31,7 +31,7 @@ namespace Memories.Gameplay.Triggers
         public void RestoreState(string state)
         {
             if (string.IsNullOrEmpty(state)) return;
-            var saved = JsonUtility.FromJson<SavedState>(state);
+            SavedState saved = JsonUtility.FromJson<SavedState>(state);
             // Older reminder objects stored only the active hint list after interaction.
             fired = saved.hints == null || saved.fired;
             reactions?.RestoreHints(this, saved.hints ?? state);
@@ -61,12 +61,12 @@ namespace Memories.Gameplay.Triggers
         }
         private void Awake()
         {
-            var body = GetComponent<Rigidbody>();
+            Rigidbody body = GetComponent<Rigidbody>();
             body.isKinematic = true;
             body.useGravity = false;
-            foreach (var renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
+            foreach (Renderer renderer in GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
             if (triggerEvent == null) triggerEvent = GetComponent<TriggerEvent>();
-            var volume = GetComponent<Collider>();
+            Collider volume = GetComponent<Collider>();
             if (volume == null || !volume.isTrigger)
                 Debug.LogWarning("Scene Trigger requires a Collider with Is Trigger enabled.", this);
         }

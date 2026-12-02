@@ -28,7 +28,7 @@ namespace Unity.Splines.Examples
 
         void Update()
         {
-            cameraTrack.Evaluate(math.frac(speed * Time.time), out var pos, out var right, out var up);
+            cameraTrack.Evaluate(math.frac(speed * Time.time), out float3 pos, out float3 right, out float3 up);
             Vector3 forward = Vector3.Cross(right, up);
             transform.position = pos;
             transform.LookAt((Vector3) pos + forward);

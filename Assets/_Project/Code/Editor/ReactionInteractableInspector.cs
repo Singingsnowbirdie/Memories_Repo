@@ -14,7 +14,7 @@ namespace Memories.Editor
             serializedObject.Update();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("initiallyInteractable"), new GUIContent("Доступен изначально"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("prompt"), new GUIContent("Подсказка"));
-            var graph = serializedObject.FindProperty("graph");
+            SerializedProperty graph = serializedObject.FindProperty("graph");
             EditorGUILayout.PropertyField(graph, new GUIContent("Граф реакций"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("objectBindings"), new GUIContent("Объекты графа"), true);
             EditorGUILayout.PropertyField(serializedObject.FindProperty("customReactions"), new GUIContent("Кастомные реакции"), true);
@@ -22,7 +22,7 @@ namespace Memories.Editor
             if (graph.objectReferenceValue is ReactionGraph asset)
             {
                 if (GUILayout.Button("Открыть граф реакций")) NodeEditorWindow.Open(asset);
-                if (!asset.TryGetSequence(out _, out var error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
+                if (!asset.TryGetSequence(out _, out string error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
             }
             else EditorGUILayout.HelpBox("Назначьте граф реакций. На объекте или его дочернем объекте нужен обычный коллайдер, без Is Trigger.", MessageType.Info);
         }

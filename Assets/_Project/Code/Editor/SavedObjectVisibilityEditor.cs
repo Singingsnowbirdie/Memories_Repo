@@ -11,19 +11,19 @@ namespace Memories.Editor
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            var bankProperty = serializedObject.FindProperty("variableBank");
-            var id = serializedObject.FindProperty("variableId");
+            SerializedProperty bankProperty = serializedObject.FindProperty("variableBank");
+            SerializedProperty id = serializedObject.FindProperty("variableId");
             EditorGUILayout.LabelField("Банк переменных");
             EditorGUILayout.PropertyField(bankProperty, GUIContent.none);
             EditorGUILayout.Space(6);
             EditorGUILayout.LabelField("Переменная");
-            var bank = bankProperty.objectReferenceValue as CustomVariableBank;
+            CustomVariableBank bank = bankProperty.objectReferenceValue as CustomVariableBank;
             if (bank == null || bank.Variables.Count == 0)
                 EditorGUILayout.HelpBox(bank == null ? "Назначьте банк переменных." : "В банке нет переменных.", MessageType.Info);
             else
             {
-                var variables = bank.Variables.Where(v => v.Type == CustomVariableType.Boolean).ToArray();
-                var names = new string[variables.Length];
+                CustomVariableBank.Variable[] variables = bank.Variables.Where(v => v.Type == CustomVariableType.Boolean).ToArray();
+                string[] names = new string[variables.Length];
                 int selected = -1;
                 for (int i = 0; i < names.Length; i++)
                 {

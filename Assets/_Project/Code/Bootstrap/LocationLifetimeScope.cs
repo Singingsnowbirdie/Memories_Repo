@@ -37,9 +37,9 @@ namespace Memories.Bootstrap
                 container.Resolve<PlayerMotor>().GetComponentInChildren<Camera>()), Lifetime.Singleton);
             builder.Register<IInteractionView>(container =>
             {
-                var prefab = Resources.Load<InteractionHud>("InteractionHud");
+                InteractionHud prefab = Resources.Load<InteractionHud>("InteractionHud");
                 if (prefab == null) throw new System.InvalidOperationException("InteractionHud prefab is missing.");
-                var hud = Instantiate(prefab, transform, false);
+                InteractionHud hud = Instantiate(prefab, transform, false);
                 hud.GetComponent<InventoryHud>().Initialize(container.Resolve<QuestInventory>(),
                     container.Resolve<GameplayModeState>());
                 return hud;
@@ -48,14 +48,14 @@ namespace Memories.Bootstrap
             builder.RegisterEntryPoint<InteractionEntryPoint>();
             builder.Register<IStoryTextView>(container =>
             {
-                var prefab = Resources.Load<StoryTextView>("StoryTextView");
+                StoryTextView prefab = Resources.Load<StoryTextView>("StoryTextView");
                 if (prefab == null) throw new System.InvalidOperationException("StoryTextView prefab is missing.");
                 return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
             builder.Register<StoryTextPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<IPauseView>(container =>
             {
-                var prefab = Resources.Load<PauseMenuView>("PauseMenuView");
+                PauseMenuView prefab = Resources.Load<PauseMenuView>("PauseMenuView");
                 if (prefab == null) throw new System.InvalidOperationException("PauseMenuView prefab is missing.");
                 return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
@@ -73,24 +73,24 @@ namespace Memories.Bootstrap
             builder.RegisterBuildCallback(container => container.Resolve<PausePresenter>());
             builder.Register<IMemoryView>(container =>
             {
-                var prefab = Resources.Load<MemoryView>("MemoryView");
+                MemoryView prefab = Resources.Load<MemoryView>("MemoryView");
                 if (prefab == null) throw new System.InvalidOperationException("MemoryView prefab is missing.");
                 return Instantiate(prefab, transform, false);
             }, Lifetime.Singleton);
             builder.Register<MemoryPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<IMemorySound>(container =>
             {
-                var audio = new GameObject("Memory sounds");
+                GameObject audio = new GameObject("Memory sounds");
                 audio.transform.SetParent(transform, false);
-                var player = audio.AddComponent<MemorySoundPlayer>();
+                MemorySoundPlayer player = audio.AddComponent<MemorySoundPlayer>();
                 player.Initialize(container.Resolve<AudioVolumeSettings>());
                 return player;
             }, Lifetime.Singleton);
             builder.Register<IMemoryMusic>(container =>
             {
-                var audio = new GameObject("Memory music");
+                GameObject audio = new GameObject("Memory music");
                 audio.transform.SetParent(transform, false);
-                var player = audio.AddComponent<MemoryMusicPlayer>();
+                MemoryMusicPlayer player = audio.AddComponent<MemoryMusicPlayer>();
                 player.Initialize(container.Resolve<AudioVolumeSettings>());
                 return player;
             }, Lifetime.Singleton);
@@ -98,7 +98,7 @@ namespace Memories.Bootstrap
             {
                 // Регистрируем обработку Escape после паузы: режим чтения перехватывает клавишу, закрывая своё окно.
                 container.Resolve<PausePresenter>();
-                var presenter = container.Resolve<MemoryPresenter>();
+                MemoryPresenter presenter = container.Resolve<MemoryPresenter>();
                 container.Resolve<MemoryLibraryPresenter>();
                 container.Resolve<SettingsPresenter>();
             });

@@ -23,11 +23,11 @@ namespace Memories.Gameplay.Memories
         {
             token.ThrowIfCancellationRequested();
             if (node.Clip == null) return;
-            var playback = new Playback { Cancellation = CancellationTokenSource.CreateLinkedTokenSource(token) };
+            Playback playback = new Playback { Cancellation = CancellationTokenSource.CreateLinkedTokenSource(token) };
             active.Add(playback);
             try
             {
-                var cancellation = playback.Cancellation.Token;
+                CancellationToken cancellation = playback.Cancellation.Token;
                 if (node.Delay > 0)
                     await UniTask.Delay(TimeSpan.FromSeconds(node.Delay), ignoreTimeScale: true, cancellationToken: cancellation);
                 cancellation.ThrowIfCancellationRequested();
@@ -39,7 +39,7 @@ namespace Memories.Gameplay.Memories
                 playback.Source.spatialBlend = 0;
                 playback.Source.ignoreListenerPause = true;
                 playback.Source.clip = node.Clip;
-                var volume = playback.Root.AddComponent<AudioVolumeBinding>();
+                AudioVolumeBinding volume = playback.Root.AddComponent<AudioVolumeBinding>();
                 if (settings != null) volume.Initialize(settings, AudioChannel.Sounds);
                 playback.Source.Play();
                 await UniTask.Delay(TimeSpan.FromSeconds(node.Clip.length), ignoreTimeScale: true, cancellationToken: cancellation);
@@ -54,7 +54,7 @@ namespace Memories.Gameplay.Memories
 
         public void StopAll()
         {
-            foreach (var playback in active.ToArray())
+            foreach (Playback playback in active.ToArray())
             {
                 playback.Cancellation.Cancel();
                 Release(playback);

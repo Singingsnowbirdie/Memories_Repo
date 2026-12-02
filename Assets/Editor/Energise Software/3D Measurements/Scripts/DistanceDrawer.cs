@@ -18,15 +18,15 @@ namespace Measure
 			int count = MeasureEditor.hitListData.hits.Count;
 			if (count < 2) return;
 
-			var currentSceneView = SceneView.lastActiveSceneView;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
 			if (currentSceneView == null) return;
 
 			switch (MeasureEditor.Sequence)
 			{
 				case MeasureSequence.All:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
-						for (var j = i + 1; j < count; j++)
+						for (int j = i + 1; j < count; j++)
 						{
 							DrawLineBetweenHits(i, j, currentSceneView);
 						}
@@ -35,7 +35,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Linear:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
 						DrawLineBetweenHits(i, i + 1, currentSceneView);
 					}
@@ -43,7 +43,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Pair:
-					for (var i = 0; i < count - 1; i += 2)
+					for (int i = 0; i < count - 1; i += 2)
 					{
 						DrawLineBetweenHits(i, i + 1, currentSceneView);
 					}
@@ -54,9 +54,9 @@ namespace Measure
 
 		private void DrawLineBetweenHits(int index1, int index2, SceneView sceneView)
 		{
-			if (!MeasureEditor.CalculateClosestVertex(MeasureEditor.hitListData.hits[index1], out var closestVertex1))
+			if (!MeasureEditor.CalculateClosestVertex(MeasureEditor.hitListData.hits[index1], out Vector3 closestVertex1))
 				return;
-			if (!MeasureEditor.CalculateClosestVertex(MeasureEditor.hitListData.hits[index2], out var closestVertex2))
+			if (!MeasureEditor.CalculateClosestVertex(MeasureEditor.hitListData.hits[index2], out Vector3 closestVertex2))
 				return;
 
 			new LineBuilder(sceneView, closestVertex1, closestVertex2)
@@ -77,15 +77,15 @@ namespace Measure
 			int count = MeasureEditor.hitListData.hits.Count;
 			if (count < 2) return;
 
-			var currentSceneView = SceneView.lastActiveSceneView;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
 			if (currentSceneView == null) return;
 
 			switch (MeasureEditor.Sequence)
 			{
 				case MeasureSequence.All:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
-						for (var j = i + 1; j < count; j++)
+						for (int j = i + 1; j < count; j++)
 						{
 							DrawLineBetweenHitPoints(i, j, currentSceneView);
 						}
@@ -94,7 +94,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Linear:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
 						DrawLineBetweenHitPoints(i, i + 1, currentSceneView);
 					}
@@ -102,7 +102,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Pair:
-					for (var i = 0; i < count - 1; i += 2)
+					for (int i = 0; i < count - 1; i += 2)
 					{
 						DrawLineBetweenHitPoints(i, i + 1, currentSceneView);
 					}
@@ -113,8 +113,8 @@ namespace Measure
 
 		private void DrawLineBetweenHitPoints(int index1, int index2, SceneView sceneView)
 		{
-			var hit1 = MeasureEditor.hitListData.hits[index1];
-			var hit2 = MeasureEditor.hitListData.hits[index2];
+			RaycastHitData hit1 = MeasureEditor.hitListData.hits[index1];
+			RaycastHitData hit2 = MeasureEditor.hitListData.hits[index2];
 			Vector3 pointA = hit1.Point;
 			Vector3 pointB = hit2.Point;
 
@@ -148,7 +148,7 @@ namespace Measure
 			int count = MeasureEditor.hitListData.hits.Count;
 			if (count < 2) return;
 
-			var currentSceneView = SceneView.lastActiveSceneView;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
 			if (currentSceneView == null) return;
 
 			HashSet<string> drawnPairs = new HashSet<string>();
@@ -156,9 +156,9 @@ namespace Measure
 			switch (MeasureEditor.Sequence)
 			{
 				case MeasureSequence.All:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
-						for (var j = i + 1; j < count; j++)
+						for (int j = i + 1; j < count; j++)
 						{
 							DrawCenterMassLine(i, j, currentSceneView, drawnPairs);
 						}
@@ -167,7 +167,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Linear:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
 						DrawCenterMassLine(i, i + 1, currentSceneView, drawnPairs);
 					}
@@ -175,7 +175,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Pair:
-					for (var i = 0; i < count - 1; i += 2)
+					for (int i = 0; i < count - 1; i += 2)
 					{
 						DrawCenterMassLine(i, i + 1, currentSceneView, drawnPairs);
 					}
@@ -194,25 +194,25 @@ namespace Measure
 		/// <param name="drawnPairs">HashSet tracking pairs of game objects that have been processed to prevent redundancy.</param>
 		private void DrawCenterMassLine(int index1, int index2, SceneView sceneView, HashSet<string> drawnPairs)
 		{
-			var hit1 = MeasureEditor.hitListData.hits[index1];
-			var hit2 = MeasureEditor.hitListData.hits[index2];
+			RaycastHitData hit1 = MeasureEditor.hitListData.hits[index1];
+			RaycastHitData hit2 = MeasureEditor.hitListData.hits[index2];
 
 			if (hit1.Transform == null || hit2.Transform == null) return;
 			if (hit1.GameObject == hit2.GameObject) return;
 
-			var ids = new List<int>
+			List<int> ids = new List<int>
 			{
 				hit1.GameObject.GetInstanceID(),
 				hit2.GameObject.GetInstanceID()
 			};
 			ids.Sort();
-			var pairId = $"{ids[0]}_{ids[1]}";
+			string pairId = $"{ids[0]}_{ids[1]}";
 
 			if (drawnPairs.Contains(pairId)) return;
 			drawnPairs.Add(pairId);
 
-			if (!hit1.TryGetBoundsInWorld(MeasureEditor.InteractionType, out var b1, out var isMesh) ||
-			    !hit2.TryGetBoundsInWorld(MeasureEditor.InteractionType, out var b2, out var isMesh2))
+			if (!hit1.TryGetBoundsInWorld(MeasureEditor.InteractionType, out Bounds b1, out bool isMesh) ||
+			    !hit2.TryGetBoundsInWorld(MeasureEditor.InteractionType, out Bounds b2, out bool isMesh2))
 			{
 				return;
 			}
@@ -238,7 +238,7 @@ namespace Measure
 			int count = MeasureEditor.hitListData.hits.Count;
 			if (count < 2) return;
 
-			var currentSceneView = SceneView.lastActiveSceneView;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
 			if (currentSceneView == null) return;
 
 			HashSet<string> processedPairs = new HashSet<string>();
@@ -246,9 +246,9 @@ namespace Measure
 			switch (MeasureEditor.Sequence)
 			{
 				case MeasureSequence.All:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
-						for (var j = i + 1; j < count; j++)
+						for (int j = i + 1; j < count; j++)
 						{
 							DrawClosestPointLine(i, j, currentSceneView, processedPairs);
 						}
@@ -257,7 +257,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Linear:
-					for (var i = 0; i < count - 1; i++)
+					for (int i = 0; i < count - 1; i++)
 					{
 						DrawClosestPointLine(i, i + 1, currentSceneView, processedPairs);
 					}
@@ -265,7 +265,7 @@ namespace Measure
 					break;
 
 				case MeasureSequence.Pair:
-					for (var i = 0; i < count - 1; i += 2)
+					for (int i = 0; i < count - 1; i += 2)
 					{
 						DrawClosestPointLine(i, i + 1, currentSceneView, processedPairs);
 					}
@@ -285,19 +285,19 @@ namespace Measure
 		/// <param name="processedPairs">HashSet tracking pairs of game objects that have been processed to prevent redundancy.</param>
 		private void DrawClosestPointLine(int index1, int index2, SceneView sceneView, HashSet<string> processedPairs)
 		{
-			var hitA = MeasureEditor.hitListData.hits[index1];
-			var hitB = MeasureEditor.hitListData.hits[index2];
+			RaycastHitData hitA = MeasureEditor.hitListData.hits[index1];
+			RaycastHitData hitB = MeasureEditor.hitListData.hits[index2];
 
 			if (hitA.GameObject == hitB.GameObject) return;
 			if (hitA.GameObject == null || hitA.Transform == null) return;
 			if (hitB.GameObject == null || hitB.Transform == null) return;
-			var ids = new List<int>
+			List<int> ids = new List<int>
 			{
 				hitA.GameObject.GetInstanceID(),
 				hitB.GameObject.GetInstanceID()
 			};
 			ids.Sort();
-			var pairId = $"{ids[0]}_{ids[1]}";
+			string pairId = $"{ids[0]}_{ids[1]}";
 
 			if (processedPairs.Contains(pairId)) return;
 			processedPairs.Add(pairId);
@@ -382,48 +382,48 @@ namespace Measure
 		{
 			// http://www.r-5.org/files/books/computers/algo-list/realtime-3d/Christer_Ericson-Real-Time_Collision_Detection-EN.pdf
 			// https://jvm-gaming.org/t/triangle-intersection-tests/43457
-			var ab = b - a;
-			var ac = c - a;
-			var ap = point - a;
+			Vector3 ab = b - a;
+			Vector3 ac = c - a;
+			Vector3 ap = point - a;
 
-			var d1 = Vector3.Dot(ab, ap);
-			var d2 = Vector3.Dot(ac, ap);
+			float d1 = Vector3.Dot(ab, ap);
+			float d2 = Vector3.Dot(ac, ap);
 			if (d1 <= 0.0f && d2 <= 0.0f) return a;
 
-			var bp = point - b;
-			var d3 = Vector3.Dot(ab, bp);
-			var d4 = Vector3.Dot(ac, bp);
+			Vector3 bp = point - b;
+			float d3 = Vector3.Dot(ab, bp);
+			float d4 = Vector3.Dot(ac, bp);
 			if (d3 >= 0.0f && d4 <= d3) return b;
 
-			var vc = d1 * d4 - d3 * d2;
+			float vc = d1 * d4 - d3 * d2;
 			if (vc <= 0.0f && d1 >= 0.0f && d3 <= 0.0f)
 			{
-				var v = d1 / (d1 - d3);
+				float v = d1 / (d1 - d3);
 				return a + v * ab;
 			}
 
-			var cp = point - c;
-			var d5 = Vector3.Dot(ab, cp);
-			var d6 = Vector3.Dot(ac, cp);
+			Vector3 cp = point - c;
+			float d5 = Vector3.Dot(ab, cp);
+			float d6 = Vector3.Dot(ac, cp);
 			if (d6 >= 0.0f && d5 <= d6) return c;
 
-			var vb = d5 * d2 - d1 * d6;
+			float vb = d5 * d2 - d1 * d6;
 			if (vb <= 0.0f && d2 >= 0.0f && d6 <= 0.0f)
 			{
-				var w = d2 / (d2 - d6);
+				float w = d2 / (d2 - d6);
 				return a + w * ac;
 			}
 
-			var va = d3 * d6 - d5 * d4;
+			float va = d3 * d6 - d5 * d4;
 			if (va <= 0.0f && (d4 - d3) >= 0.0f && (d5 - d6) >= 0.0f)
 			{
-				var w = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+				float w = (d4 - d3) / ((d4 - d3) + (d5 - d6));
 				return b + w * (c - b);
 			}
 
-			var denom = 1.0f / (va + vb + vc);
-			var v2 = vb * denom;
-			var w2 = vc * denom;
+			float denom = 1.0f / (va + vb + vc);
+			float v2 = vb * denom;
+			float w2 = vc * denom;
 
 			return a + ab * v2 + ac * w2;
 		}

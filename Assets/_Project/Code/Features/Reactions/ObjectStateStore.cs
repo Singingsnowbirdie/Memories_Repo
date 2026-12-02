@@ -24,9 +24,9 @@ namespace Memories.Gameplay.Reactions
             if (!persist || !PlayerPrefs.HasKey(saveKey)) return;
             try
             {
-                var data = JsonUtility.FromJson<ObjectStateSaveData>(PlayerPrefs.GetString(saveKey));
+                ObjectStateSaveData data = JsonUtility.FromJson<ObjectStateSaveData>(PlayerPrefs.GetString(saveKey));
                 if (data?.entries != null)
-                    foreach (var entry in data.entries)
+                    foreach (ObjectStateSaveEntry entry in data.entries)
                         if (!string.IsNullOrEmpty(entry.id)) states[entry.id] = entry.state;
             }
             catch (ArgumentException) { Debug.LogWarning("Не удалось прочитать состояния объектов."); }
@@ -34,20 +34,20 @@ namespace Memories.Gameplay.Reactions
 
         public void RestoreScene(Scene scene)
         {
-            var identities = new Dictionary<string, ObjectStateTracker>(StringComparer.Ordinal);
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+            Dictionary<string, ObjectStateTracker> identities = new Dictionary<string, ObjectStateTracker>(StringComparer.Ordinal);
+            foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                 {
-                    var id = tracker.PersistentId;
+                    string id = tracker.PersistentId;
                     ValidateIdentity(tracker.gameObject, id);
-                    if (identities.TryGetValue(id, out var other))
+                    if (identities.TryGetValue(id, out ObjectStateTracker other))
                         throw DuplicateIdentity(id, other.gameObject, tracker.gameObject);
                     identities.Add(id, tracker);
-                    if (trackers.TryGetValue(id, out var existing) && existing != null && existing != tracker)
+                    if (trackers.TryGetValue(id, out ObjectStateTracker existing) && existing != null && existing != tracker)
                         throw DuplicateIdentity(id, existing.gameObject, tracker.gameObject);
                 }
             // Проверяем всю сцену до применения любого сохранённого состояния.
-            foreach (var pair in identities) Register(pair.Value.gameObject, pair.Key);
+            foreach (KeyValuePair<string, ObjectStateTracker> pair in identities) Register(pair.Value.gameObject, pair.Key);
         }
 
         public static void ValidateIdentity(GameObject target, string id)
@@ -59,7 +59,7 @@ namespace Memories.Gameplay.Reactions
         private static string Describe(GameObject target)
         {
             string path = target.name;
-            for (var parent = target.transform.parent; parent != null; parent = parent.parent)
+            for (Transform parent = target.transform.parent; parent != null; parent = parent.parent)
                 path = parent.name + "/" + path;
             return target.scene.name + ":" + path;
         }
@@ -71,20 +71,20 @@ namespace Memories.Gameplay.Reactions
         {
             if (stopped) return;
             ValidateIdentity(target, id);
-            if (trackers.TryGetValue(id, out var existing) && existing != null)
+            if (trackers.TryGetValue(id, out ObjectStateTracker existing) && existing != null)
             {
                 if (existing.gameObject != target) throw DuplicateIdentity(id, existing.gameObject, target);
                 return;
             }
-            var tracker = target.GetComponent<ObjectStateTracker>() ?? target.AddComponent<ObjectStateTracker>();
+            ObjectStateTracker tracker = target.GetComponent<ObjectStateTracker>() ?? target.AddComponent<ObjectStateTracker>();
             trackers[id] = tracker;
-            states.TryGetValue(id, out var saved);
+            states.TryGetValue(id, out string saved);
             tracker.Initialize(this, id, saved);
         }
 
         internal void Write(string id, string state)
         {
-            if (stopped || (states.TryGetValue(id, out var old) && old == state)) return;
+            if (stopped || (states.TryGetValue(id, out string old) && old == state)) return;
             states[id] = state;
             dirty = true;
         }
@@ -92,10 +92,10 @@ namespace Memories.Gameplay.Reactions
         public void Flush()
         {
             if (stopped) return;
-            foreach (var tracker in trackers.Values) if (tracker != null) tracker.Capture();
+            foreach (ObjectStateTracker tracker in trackers.Values) if (tracker != null) tracker.Capture();
             if (!dirty || !persist) return;
-            var data = new ObjectStateSaveData();
-            foreach (var pair in states) data.entries.Add(new ObjectStateSaveEntry { id = pair.Key, state = pair.Value });
+            ObjectStateSaveData data = new ObjectStateSaveData();
+            foreach (KeyValuePair<string, string> pair in states) data.entries.Add(new ObjectStateSaveEntry { id = pair.Key, state = pair.Value });
             PlayerPrefs.SetString(saveKey, JsonUtility.ToJson(data));
             PlayerPrefs.Save();
             dirty = false;
@@ -110,8 +110,8 @@ namespace Memories.Gameplay.Reactions
         public void UnloadScene(Scene scene)
         {
             Flush();
-            var remove = new List<string>();
-            foreach (var pair in trackers)
+            List<string> remove = new List<string>();
+            foreach (KeyValuePair<string, ObjectStateTracker> pair in trackers)
                 if (pair.Value == null || pair.Value.gameObject.scene == scene)
                 {
                     if (pair.Value != null) pair.Value.Detach();

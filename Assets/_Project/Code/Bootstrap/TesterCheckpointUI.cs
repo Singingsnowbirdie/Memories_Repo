@@ -34,7 +34,7 @@ namespace Memories.Bootstrap
         private void PauseGameplay()
         {
             if (session?.LocationScope == null) return;
-            var state = session.LocationScope.Container.Resolve<GameplayModeState>();
+            GameplayModeState state = session.LocationScope.Container.Resolve<GameplayModeState>();
             if (state.Mode == GameplayMode.Playing && state.TryEnter(GameplayMode.Tester)) pausedState = state;
         }
 
@@ -67,7 +67,7 @@ namespace Memories.Bootstrap
         {
             if (!visible) return;
             float scale = Mathf.Min(Screen.width / 800f, Screen.height / 600f);
-            var matrix = GUI.matrix;
+            Matrix4x4 matrix = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
             float width = Screen.width / scale, height = Screen.height / scale;
             GUI.depth = -1000;
@@ -80,7 +80,7 @@ namespace Memories.Bootstrap
             GUILayout.Label("Каждый переход заново восстанавливает этап игры.\nТестовый прогресс не перезаписывает обычное сохранение.", new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 16 });
             GUILayout.Space(16);
             GUI.enabled = !loading && session != null && !session.IsTransitioning;
-            var button = new GUIStyle(GUI.skin.button) { fontSize = 17, wordWrap = true };
+            GUIStyle button = new GUIStyle(GUI.skin.button) { fontSize = 17, wordWrap = true };
             if (GUILayout.Button("1. Вход в дом\nНичего не подобрано и не активировано", button, GUILayout.Height(46))) Select(TesterCheckpoint.HouseEntrance).Forget();
             if (GUILayout.Button("2. После воспоминания в доме\nТелевизор включён, выход во двор открыт", button, GUILayout.Height(46))) Select(TesterCheckpoint.HouseMemoryComplete).Forget();
             if (GUILayout.Button("3. После второго воспоминания во дворе\nОкно разбито, гараж подгружен и открыт", button, GUILayout.Height(46))) Select(TesterCheckpoint.BackyardMemoryComplete).Forget();

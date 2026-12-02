@@ -16,7 +16,7 @@ namespace Memories.Gameplay.Reactions
             reaction = null;
             bool found = false;
             if (bindings == null) return false;
-            foreach (var binding in bindings)
+            foreach (CustomReactionBinding binding in bindings)
             {
                 if (binding == null || (binding.key ?? "") != (key ?? "")) continue;
                 if (found) { reaction = null; return false; }
@@ -39,7 +39,7 @@ namespace Memories.Gameplay.Reactions
             target = null;
             bool found = false;
             if (bindings == null || string.IsNullOrWhiteSpace(key)) return false;
-            foreach (var binding in bindings)
+            foreach (ReactionObjectBinding binding in bindings)
             {
                 if (binding == null || binding.key != key) continue;
                 if (found) { target = null; return false; }

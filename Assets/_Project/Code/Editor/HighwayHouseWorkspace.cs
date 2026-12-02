@@ -14,11 +14,11 @@ namespace Memories.Editor
         private static void Open()
         {
             // Открываем оригиналы аддитивно, не закрывая другие сцены и не теряя несохранённые правки.
-            var highway = OpenIfNeeded(TestLocationLauncher.HighwayPath);
+            Scene highway = OpenIfNeeded(TestLocationLauncher.HighwayPath);
             OpenIfNeeded(TestLocationLauncher.HousePath);
             SceneManager.SetActiveScene(highway);
 
-            var view = EditorWindow.GetWindow<SceneView>();
+            SceneView view = EditorWindow.GetWindow<SceneView>();
             view.Frame(new Bounds(new Vector3(4, 2, 301), new Vector3(30, 12, 24)), false);
             view.Focus();
         }
@@ -28,7 +28,7 @@ namespace Memories.Editor
 
         private static Scene OpenIfNeeded(string path)
         {
-            var scene = SceneManager.GetSceneByPath(path);
+            Scene scene = SceneManager.GetSceneByPath(path);
             return scene.IsValid() && scene.isLoaded
                 ? scene
                 : EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);

@@ -18,15 +18,15 @@ namespace Memories.Gameplay.Memories
         public static IEnumerable<Entry> LoadEntries()
         {
 #if UNITY_EDITOR
-            foreach (var guid in UnityEditor.AssetDatabase.FindAssets("t:MemoryGraph"))
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:MemoryGraph"))
             {
-                var graph = UnityEditor.AssetDatabase.LoadAssetAtPath<MemoryGraph>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                MemoryGraph graph = UnityEditor.AssetDatabase.LoadAssetAtPath<MemoryGraph>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
                 if (graph != null) yield return new Entry { key = guid, graph = graph };
             }
 #else
-            var catalog = Resources.Load<MemoryCatalog>(ResourceName);
+            MemoryCatalog catalog = Resources.Load<MemoryCatalog>(ResourceName);
             if (catalog != null)
-                foreach (var entry in catalog.entries) yield return entry;
+                foreach (Entry entry in catalog.entries) yield return entry;
 #endif
         }
     }

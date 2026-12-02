@@ -41,11 +41,11 @@ namespace Memories.Gameplay.Reactions
         // Контекст подсказки передаётся для конкретного запуска.
         internal bool Validate(ReactionGraph graph, bool isHintRun, string currentHintId)
         {
-            if (!graph.TryGetSequence(out var actions, out var error))
+            if (!graph.TryGetSequence(out System.Collections.Generic.List<ReactionNode> actions, out string error))
             { Debug.LogWarning("Цепочка реакций не запущена: " + error, owner); return false; }
             if (gameplayMode == null && graph.nodes.OfType<ReactionStartNode>().Single().BlockControls)
                 return false;
-            var conditions = actions.Select(action => action.graph)
+            ReactionConditionNode[] conditions = actions.Select(action => action.graph)
                 .Concat(actions.Where(action => action.Kind == ReactionKind.RunGraph).Select(action => action.ReactionGraph))
                 .Append(graph).Distinct()
                 .SelectMany(value => value.nodes).OfType<ReactionConditionNode>().ToArray();
@@ -54,23 +54,23 @@ namespace Memories.Gameplay.Reactions
             if (variables == null && (conditions.Any(condition => condition.Kind == ReactionConditionKind.CustomVariable) ||
                 actions.Any(action => action.Kind == ReactionKind.SetCustomVariable)))
             { Debug.LogWarning("Хранилище кастомных переменных не подключено.", owner); return false; }
-            foreach (var action in actions)
+            foreach (ReactionNode action in actions)
             {
                 if (action.Kind == ReactionKind.SwitchEnvironment && locations == null)
                 { Debug.LogWarning("Не подключены переключение окружения или управление игроком.", owner); return false; }
                 if (action.Kind == ReactionKind.PlayAnimation &&
-                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animatedObject) ||
-                     !animatedObject.TryGetComponent<SceneAnimation>(out var sceneAnimation) || !sceneAnimation.isActiveAndEnabled))
+                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject animatedObject) ||
+                     !animatedObject.TryGetComponent<SceneAnimation>(out SceneAnimation sceneAnimation) || !sceneAnimation.isActiveAndEnabled))
                 { Debug.LogWarning("Назначьте активный объект с SceneAnimation: " + action.ObjectKey, owner); return false; }
                 if (action.Kind == ReactionKind.StopAnimation &&
-                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var animationTarget) ||
+                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject animationTarget) ||
                      animationTarget.GetComponent<IStoppableAnimation>() == null))
                 { Debug.LogWarning("Назначьте объект с компонентом анимации: " + action.ObjectKey, owner); return false; }
                 if (action.Kind == ReactionKind.RunGraph && gameplayMode == null &&
                     action.ReactionGraph.nodes.OfType<ReactionStartNode>().Single().BlockControls) return false;
                 if (action.Kind == ReactionKind.ChangeLighting &&
-                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var lightingTarget) ||
-                     !lightingTarget.TryGetComponent<LightingGroup>(out var lighting) || !lighting.isActiveAndEnabled))
+                    (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject lightingTarget) ||
+                     !lightingTarget.TryGetComponent<LightingGroup>(out LightingGroup lighting) || !lighting.isActiveAndEnabled))
                 { Debug.LogWarning("Назначьте активный объект с LightingGroup: " + action.ObjectKey, owner); return false; }
                 if (action.Kind == ReactionKind.StopHints &&
                     (!isHintRun || action.graph != graph || action.HintId != currentHintId))
@@ -93,7 +93,7 @@ namespace Memories.Gameplay.Reactions
                 if (action.Kind == ReactionKind.ChangeLocation &&
                     (locations == null || !locations.CanChangeLocation(action.LocationScenePath))) return false;
             }
-            foreach (var activity in actions.Where(action => action.Kind == ReactionKind.ObjectActivity))
+            foreach (ReactionNode activity in actions.Where(action => action.Kind == ReactionKind.ObjectActivity))
                 if (!ReactionObjectBinding.TryResolve(objectBindings, activity.ObjectKey, out _))
                 { Debug.LogWarning("Не назначен объект графа или имя повторяется: " + activity.ObjectKey, owner); return false; }
             return true;
@@ -104,7 +104,7 @@ namespace Memories.Gameplay.Reactions
             interactable = null;
             if (string.IsNullOrEmpty(action.ObjectKey))
                 interactable = owner as ReactionInteractable;
-            else if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var target))
+            else if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject target))
                 interactable = target.GetComponent<ReactionInteractable>();
             return interactable != null;
         }

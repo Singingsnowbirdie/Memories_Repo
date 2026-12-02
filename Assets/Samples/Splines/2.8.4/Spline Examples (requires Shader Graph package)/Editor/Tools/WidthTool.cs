@@ -27,19 +27,19 @@ namespace Unity.Splines.Examples
 
         public override void OnToolGUI(EditorWindow window)
         {
-            var splineDataTarget = target as LoftRoadBehaviour;
+            LoftRoadBehaviour splineDataTarget = target as LoftRoadBehaviour;
             if (splineDataTarget == null || splineDataTarget.Container == null)
                 return;
 
             Handles.color = Color.blue;
             m_DisableHandles = false;
 
-            var splines = splineDataTarget.Container.Splines;
-            for (var i = 0; i < splines.Count; i++)
+            System.Collections.Generic.IReadOnlyList<Spline> splines = splineDataTarget.Container.Splines;
+            for (int i = 0; i < splines.Count; i++)
             {
                 if (i < splineDataTarget.Widths.Count)
                 {
-                    var nativeSpline = new NativeSpline(splines[i], splineDataTarget.Container.transform.localToWorldMatrix);
+                    NativeSpline nativeSpline = new NativeSpline(splines[i], splineDataTarget.Container.transform.localToWorldMatrix);
 
                     Undo.RecordObject(splineDataTarget, "Modifying Widths SplineData");
 
@@ -54,7 +54,7 @@ namespace Unity.Splines.Examples
 
         public void OnDrawHandles()
         {
-            var splineDataTarget = target as LoftRoadBehaviour;
+            LoftRoadBehaviour splineDataTarget = target as LoftRoadBehaviour;
             if (ToolManager.IsActiveTool(this) || splineDataTarget.Container == null)
                 return;
 
@@ -63,12 +63,12 @@ namespace Unity.Splines.Examples
             Handles.color = color;
             m_DisableHandles = true;
 
-            var splines = splineDataTarget.Container.Splines;
-            for (var i = 0; i < splines.Count; i++)
+            System.Collections.Generic.IReadOnlyList<Spline> splines = splineDataTarget.Container.Splines;
+            for (int i = 0; i < splines.Count; i++)
             {
                 if (i < splineDataTarget.Widths.Count)
                 {
-                    var nativeSpline = new NativeSpline(splines[i], splineDataTarget.Container.transform.localToWorldMatrix);
+                    NativeSpline nativeSpline = new NativeSpline(splines[i], splineDataTarget.Container.transform.localToWorldMatrix);
                     DrawDataPoints(nativeSpline, splineDataTarget.Widths[i]);
                 }
             }
@@ -96,16 +96,16 @@ namespace Unity.Splines.Examples
                 return false;
             }
 
-            var handleColor = Handles.color;
+            Color handleColor = Handles.color;
             if (GUIUtility.hotControl == id1 || GUIUtility.hotControl == id2)
                 handleColor = Handles.selectedColor;
             else if (GUIUtility.hotControl == 0 && (HandleUtility.nearestControl == id1 || HandleUtility.nearestControl == id2))
                 handleColor = Handles.preselectionColor;
 
-            var normalDirection = math.normalize(math.cross(tangent, up));
+            float3 normalDirection = math.normalize(math.cross(tangent, up));
 
-            var extremity1 = position - inValue * (Vector3)normalDirection;
-            var extremity2 = position + inValue * (Vector3)normalDirection;
+            Vector3 extremity1 = position - inValue * (Vector3)normalDirection;
+            Vector3 extremity2 = position + inValue * (Vector3)normalDirection;
             Vector3 val1, val2;
             using (new Handles.DrawingScope(handleColor))
             {

@@ -68,7 +68,7 @@ namespace Memories.Gameplay.UI
 
         public async UniTask ShowAsync(string text, CancellationToken token)
         {
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
+            using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
             token = linked.Token;
             token.ThrowIfCancellationRequested();
             if (hasAppeared)
@@ -86,7 +86,7 @@ namespace Memories.Gameplay.UI
             canvas.enabled = true;
             SetText(text);
             textGroup.alpha = 0;
-            var hidden = HiddenPosition;
+            Vector2 hidden = HiddenPosition;
             panel.anchoredPosition = hidden;
             await Animate(slideDuration, t => panel.anchoredPosition = Vector2.Lerp(hidden, visiblePosition, t), version, token);
             await Animate(initialTextDelay, _ => { }, version, token);
@@ -95,7 +95,7 @@ namespace Memories.Gameplay.UI
 
         public async UniTask ChangeTextAsync(string text, CancellationToken token)
         {
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
+            using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
             token = linked.Token;
             token.ThrowIfCancellationRequested();
             int version = ++animationVersion;

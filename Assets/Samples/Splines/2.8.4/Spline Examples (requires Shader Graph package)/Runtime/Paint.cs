@@ -46,11 +46,11 @@ namespace Unity.Splines.Examples
             m_Stats = PaintUI.root.Q<Label>("Stats");
             m_Stats.text = "";
 
-            var epsilonSlider = PaintUI.root.Q<Slider>("PointReductionEpsilonSlider");
+            Slider epsilonSlider = PaintUI.root.Q<Slider>("PointReductionEpsilonSlider");
             epsilonSlider.RegisterValueChangedCallback(PointReductionEpsilonChanged);
             epsilonSlider.value = m_PointReductionEpsilon;
 
-            var tensionSlider = PaintUI.root.Q<Slider>("SplineTensionSlider");
+            Slider tensionSlider = PaintUI.root.Q<Slider>("SplineTensionSlider");
             tensionSlider.RegisterValueChangedCallback(SplineTensionChanged);
             tensionSlider.value = m_SplineTension;
         }
@@ -72,14 +72,14 @@ namespace Unity.Splines.Examples
             // Before setting spline knots, reduce the number of sample points.
             SplineUtility.ReducePoints(m_Stroke, m_Reduced, m_PointReductionEpsilon);
 
-            var spline = GetComponent<SplineContainer>().Spline;
+            Spline spline = GetComponent<SplineContainer>().Spline;
 
             // Assign the reduced sample positions to the Spline knots collection. Here we are constructing new
             // BezierKnots from a single position, disregarding tangent and rotation. The tangent and rotation will be
             // calculated automatically in the next step wherein the tangent mode is set to "Auto Smooth."
             spline.Knots = m_Reduced.Select(x => new BezierKnot(x));
 
-            var all = new SplineRange(0, spline.Count);
+            SplineRange all = new SplineRange(0, spline.Count);
 
             // Sets the tangent mode for all knots in the spline to "Auto Smooth."
             spline.SetTangentMode(all, TangentMode.AutoSmooth);
@@ -116,11 +116,11 @@ namespace Unity.Splines.Examples
             if (m_Painting && Vector2.Distance(Input.mousePosition, m_LastMousePosition) > StrokeDeltaThreshold)
                 AddSample(Input.mousePosition);
 
-            foreach (var sample in m_Stroke)
+            foreach (float3 sample in m_Stroke)
                 Graphics.DrawMesh(m_SampleDot, Matrix4x4.TRS(sample, Quaternion.identity, new Vector3(.2f, .2f, .2f)),
                     m_SampleMat, 0);
 
-            foreach (var point in m_Reduced)
+            foreach (float3 point in m_Reduced)
                 Graphics.DrawMesh(m_SampleDot,
                     Matrix4x4.TRS((Vector3)point + new Vector3(0f, 0f, -1f), Quaternion.identity,
                         new Vector3(.3f, .3f, .3f)), m_ControlPointMat, 0);

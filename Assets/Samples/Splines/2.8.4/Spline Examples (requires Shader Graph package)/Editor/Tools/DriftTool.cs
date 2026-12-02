@@ -34,13 +34,13 @@ namespace Unity.Splines.Examples
 
         public override void OnToolGUI(EditorWindow window)
         {
-            var splineDataTarget = target as DriftSplineData;
+            DriftSplineData splineDataTarget = target as DriftSplineData;
 
             if (splineDataTarget == null || splineDataTarget.Container == null)
                 return;
 
             Undo.RecordObject(splineDataTarget, "Modifying Drift SplineData");
-            var nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
+            NativeSpline nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
 
             Handles.color = Color.green;
 
@@ -55,14 +55,14 @@ namespace Unity.Splines.Examples
 
         public void OnDrawHandles()
         {
-            var splineDataTarget = target as DriftSplineData;
+            DriftSplineData splineDataTarget = target as DriftSplineData;
             if (ToolManager.IsActiveTool(this) || splineDataTarget.Container == null)
                 return;
 
             if (Event.current.type != EventType.Repaint)
                 return;
 
-            var nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
+            NativeSpline nativeSpline = new NativeSpline(splineDataTarget.Container.Spline, splineDataTarget.Container.transform.localToWorldMatrix);
 
             Color color = Color.green;
             color.a = 0.5f;
@@ -81,22 +81,22 @@ namespace Unity.Splines.Examples
             if (tangent == Vector3.zero)
                 return false;
 
-            var controlID = GUIUtility.GetControlID(FocusType.Passive);
+            int controlID = GUIUtility.GetControlID(FocusType.Passive);
 
-            var handleColor = Handles.color;
+            Color handleColor = Handles.color;
             if (GUIUtility.hotControl == controlID)
                 handleColor = Handles.selectedColor;
             else if (GUIUtility.hotControl == 0 && HandleUtility.nearestControl == controlID)
                 handleColor = Handles.preselectionColor;
 
-            var right = math.normalize(math.cross(up, tangent));
-            var extremity = position + inValue * (Vector3)right;
+            float3 right = math.normalize(math.cross(up, tangent));
+            Vector3 extremity = position + inValue * (Vector3)right;
 
             using (new Handles.DrawingScope(handleColor))
             {
-                var size = 1.5f * k_HandleSize * HandleUtility.GetHandleSize(position);
+                float size = 1.5f * k_HandleSize * HandleUtility.GetHandleSize(position);
                 Handles.DrawLine(position, extremity);
-                var val = Handles.Slider(
+                Vector3 val = Handles.Slider(
                     controlID,
                     extremity,
                     inValue == 0 ? right : right * math.sign(inValue),
@@ -122,23 +122,23 @@ namespace Unity.Splines.Examples
                 || !ToolManager.IsActiveTool(this)
                 || Tools.viewToolActive)
             {
-                var data = splineData.Evaluate(spline, 0, PathIndexUnit.Distance, new Interpolators.LerpFloat());
-                spline.Evaluate(0, out var position, out var direction, out var upDirection);
+                float data = splineData.Evaluate(spline, 0, PathIndexUnit.Distance, new Interpolators.LerpFloat());
+                spline.Evaluate(0, out float3 position, out float3 direction, out float3 upDirection);
 
-                var right = math.normalize(math.cross(upDirection, direction));
-                var previousExtremity = (Vector3)position + data * (Vector3)right;
+                float3 right = math.normalize(math.cross(upDirection, direction));
+                Vector3 previousExtremity = (Vector3)position + data * (Vector3)right;
 
-                var currentOffset = m_DisplaySpace;
+                float currentOffset = m_DisplaySpace;
                 while (currentOffset < spline.GetLength())
                 {
-                    var t = currentOffset / spline.GetLength();
+                    float t = currentOffset / spline.GetLength();
                     spline.Evaluate(t, out position, out direction, out upDirection);
 
                     right = math.normalize(math.cross(upDirection, direction));
 
                     data = splineData.Evaluate(spline, currentOffset, PathIndexUnit.Distance, new Interpolators.LerpFloat());
 
-                    var extremity = (Vector3)position + data * (Vector3)right;
+                    Vector3 extremity = (Vector3)position + data * (Vector3)right;
 
                     m_LineSegments.Add(previousExtremity);
                     m_LineSegments.Add(extremity);
@@ -152,7 +152,7 @@ namespace Unity.Splines.Examples
                 right = math.normalize(math.cross(upDirection, direction));
                 data = splineData.Evaluate(spline, 1f, PathIndexUnit.Normalized, new Interpolators.LerpFloat());
 
-                var lastExtremity = (Vector3)position + data * (Vector3)right;
+                Vector3 lastExtremity = (Vector3)position + data * (Vector3)right;
 
                 m_LineSegments.Add(previousExtremity);
                 m_LineSegments.Add(lastExtremity);

@@ -30,7 +30,7 @@ namespace samples.Runtime
         void Update()
         {
             bool allClosed = true;
-            foreach (var spline in m_Extrude.Splines)
+            foreach (Spline spline in m_Extrude.Splines)
                 if (!spline.Closed)
                 {
                     allClosed = false;

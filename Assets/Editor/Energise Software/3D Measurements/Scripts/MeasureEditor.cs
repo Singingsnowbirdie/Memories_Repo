@@ -237,7 +237,7 @@ namespace Measure
 
 		private static Color StringToColor(string colorString)
 		{
-			var values = colorString.Split(',');
+			string[] values = colorString.Split(',');
 			return new Color(float.Parse(values[0]), float.Parse(values[1]), float.Parse(values[2]),
 				float.Parse(values[3]));
 		}
@@ -281,7 +281,7 @@ namespace Measure
 		{
 			scrollPosition = EditorGUILayout.BeginScrollView(scrollPosition);
 
-			OnGuiSetup(out var boldLabelStyle, out var infoStyle);
+			OnGuiSetup(out GUIStyle boldLabelStyle, out GUIStyle infoStyle);
 			EditorGUILayout.PropertyField(enabledProp, new GUIContent("Enabled:"));
 
 			EditorGUILayout.PropertyField(selectionProp, new GUIContent("Selection Type:"));
@@ -372,7 +372,7 @@ namespace Measure
 		/// <param name="infoStyle">Output parameter for the information label style.</param>
 		private void OnGuiSetup(out GUIStyle boldLabelStyle, out GUIStyle infoStyle)
 		{
-			var currentStage = StageUtility.GetCurrentStage();
+			Stage currentStage = StageUtility.GetCurrentStage();
 			if (currentStage != lastStage)
 			{
 				lastStage = currentStage;
@@ -469,7 +469,7 @@ namespace Measure
 		private static void HandleMouseInput()
 		{
 			if (!Enabled) return;
-			var e = Event.current;
+			Event e = Event.current;
 
 			// Check for a key press of 'Shift + C' to clear selections
 			if (e.type == EventType.KeyDown && e.keyCode == KeyCode.C && e.modifiers == EventModifiers.Shift) Clear();
@@ -491,19 +491,19 @@ namespace Measure
 		/// <param name="mousePosition">Position of the mouse cursor in screen coordinates.</param>
 		private static void CastRayFromEditor(Vector2 mousePosition)
 		{
-			var pickedObject = HandleUtility.PickGameObject(mousePosition, false);
+			GameObject pickedObject = HandleUtility.PickGameObject(mousePosition, false);
 
 			if (pickedObject != null)
 			{
-				var h = CheckForVertexHit(pickedObject, HandleUtility.GUIPointToWorldRay(Event.current.mousePosition));
+				RaycastHitData h = CheckForVertexHit(pickedObject, HandleUtility.GUIPointToWorldRay(Event.current.mousePosition));
 				if (h != null) OnObjectSelect(h);
 
 				return;
 			}
 
 			// Cast a physics ray into the world to detect any colliders
-			if (!Physics.Raycast(HandleUtility.GUIPointToWorldRay(mousePosition), out var hit, float.MaxValue)) return;
-			var rchd = CreateInstance<RaycastHitData>();
+			if (!Physics.Raycast(HandleUtility.GUIPointToWorldRay(mousePosition), out RaycastHit hit, float.MaxValue)) return;
+			RaycastHitData rchd = CreateInstance<RaycastHitData>();
 			rchd.SetRaycastHit(hit);
 
 			OnObjectSelect(CreateInstance<RaycastHitData>());
@@ -523,15 +523,15 @@ namespace Measure
 			Transform hitTransform = null;
 
 			// A flag to check if a vertex was found in the ray's path.
-			var meshFilters = selectedObject.GetComponentsInChildren<MeshFilter>();
-			foreach (var meshFilter in meshFilters)
+			MeshFilter[] meshFilters = selectedObject.GetComponentsInChildren<MeshFilter>();
+			foreach (MeshFilter meshFilter in meshFilters)
 			{
-				var mesh = meshFilter.sharedMesh;
-				var vertices = mesh.vertices;
-				var triangles = mesh.triangles;
+				Mesh mesh = meshFilter.sharedMesh;
+				Vector3[] vertices = mesh.vertices;
+				int[] triangles = mesh.triangles;
 
 				// Iterate over the triangles, checking every 3 vertices (since triangles have 3 points).
-				for (var i = 0; i < triangles.Length; i += 3)
+				for (int i = 0; i < triangles.Length; i += 3)
 				{
 					// Convert the local space vertices of the triangle to world space.
 					Vector3 v0 = meshFilter.transform.TransformPoint(vertices[triangles[i]]);
@@ -540,7 +540,7 @@ namespace Measure
 
 					// Check if the given ray intersects with the current triangle.
 					// If not, continue to the next triangle.
-					if (!RayIntersectsTriangle(ray, v0, v1, v2, out var intersection)) continue;
+					if (!RayIntersectsTriangle(ray, v0, v1, v2, out Vector3 intersection)) continue;
 
 					// Calculate the distance from the ray's origin to the intersection point.
 					float intersectionDistance = Vector3.Distance(ray.origin, intersection);
@@ -569,7 +569,7 @@ namespace Measure
 			}
 
 			if (hitTransform == null) return null;
-			var raycastHitData = CreateInstance<RaycastHitData>();
+			RaycastHitData raycastHitData = CreateInstance<RaycastHitData>();
 			raycastHitData.CacheTransform(hitTransform);
 			raycastHitData.Point = hitPosition;
 			raycastHitData.Collider = hitTransform.GetComponent<Collider>();
@@ -629,7 +629,7 @@ namespace Measure
 		{
 			if (raycastHitData.Transform == null) return;
 
-			var indexes = FindIndexesOfHitIn3DSpace(raycastHitData);
+			List<int> indexes = FindIndexesOfHitIn3DSpace(raycastHitData);
 
 			if (indexes.Count > 0) RemoveFromHitsAtIndexes(indexes);
 			else AddToHits(raycastHitData);
@@ -642,13 +642,13 @@ namespace Measure
 		/// <returns>Returns a list of indexes.</returns>
 		private static List<int> FindIndexesOfHitIn3DSpace(RaycastHitData raycastHitData)
 		{
-			var rayHitPoint = raycastHitData.Point;
-			var clickThreshold = 1f * (ClickAccuracyThreshold * 0.01f);
+			Vector3 rayHitPoint = raycastHitData.Point;
+			float clickThreshold = 1f * (ClickAccuracyThreshold * 0.01f);
 			List<int> indexes = new();
 
 			if (Selection == SelectionType.Object)
 			{
-				for (var i = 0; i < hitListData.hits.Count; i++)
+				for (int i = 0; i < hitListData.hits.Count; i++)
 				{
 					if (hitListData.hits[i].Transform == raycastHitData.Transform) indexes.Add(i);
 				}
@@ -656,9 +656,9 @@ namespace Measure
 				return indexes;
 			}
 
-			for (var i = 0; i < hitListData.hits.Count; i++)
+			for (int i = 0; i < hitListData.hits.Count; i++)
 			{
-				var hitWorldPosition = Selection == SelectionType.HitPoint
+				Vector3? hitWorldPosition = Selection == SelectionType.HitPoint
 					? hitListData.hits[i].Point
 					: hitListData.hits[i].ClosestVertex;
 
@@ -692,14 +692,14 @@ namespace Measure
 		{
 			List<RaycastHitData> hitsToRemove = new();
 
-			foreach (var hit in hitListData.hits)
+			foreach (RaycastHitData hit in hitListData.hits)
 			{
 				if (hit.Collider == null || hit.Collider.gameObject == null) hitsToRemove.Add(hit);
 			}
 
-			foreach (var hitToRemove in hitsToRemove)
+			foreach (RaycastHitData hitToRemove in hitsToRemove)
 			{
-				var index = hitListData.hits.IndexOf(hitToRemove);
+				int index = hitListData.hits.IndexOf(hitToRemove);
 				RemoveFromHitsAtIndexes(new List<int>() {index});
 			}
 		}
@@ -734,7 +734,7 @@ namespace Measure
 		private static void RemoveFromHitsAtIndexes(List<int> indexes)
 		{
 			Undo.RecordObject(hitListData, "Remove RaycastHit");
-			for (var i = hitListData.hits.Count - 1; i >= 0; i--)
+			for (int i = hitListData.hits.Count - 1; i >= 0; i--)
 			{
 				if (indexes.Contains(i)) hitListDataProp.DeleteArrayElementAtIndex(i);
 			}
@@ -757,7 +757,7 @@ namespace Measure
 		{
 			closestVertex = Vector3.negativeInfinity;
 			if (hit == null || hit.MeshFilter == null) return false;
-			var transform = hit.Transform;
+			Transform transform = hit.Transform;
 			if (CheckVertexCache(hit, ref closestVertex, transform)) return true;
 
 			closestVertex = Vector3.positiveInfinity;
@@ -783,8 +783,8 @@ namespace Measure
 		{
 			if (hit == null || meshFilter == null) return Vector3.positiveInfinity;
 			Vector3 closestVertex = Vector3.zero;
-			var vertices = meshFilter.sharedMesh.vertices;
-			var minDistance = float.MaxValue;
+			Vector3[] vertices = meshFilter.sharedMesh.vertices;
+			float minDistance = float.MaxValue;
 
 			Vector3 transformedHitPoint = hit.Point;
 
@@ -792,10 +792,10 @@ namespace Measure
 			if (hit.Transform != null)
 				transformedHitPoint = hit.AdjustToWorldUsingCurrentTransform(hit.Point, hit.Transform);
 
-			foreach (var vertex in vertices)
+			foreach (Vector3 vertex in vertices)
 			{
-				var vertexWorldPos = meshFilter.transform.TransformPoint(vertex);
-				var distance = Vector3.Distance(vertexWorldPos, transformedHitPoint);
+				Vector3 vertexWorldPos = meshFilter.transform.TransformPoint(vertex);
+				float distance = Vector3.Distance(vertexWorldPos, transformedHitPoint);
 
 				if (!(distance < minDistance)) continue;
 				minDistance = distance;
@@ -813,15 +813,15 @@ namespace Measure
 		/// <returns>Returns the closest vertex.</returns>
 		private static Vector3 GetClosestVertexFromNonMesh(RaycastHitData hit, MeshFilter meshFilter)
 		{
-			var vertices = meshFilter.sharedMesh.vertices;
-			var triangles = meshFilter.sharedMesh.triangles;
+			Vector3[] vertices = meshFilter.sharedMesh.vertices;
+			int[] triangles = meshFilter.sharedMesh.triangles;
 
-			var vertex1 = meshFilter.transform.TransformPoint(vertices[triangles[hit.TriangleIndex * 3]]);
-			var vertex2 = meshFilter.transform.TransformPoint(vertices[triangles[hit.TriangleIndex * 3 + 1]]);
-			var vertex3 = meshFilter.transform.TransformPoint(vertices[triangles[hit.TriangleIndex * 3 + 2]]);
+			Vector3 vertex1 = meshFilter.transform.TransformPoint(vertices[triangles[hit.TriangleIndex * 3]]);
+			Vector3 vertex2 = meshFilter.transform.TransformPoint(vertices[triangles[hit.TriangleIndex * 3 + 1]]);
+			Vector3 vertex3 = meshFilter.transform.TransformPoint(vertices[triangles[hit.TriangleIndex * 3 + 2]]);
 
-			var triangleVertices = new[] {vertex1, vertex2, vertex3};
-			var closestVertex = triangleVertices.OrderBy(v => Vector3.Distance(v, hit.Point)).First();
+			Vector3[] triangleVertices = new[] {vertex1, vertex2, vertex3};
+			Vector3 closestVertex = triangleVertices.OrderBy(v => Vector3.Distance(v, hit.Point)).First();
 			return closestVertex;
 		}
 
@@ -834,7 +834,7 @@ namespace Measure
 		/// <returns>Returns true if the vertex is found in cache, otherwise false.</returns>
 		private static bool CheckVertexCache(RaycastHitData hit, ref Vector3 closestVertex, Transform transform)
 		{
-			if (!closestVertexCache.TryGetValue(hit, out var value)) return false;
+			if (!closestVertexCache.TryGetValue(hit, out MeshData value)) return false;
 			if (hit.Collider == null || !hit.MeshFilter ||
 			    hit.MeshFilter.sharedMesh != value.mesh || value.HasTransformChanged(transform)) return false;
 			closestVertex = value.vert;

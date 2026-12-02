@@ -20,17 +20,17 @@ namespace Memories.Editor
             NodeEditorGUILayout.PortField(new GUIContent("Далее"), target.GetOutputPort(MemoryFrameNode.NextPort));
 
             EditorGUILayout.PropertyField(serializedObject.FindProperty("image"), new GUIContent("Изображение"));
-            var image = serializedObject.FindProperty("image").objectReferenceValue as Texture2D;
+            Texture2D image = serializedObject.FindProperty("image").objectReferenceValue as Texture2D;
             if (image != null)
             {
-                var preview = GUILayoutUtility.GetRect(1, 150, GUILayout.ExpandWidth(true));
+                Rect preview = GUILayoutUtility.GetRect(1, 150, GUILayout.ExpandWidth(true));
                 EditorGUI.DrawPreviewTexture(preview, image, null, ScaleMode.ScaleToFit);
             }
             else EditorGUILayout.HelpBox("Выберите изображение кадра.", MessageType.Warning);
 
             EditorGUILayout.PropertyField(serializedObject.FindProperty("text"),
                 new GUIContent("Текст", "Необязательная подпись под изображением. Появляется и исчезает вместе с кадром."));
-            var transition = serializedObject.FindProperty("transition");
+            SerializedProperty transition = serializedObject.FindProperty("transition");
             transition.enumValueIndex = EditorGUILayout.Popup("Переход", transition.enumValueIndex, Transitions);
             using (new EditorGUI.DisabledScope(transition.enumValueIndex == (int)MemoryFrameTransition.Instant))
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("transitionDuration"),

@@ -8,7 +8,7 @@ namespace Memories.Bootstrap
         public static void PrepareSky(HighwayBindings bindings, CustomVariableStore variables)
         {
             bool complete = variables.Get(bindings.HighwayVariables, "lighting_complete");
-            var sky = UnityEngine.Object.FindFirstObjectByType<Memories.Gameplay.GhostCosmosSky>();
+            Gameplay.GhostCosmosSky sky = UnityEngine.Object.FindFirstObjectByType<Memories.Gameplay.GhostCosmosSky>();
             if (sky != null)
             {
                 if (complete) sky.ShowImmediately();

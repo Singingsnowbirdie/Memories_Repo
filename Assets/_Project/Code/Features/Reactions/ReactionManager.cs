@@ -42,7 +42,7 @@ namespace Memories.Gameplay.Reactions
         {
             if (disposed) throw new ObjectDisposedException(nameof(ReactionManager));
             if (ReferenceEquals(source, null)) throw new ArgumentNullException(nameof(source));
-            if (bindings.TryGetValue(source, out var existing))
+            if (bindings.TryGetValue(source, out Binding existing))
             {
                 if (existing.Graph != graph) throw new InvalidOperationException("A reaction source is already bound to another graph.");
                 return;
@@ -50,13 +50,13 @@ namespace Memories.Gameplay.Reactions
             bindings.Add(source, new Binding { Graph = graph, Runner = CreateRunner(source, objects, customReactions) });
         }
 
-        public bool CanRun(UnityEngine.Object source) => !disposed && TryGet(source, out var binding) && binding.Runner.CanRun(binding.Graph);
+        public bool CanRun(UnityEngine.Object source) => !disposed && TryGet(source, out Binding binding) && binding.Runner.CanRun(binding.Graph);
         public void RegisterGraph(ReactionGraphBinding source, ReactionGraph graph,
             ReactionObjectBinding[] objects = null, CustomReactionBinding[] customReactions = null)
         {
             if (disposed) throw new ObjectDisposedException(nameof(ReactionManager));
             if (source == null || graph == null) throw new ArgumentException("Назначьте граф и его привязки.");
-            if (registeredGraphs.TryGetValue(graph, out var existing) && existing != null && existing != source)
+            if (registeredGraphs.TryGetValue(graph, out ReactionGraphBinding existing) && existing != null && existing != source)
                 throw new InvalidOperationException("Несколько наборов привязок вызываемого графа: " + graph.name);
             Bind(source, graph, objects, customReactions);
             registeredGraphs[graph] = source;
@@ -64,26 +64,26 @@ namespace Memories.Gameplay.Reactions
 
         public bool TryRunGraph(ReactionGraph graph)
         {
-            if (disposed || graph == null || !registeredGraphs.TryGetValue(graph, out var source) ||
+            if (disposed || graph == null || !registeredGraphs.TryGetValue(graph, out ReactionGraphBinding source) ||
                 source == null || !source.isActiveAndEnabled) return false;
             return TryRun(source, allowDuringMemory: true);
         }
         public bool TryRun(UnityEngine.Object source, bool allowDuringMemory = false) =>
-            !disposed && TryGet(source, out var binding) && binding.Runner.TryRun(binding.Graph, allowDuringMemory);
-        public bool IsRunning(UnityEngine.Object source) => TryGet(source, out var binding) && binding.Runner.IsRunning;
-        public string CaptureHints(UnityEngine.Object source) => TryGet(source, out var binding) ? binding.Runner.CaptureHints() : "";
+            !disposed && TryGet(source, out Binding binding) && binding.Runner.TryRun(binding.Graph, allowDuringMemory);
+        public bool IsRunning(UnityEngine.Object source) => TryGet(source, out Binding binding) && binding.Runner.IsRunning;
+        public string CaptureHints(UnityEngine.Object source) => TryGet(source, out Binding binding) ? binding.Runner.CaptureHints() : "";
         public void RestoreHints(UnityEngine.Object source, string state)
         {
-            if (!disposed && TryGet(source, out var binding)) binding.Runner.RestoreHints(binding.Graph, state);
+            if (!disposed && TryGet(source, out Binding binding)) binding.Runner.RestoreHints(binding.Graph, state);
         }
         public void Stop(UnityEngine.Object source)
         {
-            if (TryGet(source, out var binding)) binding.Runner.Stop();
+            if (TryGet(source, out Binding binding)) binding.Runner.Stop();
         }
         public void StopAll()
         {
-            foreach (var binding in bindings.Values.ToArray()) binding.Runner.Stop();
-            foreach (var execution in executions.ToArray()) execution.Stop();
+            foreach (Binding binding in bindings.Values.ToArray()) binding.Runner.Stop();
+            foreach (ReactionRunner execution in executions.ToArray()) execution.Stop();
         }
 
         private bool TryGet(UnityEngine.Object source, out Binding binding)

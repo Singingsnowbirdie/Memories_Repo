@@ -13,7 +13,7 @@ namespace Memories.Gameplay.Memories
             get
             {
                 if (FrameCount == 0) return false;
-                foreach (var frame in frames) if (frame == null) return false;
+                foreach (Texture2D frame in frames) if (frame == null) return false;
                 return true;
             }
         }

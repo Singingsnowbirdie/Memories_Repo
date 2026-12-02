@@ -1,6 +1,7 @@
 using System;
 using Memories.Gameplay.Player;
 using UnityEngine;
+using VContainer;
 
 namespace Memories.Bootstrap
 {
@@ -11,9 +12,9 @@ namespace Memories.Bootstrap
             settings.Validate();
             Transform spawn = scope.SpawnPoint;
             Camera viewCamera = null;
-            foreach (var root in scope.InitialScene.GetRootGameObjects())
+            foreach (GameObject root in scope.InitialScene.GetRootGameObjects())
             {
-                foreach (var candidate in root.GetComponentsInChildren<Camera>())
+                foreach (Camera candidate in root.GetComponentsInChildren<Camera>())
                     if (candidate.CompareTag("MainCamera"))
                     {
                         if (viewCamera != null) throw new InvalidOperationException("Multiple MainCamera cameras in location.");
@@ -25,24 +26,25 @@ namespace Memories.Bootstrap
 
             // Камера локации служит только шаблоном для настройки. Рабочую камеру создаём
             // непосредственно в области Bootstrap; никогда не переносим её из локации.
-            var template = viewCamera;
+            Camera template = viewCamera;
             template.enabled = false;
-            var templateListener = template.GetComponent<AudioListener>();
+            AudioListener templateListener = template.GetComponent<AudioListener>();
             if (templateListener != null) templateListener.enabled = false;
             viewCamera = UnityEngine.Object.Instantiate(template, scope.transform);
             viewCamera.name = "Player camera";
             viewCamera.enabled = true;
             Memories.Gameplay.GhostCosmosSky.Bind(viewCamera);
-            var listener = viewCamera.GetComponent<AudioListener>();
+            AudioListener listener = viewCamera.GetComponent<AudioListener>();
             if (listener != null) listener.enabled = true;
 
-            var player = new GameObject("Player");
+            GameObject player = new GameObject("Player");
             player.SetActive(false);
             player.transform.SetParent(scope.transform, false);
             player.transform.SetPositionAndRotation(spawn.position, Quaternion.Euler(0, spawn.eulerAngles.y, 0));
-            var motor = player.AddComponent<PlayerMotor>();
+            PlayerMotor motor = player.AddComponent<PlayerMotor>();
             motor.Initialize(settings, viewCamera.transform);
             player.SetActive(true);
+            motor.InitializeFootsteps(settings, scope.Container.Resolve<Memories.Gameplay.UI.AudioVolumeSettings>());
             return motor;
         }
     }

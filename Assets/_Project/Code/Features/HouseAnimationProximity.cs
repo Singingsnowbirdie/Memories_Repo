@@ -30,10 +30,10 @@ namespace Memories.Gameplay
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (scene.path != "Assets/_Project/Locations/House.unity") return;
-            foreach (var root in scene.GetRootGameObjects())
+            foreach (GameObject root in scene.GetRootGameObjects())
                 if (root.GetComponentInChildren<HouseAnimationProximity>(true) != null) return;
 
-            var host = new GameObject("House animation proximity");
+            GameObject host = new GameObject("House animation proximity");
             SceneManager.MoveGameObjectToScene(host, scene);
             host.AddComponent<HouseAnimationProximity>().Initialize(scene);
         }
@@ -41,13 +41,13 @@ namespace Memories.Gameplay
         private void Initialize(Scene scene)
         {
             bool hasBounds = false;
-            foreach (var root in scene.GetRootGameObjects())
+            foreach (GameObject root in scene.GetRootGameObjects())
             {
-                foreach (var animation in root.GetComponentsInChildren<FloatingScenery>(true))
+                foreach (FloatingScenery animation in root.GetComponentsInChildren<FloatingScenery>(true))
                 {
                     animations.Add(animation);
                     animation.DistancePaused = true;
-                    foreach (var renderer in animation.GetComponentsInChildren<Renderer>(true))
+                    foreach (Renderer renderer in animation.GetComponentsInChildren<Renderer>(true))
                     {
                         if (!hasBounds) { houseBounds = renderer.bounds; hasBounds = true; }
                         else houseBounds.Encapsulate(renderer.bounds);
@@ -80,14 +80,14 @@ namespace Memories.Gameplay
             }
             Shader.SetGlobalFloat(VegetationWindPaused, insideHouse ? 1 : 0);
             nearby = shouldRun;
-            foreach (var animation in animations)
+            foreach (FloatingScenery animation in animations)
                 if (animation != null) animation.DistancePaused = !nearby;
         }
 
         private void OnDisable()
         {
             Shader.SetGlobalFloat(VegetationWindPaused, 0);
-            foreach (var animation in animations)
+            foreach (FloatingScenery animation in animations)
                 if (animation != null) animation.DistancePaused = false;
         }
     }

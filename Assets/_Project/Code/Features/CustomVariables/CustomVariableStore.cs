@@ -21,9 +21,9 @@ namespace Memories.Gameplay.Reactions
             if (!PlayerPrefs.HasKey(saveKey)) return;
             try
             {
-                var data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(saveKey));
+                SaveData data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(saveKey));
                 if (data?.entries != null)
-                    foreach (var entry in data.entries)
+                    foreach (Entry entry in data.entries)
                         if (entry != null && !string.IsNullOrEmpty(entry.id)) values[entry.id] = entry;
             }
             catch (ArgumentException) { Debug.LogWarning("Не удалось прочитать сохранение кастомных переменных."); }
@@ -31,15 +31,15 @@ namespace Memories.Gameplay.Reactions
 
         public bool HasSavedValue(CustomVariableBank bank, string id)
         {
-            var variable = RequireVariable(bank, id);
-            return values.TryGetValue(bank.Id + ":" + id, out var entry) && entry.type == variable.Type;
+            CustomVariableBank.Variable variable = RequireVariable(bank, id);
+            return values.TryGetValue(bank.Id + ":" + id, out Entry entry) && entry.type == variable.Type;
         }
 
         public bool Get(CustomVariableBank bank, string id)
         {
-            var variable = RequireVariable(bank, id);
+            CustomVariableBank.Variable variable = RequireVariable(bank, id);
             RequireType(variable, CustomVariableType.Boolean);
-            return values.TryGetValue(bank.Id + ":" + id, out var value) && value.type == variable.Type ? value.value : variable.InitialValue;
+            return values.TryGetValue(bank.Id + ":" + id, out Entry value) && value.type == variable.Type ? value.value : variable.InitialValue;
         }
 
         public void Set(CustomVariableBank bank, string id, bool value)
@@ -50,9 +50,9 @@ namespace Memories.Gameplay.Reactions
 
         public int GetInt(CustomVariableBank bank, string id)
         {
-            var variable = RequireVariable(bank, id);
+            CustomVariableBank.Variable variable = RequireVariable(bank, id);
             RequireType(variable, CustomVariableType.Integer);
-            return values.TryGetValue(bank.Id + ":" + id, out var entry) && entry.type == variable.Type ? entry.intValue : variable.InitialIntValue;
+            return values.TryGetValue(bank.Id + ":" + id, out Entry entry) && entry.type == variable.Type ? entry.intValue : variable.InitialIntValue;
         }
 
         public void Set(CustomVariableBank bank, string id, int value)
@@ -70,15 +70,15 @@ namespace Memories.Gameplay.Reactions
         {
             values[entry.id] = entry;
             if (!PersistProgress) return;
-            var data = new SaveData();
-            foreach (var pair in values) data.entries.Add(pair.Value);
+            SaveData data = new SaveData();
+            foreach (KeyValuePair<string, Entry> pair in values) data.entries.Add(pair.Value);
             PlayerPrefs.SetString(saveKey, JsonUtility.ToJson(data));
             PlayerPrefs.Save();
         }
 
         private static CustomVariableBank.Variable RequireVariable(CustomVariableBank bank, string id)
         {
-            var variable = bank != null ? bank.Find(id) : null;
+            CustomVariableBank.Variable variable = bank != null ? bank.Find(id) : null;
             return variable ?? throw new ArgumentException("Кастомная переменная не найдена в банке.");
         }
 

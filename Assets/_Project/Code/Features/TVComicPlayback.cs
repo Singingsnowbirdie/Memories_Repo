@@ -8,8 +8,8 @@ namespace Memories.Gameplay
         private static readonly int StartTime = Shader.PropertyToID("_StartTime");
         private void OnEnable()
         {
-            var screen = GetComponent<Renderer>();
-            var properties = new MaterialPropertyBlock();
+            Renderer screen = GetComponent<Renderer>();
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
             screen.GetPropertyBlock(properties);
             properties.SetFloat(StartTime, Time.time);
             screen.SetPropertyBlock(properties);

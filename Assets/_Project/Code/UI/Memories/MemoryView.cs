@@ -30,10 +30,10 @@ namespace Memories.Gameplay.UI
 
         public async UniTask ShowFrameAsync(MemoryFrameNode frame, CancellationToken token)
         {
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(token, this.GetCancellationTokenOnDestroy());
+            using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, this.GetCancellationTokenOnDestroy());
             token = linked.Token;
             token.ThrowIfCancellationRequested();
-            var duration = frame.TransitionDuration;
+            float duration = frame.TransitionDuration;
             SetContent(back, frame);
             back.Group.transform.SetAsLastSibling();
             back.Group.alpha = 0;
@@ -54,7 +54,7 @@ namespace Memories.Gameplay.UI
             token.ThrowIfCancellationRequested();
             front.Group.alpha = 0;
             back.Group.alpha = 1;
-            var old = front;
+            Layer old = front;
             front = back;
             back = old;
             back.Image.texture = null;
@@ -99,7 +99,7 @@ namespace Memories.Gameplay.UI
         private void ResetLayers()
         {
             hasFrame = false;
-            foreach (var layer in new[] { front, back })
+            foreach (Layer layer in new[] { front, back })
             {
                 layer.Group.alpha = 0;
                 layer.Image.texture = null;

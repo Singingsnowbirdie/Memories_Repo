@@ -14,19 +14,19 @@ namespace Measure
 		/// </summary>
 		public void DrawVertexHits()
 		{
-			var currentSceneView = SceneView.lastActiveSceneView;
-			var normal = -currentSceneView.camera.transform.forward;
-			var fromDirection = Vector3.up;
-			var percentage = MeasureEditor.MarkerDotSizeScale * 0.001f;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
+			Vector3 normal = -currentSceneView.camera.transform.forward;
+			Vector3 fromDirection = Vector3.up;
+			float percentage = MeasureEditor.MarkerDotSizeScale * 0.001f;
 
-			foreach (var hit in MeasureEditor.hitListData.hits)
+			foreach (RaycastHitData hit in MeasureEditor.hitListData.hits)
 			{
-				if (!MeasureEditor.CalculateClosestVertex(hit, out var closestVertex)) continue;
+				if (!MeasureEditor.CalculateClosestVertex(hit, out Vector3 closestVertex)) continue;
 
 				if (closestVertex == Vector3.positiveInfinity) continue;
-				var handleSizeAtCenter = HandleUtility.GetHandleSize(closestVertex);
+				float handleSizeAtCenter = HandleUtility.GetHandleSize(closestVertex);
 				handleSizeAtCenter = Mathf.Min(handleSizeAtCenter, 1);
-				var radius = percentage * currentSceneView.position.width * handleSizeAtCenter;
+				float radius = percentage * currentSceneView.position.width * handleSizeAtCenter;
 
 				Handles.color = MeasureEditor.VertexSelectColor;
 				Handles.DrawSolidArc(closestVertex, normal, fromDirection, 360f, radius);
@@ -42,21 +42,21 @@ namespace Measure
 		/// </summary>
 		public void DrawHitHits()
 		{
-			var currentSceneView = SceneView.lastActiveSceneView;
-			var normal = -currentSceneView.camera.transform.forward;
-			var fromDirection = Vector3.up;
-			var percentage = MeasureEditor.MarkerDotSizeScale * 0.001f;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
+			Vector3 normal = -currentSceneView.camera.transform.forward;
+			Vector3 fromDirection = Vector3.up;
+			float percentage = MeasureEditor.MarkerDotSizeScale * 0.001f;
 
-			foreach (var hit in MeasureEditor.hitListData.hits)
+			foreach (RaycastHitData hit in MeasureEditor.hitListData.hits)
 			{
-				var adjustedHitpoint = hit.Point;
+				Vector3 adjustedHitpoint = hit.Point;
 
 				if (hit.Transform != null)
 					adjustedHitpoint = hit.AdjustToWorldUsingCurrentTransform(hit.Point, hit.Transform);
 
-				var handleSizeAtCenter1 = HandleUtility.GetHandleSize(adjustedHitpoint);
+				float handleSizeAtCenter1 = HandleUtility.GetHandleSize(adjustedHitpoint);
 				handleSizeAtCenter1 = Mathf.Min(handleSizeAtCenter1, 1);
-				var radius1 = percentage * currentSceneView.position.width * handleSizeAtCenter1;
+				float radius1 = percentage * currentSceneView.position.width * handleSizeAtCenter1;
 
 				Handles.color = MeasureEditor.VertexSelectColor;
 				Handles.DrawSolidArc(adjustedHitpoint, normal, fromDirection, 360f, radius1);
@@ -73,10 +73,10 @@ namespace Measure
 		/// <param name="showMeasurementInLocal">Whether to show measurements in local coordinates.</param>
 		private static void DrawHitLabel(Vector3 hitpoint, RaycastHitData hit, bool showMeasurementInLocal = false)
 		{
-			var currentTransform = hit.Transform;
+			Transform currentTransform = hit.Transform;
 			if (currentTransform == null) return;
 
-			var bgColor = MeasureEditor.LabelBgColor switch
+			Texture2D bgColor = MeasureEditor.LabelBgColor switch
 			{
 				LabelBackground.Transparent => Texture2D.blackTexture,
 				LabelBackground.White => Texture2D.whiteTexture,
@@ -85,7 +85,7 @@ namespace Measure
 				_ => throw new ArgumentOutOfRangeException()
 			};
 
-			var labelStyle = new GUIStyle
+			GUIStyle labelStyle = new GUIStyle
 			{
 				normal =
 				{
@@ -101,10 +101,10 @@ namespace Measure
 			if (showMeasurementInLocal && currentTransform != null)
 				adjustedHitPoint = currentTransform.InverseTransformPoint(hitpoint);
 
-			var xDelta = adjustedHitPoint.x;
-			var yDelta = adjustedHitPoint.y;
-			var zDelta = adjustedHitPoint.z;
-			var precision = MeasureEditor.LabelPrecision;
+			float xDelta = adjustedHitPoint.x;
+			float yDelta = adjustedHitPoint.y;
+			float zDelta = adjustedHitPoint.z;
+			int precision = MeasureEditor.LabelPrecision;
 
 			string mainText = "";
 			string[] subTexts =

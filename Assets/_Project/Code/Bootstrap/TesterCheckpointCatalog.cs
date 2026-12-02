@@ -34,7 +34,7 @@ namespace Memories.Bootstrap
             variables.Set(houseVariables, "television_on", true);
             foreach (string id in new[] { "remote_found", "remote_battery_first_found", "remote_battery_second_found" })
                 variables.Set(houseVariables, id, true);
-            foreach (var item in houseItems) inventory.RestoreConsumed(item.Id);
+            foreach (QuestItem item in houseItems) inventory.RestoreConsumed(item.Id);
             memories.Collect("house-tv-baseball", houseMemory);
             if (checkpoint != TesterCheckpoint.BackyardMemoryComplete && checkpoint != TesterCheckpoint.GarageCorridorOpen && checkpoint != TesterCheckpoint.SchoolCourtyardOpen && checkpoint != TesterCheckpoint.ParkExitOpen) return;
             foreach (string id in new [] {"ben_alex_inscription_read", "ben_home_first_interaction", "optional_interactives_memory_started",
@@ -42,7 +42,7 @@ namespace Memories.Bootstrap
                 "baseball_equipment_revealed", "ben_received_baseball", "ben_received_cap", "baseball_bat_found", "baseball_ball_found", "baseball_cap_found"})
                 variables.Set(backyardVariables, id, true);
             variables.Set(backyardVariables, "optional_interactives_inspected", 6);
-            foreach (var item in backyardItems) inventory.RestoreConsumed(item.Id);
+            foreach (QuestItem item in backyardItems) inventory.RestoreConsumed(item.Id);
             memories.Collect("backyard_optional_memory", backyardFirstMemory);
             memories.Collect("backyard_baseball_second_memory", backyardSecondMemory);
             variables.Set(backyardVariables, "baseball_game_completed", true);
@@ -51,7 +51,7 @@ namespace Memories.Bootstrap
                 "father_compressor_delivered", "father_final_items_delivered", "compressor_found", "headlamp_found", "toolbox_found",
                 "vacuum_hose_found", "silicone_spray_found", "paper_wipes_found" })
                 variables.Set(garageVariables, id, true);
-            foreach (var item in garageItems) inventory.RestoreConsumed(item.Id);
+            foreach (QuestItem item in garageItems) inventory.RestoreConsumed(item.Id);
             string[] memoryIds = { "garage_first_memory", "garage_second_memory", "garage_third_memory", "garage_final_memory" };
             for (int i = 0; i < memoryIds.Length; i++) memories.Collect(memoryIds[i], garageMemories[i]);
             if (checkpoint != TesterCheckpoint.SchoolCourtyardOpen && checkpoint != TesterCheckpoint.ParkExitOpen) return;
@@ -59,7 +59,7 @@ namespace Memories.Bootstrap
             foreach (string id in new[] { "first_aid_kit_found", "ice_pack_found", "teacher_ruler_found", "tissue_box_found", "vending_coin_found",
                 "school_supplies_returned", "school_ambulance_called" })
                 variables.Set(schoolVariables, id, true);
-            foreach (var item in schoolItems) inventory.RestoreConsumed(item.Id);
+            foreach (QuestItem item in schoolItems) inventory.RestoreConsumed(item.Id);
             string[] schoolIds = { "school_commentator_memory", "school_giles_second_memory", "school_coach_third_memory", "school_coach_fourth_memory", "school_call_ambulance" };
             for (int i = 0; i < schoolIds.Length; i++) memories.Collect(schoolIds[i], schoolMemories[i]);
             if (checkpoint != TesterCheckpoint.ParkExitOpen) return;
@@ -71,7 +71,7 @@ namespace Memories.Bootstrap
                 variables.Set(parkCafeVariables, id, true);
             foreach (string id in new[] { "lily_spoken", "gazebo_reached", "exit_reached", "bouquet_returned", "bouquet_discarded" })
                 variables.Set(parkDockVariables, id, true);
-            foreach (var item in parkConsumedItems) inventory.RestoreConsumed(item.Id);
+            foreach (QuestItem item in parkConsumedItems) inventory.RestoreConsumed(item.Id);
             inventory.TryAdd(parkReceipt);
             string[] parkIds = { "park-boat-conversation", "park-gazebo-conversation", "park-exit-conversation" };
             for (int i = 0; i < parkIds.Length; i++) memories.Collect(parkIds[i], parkMemories[i]);
@@ -93,8 +93,8 @@ namespace Memories.Bootstrap
             else return;
 
             // Чекпоинт создаёт снимки для дальнейшей обычной загрузки.
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+            foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     tracker.Capture();
             Physics.SyncTransforms();
         }
@@ -110,7 +110,7 @@ namespace Memories.Bootstrap
         {
             bool completed = checkpoint != TesterCheckpoint.HouseEntrance;
             // Восстанавливаем результат завершённой реакции, включая привязки с локализованными названиями.
-            var house = LocationBindings.For<HouseBindings>(scene);
+            HouseBindings house = LocationBindings.For<HouseBindings>(scene);
             house.TvStaticScreen.gameObject.SetActive(!completed);
             house.TvBaseballScreen.gameObject.SetActive(completed);
             house.RemoteInHand.gameObject.SetActive(completed);
@@ -118,27 +118,27 @@ namespace Memories.Bootstrap
             house.EntranceClosed.gameObject.SetActive(completed);
             house.StairOpen.gameObject.SetActive(!completed);
             house.StairClosed.gameObject.SetActive(completed);
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var group in root.GetComponentsInChildren<LightingGroup>(true))
+            foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (LightingGroup group in root.GetComponentsInChildren<LightingGroup>(true))
                     group.RestoreBrightness(1);
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+            foreach (GameObject root in scene.GetRootGameObjects())
+                foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     if (tracker.PersistentId == "house.remote_search_lighting")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 1 : 0);
             if (completed)
-                foreach (var root in scene.GetRootGameObjects())
-                    foreach (var clock in root.GetComponentsInChildren<ClockHandsAnimation>(true))
+                foreach (GameObject root in scene.GetRootGameObjects())
+                    foreach (ClockHandsAnimation clock in root.GetComponentsInChildren<ClockHandsAnimation>(true))
                     {
-                        var tracker = clock.GetComponent<ObjectStateTracker>();
+                        ObjectStateTracker tracker = clock.GetComponent<ObjectStateTracker>();
                         if (tracker == null || tracker.PersistentId != "house.wall_clock") continue;
                         clock.StopAnimation();
                         clock.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
                     }
             if (completed)
-                foreach (var root in scene.GetRootGameObjects())
-                    foreach (var plane in root.GetComponentsInChildren<ToyPlanePropellerAnimation>(true))
+                foreach (GameObject root in scene.GetRootGameObjects())
+                    foreach (ToyPlanePropellerAnimation plane in root.GetComponentsInChildren<ToyPlanePropellerAnimation>(true))
                     {
-                        var tracker = plane.GetComponent<ObjectStateTracker>();
+                        ObjectStateTracker tracker = plane.GetComponent<ObjectStateTracker>();
                         if (tracker == null || tracker.PersistentId != "house.toy_plane") continue;
                         plane.StopAnimation();
                         plane.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
@@ -148,7 +148,7 @@ namespace Memories.Bootstrap
         private static void RestoreSchoolCourtyard(Scene scene)
         {
             // Восстанавливаем готовый этап без запуска игровых графов и воспоминаний.
-            var bindings = LocationBindings.For<SchoolBindings>(scene);
+            SchoolBindings bindings = LocationBindings.For<SchoolBindings>(scene);
             void State(ObjectStateTracker target, bool active, bool interactive)
             {
                 target.GetComponent<ReactionInteractable>()?.SetInteractionEnabled(interactive);
@@ -181,7 +181,7 @@ namespace Memories.Bootstrap
 
         private static void RestoreBackyard(BackyardBindings bindings)
         {
-            foreach (var lighting in bindings.BackyardEntranceLighting.GetComponentsInChildren<LightingGroup>(true))
+            foreach (LightingGroup lighting in bindings.BackyardEntranceLighting.GetComponentsInChildren<LightingGroup>(true))
                 lighting.RestoreBrightness(1);
             bindings.IntactBaseballWindow.SetActive(false);
             bindings.BrokenBaseballWindow.SetActive(true);
@@ -200,7 +200,7 @@ namespace Memories.Bootstrap
             bindings.FinalGarageFather.SetActive(true);
             bindings.GarageHood.RestoreState("open");
             bindings.GarageGate.RestorePose(true);
-            foreach (var tracker in bindings.PickupItems)
+            foreach (ObjectStateTracker tracker in bindings.PickupItems)
             {
                 tracker.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
                 tracker.gameObject.SetActive(false);
@@ -209,7 +209,7 @@ namespace Memories.Bootstrap
 
         private static void RestoreParkExit(ParkBindings bindings)
         {
-            var cinema = bindings.ParkCinema;
+            ParkCinemaBindings cinema = bindings.ParkCinema;
             cinema.entranceLily.SetActive(false);
             cinema.lily.SetActive(false);
             cinema.cashier.SetActive(false);
@@ -217,14 +217,14 @@ namespace Memories.Bootstrap
             cinema.cinemaLighting.RestoreBrightness(0);
             cinema.benchLighting.RestoreBrightness(0);
 
-            var mimes = bindings.ParkMimes;
+            ParkMimeBindings mimes = bindings.ParkMimes;
             mimes.lily.SetActive(false);
             mimes.suitcase.SetInteractionEnabled(false);
             mimes.lighting.RestoreBrightness(0);
             if (mimes.cafeLighting != null) mimes.cafeLighting.RestoreBrightness(0);
             if (mimes.cafeLily != null) mimes.cafeLily.SetActive(false);
 
-            var cafe = bindings.ParkCafe;
+            ParkCafeBindings cafe = bindings.ParkCafe;
             cafe.lily.gameObject.SetActive(false);
             cafe.lily.SetInteractionEnabled(false);
             cafe.truck.SetInteractionEnabled(false);
@@ -246,7 +246,7 @@ namespace Memories.Bootstrap
             }
             if (cafe.exitBin != null) cafe.exitBin.SetInteractionEnabled(false);
             if (cafe.bouquetBins != null)
-                foreach (var bin in cafe.bouquetBins)
+                foreach (ReactionInteractable bin in cafe.bouquetBins)
                     if (bin != null) bin.SetInteractionEnabled(false);
             if (cafe.discardedBouquet != null) cafe.discardedBouquet.SetActive(true);
             if (cafe.exitGate != null) cafe.exitGate.RestorePose(true);

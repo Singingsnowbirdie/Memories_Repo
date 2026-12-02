@@ -25,13 +25,13 @@ namespace Unity.Splines.Examples
             root.RegisterCallback<PointerEnterEvent>(OnPointerEnter);
             root.RegisterCallback<PointerLeaveEvent>(OnPointerExit);
 
-            var pointReduceEpsilonSlider = root.Q<Slider>("PointReductionEpsilonSlider");
-            var pointReduceEpsilonLabel = root.Q<Label>("PointReductionEpsilonLabel");
+            Slider pointReduceEpsilonSlider = root.Q<Slider>("PointReductionEpsilonSlider");
+            Label pointReduceEpsilonLabel = root.Q<Label>("PointReductionEpsilonLabel");
             pointReduceEpsilonSlider.RegisterValueChangedCallback(evt =>
                 pointReduceEpsilonLabel.text = evt.newValue.ToString());
 
-            var tensionSlider = root.Q<Slider>("SplineTensionSlider");
-            var tensionLabel = root.Q<Label>("SplineTensionLabel");
+            Slider tensionSlider = root.Q<Slider>("SplineTensionSlider");
+            Label tensionLabel = root.Q<Label>("SplineTensionLabel");
             tensionSlider.RegisterValueChangedCallback(evt => tensionLabel.text = evt.newValue.ToString());
         }
 

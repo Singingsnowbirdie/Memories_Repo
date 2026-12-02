@@ -14,16 +14,16 @@ namespace Memories.Editor
 
         public void OnPreprocessBuild(BuildReport report)
         {
-            var items = QuestItemCatalog.LoadItems().OrderBy(item => item.Id).ToArray();
-            var ids = new HashSet<string>();
-            foreach (var item in items)
+            QuestItem[] items = QuestItemCatalog.LoadItems().OrderBy(item => item.Id).ToArray();
+            HashSet<string> ids = new HashSet<string>();
+            foreach (QuestItem item in items)
                 if (!item.IsValid || !ids.Add(item.Id))
                     throw new BuildFailedException("Quest items must have unique, nonempty IDs: " + AssetDatabase.GetAssetPath(item));
 
             const string folder = "Assets/_Project/Resources";
             if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/_Project", "Resources");
             string path = folder + "/" + QuestItemCatalog.ResourceName + ".asset";
-            var catalog = AssetDatabase.LoadAssetAtPath<QuestItemCatalog>(path);
+            QuestItemCatalog catalog = AssetDatabase.LoadAssetAtPath<QuestItemCatalog>(path);
             if (catalog == null)
             {
                 catalog = ScriptableObject.CreateInstance<QuestItemCatalog>();

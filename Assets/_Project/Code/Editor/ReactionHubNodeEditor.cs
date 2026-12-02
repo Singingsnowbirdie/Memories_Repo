@@ -12,7 +12,7 @@ namespace Memories.Editor
         public override void OnHeaderGUI() => GUILayout.Label("Хаб", NodeEditorResources.styles.nodeHeader, GUILayout.Height(30));
         public override void OnBodyGUI()
         {
-            var hub = (ReactionHubNode)target;
+            ReactionHubNode hub = (ReactionHubNode)target;
             NodeEditorGUILayout.PortField(new GUIContent("Вход"), hub.GetInputPort("previous"));
             EditorGUILayout.HelpBox("Ветки запускаются одновременно и независимо. Неподключённый выход завершает ветку. Зависимые действия соединяйте последовательно внутри одной ветки.", MessageType.Info);
             EditorGUILayout.Space(8);
@@ -25,7 +25,7 @@ namespace Memories.Editor
                 if (!remove) continue;
                 Undo.RecordObjects(hub.graph.nodes.Cast<UnityEngine.Object>().Append(hub.graph).ToArray(), "Удалить ветку хаба");
                 hub.RemoveBranch(i);
-                foreach (var node in hub.graph.nodes) EditorUtility.SetDirty(node);
+                foreach (XNode.Node node in hub.graph.nodes) EditorUtility.SetDirty(node);
                 EditorUtility.SetDirty(hub.graph);
                 NodeEditorWindow.RepaintAll();
                 break;
@@ -38,7 +38,7 @@ namespace Memories.Editor
                 NodeEditorWindow.RepaintAll();
             }
             EditorGUILayout.Space(8);
-            if (!hub.Validate(out var error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
+            if (!hub.Validate(out string error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
         }
     }
 }

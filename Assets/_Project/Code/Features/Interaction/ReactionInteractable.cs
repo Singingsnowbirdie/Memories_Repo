@@ -27,14 +27,14 @@ namespace Memories.Gameplay.Interaction
         private bool RequiresSavedState(ReactionGraph candidate, System.Collections.Generic.HashSet<ReactionGraph> visited)
         {
             if (candidate == null || !visited.Add(candidate)) return false;
-            foreach (var node in candidate.nodes)
+            foreach (XNode.Node node in candidate.nodes)
             {
                 if (!(node is ReactionNode action)) continue;
                 if (action.Kind == ReactionKind.StartHints) return true;
                 if (action.Kind == ReactionKind.RunGraph && RequiresSavedState(action.ReactionGraph, visited)) return true;
                 if (action.Kind != ReactionKind.ObjectActivity && action.Kind != ReactionKind.ObjectInteractivity) continue;
                 if (action.Kind == ReactionKind.ObjectInteractivity && string.IsNullOrEmpty(action.ObjectKey)) return true;
-                if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var target) && target == gameObject)
+                if (ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject target) && target == gameObject)
                     return true;
             }
             return false;
@@ -71,15 +71,15 @@ namespace Memories.Gameplay.Interaction
         }
         private bool IsCollectedPickup(QuestInventory inventory)
         {
-            if (inventory == null || graph == null || !graph.TryGetSequence(out var actions, out _)) return false;
+            if (inventory == null || graph == null || !graph.TryGetSequence(out System.Collections.Generic.List<ReactionNode> actions, out _)) return false;
             // Восстанавливаем только предметы, которые явно скрывают себя после выдачи в инвентарь.
             // Выдача других предметов не должна скрывать объект, который их выдаёт.
-            foreach (var action in actions)
+            foreach (ReactionNode action in actions)
             {
                 if (action.Kind != ReactionKind.AddInventoryItem || !inventory.WasCollected(action.Item.Id)) continue;
                 if (!(ReactionGraph.Next(action) is ReactionNode hide) ||
                     hide.Kind != ReactionKind.ObjectActivity || hide.Active) continue;
-                if (ReactionObjectBinding.TryResolve(objectBindings, hide.ObjectKey, out var target) && target == gameObject)
+                if (ReactionObjectBinding.TryResolve(objectBindings, hide.ObjectKey, out GameObject target) && target == gameObject)
                     return true;
             }
             return false;

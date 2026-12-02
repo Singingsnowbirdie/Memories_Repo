@@ -10,15 +10,15 @@ namespace Unity.Splines.Examples
 
         protected bool DrawDataPoints(ISpline spline, SplineData<DataType> splineData)
         {
-            var inUse = false;
+            bool inUse = false;
             for (int dataFrameIndex = 0; dataFrameIndex < splineData.Count; dataFrameIndex++)
             {
-                var dataPoint = splineData[dataFrameIndex];
+                DataPoint<DataType> dataPoint = splineData[dataFrameIndex];
 
-                var normalizedT = SplineUtility.GetNormalizedInterpolation(spline, dataPoint.Index, splineData.PathIndexUnit);
-                spline.Evaluate(normalizedT, out var position, out var tangent, out var up);
+                float normalizedT = SplineUtility.GetNormalizedInterpolation(spline, dataPoint.Index, splineData.PathIndexUnit);
+                spline.Evaluate(normalizedT, out Mathematics.float3 position, out Mathematics.float3 tangent, out Mathematics.float3 up);
 
-                if (DrawDataPoint(position, tangent, up, dataPoint.Value, out var result))
+                if (DrawDataPoint(position, tangent, up, dataPoint.Value, out DataType result))
                 {
                     dataPoint.Value = result;
                     splineData[dataFrameIndex] = dataPoint;

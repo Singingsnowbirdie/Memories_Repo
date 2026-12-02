@@ -31,7 +31,7 @@ namespace Memories.Gameplay.UI
         {
             get
             {
-                foreach (var request in requests)
+                foreach (Request request in requests)
                     if (!request.Cancellation.IsCancellationRequested) return true;
                 return false;
             }
@@ -44,7 +44,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed) throw new ObjectDisposedException(nameof(StoryTextPresenter));
             if (graph == null) throw new ArgumentNullException(nameof(graph));
-            if (!graph.TryGetSequence(out var fragments, out var error))
+            if (!graph.TryGetSequence(out List<StoryTextFragment> fragments, out string error))
                 throw new ArgumentException(error, nameof(graph));
             return ShowAsync(fragments, token, graph.PauseBetweenFragments, graph.BlockInteractionsForWholeSequence);
         }
@@ -60,23 +60,23 @@ namespace Memories.Gameplay.UI
                 throw new ArgumentOutOfRangeException(nameof(pauseBetweenFragments));
             if (fragments == null) throw new ArgumentNullException(nameof(fragments));
             if (fragments.Count == 0) throw new ArgumentException("The sequence must contain at least one fragment.", nameof(fragments));
-            var snapshot = new StoryTextFragment[fragments.Count];
+            StoryTextFragment[] snapshot = new StoryTextFragment[fragments.Count];
             for (int i = 0; i < snapshot.Length; i++)
             {
-                var fragment = fragments[i] ?? throw new ArgumentException("A fragment cannot be null.", nameof(fragments));
+                StoryTextFragment fragment = fragments[i] ?? throw new ArgumentException("A fragment cannot be null.", nameof(fragments));
                 fragment.Validate();
                 snapshot[i] = new StoryTextFragment(fragment.Text, fragment.Duration);
             }
             token.ThrowIfCancellationRequested();
             view.LifetimeToken.ThrowIfCancellationRequested();
-            var request = new Request
+            Request request = new Request
             {
                 Fragments = snapshot, Pause = pauseBetweenFragments,
                 Uninterruptible = blockInteractionsForWholeSequence,
                 Cancellation = CancellationTokenSource.CreateLinkedTokenSource(token, view.LifetimeToken)
             };
             // Получаем задачу до того, как обработчик очереди завершит синхронную операцию представления.
-            var task = request.Completion.Task.AttachExternalCancellation(request.Cancellation.Token);
+            UniTask task = request.Completion.Task.AttachExternalCancellation(request.Cancellation.Token);
             request.Registration = request.Cancellation.Token.Register(() =>
             {
                 if (ReferenceEquals(current, request)) HideImmediately();
@@ -104,9 +104,9 @@ namespace Memories.Gameplay.UI
 
         private async UniTask PlayAsync(Request request)
         {
-            var parent = current;
+            Request parent = current;
             current = request;
-            var token = request.Cancellation.Token;
+            CancellationToken token = request.Cancellation.Token;
             Exception failure = null;
             try
             {
@@ -172,7 +172,7 @@ namespace Memories.Gameplay.UI
         public void Stop()
         {
             // Отменяет активные, приостановленные и ожидающие запросы, включая ожидающие их исполнители реакций.
-            foreach (var request in new List<Request>(requests)) request.Cancellation.Cancel();
+            foreach (Request request in new List<Request>(requests)) request.Cancellation.Cancel();
             HideImmediately();
         }
 

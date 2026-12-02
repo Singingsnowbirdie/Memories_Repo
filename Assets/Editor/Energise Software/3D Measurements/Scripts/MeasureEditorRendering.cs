@@ -55,7 +55,7 @@ namespace Measure
 					throw new ArgumentOutOfRangeException();
 			}
 
-			var currentSceneView = SceneView.lastActiveSceneView;
+			SceneView currentSceneView = SceneView.lastActiveSceneView;
 			if (MeasureEditor.ShowSize && MeasureEditor.Selection == SelectionType.Object)
 				boundsDrawer.DrawSize(currentSceneView);
 

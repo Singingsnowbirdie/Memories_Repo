@@ -32,8 +32,8 @@ namespace Memories.Bootstrap
         private static void ApplyInitialVisibility(Scene scene)
         {
             // Apply authored runtime defaults before binding and restoring saved progress.
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+            foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     tracker.ApplyInitialVisibility();
         }
 
@@ -42,13 +42,13 @@ namespace Memories.Bootstrap
         {
             if (scene.path == TestLocationLauncher.GaragePath)
             {
-                var bindings = LocationBindings.For<GarageBindings>(scene);
+                GarageBindings bindings = LocationBindings.For<GarageBindings>(scene);
                 bindings.GarageEntrance.enabled = !isCurrentLocation;
                 bindings.GarageSideDoor.SetActive(isCurrentLocation);
             }
             if (scene.path == TestLocationLauncher.BackyardPath)
             {
-                var bindings = LocationBindings.For<BackyardBindings>(scene);
+                BackyardBindings bindings = LocationBindings.For<BackyardBindings>(scene);
                 bindings.BackyardEntrance.enabled = !isCurrentLocation;
             }
         }
@@ -56,8 +56,8 @@ namespace Memories.Bootstrap
         // Восстанавливает проявленные фотографии до подключения взаимодействий.
         private static void RestorePhotos(Scene scene, LocationLifetimeScope scope)
         {
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var photo in root.GetComponentsInChildren<RevealPhotoReaction>(true))
+            foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                foreach (RevealPhotoReaction photo in root.GetComponentsInChildren<RevealPhotoReaction>(true))
                     photo.Restore(scope.Container.Resolve<CustomVariableStore>());
         }
 
@@ -65,11 +65,11 @@ namespace Memories.Bootstrap
         private static void RestoreSavedState(Scene scene, LocationLifetimeScope scope)
         {
             scope.Container.Resolve<ObjectStateStore>().RestoreScene(scene);
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var interactable in root.GetComponentsInChildren<ReactionInteractable>(true))
+            foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                foreach (ReactionInteractable interactable in root.GetComponentsInChildren<ReactionInteractable>(true))
                     interactable.RestoreInitialVisibility(scope.Container.Resolve<QuestInventory>());
-            foreach (var root in scene.GetRootGameObjects())
-                foreach (var visibility in root.GetComponentsInChildren<SavedObjectVisibility>(true))
+            foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                foreach (SavedObjectVisibility visibility in root.GetComponentsInChildren<SavedObjectVisibility>(true))
                     visibility.Restore(scope.Container.Resolve<CustomVariableStore>());
         }
 

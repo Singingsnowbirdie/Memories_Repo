@@ -31,13 +31,13 @@ namespace Memories.Gameplay
         {
             // Follow the current ambient light, including the highway's reveal.
             // A black ambient probe produces no fill: there is no self-illumination.
-            var ambient = RenderSettings.ambientProbe;
+            SphericalHarmonicsL2 ambient = RenderSettings.ambientProbe;
             probe[0] = ambient * 0.65f;
-            var color = new Color(Mathf.Max(0, ambient[0, 0]),
+            Color color = new Color(Mathf.Max(0, ambient[0, 0]),
                 Mathf.Max(0, ambient[1, 0]), Mathf.Max(0, ambient[2, 0]));
             probe[0].AddDirectionalLight(new Vector3(0.6f, 0.8f, 0.35f).normalized,
                 color, 0.8f);
-            foreach (var target in targets)
+            foreach (Renderer target in targets)
             {
                 if (target == null) continue;
                 target.lightProbeUsage = LightProbeUsage.CustomProvided;

@@ -38,12 +38,12 @@ namespace Unity.Splines.Examples
 
         void Update()
         {
-            var position = CalculatePosition();
-            var nearest = new float4(0, 0, 0, float.PositiveInfinity);
+            Vector3 position = CalculatePosition();
+            float4 nearest = new float4(0, 0, 0, float.PositiveInfinity);
 
-            foreach (var container in m_SplineContainer)
+            foreach (SplineContainer container in m_SplineContainer)
             {
-                using var native = new NativeSpline(container.Spline, container.transform.localToWorldMatrix);
+                using NativeSpline native = new NativeSpline(container.Spline, container.transform.localToWorldMatrix);
                 float d = SplineUtility.GetNearestPoint(native, transform.position, out float3 p, out float t);
                 if (d < nearest.w)
                     nearest = new float4(p, d);

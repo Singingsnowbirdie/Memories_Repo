@@ -22,7 +22,7 @@ namespace Memories.Gameplay.Story
                 nodes.OfType<StoryTextEndNode>().Count() != 1)
             { error = "Нужны ровно одно «Начало» и один «Конец», без отсутствующих нод."; return false; }
             Node node = nodes.OfType<StoryTextStartNode>().Single();
-            var visited = new HashSet<Node>();
+            HashSet<Node> visited = new HashSet<Node>();
             while (true)
             {
                 if (!nodes.Contains(node) || node.graph != this || !visited.Add(node))
@@ -42,8 +42,8 @@ namespace Memories.Gameplay.Story
                 }
                 else if (!(node is StoryTextStartNode))
                 { error = "В графе текста обнаружена неподдерживаемая нода."; return false; }
-                var output = node.GetOutputPort("next");
-                var input = output?.ConnectionCount == 1 ? output.GetConnection(0) : null;
+                NodePort output = node.GetOutputPort("next");
+                NodePort input = output?.ConnectionCount == 1 ? output.GetConnection(0) : null;
                 if (input == null || input.fieldName != "previous" || !input.IsInput ||
                     input.ConnectionCount != 1 || input.GetConnection(0) != output)
                 { error = "Подключите выход «Далее» к входу следующей ноды."; return false; }

@@ -123,7 +123,7 @@ namespace Memories.Gameplay.Reactions
 
         private async UniTask RunPathAsync(XNode.Node node, CancellationTokenSource source, bool checkedCustomCondition = false, Stack<XNode.Node> continuationReturns = null)
         {
-            var returns = continuationReturns ?? new Stack<XNode.Node>();
+            Stack<XNode.Node> returns = continuationReturns ?? new Stack<XNode.Node>();
             while (true)
             {
                 source.Token.ThrowIfCancellationRequested();
@@ -151,7 +151,7 @@ namespace Memories.Gameplay.Reactions
                     node = ReactionGraph.Next(condition, condition.SelectOutput(variables));
                     continue;
                 }
-                var action = (ReactionNode)node;
+                ReactionNode action = (ReactionNode)node;
                 if (action.Kind == ReactionKind.RunBoundGraph)
                 {
                     if (!manager.TryRunGraph(action.ReactionGraph))
@@ -218,11 +218,11 @@ namespace Memories.Gameplay.Reactions
         // Запускает все ветки хаба и передаёт ошибку после их завершения.
         private async UniTask RunHubAsync(ReactionHubNode hub, CancellationTokenSource source, bool checkedCustomCondition)
         {
-            var tasks = new UniTask<Exception>[hub.Branches.Count];
+            UniTask<Exception>[] tasks = new UniTask<Exception>[hub.Branches.Count];
             for (int i = 0; i < tasks.Length; i++)
                 tasks[i] = RunHubBranchAsync(ReactionGraph.Next(hub, hub.Branches[i]), source, checkedCustomCondition);
-            var errors = await UniTask.WhenAll(tasks);
-            var failure = errors.FirstOrDefault(e => e != null && !(e is OperationCanceledException));
+            Exception[] errors = await UniTask.WhenAll(tasks);
+            Exception failure = errors.FirstOrDefault(e => e != null && !(e is OperationCanceledException));
             if (failure != null) throw failure;
             source.Token.ThrowIfCancellationRequested();
         }
@@ -238,9 +238,9 @@ namespace Memories.Gameplay.Reactions
         // Загружает сегмент, удерживая выход из воспоминания до готовности.
         private async UniTask LoadSegmentAsync(ReactionNode action, CancellationToken token)
         {
-            if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out var connection))
+            if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject connection))
                 throw new InvalidOperationException("Точка соединения недоступна: " + action.ObjectKey);
-            using var exitHold = memories.IsPlaying ? memories.HoldExit() : null;
+            using IDisposable exitHold = memories.IsPlaying ? memories.HoldExit() : null;
             await locations.LoadSegmentAsync(action.LocationScenePath, connection.transform, action.ArrivalMarker)
                 .AttachExternalCancellation(token);
         }
@@ -258,11 +258,11 @@ namespace Memories.Gameplay.Reactions
                 bool alreadyCollected = memories.HasCollected(action.MemoryId);
                 if (!memories.Open(action.MemoryId, action.MemoryGraph, true)) return;
                 ownsMemory = true;
-                var memoryFinished = memories.WaitForCompletionAsync(source.Token);
+                UniTask memoryFinished = memories.WaitForCompletionAsync(source.Token);
                 await memories.WaitForFirstFrameAsync(source.Token);
                 if (!string.IsNullOrEmpty(action.MemoryStartedReactionKey))
                 {
-                    if (!CustomReactionBinding.TryResolve(customReactions, action.MemoryStartedReactionKey, out var started))
+                    if (!CustomReactionBinding.TryResolve(customReactions, action.MemoryStartedReactionKey, out CustomReaction started))
                         throw new InvalidOperationException("Missing memory start reaction: " + action.MemoryStartedReactionKey);
                     started.Execute();
                     if (started.TransfersMemoryOwnership)

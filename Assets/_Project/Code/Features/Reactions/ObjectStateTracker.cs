@@ -32,7 +32,7 @@ namespace Memories.Gameplay.Reactions
             this.id = id;
             interactable = GetComponent<ReactionInteractable>();
             participants.Clear();
-            foreach (var component in GetComponents<MonoBehaviour>())
+            foreach (MonoBehaviour component in GetComponents<MonoBehaviour>())
                 if (component is IObjectStateParticipant participant) participants.Add(participant.StateKey, participant);
             restoring = true;
             HasRestoredState = !string.IsNullOrEmpty(saved);
@@ -40,10 +40,10 @@ namespace Memories.Gameplay.Reactions
             {
                 if (!string.IsNullOrEmpty(saved))
                 {
-                    var state = JsonUtility.FromJson<ObjectStateSnapshot>(saved);
+                    ObjectStateSnapshot state = JsonUtility.FromJson<ObjectStateSnapshot>(saved);
                     if (interactable != null) interactable.SetInteractionEnabled(state.interactionEnabled);
-                    foreach (var part in state.parts)
-                        if (participants.TryGetValue(part.key, out var participant)) participant.RestoreState(part.value);
+                    foreach (ObjectStatePart part in state.parts)
+                        if (participants.TryGetValue(part.key, out IObjectStateParticipant participant)) participant.RestoreState(part.value);
                     if (GetComponent<SavedObjectVisibility>() == null)
                         gameObject.SetActive(state.active);
                 }
@@ -56,8 +56,8 @@ namespace Memories.Gameplay.Reactions
 
         private string Snapshot()
         {
-            var state = new ObjectStateSnapshot { active = gameObject.activeSelf, interactionEnabled = interactable == null || interactable.InteractionEnabled };
-            foreach (var pair in participants) state.parts.Add(new ObjectStatePart { key = pair.Key, value = pair.Value.CaptureState() });
+            ObjectStateSnapshot state = new ObjectStateSnapshot { active = gameObject.activeSelf, interactionEnabled = interactable == null || interactable.InteractionEnabled };
+            foreach (KeyValuePair<string, IObjectStateParticipant> pair in participants) state.parts.Add(new ObjectStatePart { key = pair.Key, value = pair.Value.CaptureState() });
             return JsonUtility.ToJson(state);
         }
 

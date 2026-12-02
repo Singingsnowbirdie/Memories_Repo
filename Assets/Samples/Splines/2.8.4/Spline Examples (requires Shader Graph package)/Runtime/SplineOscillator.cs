@@ -27,7 +27,7 @@ namespace Unity.Splines.Examples.Editor
         {
             for (int i = 0, c = m_Spline.Count; i < c; ++i)
             {
-                var offset = i / (c - 1f) * m_Frequency;
+                float offset = i / (c - 1f) * m_Frequency;
                 m_Spline[i] = m_Origins[i] + math.cos((Time.time + offset) * m_Speed) * new float3(0, 1, 0);
             }
         }

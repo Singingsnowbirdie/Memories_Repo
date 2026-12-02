@@ -40,7 +40,7 @@ namespace Memories.Gameplay.UI
 
         private void Refresh()
         {
-            foreach (var row in rows) { row.SetActive(false); Destroy(row); }
+            foreach (GameObject row in rows) { row.SetActive(false); Destroy(row); }
             rows.Clear();
             panel.gameObject.SetActive(inventory.Items.Count > 0 && mode.Mode == GameplayMode.Playing);
             if (inventory.Items.Count == 0)
@@ -53,12 +53,12 @@ namespace Memories.Gameplay.UI
             panel.sizeDelta = new Vector2(120, inventory.Items.Count * rowHeight);
             for (int i = 0; i < inventory.Items.Count; i++)
             {
-                var item = inventory.Items[i];
+                QuestItem item = inventory.Items[i];
                 float y = -i * rowHeight;
                 float iconSize = Mathf.Min(120, rowHeight - 16);
-                var icon = Rect(panel, "Item icon", new Vector2(iconSize, iconSize));
+                RectTransform icon = Rect(panel, "Item icon", new Vector2(iconSize, iconSize));
                 icon.anchoredPosition = new Vector2(0, y - (rowHeight - iconSize) * .5f);
-                var image = icon.gameObject.AddComponent<Image>();
+                Image image = icon.gameObject.AddComponent<Image>();
                 image.sprite = item.Icon;
                 image.preserveAspect = true;
                 image.color = item.Icon != null ? Color.white : Color.clear;
@@ -69,7 +69,7 @@ namespace Memories.Gameplay.UI
 
         private static RectTransform Rect(Transform parent, string name, Vector2 size)
         {
-            var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+            RectTransform rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
             rect.SetParent(parent, false);
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
             rect.sizeDelta = size;

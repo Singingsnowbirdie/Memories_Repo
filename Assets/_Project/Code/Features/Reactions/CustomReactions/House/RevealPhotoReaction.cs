@@ -34,7 +34,7 @@ namespace Memories.Gameplay.Reactions
         public void Initialize(bool alreadyRevealed)
         {
             if (initialized) return;
-            var materials = photoRenderer.sharedMaterials;
+            Material[] materials = photoRenderer.sharedMaterials;
             original = materials[materialIndex];
             photoMaterial = new Material(original);
             photo = original.mainTexture;
@@ -65,7 +65,7 @@ namespace Memories.Gameplay.Reactions
             Initialize(false);
             if (revealed) return;
             revealed = true;
-            using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(
+            using CancellationTokenSource lifetime = CancellationTokenSource.CreateLinkedTokenSource(
                 cancellationToken, this.GetCancellationTokenOnDestroy());
             revealCancellation = lifetime;
             try { await Reveal().ToUniTask(cancellationToken: lifetime.Token); }
@@ -96,7 +96,7 @@ namespace Memories.Gameplay.Reactions
         {
             if (photoRenderer != null && original != null)
             {
-                var materials = photoRenderer.sharedMaterials;
+                Material[] materials = photoRenderer.sharedMaterials;
                 materials[materialIndex] = original;
                 photoRenderer.sharedMaterials = materials;
             }

@@ -13,7 +13,7 @@ namespace Memories.Editor
         public void OnPreprocessBuild(BuildReport report)
         {
             const string path = "Assets/_Project/Resources/" + MemoryCatalog.ResourceName + ".asset";
-            var catalog = AssetDatabase.LoadAssetAtPath<MemoryCatalog>(path);
+            MemoryCatalog catalog = AssetDatabase.LoadAssetAtPath<MemoryCatalog>(path);
             if (catalog == null)
             {
                 catalog = ScriptableObject.CreateInstance<MemoryCatalog>();

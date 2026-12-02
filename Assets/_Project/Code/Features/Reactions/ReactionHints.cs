@@ -46,10 +46,10 @@ namespace Memories.Gameplay.Reactions
         public void RestoreHints(ReactionGraph graph, string state)
         {
             if (string.IsNullOrEmpty(state) || graph == null ||
-                !graph.TryGetSequence(out var actions, out _)) return;
-            var saved = JsonUtility.FromJson<HintState>(state);
+                !graph.TryGetSequence(out List<ReactionNode> actions, out _)) return;
+            HintState saved = JsonUtility.FromJson<HintState>(state);
             if (saved?.active == null) return;
-            foreach (var action in actions)
+            foreach (ReactionNode action in actions)
                 if (action.Kind == ReactionKind.StartHints && saved.active.Contains(action.HintId))
                     Start(action);
         }
@@ -57,7 +57,7 @@ namespace Memories.Gameplay.Reactions
         // Останавливает выполнение, сохраняя список активных подсказок для сохранения.
         public void StopAll()
         {
-            foreach (var child in hintRuns.ToArray()) child.Stop();
+            foreach (ReactionRunner child in hintRuns.ToArray()) child.Stop();
             StopHintTimers();
         }
 
@@ -65,9 +65,9 @@ namespace Memories.Gameplay.Reactions
 
         private void StopHintTimers()
         {
-            var timers = hintTimers.Values.ToArray();
+            CancellationTokenSource[] timers = hintTimers.Values.ToArray();
             hintTimers.Clear();
-            foreach (var timer in timers) timer.Cancel();
+            foreach (CancellationTokenSource timer in timers) timer.Cancel();
         }
 
 
@@ -75,7 +75,7 @@ namespace Memories.Gameplay.Reactions
         {
             activeHints.Remove(id);
             if (owner is Component component && component != null) component.GetComponent<ObjectStateTracker>()?.Capture();
-            if (!hintTimers.TryGetValue(id, out var timer)) return;
+            if (!hintTimers.TryGetValue(id, out CancellationTokenSource timer)) return;
             hintTimers.Remove(id);
             timer.Cancel();
         }
@@ -84,7 +84,7 @@ namespace Memories.Gameplay.Reactions
         {
             if (sessionToken.IsCancellationRequested || hintTimers.ContainsKey(action.HintId)) return;
             activeHints.Add(action.HintId);
-            var timer = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
+            CancellationTokenSource timer = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
             hintTimers.Add(action.HintId, timer);
             RunHintAsync(action.HintId, action.HintGraph, action.HintTimeout, action.RepeatHint, timer).Forget();
         }
@@ -118,7 +118,7 @@ namespace Memories.Gameplay.Reactions
             catch (Exception exception) { Debug.LogException(exception, owner); }
             finally
             {
-                if (hintTimers.TryGetValue(id, out var current) && current == timer) hintTimers.Remove(id);
+                if (hintTimers.TryGetValue(id, out CancellationTokenSource current) && current == timer) hintTimers.Remove(id);
                 timer.Dispose();
             }
         }

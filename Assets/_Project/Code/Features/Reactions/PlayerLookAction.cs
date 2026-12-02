@@ -32,7 +32,7 @@ namespace Memories.Gameplay.Reactions
             if (target == null) throw new InvalidOperationException("Look target is missing.");
             if (turning || player.CameraPoseControlled)
                 throw new InvalidOperationException("The player camera is already controlled by another action.");
-            var direction = target.position - player.CameraTransform.position;
+            Vector3 direction = target.position - player.CameraTransform.position;
             if (direction.sqrMagnitude < .000001f) return;
             float fromYaw = movement.Yaw, fromPitch = movement.Pitch;
             float horizontal = new Vector2(direction.x, direction.z).magnitude;

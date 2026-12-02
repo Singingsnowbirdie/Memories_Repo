@@ -227,6 +227,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 801}
+  - component: {fileID: 802}
   m_Layer: 0
   m_Name: Highway 200m
   m_TagString: Untagged
@@ -309,8 +310,22 @@ Transform:
   - {fileID: 10842}
   - {fileID: 10845}
   - {fileID: 1999123563}
+  - {fileID: 220146124}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 1c04fd7611e6b394293befc24327886b, type: 2}
 --- !u!1001 &10000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -134345,6 +134360,73 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 296c6396e23247a99b5e8defd657135c, type: 3}
   m_PrefabInstance: {fileID: 220021888}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &220146123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 220146124}
+  - component: {fileID: 220146126}
+  - component: {fileID: 220146125}
+  m_Layer: 0
+  m_Name: Asphalt footstep collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &220146124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220146123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.0000009536743, y: -0.08, z: 200.9997}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &220146125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220146123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 3fa8f6a4f65fa6644b1b42f9e083d583, type: 2}
+--- !u!65 &220146126
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220146123}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10.000002, y: 0.2, z: 201.99939}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &220338441
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -908883,6 +908965,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1803861582}
+  - component: {fileID: 1803861583}
   m_Layer: 0
   m_Name: "\u041E\u0431\u043E\u0447\u0438\u043D\u0430"
   m_TagString: Untagged
@@ -908915,6 +908998,19 @@ Transform:
   - {fileID: 303207618}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1803861583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803861581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 1c04fd7611e6b394293befc24327886b, type: 2}
 --- !u!1001 &1804274963
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -24,19 +24,19 @@ public class SelectSplinePath : MonoBehaviour
 
     void Update()
     {
-        using var native = new NativeSpline(m_Amalgamate, m_Container.transform.localToWorldMatrix);
-        var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        using NativeSpline native = new NativeSpline(m_Amalgamate, m_Container.transform.localToWorldMatrix);
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 
         float distance = float.PositiveInfinity;
-        var nearest = new BezierCurve();
+        BezierCurve nearest = new BezierCurve();
 
         for (int i = 0; i < native.Count; ++i)
         {
             if(native.GetCurveLength(i) < float.Epsilon)
                 continue;
 
-            var curve = native.GetCurve(i);
-            var dist = CurveUtility.GetNearestPoint(curve, ray, out var p, out _);
+            BezierCurve curve = native.GetCurve(i);
+            float dist = CurveUtility.GetNearestPoint(curve, ray, out float3 p, out _);
             if (dist < distance)
             {
                 nearest = curve;

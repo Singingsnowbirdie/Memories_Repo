@@ -13,15 +13,15 @@ namespace Memories.Editor
         public override void OnBodyGUI()
         {
             serializedObject.Update();
-            var node = (ReactionRandomNode)target;
+            ReactionRandomNode node = (ReactionRandomNode)target;
             NodeEditorGUILayout.PortField(new GUIContent("Вход"), node.GetInputPort("previous"));
-            var choices = serializedObject.FindProperty("choices");
+            SerializedProperty choices = serializedObject.FindProperty("choices");
             double total = node.Choices.Where(c => c.Weight > 0 && !float.IsInfinity(c.Weight)).Sum(c => (double)c.Weight);
             int remove = -1;
             for (int i = 0; i < choices.arraySize; i++)
             {
-                var choice = choices.GetArrayElementAtIndex(i);
-                var weight = choice.FindPropertyRelative("weight");
+                SerializedProperty choice = choices.GetArrayElementAtIndex(i);
+                SerializedProperty weight = choice.FindPropertyRelative("weight");
                 EditorGUILayout.BeginHorizontal();
                 EditorGUILayout.PropertyField(weight, new GUIContent("Вес " + (i + 1)));
                 if (GUILayout.Button("−", GUILayout.Width(24))) remove = i;
@@ -38,12 +38,12 @@ namespace Memories.Editor
                 Undo.RecordObjects(node.graph.nodes.Cast<UnityEngine.Object>().ToArray(), "Изменить выходы случайного выбора");
                 if (remove >= 0) node.RemoveChoice(remove);
                 if (add) node.AddChoice();
-                foreach (var item in node.graph.nodes) EditorUtility.SetDirty(item);
+                foreach (XNode.Node item in node.graph.nodes) EditorUtility.SetDirty(item);
                 EditorUtility.SetDirty(node.graph);
                 NodeEditorWindow.RepaintAll();
             }
             EditorGUILayout.HelpBox("Шанс = вес / сумма весов. Вес 0 отключает ветку. Каждый выход нужно подключить к следующей ноде.", MessageType.Info);
-            if (!node.Validate(out var error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
+            if (!node.Validate(out string error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
         }
     }
 }

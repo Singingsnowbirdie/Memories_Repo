@@ -57,12 +57,12 @@ namespace Memories.Gameplay.Reactions
         // Проверка не генерирует случайные числа. Ветка выбирается только при выполнении.
         public string SelectOutput(double sample)
         {
-            if (!Validate(out var error)) throw new InvalidOperationException(error);
+            if (!Validate(out string error)) throw new InvalidOperationException(error);
             if (double.IsNaN(sample) || sample < 0 || sample > 1) throw new ArgumentOutOfRangeException(nameof(sample));
             double total = choices.Sum(c => (double)c.Weight);
             double remaining = sample * total;
             string lastPositive = null;
-            foreach (var choice in choices)
+            foreach (Choice choice in choices)
             {
                 if (choice.Weight <= 0) continue;
                 lastPositive = choice.PortName;

@@ -27,7 +27,7 @@ namespace Memories.Gameplay.Interaction
                 view.Show(false, false, "");
                 return;
             }
-            var target = probe.FindTarget();
+            ReactionInteractable target = probe.FindTarget();
             if (target != null && input.InteractPressed)
             {
                 target.Interact();

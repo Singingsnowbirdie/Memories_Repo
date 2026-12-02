@@ -42,8 +42,8 @@ namespace Memories.Gameplay.Reactions
             if (!string.IsNullOrEmpty(path)) bankId = UnityEditor.AssetDatabase.AssetPathToGUID(path);
 #endif
             if (string.IsNullOrEmpty(bankId)) bankId = Guid.NewGuid().ToString("N");
-            var ids = new HashSet<string>();
-            foreach (var variable in variables)
+            HashSet<string> ids = new HashSet<string>();
+            foreach (Variable variable in variables)
             {
                 if (variable == null) continue;
                 if (string.IsNullOrEmpty(variable.Id) || !ids.Add(variable.Id))

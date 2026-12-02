@@ -120,10 +120,10 @@ namespace Measure
 		public void Draw()
 		{
 			// Calculate the midpoint between the start and end points
-			var midpoint = (center1 + center2) / 2.0f;
+			Vector3 midpoint = (center1 + center2) / 2.0f;
 
 			// Compute the distance between the start and end points
-			var distance = Vector3.Distance(center1, center2);
+			float distance = Vector3.Distance(center1, center2);
 			Handles.color = lineColor;
 
 			// Draw the line either with dots or as a solid line based on configuration
@@ -131,7 +131,7 @@ namespace Measure
 			else Handles.DrawLine(center1, center2);
 
 			// Determine the background color for the label based on the MeasureEditor settings
-			var bgColor = MeasureEditor.LabelBgColor switch
+			Texture2D bgColor = MeasureEditor.LabelBgColor switch
 			{
 				LabelBackground.Transparent => Texture2D.blackTexture,
 				LabelBackground.White => Texture2D.whiteTexture,
@@ -141,7 +141,7 @@ namespace Measure
 			};
 
 			// Configure the style for the distance label
-			var labelStyle = new GUIStyle
+			GUIStyle labelStyle = new GUIStyle
 			{
 				normal =
 				{
@@ -159,22 +159,22 @@ namespace Measure
 			}
 
 			// Configuration for the start and end markers
-			var normal = -currentSceneView.camera.transform.forward;
-			var fromDirection = Vector3.up;
+			Vector3 normal = -currentSceneView.camera.transform.forward;
+			Vector3 fromDirection = Vector3.up;
 
 			// Compute the handle sizes for the start and end markers
-			var handleSizeAtCenter1 = HandleUtility.GetHandleSize(center1);
-			var handleSizeAtCenter2 = HandleUtility.GetHandleSize(center2);
+			float handleSizeAtCenter1 = HandleUtility.GetHandleSize(center1);
+			float handleSizeAtCenter2 = HandleUtility.GetHandleSize(center2);
 
 			// Ensure the arrow markers don't exceed 25% of the line length
-			var maxArrowSize = 0.25f * distance;
+			float maxArrowSize = 0.25f * distance;
 			handleSizeAtCenter1 = Mathf.Min(handleSizeAtCenter1, maxArrowSize);
 			handleSizeAtCenter2 = Mathf.Min(handleSizeAtCenter2, maxArrowSize);
 
 			// Scale the marker dot sizes based on MeasureEditor settings
-			var percentage = MeasureEditor.MarkerDotSizeScale * 0.001f;
-			var radius1 = percentage * currentSceneView.position.width * handleSizeAtCenter1;
-			var radius2 = percentage * currentSceneView.position.width * handleSizeAtCenter2;
+			float percentage = MeasureEditor.MarkerDotSizeScale * 0.001f;
+			float radius1 = percentage * currentSceneView.position.width * handleSizeAtCenter1;
+			float radius2 = percentage * currentSceneView.position.width * handleSizeAtCenter2;
 
 			// Draw the configured markers
 			Handles.color = MeasureEditor.VertexSelectColor;
@@ -226,17 +226,17 @@ namespace Measure
 			Handles.color = lineColor;
 
 			// Determine the direction between the start and end points
-			var directionFromCenter1ToCenter2 = (center2 - center1).normalized;
+			Vector3 directionFromCenter1ToCenter2 = (center2 - center1).normalized;
 
 			// Calculate the start positions of the arrowheads
-			var arrowStartPos1 = center1 + directionFromCenter1ToCenter2 * handleSizeAtCenter1;
-			var arrowStartPos2 = center2 - directionFromCenter1ToCenter2 * handleSizeAtCenter2;
+			Vector3 arrowStartPos1 = center1 + directionFromCenter1ToCenter2 * handleSizeAtCenter1;
+			Vector3 arrowStartPos2 = center2 - directionFromCenter1ToCenter2 * handleSizeAtCenter2;
 
 			// Determine the directions for the arrowheads
-			var directionForStartArrow = -directionFromCenter1ToCenter2;
-			var directionForEndArrow = directionFromCenter1ToCenter2;
+			Vector3 directionForStartArrow = -directionFromCenter1ToCenter2;
+			Vector3 directionForEndArrow = directionFromCenter1ToCenter2;
 
-			var defaultDirection = Vector3.up;
+			Vector3 defaultDirection = Vector3.up;
 
 			// Ensure we have a valid direction for both arrowheads
 			if (directionForStartArrow.magnitude < 1e-5) directionForStartArrow = defaultDirection;
@@ -300,10 +300,10 @@ namespace Measure
 		{
 			if (MeasureEditor.ShowDistanceXYZ && showXYZ)
 			{
-				var xDelta = Mathf.Abs(center1.x - center2.x);
-				var yDelta = Mathf.Abs(center1.y - center2.y);
-				var zDelta = Mathf.Abs(center1.z - center2.z);
-				var precision = MeasureEditor.LabelPrecision;
+				float xDelta = Mathf.Abs(center1.x - center2.x);
+				float yDelta = Mathf.Abs(center1.y - center2.y);
+				float zDelta = Mathf.Abs(center1.z - center2.z);
+				int precision = MeasureEditor.LabelPrecision;
 
 				string mainText = string.Format("{0:F" + precision + "}", distance);
 				string[] subTexts =

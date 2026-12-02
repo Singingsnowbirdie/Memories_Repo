@@ -91,7 +91,7 @@ namespace Unity.Splines.Examples
             {
                 for (int index = 0; index < m_Speed.Count; index++)
                 {
-                    var data = m_Speed[index];
+                    DataPoint<float> data = m_Speed[index];
 
                     //We don't want to have a value that is negative or null as it might block the simulation
                     if (data.Value <= 0)
@@ -106,7 +106,7 @@ namespace Unity.Splines.Examples
             {
                 for (int index = 0; index < m_Tilt.Count; index++)
                 {
-                    var data = m_Tilt[index];
+                    DataPoint<float3> data = m_Tilt[index];
 
                     //We don't want to have a up vector of magnitude 0
                     if (math.length(data.Value) == 0)
@@ -133,11 +133,11 @@ namespace Unity.Splines.Examples
             else
                 m_CurrentSpeed = m_Speed.DefaultValue;
 
-            var posOnSplineLocal = SplineUtility.EvaluatePosition(m_Spline, m_CurrentOffset);
-            var direction = SplineUtility.EvaluateTangent(m_Spline, m_CurrentOffset);
-            var upSplineDirection = SplineUtility.EvaluateUpVector(m_Spline, m_CurrentOffset);
-            var right = math.normalize(math.cross(upSplineDirection, direction));
-            var driftOffset = 0f;
+            float3 posOnSplineLocal = SplineUtility.EvaluatePosition(m_Spline, m_CurrentOffset);
+            float3 direction = SplineUtility.EvaluateTangent(m_Spline, m_CurrentOffset);
+            float3 upSplineDirection = SplineUtility.EvaluateUpVector(m_Spline, m_CurrentOffset);
+            float3 right = math.normalize(math.cross(upSplineDirection, direction));
+            float driftOffset = 0f;
             if (DriftData != null)
             {
                 driftOffset = DriftData.Drift.Count == 0 ?
@@ -147,12 +147,12 @@ namespace Unity.Splines.Examples
 
             m_CarToAnimate.transform.position = m_SplineContainer.transform.TransformPoint(posOnSplineLocal + driftOffset * right);
 
-            var up =
+            float3 up =
                 (m_Tilt.Count == 0) ?
                 m_Tilt.DefaultValue :
                 m_Tilt.Evaluate(m_Spline, m_CurrentOffset, PathIndexUnit.Normalized, new Interpolators.LerpFloat3());
 
-            var rot = Quaternion.LookRotation(direction, upSplineDirection);
+            Quaternion rot = Quaternion.LookRotation(direction, upSplineDirection);
             m_CarToAnimate.transform.rotation = Quaternion.LookRotation(direction, rot * up);
         }
     }

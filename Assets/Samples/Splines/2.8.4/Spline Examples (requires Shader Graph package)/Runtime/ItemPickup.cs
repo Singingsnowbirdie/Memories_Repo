@@ -74,25 +74,25 @@ namespace UnityEngine.Splines.Examples
             for (int i = transform.childCount - 1; i > -1; --i)
                 DestroyImmediate(transform.GetChild(i).gameObject);
 
-            if (!m_Pickups.TryGetSpline(out var spline))
+            if (!m_Pickups.TryGetSpline(out Spline spline))
                 return;
 
-            var parent = transform;
+            Transform parent = transform;
 
             // SplineData embedded in a Spline directly is accessed through a key value pair interface. You could also use TryGetObjectData
             // if you do not want to create a new SplineData entry. This function
             // will create a new SplineData object if one does not exist already.
-            if (!m_Pickups.TryGetObjectData(out var prefabs))
+            if (!m_Pickups.TryGetObjectData(out SplineData<Object> prefabs))
                 return;
 
-            foreach (var key in prefabs)
+            foreach (DataPoint<Object> key in prefabs)
             {
                 if (key.Value == null)
                     continue;
 
                 float t = spline.ConvertIndexUnit(key.Index, prefabs.PathIndexUnit, PathIndexUnit.Normalized);
-                m_Pickups.Container.Evaluate(m_Pickups.SplineIndex, t, out var position, out var tangent, out var normal);
-                var rotation = Vector3.SqrMagnitude(tangent) < float.Epsilon || Vector3.SqrMagnitude(normal) < float.Epsilon
+                m_Pickups.Container.Evaluate(m_Pickups.SplineIndex, t, out Unity.Mathematics.float3 position, out Unity.Mathematics.float3 tangent, out Unity.Mathematics.float3 normal);
+                Quaternion rotation = Vector3.SqrMagnitude(tangent) < float.Epsilon || Vector3.SqrMagnitude(normal) < float.Epsilon
                     ? Quaternion.identity
                     : Quaternion.LookRotation(tangent, normal);
 

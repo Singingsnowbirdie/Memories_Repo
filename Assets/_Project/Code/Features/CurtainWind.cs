@@ -27,7 +27,7 @@ namespace Memories.Gameplay
             float time = Time.time * speed + phase;
             for (int i = 0; i < rest.Length; i++)
             {
-                var p = rest[i];
+                Vector3 p = rest[i];
                 float weight = Mathf.Clamp01(-p.y / height);
                 p.z += amplitude * weight * weight *
                     (Mathf.Sin(time + p.x * 3 + weight * 2) + 0.3f * Mathf.Sin(time * 2.3f + weight * 5));

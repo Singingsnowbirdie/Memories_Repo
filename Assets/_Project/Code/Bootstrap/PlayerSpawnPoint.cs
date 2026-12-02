@@ -15,7 +15,7 @@ namespace Memories.Bootstrap
 
         public static Transform Find(Scene scene, TesterCheckpoint? checkpoint = null)
         {
-            var points = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlayerSpawnPoint>(true))
+            PlayerSpawnPoint[] points = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlayerSpawnPoint>(true))
                 .Where(point => checkpoint.HasValue ? !point.locationStart && point.checkpoint == checkpoint.Value : point.locationStart).ToArray();
             if (points.Length != 1)
                 throw new InvalidOperationException($"В сцене {scene.name} должна быть одна точка спавна: {checkpoint?.ToString() ?? "вход в локацию"}. Найдено: {points.Length}");
@@ -25,8 +25,8 @@ namespace Memories.Bootstrap
         private void OnDrawGizmos()
         {
             Gizmos.color = locationStart ? Color.cyan : Color.yellow;
-            var position = transform.position;
-            var forward = Quaternion.Euler(0, transform.eulerAngles.y, 0) * Vector3.forward;
+            Vector3 position = transform.position;
+            Vector3 forward = Quaternion.Euler(0, transform.eulerAngles.y, 0) * Vector3.forward;
             Gizmos.DrawWireSphere(position, .2f);
             Gizmos.DrawLine(position, position + Vector3.up * 1.7f);
             Gizmos.DrawRay(position, forward);

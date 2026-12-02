@@ -14,7 +14,7 @@ namespace Memories.Editor
         {
             serializedObject.Update();
             NodeEditorGUILayout.PortField(new GUIContent("Вход"), target.GetInputPort("previous"));
-            var kind = serializedObject.FindProperty("kind");
+            SerializedProperty kind = serializedObject.FindProperty("kind");
             EditorGUILayout.Space(8);
             EditorGUILayout.LabelField("Тип проверки");
             EditorGUILayout.LabelField("Значение кастомной переменной");
@@ -27,20 +27,20 @@ namespace Memories.Editor
             }
             else if (kind.intValue == (int)ReactionConditionKind.CustomVariable)
             {
-                var bankProperty = serializedObject.FindProperty("variableBank");
+                SerializedProperty bankProperty = serializedObject.FindProperty("variableBank");
                 EditorGUILayout.LabelField("Банк переменных");
                 EditorGUILayout.PropertyField(bankProperty, GUIContent.none);
                 EditorGUILayout.Space(6);
-                var bank = bankProperty.objectReferenceValue as CustomVariableBank;
+                CustomVariableBank bank = bankProperty.objectReferenceValue as CustomVariableBank;
                 if (bank != null)
                 {
-                    var id = serializedObject.FindProperty("variableId");
-                    var names = new string[bank.Variables.Count + 1];
+                    SerializedProperty id = serializedObject.FindProperty("variableId");
+                    string[] names = new string[bank.Variables.Count + 1];
                     names[0] = string.IsNullOrEmpty(id.stringValue) ? "Выберите переменную" : "Переменная не найдена";
                     int selected = 0;
                     for (int i = 0; i < bank.Variables.Count; i++)
                     {
-                        var variable = bank.Variables[i];
+                        CustomVariableBank.Variable variable = bank.Variables[i];
                         names[i + 1] = (i + 1) + ". " + variable.Name;
                         if (variable.Id == id.stringValue) selected = i + 1;
                     }
@@ -53,10 +53,10 @@ namespace Memories.Editor
             }
             if (kind.intValue == (int)ReactionConditionKind.CustomVariable)
             {
-                var bank = serializedObject.FindProperty("variableBank").objectReferenceValue as CustomVariableBank;
+                CustomVariableBank bank = serializedObject.FindProperty("variableBank").objectReferenceValue as CustomVariableBank;
                 if (bank?.Find(serializedObject.FindProperty("variableId").stringValue)?.Type == CustomVariableType.Integer)
                 {
-                    var comparison = serializedObject.FindProperty("integerComparison");
+                    SerializedProperty comparison = serializedObject.FindProperty("integerComparison");
                     comparison.enumValueIndex = EditorGUILayout.Popup("Сравнение", comparison.enumValueIndex,
                         new[] { "=", "≠", "<", "≤", ">", "≥" });
                     EditorGUILayout.PropertyField(serializedObject.FindProperty("integerValue"), new GUIContent("Значение"));
@@ -66,7 +66,7 @@ namespace Memories.Editor
             NodeEditorGUILayout.PortField(new GUIContent("Если да"), target.GetOutputPort("ifPresent"));
             NodeEditorGUILayout.PortField(new GUIContent("Если нет"), target.GetOutputPort("ifAbsent"));
             serializedObject.ApplyModifiedProperties();
-            if (!((ReactionConditionNode)target).Validate(out var error))
+            if (!((ReactionConditionNode)target).Validate(out string error))
             {
                 EditorGUILayout.Space(8);
                 EditorGUILayout.HelpBox(error, MessageType.Warning);

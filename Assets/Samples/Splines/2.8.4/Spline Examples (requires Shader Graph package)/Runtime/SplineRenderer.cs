@@ -60,7 +60,7 @@ namespace Unity.Splines.Examples
             if (m_Lines?.Length != m_Splines.Length)
             {
                 if (m_Lines != null)
-                    foreach (var line in m_Lines) DestroyImmediate(line.gameObject);
+                    foreach (LineRenderer line in m_Lines) DestroyImmediate(line.gameObject);
 
                 m_Lines = new LineRenderer[m_Splines.Length];
 
@@ -79,7 +79,7 @@ namespace Unity.Splines.Examples
             {
                 m_Dirty = true;
                 m_Points = new Vector3[m_LineRendererSettings.subdivisions];
-                foreach (var line in m_Lines)
+                foreach (LineRenderer line in m_Lines)
                     line.positionCount = m_LineRendererSettings.subdivisions;
             }
 
@@ -87,7 +87,7 @@ namespace Unity.Splines.Examples
                 return;
 
             m_Dirty = false;
-            var trs = m_SplineContainer.transform.localToWorldMatrix;
+            Matrix4x4 trs = m_SplineContainer.transform.localToWorldMatrix;
 
             for (int s = 0, c = m_Splines.Length; s < c; ++s)
             {

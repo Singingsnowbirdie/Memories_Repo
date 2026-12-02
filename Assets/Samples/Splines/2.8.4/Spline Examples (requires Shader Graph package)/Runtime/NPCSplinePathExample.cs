@@ -18,8 +18,8 @@ namespace Unity.Splines.Examples
 
         void Start()
         {
-            var container1Transform = container1.transform.localToWorldMatrix;
-            var container2Transform = container2.transform.localToWorldMatrix;
+            Matrix4x4 container1Transform = container1.transform.localToWorldMatrix;
+            Matrix4x4 container2Transform = container2.transform.localToWorldMatrix;
             // Create a SplinePath from a subset of Splines
             path = new SplinePath(new[]
             {

@@ -14,9 +14,9 @@ namespace Memories.Gameplay.Interaction
             foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:QuestItem"))
                 yield return UnityEditor.AssetDatabase.LoadAssetAtPath<QuestItem>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
 #else
-            var catalog = Resources.Load<QuestItemCatalog>(ResourceName);
+            QuestItemCatalog catalog = Resources.Load<QuestItemCatalog>(ResourceName);
             if (catalog != null)
-                foreach (var item in catalog.items) yield return item;
+                foreach (QuestItem item in catalog.items) yield return item;
 #endif
         }
     }

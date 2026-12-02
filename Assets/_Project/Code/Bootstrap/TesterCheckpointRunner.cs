@@ -46,7 +46,7 @@ namespace Memories.Bootstrap
 
         public Transform GetSpawn(Scene scene)
         {
-            var checkpoint = Selected ?? ResumeCheckpoint;
+            TesterCheckpoint? checkpoint = Selected ?? ResumeCheckpoint;
             return PlayerSpawnPoint.Find(scene,
                 checkpoint == TesterCheckpoint.HouseEntrance || checkpoint == TesterCheckpoint.GarageCorridorOpen
                     ? null : checkpoint);
@@ -56,7 +56,7 @@ namespace Memories.Bootstrap
         {
             if (!canJump() || IsJumping) throw new InvalidOperationException("Дождитесь завершения загрузки.");
             if (!Enum.IsDefined(typeof(TesterCheckpoint), checkpoint)) throw new ArgumentOutOfRangeException(nameof(checkpoint));
-            var catalog = Resources.Load<TesterCheckpointCatalog>("TesterCheckpoints");
+            TesterCheckpointCatalog catalog = Resources.Load<TesterCheckpointCatalog>("TesterCheckpoints");
             if (catalog == null) throw new InvalidOperationException("Не найдены настройки контрольных точек.");
             IsJumping = true;
             try
@@ -88,7 +88,7 @@ namespace Memories.Bootstrap
                 }
                 else if (checkpoint == TesterCheckpoint.GarageCorridorOpen)
                 {
-                    var gate = LocationBindings.For<GarageBindings>(getCurrentScene()).GarageGate;
+                    SceneAnimation gate = LocationBindings.For<GarageBindings>(getCurrentScene()).GarageGate;
                     await UniTask.WaitUntil(() => gate != null && gate.IsComplete, cancellationToken: shutdownToken).Timeout(TimeSpan.FromSeconds(30));
                 }
             }

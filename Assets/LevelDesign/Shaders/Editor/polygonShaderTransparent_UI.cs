@@ -18,9 +18,9 @@ public class polygonShaderTransparent_UI : ShaderGUI
     void CheckRenderPipeline()
     {
         #if UNITY_2022_2_OR_NEWER
-        var pipelineAsset = GraphicsSettings.defaultRenderPipeline;
+        RenderPipelineAsset pipelineAsset = GraphicsSettings.defaultRenderPipeline;
         #else
-        var pipelineAsset = GraphicsSettings.renderPipelineAsset;
+        RenderPipelineAsset pipelineAsset = GraphicsSettings.renderPipelineAsset;
         #endif
 
         if (pipelineAsset == null)

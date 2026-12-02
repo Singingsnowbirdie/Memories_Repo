@@ -17,7 +17,7 @@ namespace Memories.Editor
             NodeEditorGUILayout.PortField(new GUIContent("Далее"), target.GetOutputPort("next"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("clip"), new GUIContent("Аудиоклип"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("delay"), new GUIContent("Задержка, сек."));
-            var wait = serializedObject.FindProperty("waitForCompletion");
+            SerializedProperty wait = serializedObject.FindProperty("waitForCompletion");
             wait.boolValue = EditorGUILayout.ToggleLeft(new GUIContent("Ждать окончания",
                 "Включено: переход после задержки и звука. Выключено: переход сразу, звук запускается параллельно после задержки."), wait.boolValue);
             if (serializedObject.FindProperty("clip").objectReferenceValue == null)
