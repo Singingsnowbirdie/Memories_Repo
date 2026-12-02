@@ -405,6 +405,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1686055}
+  - component: {fileID: 1686056}
   m_Layer: 0
   m_Name: "\u0414\u043E\u0440\u043E\u0436\u043A\u0438"
   m_TagString: Untagged
@@ -444,6 +445,19 @@ Transform:
   - {fileID: 1623012263}
   m_Father: {fileID: 911931653}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1686056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 3fa8f6a4f65fa6644b1b42f9e083d583, type: 2}
 --- !u!1001 &2300461
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16200,8 +16214,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1341921262112118, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1307772234}
   m_SourcePrefab: {fileID: 100100000, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+--- !u!1 &85556912 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1341921262112118, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+  m_PrefabInstance: {fileID: 85556911}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &85645225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48702,8 +48724,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2504401158219947764, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 381866201}
+    - targetCorrespondingSourceObject: {fileID: 2504401158219947764, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 381866200}
   m_SourcePrefab: {fileID: 100100000, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
+--- !u!1 &300116847 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2504401158219947764, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
+  m_PrefabInstance: {fileID: 300116846}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &300578028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49593,8 +49626,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1341921262112118, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1469715004}
   m_SourcePrefab: {fileID: 100100000, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+--- !u!1 &305131135 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1341921262112118, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+  m_PrefabInstance: {fileID: 305131134}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &305690559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62689,6 +62730,41 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2993410756775937102, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
   m_PrefabInstance: {fileID: 300116846}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &381866200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300116847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 1c04fd7611e6b394293befc24327886b, type: 2}
+--- !u!64 &381866201
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300116847}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 186831943979827866, guid: 7554eb49fb8e0ec4fb86be540dcc9aa0, type: 3}
 --- !u!1001 &381868558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -189974,6 +190050,7 @@ GameObject:
   - component: {fileID: 1141394867}
   - component: {fileID: 1141394866}
   - component: {fileID: 1141394865}
+  - component: {fileID: 1141394868}
   m_Layer: 0
   m_Name: "\u0413\u0430\u0437\u043E\u043D"
   m_TagString: Untagged
@@ -190074,6 +190151,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1141394863}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1141394868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1141394863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 8340b0ae8dbac9e46ab73f07360921aa, type: 2}
 --- !u!1001 &1141417858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -216815,6 +216905,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4905169720589194, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
   m_PrefabInstance: {fileID: 85556911}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1307772234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85556912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 8340b0ae8dbac9e46ab73f07360921aa, type: 2}
 --- !u!1 &1307833572
 GameObject:
   m_ObjectHideFlags: 0
@@ -242412,6 +242515,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4905169720589194, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
   m_PrefabInstance: {fileID: 305131134}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1469715004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 305131135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 8340b0ae8dbac9e46ab73f07360921aa, type: 2}
 --- !u!1001 &1470200720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -324433,8 +324549,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1341921262112118, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1955748420}
   m_SourcePrefab: {fileID: 100100000, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+--- !u!1 &1955748419 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1341921262112118, guid: 03b298e339be8c8428fc06f3fc1d627a, type: 3}
+  m_PrefabInstance: {fileID: 1955748418}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1955748420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955748419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 8340b0ae8dbac9e46ab73f07360921aa, type: 2}
 --- !u!1001 &1956076279
 PrefabInstance:
   m_ObjectHideFlags: 0
