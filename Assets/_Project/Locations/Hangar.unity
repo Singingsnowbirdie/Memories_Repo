@@ -913,6 +913,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 192461940}
+  - component: {fileID: 192461941}
   m_Layer: 0
   m_Name: Hangar
   m_TagString: Untagged
@@ -944,6 +945,19 @@ Transform:
   - {fileID: 1439451442}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &192461941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192461939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 3fa8f6a4f65fa6644b1b42f9e083d583, type: 2}
 --- !u!1001 &194700417
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4109,6 +4123,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 579432301}
+  - component: {fileID: 579432302}
   m_Layer: 0
   m_Name: Staircase and Landing
   m_TagString: Untagged
@@ -4160,6 +4175,19 @@ Transform:
   - {fileID: 5735795248227260503}
   m_Father: {fileID: 1556212533}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &579432302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579432300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: 1a7dc5e0dd0037143b348b1a484460f9, type: 2}
 --- !u!1 &581719797
 GameObject:
   m_ObjectHideFlags: 0
