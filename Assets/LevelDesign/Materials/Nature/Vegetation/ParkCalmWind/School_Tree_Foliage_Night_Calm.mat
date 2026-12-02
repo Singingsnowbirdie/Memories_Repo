@@ -13,6 +13,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
+  - _NEUTRALTEXTURE_ON
   - _WINDENABLED_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 1
@@ -20,7 +21,7 @@ Material:
   m_CustomRenderQueue: 2450
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -91,6 +92,7 @@ Material:
     - _BumpScale: 1
     - _CUSTOMCOLORSTINTING: 0
     - _CUSTOMWIND: 1
+    - _CanopyOcclusion: 0.65
     - _Cull: 0
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
@@ -135,11 +137,11 @@ Material:
     - _UVSec: 0
     - _UseGradient: 0
     - _WINDMASKONOFF: 0
-    - _WindDensity: 3.3
+    - _WindDensity: 0.18
     - _WindEnabled: 1
     - _WindMask: 0
-    - _WindMovement: 0.1
-    - _WindStrength: 0.06
+    - _WindMovement: 1.4
+    - _WindStrength: 0.22
     - _ZWrite: 0
     - __dirty: 0
     m_Colors:
