@@ -80,6 +80,7 @@ namespace Memories.Bootstrap
 
         [field: Header("СОЕДИНЕНИЕ С ГАРАЖОМ"), Space]
         [field: SerializeField] public Transform ArrivalMarker { get; private set; }
+        [field: SerializeField] public Renderer ConnectionIslandRenderer { get; private set; }
 
         protected override void ValidateBindings()
         {

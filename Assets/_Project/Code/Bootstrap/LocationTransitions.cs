@@ -308,6 +308,20 @@ namespace Memories.Bootstrap
                 CharacterController controller = LocationScope.Container.Resolve<PlayerMotor>().GetComponent<CharacterController>();
                 float clearance = controller.radius + controller.skinWidth + .05f;
                 ConnectionCover cover = new ConnectionCover();
+                if (path == TestLocationLauncher.SchoolPath)
+                {
+                    Renderer island = LocationBindings.For<SchoolBindings>(scene).ConnectionIslandRenderer;
+                    if (island != null)
+                    {
+                        if (island.enabled)
+                        {
+                            cover.Renderers.Add(island);
+                            island.enabled = false;
+                        }
+                        foreach (Collider collider in island.GetComponents<Collider>())
+                            if (collider.enabled) { cover.Colliders.Add(collider); collider.enabled = false; }
+                    }
+                }
                 if (path == TestLocationLauncher.BackyardPath)
                 {
                     BackyardBindings backyard = LocationBindings.For<BackyardBindings>(scene);
@@ -401,7 +415,7 @@ namespace Memories.Bootstrap
             foreach (GameObject root in previous.GetRootGameObjects()) root.SetActive(false);
             await SceneManager.UnloadSceneAsync(previous);
             await UnloadAdditionalScenesAsync();
-            // Восстанавливаем перекрывающуюся геометрию двора только после выгрузки дома.
+            // Возвращаем перекрывающуюся геометрию только после выгрузки предыдущей локации.
             if (connectionCovers.TryGetValue(scene.handle, out ConnectionCover cover))
             {
                 cover.Restore();

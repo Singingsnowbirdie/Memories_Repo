@@ -139388,6 +139388,7 @@ MonoBehaviour:
   <TeacherRuler>k__BackingField: {fileID: 993000004}
   <TissueBox>k__BackingField: {fileID: 992300004}
   <ArrivalMarker>k__BackingField: {fileID: 880320021}
+  <ConnectionIslandRenderer>k__BackingField: {fileID: 734261731}
 --- !u!1 &991000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -274917,6 +274918,7 @@ GameObject:
   - component: {fileID: 1781960416}
   - component: {fileID: 1781960415}
   - component: {fileID: 1781960414}
+  - component: {fileID: 1781960417}
   m_Layer: 0
   m_Name: "\u041E\u0441\u043D\u043E\u0432\u0430\u043D\u0438\u0435 \u0441\u043F\u043E\u0440\u0442\u0437\u0430\u043B\u0430"
   m_TagString: Untagged
@@ -275017,6 +275019,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1781960412}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1781960417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1781960412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: a95856fff2a3cf143b4e14a3ab071b2f, type: 2}
 --- !u!1001 &1782088273
 PrefabInstance:
   m_ObjectHideFlags: 0

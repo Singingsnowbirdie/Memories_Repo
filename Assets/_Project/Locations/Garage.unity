@@ -6134,6 +6134,7 @@ GameObject:
   m_Component:
   - component: {fileID: 144382992}
   - component: {fileID: 144382993}
+  - component: {fileID: 144382994}
   m_Layer: 0
   m_Name: "\u041A\u043E\u043B\u043B\u0430\u0439\u0434\u0435\u0440"
   m_TagString: Untagged
@@ -6177,6 +6178,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1053524, y: 0.13670981, z: 1.2356304}
   m_Center: {x: -0.0020946437, y: 0.10574703, z: -0.040364515}
+--- !u!114 &144382994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144382991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: a95856fff2a3cf143b4e14a3ab071b2f, type: 2}
 --- !u!1001 &145147970
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22509,6 +22523,7 @@ GameObject:
   - component: {fileID: 880322002}
   - component: {fileID: 880322003}
   - component: {fileID: 880322004}
+  - component: {fileID: 880322005}
   m_Layer: 0
   m_Name: Corridor floor
   m_TagString: Untagged
@@ -22609,6 +22624,19 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &880322005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880322000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
+  profile: {fileID: 11400000, guid: a95856fff2a3cf143b4e14a3ab071b2f, type: 2}
 --- !u!1 &880322010
 GameObject:
   m_ObjectHideFlags: 0
