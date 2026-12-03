@@ -63,10 +63,18 @@ namespace Memories.Bootstrap
             {
                 if (string.IsNullOrWhiteSpace(additionalPath) || !Application.CanStreamedLevelBeLoaded(additionalPath))
                     throw new ArgumentException("Additional scene must be enabled in Build Settings: " + additionalPath);
-                if (SceneManager.GetSceneByPath(additionalPath).isLoaded)
-                    throw new InvalidOperationException("Additional scene is already loaded: " + additionalPath);
-                await SceneManager.LoadSceneAsync(additionalPath, LoadSceneMode.Additive);
-                additionalScenes.Add(SceneManager.GetSceneByPath(additionalPath));
+                Scene additionalScene = SceneManager.GetSceneByPath(additionalPath);
+                if (additionalScene.isLoaded)
+                {
+                    if (!useOpenScene)
+                        throw new InvalidOperationException("Additional scene is already loaded: " + additionalPath);
+                }
+                else
+                {
+                    await SceneManager.LoadSceneAsync(additionalPath, LoadSceneMode.Additive);
+                    additionalScene = SceneManager.GetSceneByPath(additionalPath);
+                }
+                additionalScenes.Add(additionalScene);
                 cancellationToken.ThrowIfCancellationRequested();
             }
         }
