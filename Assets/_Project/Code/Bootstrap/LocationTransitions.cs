@@ -149,6 +149,11 @@ namespace Memories.Bootstrap
             // Infrastructure only: prepare the next scene without activating it or
             // changing quest state. Called once when the current location is ready.
             if (disposed || busy || !IsRunning) return;
+            if (locationScene.path == TestLocationLauncher.GaragePath)
+            {
+                PreloadSegment(TestLocationLauncher.SchoolPath);
+                return;
+            }
             if (locationScene.path == TestLocationLauncher.BackyardPath)
             {
                 PreloadSegment(TestLocationLauncher.GaragePath);
