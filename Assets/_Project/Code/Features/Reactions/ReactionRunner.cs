@@ -195,6 +195,8 @@ namespace Memories.Gameplay.Reactions
                 {
                     StopHint(action, checkedCustomCondition);
                 }
+                else if (action.Kind == ReactionKind.PreloadSegment)
+                    locations.PreloadSegment(action.LocationScenePath);
                 else if (action.Kind == ReactionKind.LoadSegment)
                 {
                     await LoadSegmentAsync(action, source.Token);

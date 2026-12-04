@@ -87,6 +87,7 @@ namespace Memories.Gameplay.Reactions
                     !CustomReactionBinding.TryResolve(customReactions, action.MemoryStartedReactionKey, out _)) return false;
                 if (action.Kind == ReactionKind.CustomReaction && !CustomReactionBinding.TryResolve(customReactions, action.ObjectKey, out _))
                 { Debug.LogWarning("Назначьте включённый компонент CustomReaction в привязках реакций: " + action.ObjectKey, owner); return false; }
+                if (action.Kind == ReactionKind.PreloadSegment && locations == null) return false;
                 if (action.Kind == ReactionKind.LoadSegment &&
                     (locations == null || !locations.CanLoadSegment(action.LocationScenePath) ||
                      !ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out _))) return false;

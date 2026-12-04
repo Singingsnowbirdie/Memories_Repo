@@ -34,6 +34,26 @@ namespace Memories.Bootstrap
         public Scene CurrentScene { get; private set; }
         private Scene locationScene { get => CurrentScene; set => CurrentScene = value; }
         private readonly List<Scene> additionalScenes = new List<Scene>();
+        private readonly Dictionary<string, SegmentPreload> preloads = new Dictionary<string, SegmentPreload>();
+
+        private sealed class SegmentPreload
+        {
+            public readonly CancellationTokenSource Cancellation;
+            public readonly UniTaskCompletionSource<AsyncOperation> Completion = new UniTaskCompletionSource<AsyncOperation>();
+            public UniTask<AsyncOperation> Task => Completion.Task;
+            public AsyncOperation Operation;
+
+            public SegmentPreload(CancellationToken applicationToken, CancellationToken shutdownToken) =>
+                Cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
+
+            public void Cancel()
+            {
+                // Release Unity's scene-operation queue even when readiness has not
+                // reached 0.9 yet. The already-started native load cannot be aborted.
+                if (Operation != null) Operation.allowSceneActivation = true;
+                Cancellation.Cancel();
+            }
+        }
         public IReadOnlyList<Scene> AdditionalScenes => additionalScenes;
         private readonly Dictionary<int, ConnectionCover> connectionCovers = new Dictionary<int, ConnectionCover>();
 
@@ -83,6 +103,7 @@ namespace Memories.Bootstrap
 
         public async UniTask UnloadAllAsync()
         {
+            await DiscardPreloadsAsync();
             await UnloadAdditionalScenesAsync();
             if (locationScene.IsValid() && locationScene.isLoaded)
                 await SceneManager.UnloadSceneAsync(locationScene);
@@ -91,6 +112,7 @@ namespace Memories.Bootstrap
 
         public void UnloadWithoutWaiting()
         {
+            DiscardPreloadsAsync().Forget();
             if (Application.isPlaying)
                 foreach (Scene scene in additionalScenes)
                     if (scene.IsValid() && scene.isLoaded && SceneManager.sceneCount > 1)
@@ -122,6 +144,137 @@ namespace Memories.Bootstrap
         public bool CanLoadSegment(string scenePath) => !disposed && !busy && IsRunning &&
             !string.IsNullOrWhiteSpace(scenePath) && Application.CanStreamedLevelBeLoaded(scenePath);
 
+        public void PrepareCurrentSceneDependencies()
+        {
+            // Infrastructure only: prepare the next scene without activating it or
+            // changing quest state. Called once when the current location is ready.
+            if (disposed || busy || !IsRunning) return;
+            bool houseIsAvailable = locationScene.path == TestLocationLauncher.HousePath ||
+                (locationScene.path == TestLocationLauncher.HighwayPath &&
+                 SceneManager.GetSceneByPath(TestLocationLauncher.HousePath).isLoaded);
+            if (!houseIsAvailable) return;
+            PreloadSegment(TestLocationLauncher.BackyardPath);
+        }
+
+        public void PreloadSegment(string path)
+        {
+            if (disposed || !IsRunning || string.IsNullOrWhiteSpace(path) || !Application.CanStreamedLevelBeLoaded(path))
+                throw new InvalidOperationException("Cannot preload segment: " + path);
+            if (SceneManager.GetSceneByPath(path).isLoaded || preloads.ContainsKey(path)) return;
+            if (busy || preloads.Count != 0)
+                throw new InvalidOperationException("Another segment is still being prepared.");
+            SegmentPreload request = new SegmentPreload(applicationToken, shutdownToken);
+            preloads.Add(path, request);
+            RunPreloadAsync(path, request).Forget();
+        }
+
+        private async UniTask RunPreloadAsync(string path, SegmentPreload request)
+        {
+            try
+            {
+                TraceLoad(path, $"Preload preparation begin source={locationScene.path}");
+                AsyncOperation operation = await PrepareSegmentAsync(path, request);
+                request.Completion.TrySetResult(operation);
+            }
+            catch (Exception exception)
+            {
+                if (preloads.TryGetValue(path, out SegmentPreload current) && ReferenceEquals(current, request))
+                    preloads.Remove(path);
+                request.Cancellation.Dispose();
+                if (exception is OperationCanceledException canceled)
+                    request.Completion.TrySetCanceled(canceled.CancellationToken);
+                else
+                {
+                    request.Completion.TrySetException(exception);
+                    Debug.LogException(exception);
+                }
+            }
+        }
+
+        private async UniTask<AsyncOperation> PrepareSegmentAsync(string path, SegmentPreload request)
+        {
+            CancellationToken token = request.Cancellation.Token;
+            List<UnityEngine.Object> retained = await SegmentAssetPreparation.PrepareAsync(path, token);
+            token.ThrowIfCancellationRequested();
+            TraceLoad(path, "Preload begin; activation deferred");
+            using IDisposable budget = SegmentAssetPreparation.UseLoadingBudget();
+            AsyncOperation operation = null;
+            try
+            {
+                operation = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+                request.Operation = operation;
+                operation.allowSceneActivation = false;
+                operation.priority = -1;
+                // This observes only the native loading operation, never gameplay progress.
+                await UniTask.WaitUntil(() => operation.progress >= .9f || operation.isDone,
+                    cancellationToken: token, cancelImmediately: true);
+                TraceLoad(path, "Preload ready");
+                GC.KeepAlive(retained);
+                return operation;
+            }
+            catch
+            {
+                if (operation != null && Application.isPlaying)
+                {
+                    operation.allowSceneActivation = true;
+                    await operation;
+                    Scene abandoned = SceneManager.GetSceneByPath(path);
+                    if (abandoned.isLoaded) await SceneManager.UnloadSceneAsync(abandoned);
+                }
+                throw;
+            }
+        }
+
+        private async UniTask DiscardPreloadsAsync()
+        {
+            KeyValuePair<string, SegmentPreload>[] pending = new List<KeyValuePair<string, SegmentPreload>>(preloads).ToArray();
+            preloads.Clear();
+            // Cancel every preparation before awaiting any native cleanup. Do not
+            // finish the remaining asset list just to throw the result away.
+            foreach (KeyValuePair<string, SegmentPreload> entry in pending) entry.Value.Cancel();
+            foreach (KeyValuePair<string, SegmentPreload> entry in pending)
+            {
+                // Asset preparation has no scene to clean up. Its producer observes
+                // cancellation and disposes its source; a new session need not wait
+                // for an outstanding file read or editor asset operation to return.
+                if (entry.Value.Operation == null) continue;
+                try
+                {
+                    AsyncOperation operation = await entry.Value.Task;
+                    if (!Application.isPlaying) continue;
+                    operation.allowSceneActivation = true;
+                    await operation;
+                    Scene abandoned = SceneManager.GetSceneByPath(entry.Key);
+                    if (abandoned.isLoaded) await SceneManager.UnloadSceneAsync(abandoned);
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception exception) { Debug.LogException(exception); }
+                finally { entry.Value.Cancellation.Dispose(); }
+            }
+        }
+
+        private async UniTask<AsyncOperation> BeginPreparedSceneLoadAsync(string path, CancellationToken token)
+        {
+            if (preloads.TryGetValue(path, out SegmentPreload prepared))
+            {
+                preloads.Remove(path);
+                try
+                {
+                    AsyncOperation pending = await prepared.Task;
+                    pending.allowSceneActivation = true;
+                    return pending;
+                }
+                finally { prepared.Cancellation.Dispose(); }
+            }
+            await DiscardPreloadsAsync();
+            List<UnityEngine.Object> retained = await SegmentAssetPreparation.PrepareAsync(path, token);
+            token.ThrowIfCancellationRequested();
+            AsyncOperation operation = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+            operation.priority = -1;
+            GC.KeepAlive(retained);
+            return operation;
+        }
+
         public bool CanChangeLocation(string scenePath) => !disposed && !busy && IsRunning &&
             !string.IsNullOrWhiteSpace(scenePath) && Application.CanStreamedLevelBeLoaded(scenePath) &&
             !SceneManager.GetSceneByPath(scenePath).isLoaded;
@@ -143,11 +296,12 @@ namespace Memories.Bootstrap
             busy = true;
             Scene nextScene = default;
             bool committed = false;
+            using IDisposable budget = SegmentAssetPreparation.UseLoadingBudget();
             using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
             try
             {
                 TraceLoad(scenePath, "ChangeLocation LoadSceneAsync begin");
-                AsyncOperation operation = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive);
+                AsyncOperation operation = await BeginPreparedSceneLoadAsync(scenePath, cancellation.Token);
                 TraceLoad(scenePath, "ChangeLocation LoadSceneAsync returned operation");
                 await operation;
                 TraceLoad(scenePath, "ChangeLocation loaded and activated");
@@ -174,6 +328,7 @@ namespace Memories.Bootstrap
                 throw;
             }
             finally { busy = false; }
+            PrepareCurrentSceneDependencies();
         }
 
         private static Transform GetArrivalMarker(Scene scene)
@@ -272,14 +427,13 @@ namespace Memories.Bootstrap
                 throw new InvalidOperationException("Cannot open connected scene: " + path);
             busy = true;
             Scene scene = default;
-            UnityEngine.ThreadPriority loadingPriority = Application.backgroundLoadingPriority;
+            using IDisposable budget = SegmentAssetPreparation.UseLoadingBudget();
             using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(applicationToken, shutdownToken);
             try
             {
                 // Keep frame updates and comic input responsive while integrating the next location.
-                Application.backgroundLoadingPriority = UnityEngine.ThreadPriority.Low;
                 TraceLoad(path, "Segment LoadSceneAsync begin");
-                AsyncOperation operation = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+                AsyncOperation operation = await BeginPreparedSceneLoadAsync(path, cancellation.Token);
                 TraceLoad(path, "Segment LoadSceneAsync returned operation");
                 await operation;
                 TraceLoad(path, "Segment loaded and activated");
@@ -382,7 +536,6 @@ namespace Memories.Bootstrap
             finally
             {
                 TraceLoad(path, "Segment finally; releasing busy state");
-                Application.backgroundLoadingPriority = loadingPriority;
                 busy = false;
             }
         }
@@ -400,6 +553,7 @@ namespace Memories.Bootstrap
             busy = true;
             try { await ReplaceConnectedHouseAsync(SceneManager.GetSceneByPath(scenePath)); }
             finally { busy = false; }
+            PrepareCurrentSceneDependencies();
         }
 
         public async UniTask EnterConnectedSceneAsync(Scene scene)
@@ -411,6 +565,7 @@ namespace Memories.Bootstrap
                 await ReplaceConnectedHouseAsync(scene);
             }
             finally { busy = false; }
+            PrepareCurrentSceneDependencies();
         }
 
         private async UniTask ReplaceConnectedHouseAsync(Scene scene)

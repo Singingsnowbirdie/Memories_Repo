@@ -6,7 +6,7 @@ using XNode;
 
 namespace Memories.Gameplay.Reactions
 {
-    public enum ReactionKind { StoryText, Memory, ChangeLocation, CustomReaction, SetCustomVariable, ObjectActivity, AddInventoryItem, StartHints, StopHints, ConsumeInventoryItem, ObjectInteractivity, RunGraph, LookAtObject, ChangeLighting, LoadSegment, Pause, StopAnimation, SwitchEnvironment, ReleaseControls, RunBoundGraph, PlayAnimation }
+    public enum ReactionKind { StoryText, Memory, ChangeLocation, CustomReaction, SetCustomVariable, ObjectActivity, AddInventoryItem, StartHints, StopHints, ConsumeInventoryItem, ObjectInteractivity, RunGraph, LookAtObject, ChangeLighting, LoadSegment, Pause, StopAnimation, SwitchEnvironment, ReleaseControls, RunBoundGraph, PlayAnimation, PreloadSegment }
 
     [Node.CreateNodeMenu("Реакция"), Node.NodeWidth(320), Node.NodeTint("#284C53")]
     [MovedFrom(true, sourceNamespace: "Memories.Gameplay.Triggers", sourceAssembly: "Memories.Gameplay", sourceClassName: "TriggerActionNode")]
@@ -82,6 +82,12 @@ namespace Memories.Gameplay.Reactions
         public bool Validate(out string error)
         {
             error = null;
+            if (kind == ReactionKind.PreloadSegment)
+            {
+                if (!string.IsNullOrWhiteSpace(locationScenePath) && locationScenePath.EndsWith(".unity")) return true;
+                error = "Назначьте сцену для фоновой подгрузки.";
+                return false;
+            }
             if (kind == ReactionKind.ReleaseControls) return true;
             if (kind == ReactionKind.RunBoundGraph)
             {
@@ -148,7 +154,7 @@ namespace Memories.Gameplay.Reactions
                 if (hintGraph == null || hintGraph == graph)
                 { error = "Назначьте отдельный граф подсказки."; return false; }
                 foreach (Node node in hintGraph.nodes)
-                    if (node is ReactionNode action && (action.Kind == ReactionKind.StartHints || action.Kind == ReactionKind.ChangeLocation || action.Kind == ReactionKind.LoadSegment || action.Kind == ReactionKind.SwitchEnvironment))
+                    if (node is ReactionNode action && (action.Kind == ReactionKind.StartHints || action.Kind == ReactionKind.ChangeLocation || action.Kind == ReactionKind.LoadSegment || action.Kind == ReactionKind.SwitchEnvironment || action.Kind == ReactionKind.PreloadSegment))
                     { error = "Граф подсказки не должен запускать таймеры или менять локацию."; return false; }
                 return hintGraph.TryGetSequence(out _, out error);
             }

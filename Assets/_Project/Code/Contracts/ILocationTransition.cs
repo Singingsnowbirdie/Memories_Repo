@@ -5,6 +5,7 @@ namespace Memories.Contracts
 {
     public interface ILocationTransition
     {
+        void PreloadSegment(string scenePath);
         bool CanLoadSegment(string scenePath);
         UniTask LoadSegmentAsync(string scenePath, Transform connection, string arrivalMarker);
         bool CanSwitchEnvironment(string scenePath);

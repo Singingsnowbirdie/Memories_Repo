@@ -13,6 +13,7 @@ namespace Memories.Editor
     {
         private static readonly (ReactionKind Kind, string Label)[] ReactionOptions =
         {
+            (ReactionKind.PreloadSegment, "Начать фоновую подгрузку сегмента"),
             (ReactionKind.StoryText, "Показать текст"),
             (ReactionKind.Memory, "Показать воспоминание"),
             (ReactionKind.ChangeLocation, "Сменить сцену локации"),
@@ -251,6 +252,7 @@ namespace Memories.Editor
             EditorGUILayout.LabelField("Сцена локации");
             SceneAsset scene = (SceneAsset)EditorGUILayout.ObjectField(GUIContent.none, current, typeof(SceneAsset), false);
             if (EditorGUI.EndChangeCheck()) path.stringValue = scene == null ? "" : AssetDatabase.GetAssetPath(scene);
+            if (kind.intValue == (int)ReactionKind.PreloadSegment) return;
             if (kind.intValue == (int)ReactionKind.SwitchEnvironment)
             {
                 EditorGUILayout.HelpBox("Переключает на уже загруженный сегмент и выгружает прежнее окружение. Игрок и камера остаются в Bootstrap. Затем граф продолжается.", MessageType.Info);
@@ -377,7 +379,7 @@ namespace Memories.Editor
                 DrawMemorySettings();
             else if (kind.intValue == (int)ReactionKind.LoadSegment)
                 DrawSegmentSettings();
-            else if (kind.intValue == (int)ReactionKind.ChangeLocation || kind.intValue == (int)ReactionKind.SwitchEnvironment)
+            else if (kind.intValue == (int)ReactionKind.ChangeLocation || kind.intValue == (int)ReactionKind.SwitchEnvironment || kind.intValue == (int)ReactionKind.PreloadSegment)
                 DrawLocationSettings(kind);
             else if (kind.intValue == (int)ReactionKind.SetCustomVariable)
                 DrawVariableSettings();

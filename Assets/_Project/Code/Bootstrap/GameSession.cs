@@ -203,6 +203,7 @@ namespace Memories.Bootstrap
                 foreach (Scene additional in transitions.AdditionalScenes) BindLocation(additional, LocationScope);
                 transitions.ActivateCurrentScene();
                 busy = false;
+                transitions.PrepareCurrentSceneDependencies();
                 await transitions.RestoreBackyardGarageAsync();
                 if (locationScene.path == TestLocationLauncher.HighwayPath)
                 {
@@ -221,6 +222,7 @@ namespace Memories.Bootstrap
         }
 
         public bool CanLoadSegment(string scenePath) => transitions.CanLoadSegment(scenePath);
+        public void PreloadSegment(string scenePath) => transitions.PreloadSegment(scenePath);
         public async UniTask LoadSegmentAsync(string scenePath, Transform connection, string arrivalMarker) =>
             await transitions.LoadConnectedSceneAsync(scenePath, connection, arrivalMarker);
 
