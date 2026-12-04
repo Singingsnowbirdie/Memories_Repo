@@ -331,7 +331,6 @@ namespace Memories.Editor
                 EditorGUILayout.LabelField("Повторять");
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("repeatHint"), GUIContent.none);
                 EditorGUILayout.Space(8);
-                EditorGUILayout.HelpBox("Интервал задаётся в настройках игры: 30–60 секунд. Первый показ — после интервала; повтор — после завершения графа и нового интервала. Условие завершения задаётся проверкой кастомной переменной внутри графа подсказки. Пауза останавливает отсчёт. Повторный запуск того же ID не сбрасывает таймер.", MessageType.Info);
             }
             if (kind.intValue == (int)ReactionKind.StopHints)
             {
@@ -346,7 +345,6 @@ namespace Memories.Editor
                     }
                 EditorGUILayout.Space(8);
             }
-            EditorGUILayout.HelpBox("ID действует в пределах объекта, запустившего граф. При отключении объекта или выгрузке сцены таймеры прекращаются.", MessageType.Info);
         }
 
         private void DrawInventorySettings(SerializedProperty kind)

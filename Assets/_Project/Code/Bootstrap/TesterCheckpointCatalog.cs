@@ -125,6 +125,8 @@ namespace Memories.Bootstrap
                 foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     if (tracker.PersistentId == "house.remote_search_lighting")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 1 : 0);
+                    else if (tracker.PersistentId == "house.remote_search_objects")
+                        tracker.gameObject.SetActive(completed);
                     else if (tracker.PersistentId == "house.photo_lighting")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 0 : 1);
                     else if (tracker.PersistentId == "house.sofa_lamp")
