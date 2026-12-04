@@ -23,6 +23,7 @@ namespace Memories.Gameplay.Player
                 root.transform.SetParent(parent, false);
                 AudioSource source = root.AddComponent<AudioSource>();
                 source.playOnAwake = false;
+                source.mute = true; // Temporarily disable footstep sounds.
                 source.loop = false;
                 source.spatialBlend = 0;
                 voices[i] = source;
