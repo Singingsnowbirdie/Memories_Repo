@@ -53,6 +53,8 @@ namespace Memories.Bootstrap
             List<(string Guid, long LocalId)> references = await UniTask.RunOnThreadPool(
                 () => ReadReferences(scenePath));
             token.ThrowIfCancellationRequested();
+            Dictionary<string, long> prefabRoots = new Dictionary<string, long>();
+            HashSet<(string Path, long LocalId)> scheduled = new HashSet<(string Path, long LocalId)>();
             double sliceStarted = Time.realtimeSinceStartupAsDouble;
             foreach ((string Guid, long LocalId) reference in references)
             {
@@ -60,9 +62,18 @@ namespace Memories.Bootstrap
                 string path = AssetDatabase.GUIDToAssetPath(reference.Guid);
                 if (string.IsNullOrEmpty(path) || path.EndsWith(".cs") || path.EndsWith(".unity")) continue;
                 long localId = reference.LocalId;
-                if (path.EndsWith(".prefab") && localId == 100100000)
-                    localId = await UniTask.RunOnThreadPool(() => PrefabRootId(path));
+                if (path.EndsWith(".prefab"))
+                {
+                    // Scene overrides can reference inherited or obsolete component
+                    // IDs. Prepare the prefab root, never those individual targets.
+                    if (!prefabRoots.TryGetValue(path, out localId))
+                    {
+                        localId = await UniTask.RunOnThreadPool(() => PrefabRootId(path));
+                        prefabRoots.Add(path, localId);
+                    }
+                }
                 token.ThrowIfCancellationRequested();
+                if (!scheduled.Add((path, localId))) continue;
                 AssetDatabaseLoadOperation operation = AssetDatabase.LoadObjectAsync(path, localId);
                 operation.priority = -1;
                 await UniTask.WaitUntil(() => operation.isDone, cancellationToken: token, cancelImmediately: true);
@@ -89,8 +100,16 @@ namespace Memories.Bootstrap
 
         private static long PrefabRootId(string path)
         {
-            Match root = Regex.Match(File.ReadAllText(path, System.Text.Encoding.UTF8), @"(?m)^--- !u!1 &(-?\d+)");
-            return root.Success ? long.Parse(root.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : 100100000;
+            string content = File.ReadAllText(path, System.Text.Encoding.UTF8);
+            foreach (Match transform in Regex.Matches(content,
+                @"(?ms)^--- !u!(?:4|224) &-?\d+[^\r\n]*\r?\n.*?(?=^---|\z)"))
+            {
+                if (!Regex.IsMatch(transform.Value, @"(?m)^  m_Father: \{fileID: 0\}\r?$")) continue;
+                Match root = Regex.Match(transform.Value, @"(?m)^  m_GameObject: \{fileID: (-?\d+)\}");
+                if (root.Success) return long.Parse(root.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+            }
+            // Variants can inherit their entire root from another prefab.
+            return 100100000;
         }
 #endif
     }
