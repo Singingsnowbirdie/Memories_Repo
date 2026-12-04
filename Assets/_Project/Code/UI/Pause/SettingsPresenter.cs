@@ -12,21 +12,24 @@ namespace Memories.Gameplay.UI
         private readonly PausePresenter pause;
         private readonly AudioVolumeSettings audio;
         private readonly CursorSettings cursor;
+        private readonly HintFrequencySettings hints;
         private bool open, disposed;
 
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
-            AudioVolumeSettings audio, CursorSettings cursor)
+            AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints)
         {
             this.view = view;
             this.menu = menu;
             this.pause = pause;
             this.audio = audio;
             this.cursor = cursor;
+            this.hints = hints;
             menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
             view.BackRequested.Subscribe(_ => Close()).AddTo(subscriptions);
             view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
             view.MusicChanged.Subscribe(audio.SetMusic).AddTo(subscriptions);
             view.SoundsChanged.Subscribe(audio.SetSounds).AddTo(subscriptions);
+            view.HintIntervalChanged.Subscribe(hints.SetInterval).AddTo(subscriptions);
             view.InvertXChanged.Subscribe(cursor.SetInvertX).AddTo(subscriptions);
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
             view.Hide();
@@ -37,7 +40,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed || open || !pause.OpenPage(Close)) return;
             open = true;
-            view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY);
+            view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds);
         }
 
         // Сохраняет изменения и возвращает управление меню паузы.
@@ -46,6 +49,7 @@ namespace Memories.Gameplay.UI
             if (disposed || !open) return;
             open = false;
             audio.Save();
+            hints.Save();
             view.Hide();
             pause.ClosePage();
         }
@@ -56,6 +60,7 @@ namespace Memories.Gameplay.UI
             disposed = true;
             subscriptions.Dispose();
             audio.Save();
+            hints.Save();
         }
     }
 }

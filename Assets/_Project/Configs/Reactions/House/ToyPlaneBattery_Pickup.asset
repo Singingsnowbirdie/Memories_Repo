@@ -102,7 +102,6 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: 136e98dc9a06c13448e9801b2675fef1, type: 2}
   hintId: 
   hintGraph: {fileID: 0}
-  hintTimeout: 180
   repeatHint: 1
 --- !u!114 &3
 MonoBehaviour:
@@ -139,7 +138,7 @@ MonoBehaviour:
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       connections:
       - fieldName: previous
-        node: {fileID: 5}
+        node: {fileID: 6}
         reroutePoints: []
       _direction: 1
       _connectionType: 1
@@ -177,67 +176,7 @@ MonoBehaviour:
   item: {fileID: 0}
   hintId: 
   hintGraph: {fileID: 0}
-  hintTimeout: 180
   repeatHint: 1
---- !u!114 &5
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a549a313236a40fa9098ece4b48729d8, type: 3}
-  m_Name: "\u0423\u0441\u043B\u043E\u0432\u0438\u0435"
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionConditionNode
-  graph: {fileID: 11400000}
-  position: {x: 2100, y: -210}
-  ports:
-    keys:
-    - previous
-    - ifPresent
-    - ifAbsent
-    values:
-    - _fieldName: previous
-      _node: {fileID: 5}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: next
-        node: {fileID: 3}
-        reroutePoints: []
-      _direction: 0
-      _connectionType: 0
-      _typeConstraint: 0
-      _dynamic: 0
-    - _fieldName: ifPresent
-      _node: {fileID: 5}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: previous
-        node: {fileID: 6}
-        reroutePoints: []
-      _direction: 1
-      _connectionType: 1
-      _typeConstraint: 0
-      _dynamic: 0
-    - _fieldName: ifAbsent
-      _node: {fileID: 5}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections: []
-      _direction: 1
-      _connectionType: 1
-      _typeConstraint: 0
-      _dynamic: 0
-  previous: {fileID: 0}
-  kind: 2
-  item: {fileID: 0}
-  variableBank: {fileID: 11400000, guid: 1e3cd4cc4f3341b080b5d2fd69506a3f, type: 2}
-  variableId: remote_found
-  integerComparison: 0
-  integerValue: 0
-  ifPresent: {fileID: 0}
-  ifAbsent: {fileID: 0}
 --- !u!114 &6
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,8 +201,8 @@ MonoBehaviour:
       _node: {fileID: 6}
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       connections:
-      - fieldName: ifPresent
-        node: {fileID: 5}
+      - fieldName: next
+        node: {fileID: 3}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -272,7 +211,10 @@ MonoBehaviour:
     - _fieldName: ifPresent
       _node: {fileID: 6}
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections: []
+      connections:
+      - fieldName: previous
+        node: {fileID: 1269385441710100696}
+        reroutePoints: []
       _direction: 1
       _connectionType: 1
       _typeConstraint: 0
@@ -367,7 +309,6 @@ MonoBehaviour:
   item: {fileID: 0}
   hintId: 
   hintGraph: {fileID: 0}
-  hintTimeout: 180
   repeatHint: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -385,14 +326,86 @@ MonoBehaviour:
   - {fileID: 1}
   - {fileID: 2}
   - {fileID: 3}
-  - {fileID: 5}
   - {fileID: 6}
   - {fileID: 7}
   - {fileID: 1347750226817865119}
   - {fileID: 4953361731938333845}
   - {fileID: 6832784821168056164}
+  - {fileID: 1269385441710100696}
   objectKeys:
   - "\u0421\u0430\u043C\u043E\u043B\u0451\u0442\u0438\u043A"
+  - "\u0416\u0435\u043D\u0449\u0438\u043D\u0430 \u043D\u0430 \u0434\u0438\u0432\u0430\u043D\u0435"
+--- !u!114 &1269385441710100696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd260b234eb14d4cbcafbe381aa00ee1, type: 3}
+  m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
+  graph: {fileID: 11400000}
+  position: {x: 2870, y: -435}
+  ports:
+    keys:
+    - previous
+    - next
+    values:
+    - _fieldName: previous
+      _node: {fileID: 1269385441710100696}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: ifPresent
+        node: {fileID: 6}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 1269385441710100696}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 0
+      _dynamic: 0
+  previous: {fileID: 0}
+  next: {fileID: 0}
+  kind: 10
+  pauseDuration: 1
+  reactionGraph: {fileID: 0}
+  textGraph: {fileID: 0}
+  memoryGraph: {fileID: 0}
+  memoryId: 
+  firstCompletionText: {fileID: 0}
+  memoryStartedReactionKey: 
+  locationScenePath: 
+  arrivalMarker: 
+  variableBank: {fileID: 0}
+  variableId: 
+  variableValue: 1
+  variableIntValue: 0
+  addToIntValue: 0
+  objectKey: "\u0416\u0435\u043D\u0449\u0438\u043D\u0430 \u043D\u0430 \u0434\u0438\u0432\u0430\u043D\u0435"
+  lightingBrightness: 1
+  lightingDuration: 4
+  waitForLighting: 0
+  waitForAnimation: 0
+  lookDuration: 1.2
+  lookMaxSpeed: 60
+  active: 1
+  revealDuration: 0
+  revealDelay: 0
+  revealShader: {fileID: 0}
+  interactionEnabled: 1
+  item: {fileID: 0}
+  hintId: 
+  hintGraph: {fileID: 0}
+  repeatHint: 1
 --- !u!114 &1347750226817865119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,7 +479,6 @@ MonoBehaviour:
   item: {fileID: 0}
   hintId: 
   hintGraph: {fileID: 0}
-  hintTimeout: 60
   repeatHint: 1
 --- !u!114 &4953361731938333845
 MonoBehaviour:
@@ -541,7 +553,6 @@ MonoBehaviour:
   item: {fileID: 0}
   hintId: 
   hintGraph: {fileID: 0}
-  hintTimeout: 60
   repeatHint: 1
 --- !u!114 &6832784821168056164
 MonoBehaviour:

@@ -86,10 +86,10 @@ namespace Memories.Gameplay.Reactions
             activeHints.Add(action.HintId);
             CancellationTokenSource timer = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
             hintTimers.Add(action.HintId, timer);
-            RunHintAsync(action.HintId, action.HintGraph, action.HintTimeout, action.RepeatHint, timer).Forget();
+            RunHintAsync(action.HintId, action.HintGraph, action.RepeatHint, timer).Forget();
         }
 
-        private async UniTask RunHintAsync(string id, ReactionGraph graph, float timeout, bool repeat,
+        private async UniTask RunHintAsync(string id, ReactionGraph graph, bool repeat,
             CancellationTokenSource timer)
         {
             ReactionRunner child = null;
@@ -98,7 +98,9 @@ namespace Memories.Gameplay.Reactions
                 do
                 {
                     // Масштабируемое время останавливается в паузе и при просмотре воспоминаний.
-                    await UniTask.Delay(TimeSpan.FromSeconds(timeout), cancellationToken: timer.Token);
+                    float startedAt = Time.time;
+                    await UniTask.WaitUntil(() => Time.time - startedAt >= manager.HintSettings.IntervalSeconds,
+                        cancellationToken: timer.Token);
                     await UniTask.WaitUntil(() => !runner.IsRunning && (texts == null || !texts.IsPlaying) &&
                         (memories == null || memories.CanStartPlayback) && Time.timeScale > 0,
                         cancellationToken: timer.Token);

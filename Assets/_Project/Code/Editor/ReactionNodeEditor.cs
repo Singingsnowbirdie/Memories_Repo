@@ -328,13 +328,10 @@ namespace Memories.Editor
                 EditorGUILayout.LabelField("Граф подсказки");
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("hintGraph"), GUIContent.none);
                 EditorGUILayout.Space(8);
-                EditorGUILayout.LabelField("Таймаут, сек.");
-                EditorGUILayout.PropertyField(serializedObject.FindProperty("hintTimeout"), GUIContent.none);
-                EditorGUILayout.Space(8);
                 EditorGUILayout.LabelField("Повторять");
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("repeatHint"), GUIContent.none);
                 EditorGUILayout.Space(8);
-                EditorGUILayout.HelpBox("Первый запуск после таймаута; повтор — после завершения графа и нового таймаута. Условие завершения задаётся проверкой кастомной переменной внутри графа подсказки. Пауза останавливает отсчёт. Повторный запуск того же ID не сбрасывает таймер.", MessageType.Info);
+                EditorGUILayout.HelpBox("Интервал задаётся в настройках игры: 30–60 секунд. Первый показ — после интервала; повтор — после завершения графа и нового интервала. Условие завершения задаётся проверкой кастомной переменной внутри графа подсказки. Пауза останавливает отсчёт. Повторный запуск того же ID не сбрасывает таймер.", MessageType.Info);
             }
             if (kind.intValue == (int)ReactionKind.StopHints)
             {

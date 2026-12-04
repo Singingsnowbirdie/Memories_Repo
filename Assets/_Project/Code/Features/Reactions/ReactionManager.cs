@@ -28,10 +28,13 @@ namespace Memories.Gameplay.Reactions
         private bool disposed;
 
         public int ActiveExecutionCount => executions.Count;
+        internal HintFrequencySettings HintSettings { get; }
 
         public ReactionManager(StoryTextPresenter texts, MemoryPresenter memories, ILocationTransition locations,
-            QuestInventory inventory, CustomVariableStore variables, PlayerLookAction playerLook, GameplayModeState gameplayMode)
+            QuestInventory inventory, CustomVariableStore variables, PlayerLookAction playerLook, GameplayModeState gameplayMode,
+            HintFrequencySettings hintSettings)
         {
+            HintSettings = hintSettings;
             sessionToken = shutdown.Token;
             runnerFactory = new ReactionRunnerFactory(this, sessionToken, texts, memories, locations,
                 inventory, variables, playerLook, gameplayMode);

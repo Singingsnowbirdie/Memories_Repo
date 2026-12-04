@@ -63,11 +63,9 @@ namespace Memories.Gameplay.Reactions
         public string ObjectKey => objectKey;
         [SerializeField] private string hintId;
         [SerializeField] private ReactionGraph hintGraph;
-        [SerializeField, Min(0.01f)] private float hintTimeout = 60f;
         [SerializeField] private bool repeatHint = true;
         public string HintId => hintId;
         public ReactionGraph HintGraph => hintGraph;
-        public float HintTimeout => hintTimeout;
         public bool RepeatHint => repeatHint;
         public bool Active => active;
         public CustomVariableBank VariableBank => variableBank;
@@ -147,9 +145,8 @@ namespace Memories.Gameplay.Reactions
                 if (string.IsNullOrWhiteSpace(hintId))
                 { error = "Задайте ID подсказки."; return false; }
                 if (kind == ReactionKind.StopHints) return true;
-                if (hintGraph == null || hintGraph == graph || hintTimeout <= 0 ||
-                    float.IsNaN(hintTimeout) || float.IsInfinity(hintTimeout))
-                { error = "Назначьте отдельный граф подсказки и положительный таймаут в секундах."; return false; }
+                if (hintGraph == null || hintGraph == graph)
+                { error = "Назначьте отдельный граф подсказки."; return false; }
                 foreach (Node node in hintGraph.nodes)
                     if (node is ReactionNode action && (action.Kind == ReactionKind.StartHints || action.Kind == ReactionKind.ChangeLocation || action.Kind == ReactionKind.LoadSegment || action.Kind == ReactionKind.SwitchEnvironment))
                     { error = "Граф подсказки не должен запускать таймеры или менять локацию."; return false; }
