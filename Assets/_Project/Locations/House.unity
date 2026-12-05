@@ -525144,6 +525144,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4570787785070562203, guid: 3b96ab3600e5f1343be071abe99bd09a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1365921050}
+    - targetCorrespondingSourceObject: {fileID: 4570787785070562203, guid: 3b96ab3600e5f1343be071abe99bd09a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365921051}
   m_SourcePrefab: {fileID: 100100000, guid: 3b96ab3600e5f1343be071abe99bd09a, type: 3}
 --- !u!4 &1365921047 stripped
 Transform:
@@ -525183,6 +525186,20 @@ MonoBehaviour:
   glowMaterial: {fileID: 0}
   overrideEmission: 0
   emission: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &1365921051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365921048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.object.4570787785070562203
+  initiallyActive: 1
 --- !u!1 &1366188353
 GameObject:
   m_ObjectHideFlags: 0
