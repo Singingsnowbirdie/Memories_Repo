@@ -115,19 +115,19 @@ namespace Memories.Bootstrap
                 // Release and clean it up before queuing the Bootstrap reload.
                 await transitions.DiscardPreloadsAsync();
                 if (disposed) return;
-                AsyncOperation loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
-                if (loading == null) { busy = false; return; }
                 trackHouseCheckpoint = false;
+                saveLocationProgress = false;
                 SessionScope.Container.Resolve<QuestInventorySave>().Dispose();
                 SessionScope.Container.Resolve<ObjectStateStore>().Reset();
-                if (applicationScope.PersistProgress)
-                {
-                    progress.Reset();
-                    Memories.Gameplay.UI.StoryTextView.ClearProgress();
-                    QuestInventorySave.Clear();
-                    CustomVariableStore.Clear();
-                    Memories.Gameplay.Memories.MemoryCollection.Clear();
-                }
+                // Explicitly starting over clears progress even when the current editor
+                // session does not persist it. The new Bootstrap must not resume an older save.
+                progress.Reset();
+                Memories.Gameplay.UI.StoryTextView.ClearProgress();
+                QuestInventorySave.Clear();
+                CustomVariableStore.Clear();
+                Memories.Gameplay.Memories.MemoryCollection.Clear();
+                AsyncOperation loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
+                if (loading == null) busy = false;
             }
             catch
             {
