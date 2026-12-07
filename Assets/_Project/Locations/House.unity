@@ -522254,7 +522254,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.79, b: 0.55, a: 1}
-  m_Intensity: 0.45
+  m_Intensity: 0
   m_Range: 2.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -525134,6 +525134,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 84
       objectReference: {fileID: 0}
+    - target: {fileID: 2625122727064562254, guid: 3b96ab3600e5f1343be071abe99bd09a, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value:
+      objectReference: {fileID: 2100000, guid: 8bf1f5d5d73c48dd93abd9c9d842fda7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -525177,10 +525181,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.LightingGroup
   lights:
   - {fileID: 1360175367}
-  glowingRenderers:
-  - {fileID: 1365921049}
+  glowingRenderers: []
   sourceIntensities:
-  - 0.45
+  - 0
   initialBrightness: 0
   affectBaseColor: 0
   glowMaterial: {fileID: 0}
