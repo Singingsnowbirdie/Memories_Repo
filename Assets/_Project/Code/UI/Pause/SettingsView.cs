@@ -29,8 +29,12 @@ namespace Memories.Gameplay.UI
         [SerializeField] private Slider hintIntervalSlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
         [SerializeField] private Button fullScreenButton;
+        [SerializeField] private Button soundTabButton, controlsTabButton, gameTabButton;
+        [SerializeField] private GameObject soundPanel, controlsPanel, gamePanel;
         private bool invertXValue, invertYValue;
         private bool fullScreenValue;
+
+        private enum SettingsTab { Sound, Controls, Game }
 
         // Подключает обработчики к готовым элементам панели.
         private void Awake()
@@ -42,6 +46,9 @@ namespace Memories.Gameplay.UI
             invertXChanged.AddTo(this);
             invertYChanged.AddTo(this);
             fullScreenChanged.AddTo(this);
+            soundTabButton.OnClickAsObservable().Subscribe(_ => ShowTab(SettingsTab.Sound)).AddTo(this);
+            controlsTabButton.OnClickAsObservable().Subscribe(_ => ShowTab(SettingsTab.Controls)).AddTo(this);
+            gameTabButton.OnClickAsObservable().Subscribe(_ => ShowTab(SettingsTab.Game)).AddTo(this);
             masterSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(masterSlider, value, "Общая громкость"); masterChanged.OnNext(value); }).AddTo(this);
             musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, "Музыка"); musicChanged.OnNext(value); }).AddTo(this);
             soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
@@ -66,10 +73,10 @@ namespace Memories.Gameplay.UI
 
         private static void SetInversionCaption(Button button, string axis, bool enabled)
         {
-            button.GetComponentInChildren<TextMeshProUGUI>().text = "Инверсия " + axis + ": " + (enabled ? "вкл." : "выкл.");
+            button.GetComponentInChildren<TextMeshProUGUI>(true).text = "Инверсия " + axis + ": " + (enabled ? "вкл." : "выкл.");
         }
 
-        private void SetFullScreenCaption() => fullScreenButton.GetComponentInChildren<TextMeshProUGUI>().text =
+        private void SetFullScreenCaption() => fullScreenButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
             "Режим экрана: " + (fullScreenValue ? "Полный экран" : "В окне");
 
         private void SetHintInterval(float seconds)
@@ -93,8 +100,23 @@ namespace Memories.Gameplay.UI
             SetSlider(musicSlider, music, "Музыка");
             SetSlider(soundsSlider, sounds, "Другие звуки");
             SetHintInterval(hintInterval);
+            ShowTab(SettingsTab.Sound);
+        }
+
+        private void ShowTab(SettingsTab tab)
+        {
+            soundPanel.SetActive(tab == SettingsTab.Sound);
+            controlsPanel.SetActive(tab == SettingsTab.Controls);
+            gamePanel.SetActive(tab == SettingsTab.Game);
+            soundTabButton.interactable = tab != SettingsTab.Sound;
+            controlsTabButton.interactable = tab != SettingsTab.Controls;
+            gameTabButton.interactable = tab != SettingsTab.Game;
             if (EventSystem.current != null)
-                EventSystem.current.SetSelectedGameObject(masterSlider.gameObject);
+            {
+                GameObject firstControl = tab == SettingsTab.Sound ? masterSlider.gameObject :
+                    tab == SettingsTab.Controls ? invertXButton.gameObject : hintIntervalSlider.gameObject;
+                EventSystem.current.SetSelectedGameObject(firstControl);
+            }
         }
 
         public void Hide() => panel.SetActive(false);
