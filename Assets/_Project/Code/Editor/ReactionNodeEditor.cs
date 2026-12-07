@@ -1,5 +1,4 @@
 using Memories.Gameplay.Interaction;
-using Memories.Gameplay.Triggers;
 using System.Linq;
 using Memories.Gameplay.Reactions;
 using UnityEditor;
@@ -110,7 +109,6 @@ namespace Memories.Editor
                 }
             }
             foreach (ReactionInteractable owner in Resources.FindObjectsOfTypeAll<ReactionInteractable>()) Collect(owner);
-            foreach (SceneTrigger owner in Resources.FindObjectsOfTypeAll<SceneTrigger>()) Collect(owner);
             foreach (ReactionGraphBinding owner in Resources.FindObjectsOfTypeAll<ReactionGraphBinding>()) Collect(owner);
             if (names.Count == 0) names = prefabNames;
 

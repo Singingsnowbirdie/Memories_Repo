@@ -479,12 +479,13 @@ namespace Memories.Bootstrap
                 {
                     SchoolBindings school = LocationBindings.For<SchoolBindings>(scene);
                     GarageBindings garage = LocationBindings.For<GarageBindings>(connection.gameObject.scene);
-                    garage.GymEntrance.Initialize(LocationScope.Container.Resolve<ReactionManager>(), new[]
+                    garage.GymEntrance.GraphBinding.Initialize(LocationScope.Container.Resolve<ReactionManager>(), new[]
                     {
                         new ReactionObjectBinding("school_interior", school.EnvironmentInterior.gameObject),
                         new ReactionObjectBinding("school_locker_rooms", school.EnvironmentLockerRooms.gameObject),
                         new ReactionObjectBinding("gym_closed_door", school.GymDoorClosed.gameObject),
                     });
+                    garage.GymEntrance.Initialize(LocationScope.Container.Resolve<ReactionManager>());
                 }
                 additionalScenes.Add(scene);
                 CharacterController controller = LocationScope.Container.Resolve<PlayerMotor>().GetComponent<CharacterController>();

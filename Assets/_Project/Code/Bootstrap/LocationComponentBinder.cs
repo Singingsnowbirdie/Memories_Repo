@@ -24,9 +24,12 @@ namespace Memories.Bootstrap
                 foreach (FocusCameraReaction focus in root.GetComponentsInChildren<FocusCameraReaction>(true))
                     focus.Initialize(scope.Container.Resolve<PlayerMotor>(), scope.Container.Resolve<Memories.Gameplay.UI.GameplayModeState>());
             foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
-            {
                 foreach (ReactionGraphBinding graphBinding in root.GetComponentsInChildren<ReactionGraphBinding>(true))
-                    graphBinding.Initialize(scope.Container.Resolve<ReactionManager>());
+                    if (scene.path != TestLocationLauncher.GaragePath ||
+                        graphBinding != LocationBindings.For<GarageBindings>(scene).GymEntrance.GraphBinding)
+                        graphBinding.Initialize(scope.Container.Resolve<ReactionManager>());
+            foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+            {
                 foreach (Gameplay.Triggers.TriggerEvent trigger in root.GetComponentsInChildren<Memories.Gameplay.Triggers.TriggerEvent>(true))
                     trigger.Initialize(scope.Container.Resolve<Memories.Gameplay.UI.StoryTextPresenter>(),
                         scope.Container.Resolve<Memories.Gameplay.Memories.MemoryPresenter>());

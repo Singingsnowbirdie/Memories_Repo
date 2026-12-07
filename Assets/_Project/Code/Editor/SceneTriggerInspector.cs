@@ -12,17 +12,23 @@ namespace Memories.Editor
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            SerializedProperty graph = serializedObject.FindProperty("graph");
-            EditorGUILayout.PropertyField(graph, new GUIContent("Граф реакций"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("objectBindings"), new GUIContent("Объекты графа"), true);
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("customReactions"), new GUIContent("Кастомные реакции"), true);
+            SerializedProperty graphBinding = serializedObject.FindProperty("graphBinding");
+            EditorGUILayout.PropertyField(graphBinding, new GUIContent("Граф с привязками"));
+            SerializedProperty activateOnExit = serializedObject.FindProperty("activateOnExit");
+            EditorGUI.showMixedValue = activateOnExit.hasMultipleDifferentValues;
+            EditorGUI.BeginChangeCheck();
+            int activationMode = EditorGUILayout.Popup("Когда сработает", activateOnExit.boolValue ? 1 : 0,
+                new string[] { "При входе", "При выходе" });
+            if (EditorGUI.EndChangeCheck()) activateOnExit.boolValue = activationMode == 1;
+            EditorGUI.showMixedValue = false;
             serializedObject.ApplyModifiedProperties();
-            if (graph.objectReferenceValue is ReactionGraph asset)
+            if (graphBinding.objectReferenceValue is ReactionGraphBinding binding && binding.Graph != null)
             {
+                ReactionGraph asset = binding.Graph;
                 if (GUILayout.Button("Открыть граф")) NodeEditorWindow.Open(asset);
                 if (!asset.TryGetSequence(out _, out string error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
             }
-            else EditorGUILayout.HelpBox("Создайте Memories → Reaction Graph и назначьте его сюда. Реакции и повторяемость задаются в графе.", MessageType.Info);
+            else EditorGUILayout.HelpBox("Назначьте компонент ReactionGraphBinding с настроенным графом. Реакции и повторяемость задаются в графе.", MessageType.Info);
         }
     }
 }

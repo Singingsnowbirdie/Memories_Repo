@@ -1,7 +1,6 @@
 using Memories.Gameplay.Player;
 using Memories.Gameplay.Reactions;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace Memories.Gameplay.Triggers
@@ -11,21 +10,22 @@ namespace Memories.Gameplay.Triggers
     [AddComponentMenu("Memories/Triggers/Scene Trigger")]
     public sealed class SceneTrigger : MonoBehaviour, IConditionalObjectStateParticipant
     {
-        [SerializeField] private ReactionGraph graph;
+        [SerializeField] private ReactionGraphBinding graphBinding;
+        [SerializeField] private bool activateOnExit;
         [SerializeField, HideInInspector] private TriggerEvent triggerEvent;
         [SerializeField, HideInInspector] private bool triggerOnce = true;
         private readonly HashSet<Collider> occupants = new HashSet<Collider>();
         private bool fired;
-        [SerializeField, InspectorName("Объекты графа")] private ReactionObjectBinding[] objectBindings = new ReactionObjectBinding[0];
-        [SerializeField, InspectorName("Кастомные реакции")] private CustomReactionBinding[] customReactions = new CustomReactionBinding[0];
         private ReactionManager reactions;
+        public ReactionGraphBinding GraphBinding => graphBinding;
+        private ReactionGraph Graph => graphBinding != null ? graphBinding.Graph : null;
         [System.Serializable] private sealed class SavedState
         {
             public bool fired;
             public string hints;
         }
         public string StateKey => "reactionHints";
-        public bool RequiresPersistence => graph != null && graph.nodes.Exists(node =>
+        public bool RequiresPersistence => Graph != null && Graph.nodes.Exists(node =>
             node is ReactionNode action && action.Kind == ReactionKind.StartHints);
         public string CaptureState() => JsonUtility.ToJson(new SavedState { fired = fired, hints = reactions?.CaptureHints(this) });
         public void RestoreState(string state)
@@ -37,17 +37,17 @@ namespace Memories.Gameplay.Triggers
             reactions?.RestoreHints(this, saved.hints ?? state);
         }
         public bool IsRunning => reactions != null && reactions.IsRunning(this);
-        public void Initialize(ReactionManager reactions, ReactionObjectBinding[] connectedObjects = null)
+        public void Initialize(ReactionManager reactions)
         {
             this.reactions = reactions;
-            reactions.Bind(this, graph, connectedObjects == null ? objectBindings : objectBindings.Concat(connectedObjects).ToArray(), customReactions);
+            if (graphBinding != null) graphBinding.BindSource(reactions, this);
         }
         public bool TryActivate()
         {
             if (!isActiveAndEnabled) return false;
-            if (graph != null)
+            if (graphBinding != null)
             {
-                if (reactions == null || (graph.RunOnce && fired)) return false;
+                if (!graphBinding.isActiveAndEnabled || Graph == null || reactions == null || (Graph.RunOnce && fired)) return false;
                 bool wasFired = fired;
                 fired = true;
                 if (!reactions.TryRun(this)) { fired = wasFired; return false; }
@@ -75,9 +75,14 @@ namespace Memories.Gameplay.Triggers
             if (!isActiveAndEnabled || other.GetComponentInParent<PlayerMotor>() == null) return;
             occupants.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy);
             if (!occupants.Add(other) || occupants.Count != 1) return;
-            TryActivate();
+            if (!activateOnExit) TryActivate();
         }
-        private void OnTriggerExit(Collider other) => occupants.Remove(other);
+        private void OnTriggerExit(Collider other)
+        {
+            if (!occupants.Remove(other)) return;
+            occupants.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy);
+            if (activateOnExit && occupants.Count == 0) TryActivate();
+        }
         private void OnDisable()
         {
             occupants.Clear();

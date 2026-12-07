@@ -165079,6 +165079,7 @@ GameObject:
   - component: {fileID: 990800006}
   - component: {fileID: 990800003}
   - component: {fileID: 990800004}
+  - component: {fileID: 8809000001}
   m_Layer: 0
   m_Name: Backyard entrance trigger
   m_TagString: Untagged
@@ -165164,6 +165165,19 @@ MonoBehaviour:
   graph: {fileID: 11400000, guid: 9e1e13cc426840f5ad3e2b2825438d9b, type: 2}
   triggerEvent: {fileID: 0}
   triggerOnce: 1
+--- !u!114 &8809000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990800000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: 9e1e13cc426840f5ad3e2b2825438d9b, type: 2}
   objectBindings:
   - key: entrance_look_target
     target: {fileID: 640603806}
