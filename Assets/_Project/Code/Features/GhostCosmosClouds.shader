@@ -170,8 +170,15 @@ Shader "Memories/Ghost Cosmos Clouds"{
                 float3 nebula = cold * _BlueColor.rgb * _BlueIntensity * lerp(1, blueDetail, _D1I)
                     + warm * redTint * _RedIntensity * lerp(1, redDetail, _D1I);
                 // Звёзды неподвижны в пространстве; немного меняется только яркость.
-                float starSample = triplanar(_Detail2, direction, _D2Scale).r;
-                float stars = pow(starSample, 2.5) * _D2I;
+                // Preserve star cores before blending the three projections.
+                float3 starWeights = pow(abs(direction), 4.0);
+                starWeights /= max(dot(starWeights, float3(1, 1, 1)), 0.0001);
+                float3 starSamples = float3(
+                    tex2D(_Detail2, direction.yz * _D2Scale).r,
+                    tex2D(_Detail2, direction.zx * _D2Scale).r,
+                    tex2D(_Detail2, direction.xy * _D2Scale).r);
+                float3 starCores = pow(saturate(starSamples), 3.5);
+                float stars = dot(starCores, starWeights) * _D2I;
                 float twinkle = 1 + 0.035 * sin(_Time.y * 0.65 + dot(direction, float3(71, 43, 97)));
                 fixed4 background = fixed4((nebula + stars * twinkle * float3(0.8, 0.9, 1)) * _Color.rgb, 1);
 

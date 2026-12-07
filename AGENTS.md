@@ -3,6 +3,7 @@
 - Do only the requested work. Preserve existing user changes; inspect diffs before editing.
 - Do not change unrelated scenes, prefabs, serialized references, visuals, or styling.
 - List every changed file in the final response.
+- Never launch Unity yourself, including through Unity Hub, command-line tools, or batch mode. When Unity is needed, ask the user to launch it and wait for them to do so.
 - Never use `var` in C# code. Always write explicit types, including `foreach`, `out`, and `using` declarations. This applies to all project code, including Editor scripts and temporary tools.
 
 ## Explicit gameplay reactions — mandatory
