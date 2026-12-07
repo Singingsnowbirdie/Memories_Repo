@@ -340,7 +340,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7311305373161717970}
-  - component: {fileID: 2834911060010039401}
   m_Layer: 0
   m_Name: COL_COMPLEX_CONVEX_Base
   m_TagString: Untagged
@@ -363,28 +362,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6065606411547000571}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &2834911060010039401
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4557421152634018337}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 5c6f9e572033b1a38b9cbe9e56144c0d, type: 2}
 --- !u!1 &5746464719621558314
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,8 +654,8 @@ PrefabInstance:
       value: CookingPotBody
       objectReference: {fileID: 0}
     - target: {fileID: 7618534366703345801, guid: ad709317b5ad55619b9b5576429ef002, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value:
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
       objectReference: {fileID: 2100000, guid: 8116b515879c4d4ba32984a1bfff7937, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -742,14 +719,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: CookingPotLid
       objectReference: {fileID: 0}
+    - target: {fileID: 7442301519470057002, guid: 3217fc28f140acb7a879350c649b082e, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8116b515879c4d4ba32984a1bfff7937, type: 2}
     - target: {fileID: 8671448598735805026, guid: 3217fc28f140acb7a879350c649b082e, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7442301519470057002, guid: 3217fc28f140acb7a879350c649b082e, type: 3}
-      propertyPath: m_Materials.Array.data[1]
-      value:
-      objectReference: {fileID: 2100000, guid: 8116b515879c4d4ba32984a1bfff7937, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
