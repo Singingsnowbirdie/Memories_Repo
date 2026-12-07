@@ -102,20 +102,17 @@ namespace Memories.Gameplay
             instance.SetFloat("_D2I", starIntensity * stars);
             instance.SetFloat("_BlueIntensity", blueIntensity * nebula);
             instance.SetFloat("_RedIntensity", redIntensity * nebula);
-            // Additive loading can render the highway while Bootstrap is still active.
-            // Its ambient light must already follow the hidden/revealing sky state.
-            if (sequenceActive || SceneManager.GetActiveScene().name == "Highway")
-            {
-                float ambient = !sequenceActive ? 1 : Mathf.SmoothStep(0, 1,
-                    Mathf.Clamp01(revealElapsed / (starsDuration + Mathf.Max(0.1f, nebulaFadeDuration))));
-                Color ambientColor = new Color(0.25f, 0.28f, 0.33f) * ambient;
-                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-                RenderSettings.ambientIntensity = 1;
-                RenderSettings.ambientLight = ambientColor;
-                UnityEngine.Rendering.SphericalHarmonicsL2 probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
-                probe.AddAmbientLight(ambientColor.linear);
-                RenderSettings.ambientProbe = probe;
-            }
+            // All locations share the sky's ambient light, regardless of which scene is active.
+            // The highway reveal still animates it; direct starts use the fully revealed value.
+            float ambient = !sequenceActive ? 1 : Mathf.SmoothStep(0, 1,
+                Mathf.Clamp01(revealElapsed / (starsDuration + Mathf.Max(0.1f, nebulaFadeDuration))));
+            Color ambientColor = new Color(0.25f, 0.28f, 0.33f) * ambient;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientIntensity = 1;
+            RenderSettings.ambientLight = ambientColor;
+            UnityEngine.Rendering.SphericalHarmonicsL2 probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
+            probe.AddAmbientLight(ambientColor.linear);
+            RenderSettings.ambientProbe = probe;
         }
 
         private void OnDisable() => revealElapsed = 0;
