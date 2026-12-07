@@ -47,9 +47,18 @@ namespace Memories.Bootstrap
             builder.Register<AudioVolumeSettings>(Lifetime.Singleton);
             builder.Register<HintFrequencySettings>(Lifetime.Singleton);
             builder.Register<DisplaySettings>(Lifetime.Singleton);
+            builder.Register<BrightnessSettings>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<BrightnessCalibrationView>(container =>
+            {
+                BrightnessCalibrationView prefab = Resources.Load<BrightnessCalibrationView>("BrightnessCalibrationView");
+                if (prefab == null) throw new System.InvalidOperationException("BrightnessCalibrationView prefab is missing.");
+                return Instantiate(prefab, transform, false);
+            }, Lifetime.Singleton);
+            builder.Register<BrightnessCalibration>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<CursorSettings>(Lifetime.Singleton);
             builder.RegisterBuildCallback(container => container.Resolve<AudioVolumeSettings>());
             builder.RegisterBuildCallback(container => container.Resolve<DisplaySettings>());
+            builder.RegisterBuildCallback(container => container.Resolve<BrightnessSettings>());
             playerMovement.Validate();
             builder.RegisterInstance(playerMovement);
             builder.Register<PlayerInputService>(Lifetime.Singleton).As<IPlayerInput>().As<IInteractionInput>().As<IPauseInput>();

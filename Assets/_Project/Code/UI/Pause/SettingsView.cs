@@ -24,11 +24,13 @@ namespace Memories.Gameplay.UI
         private readonly Subject<bool> fullScreenChanged = new Subject<bool>();
         public Observable<bool> FullScreenChanged => fullScreenChanged;
         public Observable<Unit> BackRequested => settingsBack.OnClickAsObservable();
+        public Observable<Unit> BrightnessRequested => brightnessButton.OnClickAsObservable();
         [SerializeField] private GameObject panel;
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider;
         [SerializeField] private Slider hintIntervalSlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
         [SerializeField] private Button fullScreenButton;
+        [SerializeField] private Button brightnessButton;
         [SerializeField] private Button soundTabButton, controlsTabButton, gameTabButton;
         [SerializeField] private GameObject soundPanel, controlsPanel, gamePanel;
         private bool invertXValue, invertYValue;
@@ -120,5 +122,6 @@ namespace Memories.Gameplay.UI
         }
 
         public void Hide() => panel.SetActive(false);
+        public void ShowGameTab() => ShowTab(SettingsTab.Game);
     }
 }

@@ -1,6 +1,9 @@
 using R3;
 using System;
 using Memories.Gameplay.Player;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 namespace Memories.Gameplay.UI
 {
@@ -14,10 +17,14 @@ namespace Memories.Gameplay.UI
         private readonly CursorSettings cursor;
         private readonly HintFrequencySettings hints;
         private readonly DisplaySettings display;
+        private readonly BrightnessCalibration calibration;
+        private readonly CancellationTokenSource lifetime = new CancellationTokenSource();
+        private bool calibrating;
         private bool open, disposed;
 
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
-            AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints, DisplaySettings display)
+            AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints, DisplaySettings display,
+            BrightnessCalibration calibration)
         {
             this.view = view;
             this.menu = menu;
@@ -26,6 +33,7 @@ namespace Memories.Gameplay.UI
             this.cursor = cursor;
             this.hints = hints;
             this.display = display;
+            this.calibration = calibration;
             menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
             view.BackRequested.Subscribe(_ => Close()).AddTo(subscriptions);
             view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
@@ -35,6 +43,7 @@ namespace Memories.Gameplay.UI
             view.InvertXChanged.Subscribe(cursor.SetInvertX).AddTo(subscriptions);
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
             view.FullScreenChanged.Subscribe(display.SetFullScreen).AddTo(subscriptions);
+            view.BrightnessRequested.Subscribe(_ => CalibrateBrightnessAsync().Forget(Debug.LogException)).AddTo(subscriptions);
             view.Hide();
         }
 
@@ -49,7 +58,7 @@ namespace Memories.Gameplay.UI
         // Сохраняет изменения и возвращает управление меню паузы.
         private void Close()
         {
-            if (disposed || !open) return;
+            if (disposed || !open || calibrating) return;
             open = false;
             audio.Save();
             hints.Save();
@@ -57,10 +66,30 @@ namespace Memories.Gameplay.UI
             pause.ClosePage();
         }
 
+        private async UniTask CalibrateBrightnessAsync()
+        {
+            if (disposed || !open || calibrating) return;
+            calibrating = true;
+            view.Hide();
+            try { await calibration.ShowAsync(lifetime.Token); }
+            catch (OperationCanceledException) { }
+            finally
+            {
+                calibrating = false;
+                if (!disposed && open)
+                {
+                    view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen);
+                    view.ShowGameTab();
+                }
+            }
+        }
+
         public void Dispose()
         {
             if (disposed) return;
             disposed = true;
+            lifetime.Cancel();
+            lifetime.Dispose();
             subscriptions.Dispose();
             audio.Save();
             hints.Save();
