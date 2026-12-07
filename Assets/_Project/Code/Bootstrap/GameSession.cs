@@ -102,21 +102,38 @@ namespace Memories.Bootstrap
         {
             const string bootstrap = "Assets/_Project/Scenes/Bootstrap.unity";
             if (disposed || busy || !IsRunning || !Application.CanStreamedLevelBeLoaded(bootstrap)) return false;
-            AsyncOperation loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
-            if (loading == null) return false;
-            trackHouseCheckpoint = false;
             busy = true;
-            SessionScope.Container.Resolve<QuestInventorySave>().Dispose();
-            SessionScope.Container.Resolve<ObjectStateStore>().Reset();
-            if (applicationScope.PersistProgress)
-            {
-                progress.Reset();
-                Memories.Gameplay.UI.StoryTextView.ClearProgress();
-                QuestInventorySave.Clear();
-                CustomVariableStore.Clear();
-                Memories.Gameplay.Memories.MemoryCollection.Clear();
-            }
+            RestartGameAsync(bootstrap).Forget();
             return true;
+        }
+
+        private async UniTask RestartGameAsync(string bootstrap)
+        {
+            try
+            {
+                // A preload with deferred activation blocks Unity's scene-operation queue.
+                // Release and clean it up before queuing the Bootstrap reload.
+                await transitions.DiscardPreloadsAsync();
+                if (disposed) return;
+                AsyncOperation loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
+                if (loading == null) { busy = false; return; }
+                trackHouseCheckpoint = false;
+                SessionScope.Container.Resolve<QuestInventorySave>().Dispose();
+                SessionScope.Container.Resolve<ObjectStateStore>().Reset();
+                if (applicationScope.PersistProgress)
+                {
+                    progress.Reset();
+                    Memories.Gameplay.UI.StoryTextView.ClearProgress();
+                    QuestInventorySave.Clear();
+                    CustomVariableStore.Clear();
+                    Memories.Gameplay.Memories.MemoryCollection.Clear();
+                }
+            }
+            catch
+            {
+                busy = false;
+                throw;
+            }
         }
 
         public bool ReturnToLocationStart()

@@ -21,12 +21,16 @@ namespace Memories.Gameplay.UI
         public Observable<bool> InvertXChanged => invertXChanged;
         private readonly Subject<bool> invertYChanged = new Subject<bool>();
         public Observable<bool> InvertYChanged => invertYChanged;
+        private readonly Subject<bool> fullScreenChanged = new Subject<bool>();
+        public Observable<bool> FullScreenChanged => fullScreenChanged;
         public Observable<Unit> BackRequested => settingsBack.OnClickAsObservable();
         [SerializeField] private GameObject panel;
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider;
         [SerializeField] private Slider hintIntervalSlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
+        [SerializeField] private Button fullScreenButton;
         private bool invertXValue, invertYValue;
+        private bool fullScreenValue;
 
         // Подключает обработчики к готовым элементам панели.
         private void Awake()
@@ -37,12 +41,19 @@ namespace Memories.Gameplay.UI
             hintIntervalChanged.AddTo(this);
             invertXChanged.AddTo(this);
             invertYChanged.AddTo(this);
+            fullScreenChanged.AddTo(this);
             masterSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(masterSlider, value, "Общая громкость"); masterChanged.OnNext(value); }).AddTo(this);
             musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, "Музыка"); musicChanged.OnNext(value); }).AddTo(this);
             soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
             hintIntervalSlider.onValueChanged.AsObservable().Subscribe(value => { SetHintInterval(value); hintIntervalChanged.OnNext(value); }).AddTo(this);
             invertXButton.OnClickAsObservable().Subscribe(_ => { invertXValue = !invertXValue; SetInversionCaption(invertXButton, "X", invertXValue); invertXChanged.OnNext(invertXValue); }).AddTo(this);
             invertYButton.OnClickAsObservable().Subscribe(_ => { invertYValue = !invertYValue; SetInversionCaption(invertYButton, "Y", invertYValue); invertYChanged.OnNext(invertYValue); }).AddTo(this);
+            fullScreenButton.OnClickAsObservable().Subscribe(_ =>
+            {
+                fullScreenValue = !fullScreenValue;
+                SetFullScreenCaption();
+                fullScreenChanged.OnNext(fullScreenValue);
+            }).AddTo(this);
         }
 
         private static void SetSlider(Slider slider, float value, string caption)
@@ -58,6 +69,9 @@ namespace Memories.Gameplay.UI
             button.GetComponentInChildren<TextMeshProUGUI>().text = "Инверсия " + axis + ": " + (enabled ? "вкл." : "выкл.");
         }
 
+        private void SetFullScreenCaption() => fullScreenButton.GetComponentInChildren<TextMeshProUGUI>().text =
+            "Режим экрана: " + (fullScreenValue ? "Полный экран" : "В окне");
+
         private void SetHintInterval(float seconds)
         {
             hintIntervalSlider.SetValueWithoutNotify(seconds);
@@ -66,11 +80,13 @@ namespace Memories.Gameplay.UI
         }
 
         public void Show(float master, float music, float sounds, bool invertX = false, bool invertY = false,
-            int hintInterval = HintFrequencySettings.DefaultSeconds)
+            int hintInterval = HintFrequencySettings.DefaultSeconds, bool fullScreen = false)
         {
             panel.SetActive(true);
             invertXValue = invertX;
             invertYValue = invertY;
+            fullScreenValue = fullScreen;
+            SetFullScreenCaption();
             SetInversionCaption(invertXButton, "X", invertX);
             SetInversionCaption(invertYButton, "Y", invertY);
             SetSlider(masterSlider, master, "Общая громкость");

@@ -13,10 +13,11 @@ namespace Memories.Gameplay.UI
         private readonly AudioVolumeSettings audio;
         private readonly CursorSettings cursor;
         private readonly HintFrequencySettings hints;
+        private readonly DisplaySettings display;
         private bool open, disposed;
 
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
-            AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints)
+            AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints, DisplaySettings display)
         {
             this.view = view;
             this.menu = menu;
@@ -24,6 +25,7 @@ namespace Memories.Gameplay.UI
             this.audio = audio;
             this.cursor = cursor;
             this.hints = hints;
+            this.display = display;
             menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
             view.BackRequested.Subscribe(_ => Close()).AddTo(subscriptions);
             view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
@@ -32,6 +34,7 @@ namespace Memories.Gameplay.UI
             view.HintIntervalChanged.Subscribe(hints.SetInterval).AddTo(subscriptions);
             view.InvertXChanged.Subscribe(cursor.SetInvertX).AddTo(subscriptions);
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
+            view.FullScreenChanged.Subscribe(display.SetFullScreen).AddTo(subscriptions);
             view.Hide();
         }
 
@@ -40,7 +43,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed || open || !pause.OpenPage(Close)) return;
             open = true;
-            view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds);
+            view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen);
         }
 
         // Сохраняет изменения и возвращает управление меню паузы.

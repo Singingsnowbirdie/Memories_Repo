@@ -34,7 +34,9 @@ namespace Memories.Gameplay.UI
         private static readonly string[] Hints =
         {
             "Подсказка: удерживайте Shift, чтобы бежать",
-            "Подсказка: если вы застряли, нажмите «Вернуться в начало локации» в меню паузы"
+            "Подсказка: если вы застряли, нажмите «Вернуться в начало локации»",
+            "Подсказка: в настройках можно изменить общую громкость, громкость музыки и других звуков",
+            "Подсказка: в настройках можно инвертировать движение камеры по осям X и Y"
         };
 
         // Подключает действия к заранее настроенным элементам префаба.
@@ -69,8 +71,11 @@ namespace Memories.Gameplay.UI
         {
             if (visible && !panel.activeSelf)
             {
-                hint.text = Hints[nextHint];
-                nextHint = (nextHint + 1) % Hints.Length;
+                hint.text = nextHint < Hints.Length ? Hints[nextHint] :
+                    Screen.fullScreen
+                        ? "Подсказка: в настройках можно переключиться на оконный режим"
+                        : "Подсказка: в настройках можно переключиться на полноэкранный режим";
+                nextHint = (nextHint + 1) % (Hints.Length + 1);
             }
             menuContent.SetActive(true);
             restartConfirmation.SetActive(false);

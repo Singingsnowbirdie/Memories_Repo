@@ -46,8 +46,10 @@ namespace Memories.Bootstrap
             builder.Register<ApplicationContext>(Lifetime.Singleton);
             builder.Register<AudioVolumeSettings>(Lifetime.Singleton);
             builder.Register<HintFrequencySettings>(Lifetime.Singleton);
+            builder.Register<DisplaySettings>(Lifetime.Singleton);
             builder.Register<CursorSettings>(Lifetime.Singleton);
             builder.RegisterBuildCallback(container => container.Resolve<AudioVolumeSettings>());
+            builder.RegisterBuildCallback(container => container.Resolve<DisplaySettings>());
             playerMovement.Validate();
             builder.RegisterInstance(playerMovement);
             builder.Register<PlayerInputService>(Lifetime.Singleton).As<IPlayerInput>().As<IInteractionInput>().As<IPauseInput>();

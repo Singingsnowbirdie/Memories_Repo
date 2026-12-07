@@ -245,7 +245,7 @@ namespace Memories.Bootstrap
             }
         }
 
-        private async UniTask DiscardPreloadsAsync()
+        internal async UniTask DiscardPreloadsAsync()
         {
             KeyValuePair<string, SegmentPreload>[] pending = new List<KeyValuePair<string, SegmentPreload>>(preloads).ToArray();
             preloads.Clear();
