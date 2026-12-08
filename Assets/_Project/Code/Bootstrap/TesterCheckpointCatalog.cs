@@ -129,6 +129,10 @@ namespace Memories.Bootstrap
                         tracker.gameObject.SetActive(completed);
                     else if (tracker.PersistentId == "house.photo_lighting")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 0 : 1);
+                    else if (tracker.PersistentId == "house.porch_lighting")
+                        tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
+                    else if (tracker.PersistentId == "house.porch_lighting_trigger")
+                        tracker.gameObject.SetActive(false);
                     else if (tracker.PersistentId == "house.sofa_lamp")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
                     else if (tracker.PersistentId == "house.living_room_ceiling")

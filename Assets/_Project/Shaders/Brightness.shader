@@ -10,6 +10,7 @@ Shader "Memories/Brightness"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
 
             float _MemoriesBrightness;
