@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 880000101}
   - component: {fileID: 880000102}
   - component: {fileID: 880000103}
-  - component: {fileID: 880000105}
   - component: {fileID: 880000106}
   - component: {fileID: 880000107}
+  - component: {fileID: 880000105}
+  - component: {fileID: 524988094901686195}
   m_Layer: 0
   m_Name: Scene Trigger
   m_TagString: Untagged
@@ -84,22 +85,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &880000105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd14158a76054520bd36bc41c4ab05ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  graph: {fileID: 0}
-  activateOnExit: 0
-  triggerEvent: {fileID: 0}
-  triggerOnce: 1
 --- !u!33 &880000106
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -157,3 +142,33 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &880000105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd14158a76054520bd36bc41c4ab05ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activateOnExit: 0
+  triggerEvent: {fileID: 0}
+  triggerOnce: 1
+--- !u!114 &524988094901686195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 0}
+  objectBindings: []
+  customReactions: []

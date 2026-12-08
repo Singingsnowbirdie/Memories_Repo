@@ -5,7 +5,7 @@ namespace Memories.Gameplay.Reactions
 {
     // Bindings for a graph invoked explicitly by a trigger or another graph through ReactionManager.
     [DisallowMultipleComponent]
-    [AddComponentMenu("Memories/Reactions/Привязки вызываемого графа")]
+    [AddComponentMenu("Memories/Reactions/Reaction Graph Binding")]
     public sealed class ReactionGraphBinding : MonoBehaviour
     {
         [SerializeField] private ReactionGraph graph;

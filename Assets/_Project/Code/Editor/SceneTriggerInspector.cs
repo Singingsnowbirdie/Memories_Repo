@@ -12,8 +12,6 @@ namespace Memories.Editor
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            SerializedProperty graphBinding = serializedObject.FindProperty("graphBinding");
-            EditorGUILayout.PropertyField(graphBinding, new GUIContent("Граф с привязками"));
             SerializedProperty activateOnExit = serializedObject.FindProperty("activateOnExit");
             EditorGUI.showMixedValue = activateOnExit.hasMultipleDifferentValues;
             EditorGUI.BeginChangeCheck();
@@ -22,13 +20,14 @@ namespace Memories.Editor
             if (EditorGUI.EndChangeCheck()) activateOnExit.boolValue = activationMode == 1;
             EditorGUI.showMixedValue = false;
             serializedObject.ApplyModifiedProperties();
-            if (graphBinding.objectReferenceValue is ReactionGraphBinding binding && binding.Graph != null)
+            ReactionGraphBinding binding = ((SceneTrigger)target).GraphBinding;
+            if (binding != null && binding.Graph != null)
             {
                 ReactionGraph asset = binding.Graph;
                 if (GUILayout.Button("Открыть граф")) NodeEditorWindow.Open(asset);
                 if (!asset.TryGetSequence(out _, out string error)) EditorGUILayout.HelpBox(error, MessageType.Warning);
             }
-            else EditorGUILayout.HelpBox("Назначьте компонент ReactionGraphBinding с настроенным графом. Реакции и повторяемость задаются в графе.", MessageType.Info);
+            else EditorGUILayout.HelpBox("Настройте граф в компоненте ReactionGraphBinding на этом объекте. Реакции и повторяемость задаются в графе.", MessageType.Info);
         }
     }
 }

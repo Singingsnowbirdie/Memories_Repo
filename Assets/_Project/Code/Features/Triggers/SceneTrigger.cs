@@ -6,19 +6,20 @@ using UnityEngine;
 namespace Memories.Gameplay.Triggers
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(Rigidbody))]
+    [RequireComponent(typeof(Rigidbody), typeof(ReactionGraphBinding))]
     [AddComponentMenu("Memories/Triggers/Scene Trigger")]
     public sealed class SceneTrigger : MonoBehaviour, IConditionalObjectStateParticipant
     {
-        [SerializeField] private ReactionGraphBinding graphBinding;
+        private ReactionGraphBinding graphBinding;
         [SerializeField] private bool activateOnExit;
         [SerializeField, HideInInspector] private TriggerEvent triggerEvent;
         [SerializeField, HideInInspector] private bool triggerOnce = true;
         private readonly HashSet<Collider> occupants = new HashSet<Collider>();
         private bool fired;
         private ReactionManager reactions;
-        public ReactionGraphBinding GraphBinding => graphBinding;
-        private ReactionGraph Graph => graphBinding != null ? graphBinding.Graph : null;
+        public ReactionGraphBinding GraphBinding => graphBinding != null
+            ? graphBinding : graphBinding = GetComponent<ReactionGraphBinding>();
+        private ReactionGraph Graph => GraphBinding != null ? GraphBinding.Graph : null;
         [System.Serializable] private sealed class SavedState
         {
             public bool fired;
@@ -40,12 +41,12 @@ namespace Memories.Gameplay.Triggers
         public void Initialize(ReactionManager reactions)
         {
             this.reactions = reactions;
-            if (graphBinding != null) graphBinding.BindSource(reactions, this);
+            if (GraphBinding != null) GraphBinding.BindSource(reactions, this);
         }
         public bool TryActivate()
         {
             if (!isActiveAndEnabled) return false;
-            if (graphBinding != null)
+            if (GraphBinding != null)
             {
                 if (!graphBinding.isActiveAndEnabled || Graph == null || reactions == null || (Graph.RunOnce && fired)) return false;
                 bool wasFired = fired;
@@ -61,6 +62,7 @@ namespace Memories.Gameplay.Triggers
         }
         private void Awake()
         {
+            graphBinding = GetComponent<ReactionGraphBinding>();
             Rigidbody body = GetComponent<Rigidbody>();
             body.isKinematic = true;
             body.useGravity = false;
