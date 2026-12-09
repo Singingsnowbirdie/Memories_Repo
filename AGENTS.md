@@ -1,5 +1,7 @@
 # Project rules
 
+- Before building or troubleshooting WebGL, read [Docs/WebGLBuild.md](Docs/WebGLBuild.md). It records the demo-only build preparation, restoration requirements, known compatibility issues, and verification limits. Recheck current asset paths and scene dependencies before applying the recipe.
+
 - Do only the requested work. Preserve existing user changes; inspect diffs before editing.
 - Do not change unrelated scenes, prefabs, serialized references, visuals, or styling.
 - List every changed file in the final response.
