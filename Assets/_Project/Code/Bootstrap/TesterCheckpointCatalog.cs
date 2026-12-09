@@ -21,7 +21,7 @@ namespace Memories.Bootstrap
         public CustomVariableBank schoolVariables;
         public MemoryGraph[] schoolMemories;
         public QuestItem[] schoolItems;
-        public CustomVariableBank parkVariables, parkBouquetVariables, parkMimesVariables, parkCafeVariables, parkDockVariables;
+        public CustomVariableBank parkVariables;
         public QuestItem[] parkConsumedItems;
         public QuestItem parkReceipt;
         public MemoryGraph[] parkMemories;
@@ -65,12 +65,12 @@ namespace Memories.Bootstrap
             if (checkpoint != TesterCheckpoint.ParkExitOpen) return;
             foreach (string id in new[] { "a8f963194df740f4b6015ef9d0b71c22", "cinema_tickets_bought", "cinema_completed", "paired_pendant_bought", "mimes_completed" })
                 variables.Set(parkVariables, id, true);
-            variables.Set(parkBouquetVariables, "17ac1f87d5534776ac8743fb8e0aa992", true);
-            variables.Set(parkMimesVariables, "mimes_purchase_unlocked", true);
+            variables.Set(parkVariables, "17ac1f87d5534776ac8743fb8e0aa992", true);
+            variables.Set(parkVariables, "mimes_purchase_unlocked", true);
             foreach (string id in new[] { "unlocked", "ordered", "coffee_read", "napkin_read", "completed" })
-                variables.Set(parkCafeVariables, id, true);
+                variables.Set(parkVariables, id, true);
             foreach (string id in new[] { "lily_spoken", "gazebo_reached", "exit_reached", "bouquet_returned", "bouquet_discarded" })
-                variables.Set(parkDockVariables, id, true);
+                variables.Set(parkVariables, id, true);
             foreach (QuestItem item in parkConsumedItems) inventory.RestoreConsumed(item.Id);
             inventory.TryAdd(parkReceipt);
             string[] parkIds = { "park-boat-conversation", "park-gazebo-conversation", "park-exit-conversation" };

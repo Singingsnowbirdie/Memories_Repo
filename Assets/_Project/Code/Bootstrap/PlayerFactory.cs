@@ -44,7 +44,9 @@ namespace Memories.Bootstrap
             PlayerMotor motor = player.AddComponent<PlayerMotor>();
             motor.Initialize(settings, viewCamera.transform);
             player.SetActive(true);
-            motor.InitializeFootsteps(settings, scope.Container.Resolve<Memories.Gameplay.UI.AudioVolumeSettings>());
+            FootstepSoundsConfig footstepSounds = Resources.Load<FootstepSoundsConfig>("FootstepSoundsConfig");
+            if (footstepSounds == null) throw new InvalidOperationException("FootstepSoundsConfig is missing.");
+            motor.InitializeFootsteps(settings, scope.Container.Resolve<Memories.Gameplay.UI.AudioVolumeSettings>(), footstepSounds);
             return motor;
         }
     }
