@@ -199,7 +199,9 @@ namespace Memories.Bootstrap
                 if (resumeLocation && scenePath == TestLocationLauncher.HousePath &&
                     SessionScope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>().Contains("house-tv-baseball"))
                     checkpoints.ResumeCheckpoint = TesterCheckpoint.HouseMemoryComplete;
+                bool restoreHighway = resumeHouse && Application.CanStreamedLevelBeLoaded(TestLocationLauncher.HighwayPath);
                 await transitions.LoadInitialScenesAsync(scenePath, useOpenScene,
+                    restoreHighway ? new[] { TestLocationLauncher.HighwayPath } :
                     resumeLocation || resumeHouse || checkpoints.HasSelection ? Array.Empty<string>() : applicationScope.AdditionalLocationScenes,
                     cancellation.Token);
 
@@ -266,7 +268,23 @@ namespace Memories.Bootstrap
             camera.nearClipPlane = .1f;
             camera.farClipPlane = 1000;
             view.AddComponent<AudioListener>();
-            // При продолжении с контрольной точки дома шоссе не загружается.
+            Scene highway = SceneManager.GetSceneByPath(TestLocationLauncher.HighwayPath);
+            if (highway.isLoaded)
+            {
+                // Камера шоссе остаётся шаблоном, когда игрок восстановлен в доме.
+                foreach (GameObject root in highway.GetRootGameObjects())
+                {
+                    foreach (Camera highwayCamera in root.GetComponentsInChildren<Camera>(true))
+                    {
+                        if (!highwayCamera.CompareTag("MainCamera")) continue;
+                        highwayCamera.enabled = false;
+                        AudioListener listener = highwayCamera.GetComponent<AudioListener>();
+                        if (listener != null) listener.enabled = false;
+                    }
+                }
+                return;
+            }
+            // Изолированный тестовый запуск дома не должен выпускать игрока в пустоту.
             GameObject boundary = new GameObject("House start boundary");
             SceneManager.MoveGameObjectToScene(boundary, scene);
             boundary.transform.position = new Vector3(0, 2.5f, 299.5f);

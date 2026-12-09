@@ -51,7 +51,9 @@ namespace Memories.Gameplay.Player
             source.Stop();
             source.clip = clip;
             source.pitch = Random.Range(sounds.pitchRange.x, sounds.pitchRange.y);
-            volumes[voice].Volume = Random.Range(sounds.volumeRange.x, sounds.volumeRange.y);
+            float volume = Random.Range(sounds.volumeRange.x, sounds.volumeRange.y);
+            if (kind == FootstepSurfaceKind.Wood) volume *= sounds.woodVolumeMultiplier;
+            volumes[voice].Volume = volume;
             source.Play();
             voice = (voice + 1) % voices.Length;
         }
