@@ -172,7 +172,7 @@ namespace Memories.Bootstrap
             bool houseIsAvailable = locationScene.path == TestLocationLauncher.HousePath ||
                 (locationScene.path == TestLocationLauncher.HighwayPath &&
                  SceneManager.GetSceneByPath(TestLocationLauncher.HousePath).isLoaded);
-            if (!houseIsAvailable) return;
+            if (!houseIsAvailable || !Application.CanStreamedLevelBeLoaded(TestLocationLauncher.BackyardPath)) return;
             PreloadSegment(TestLocationLauncher.BackyardPath);
         }
 

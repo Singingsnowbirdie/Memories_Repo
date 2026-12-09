@@ -450763,7 +450763,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 880000101}
-  - component: {fileID: 880000104}
+  - component: {fileID: 880000106}
   - component: {fileID: 880000102}
   - component: {fileID: 880000103}
   - component: {fileID: 880000105}
@@ -450843,7 +450843,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880000100}
+  m_GameObject: {fileID: 1068994601}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
@@ -450924,10 +450924,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd14158a76054520bd36bc41c4ab05ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  graphBinding: {fileID: 0}
   activateOnExit: 0
   triggerEvent: {fileID: 0}
   triggerOnce: 1
+--- !u!114 &880000106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: d163ac8cb83f4570ab8f8930d5b0c0bd, type: 2}
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &880035650
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -540406,6 +540420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1068994603}
+  - component: {fileID: 880000104}
   - component: {fileID: 1068994602}
   m_Layer: 0
   m_Name: "\u0421\u0432\u044F\u0437\u0438 \u043B\u043E\u043A\u0430\u0446\u0438\u0438"
@@ -854940,6 +854955,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Trigger
       objectReference: {fileID: 0}
+    - target: {fileID: 880000100, guid: 012ac1d826104b09b366c3a6d5d61e79, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 880000101, guid: 012ac1d826104b09b366c3a6d5d61e79, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.5171757
@@ -855016,7 +855035,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
   graph: {fileID: 11400000, guid: a1824d0875827da408bb6e34689917f7, type: 2}
   objectBindings:
-  - key: "Скрип колес"
+  - key: "\u0421\u043A\u0440\u0438\u043F \u043A\u043E\u043B\u0435\u0441"
     target: {fileID: 695767720}
   customReactions: []
 --- !u!1001 &1718092594
