@@ -107,6 +107,22 @@ namespace Memories.Bootstrap
         // Восстанавливает итоговое состояние локации после сохранения и тестового чекпоинта.
         private void RestoreLocationState(Scene scene, LocationLifetimeScope scope, bool isCurrentLocation)
         {
+            if (scene.path == TestLocationLauncher.HousePath)
+            {
+                ObjectStateTracker remote = null;
+                LightingGroup remoteLighting = null;
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                    {
+                        if (tracker.PersistentId == "house.tv_remote") remote = tracker;
+                        else if (tracker.PersistentId == "house.tv_remote_lighting")
+                            remoteLighting = tracker.GetComponent<LightingGroup>();
+                        else if (tracker.PersistentId == "house.living_room_ceiling")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
+                    }
+                if (remoteLighting != null)
+                    remoteLighting.RestoreBrightness(remote != null && remote.gameObject.activeSelf ? 1 : 0);
+            }
             if (scene.path == TestLocationLauncher.BackyardPath)
             {
                 BackyardBindings bindings = LocationBindings.For<BackyardBindings>(scene);

@@ -135,8 +135,9 @@ namespace Memories.Bootstrap
                         tracker.gameObject.SetActive(false);
                     else if (tracker.PersistentId == "house.sofa_lamp")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
-                    else if (tracker.PersistentId == "house.living_room_ceiling")
-                        tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 1 : 0);
+                    else if (tracker.PersistentId == "house.living_room_ceiling" ||
+                             tracker.PersistentId == "house.tv_remote_lighting")
+                        tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
             if (completed)
                 foreach (GameObject root in scene.GetRootGameObjects())
                     foreach (ClockHandsAnimation clock in root.GetComponentsInChildren<ClockHandsAnimation>(true))
