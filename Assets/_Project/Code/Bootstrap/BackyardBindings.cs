@@ -21,6 +21,19 @@ namespace Memories.Bootstrap
         [field: Header("ПЕРЕМЕННЫЕ"), Space]
         [field: SerializeField] public CustomVariableBank BackyardVariables { get; private set; }
 
+        [field: Header("НАДПИСЬ НА ЗАБОРЕ"), Space]
+        [field: SerializeField] public LightingGroup FenceInscriptionLighting { get; private set; }
+        [field: SerializeField] public LightingGroup BenHomeLighting { get; private set; }
+        [field: SerializeField] public LightingGroup FishingRodsLighting { get; private set; }
+        [field: SerializeField] public LightingGroup BaseballEquipmentLighting { get; private set; }
+        [field: SerializeField] public LightingGroup HoseLighting { get; private set; }
+        [field: SerializeField] public LightingGroup BriefcaseLighting { get; private set; }
+        [field: SerializeField] public LightingGroup BicycleLighting { get; private set; }
+        [field: SerializeField] public LightingGroup SeatedBenLighting { get; private set; }
+        [field: SerializeField] public LightingGroup WheelbarrowLighting { get; private set; }
+        [field: SerializeField] public LightingGroup WatergunsLighting { get; private set; }
+        [field: SerializeField] public LightingGroup BaseballCapLighting { get; private set; }
+
 
         [field: Header("БЕЙСБОЛЬНАЯ ПЛОЩАДКА"), Space]
         [field: SerializeField] public Memories.Gameplay.Interaction.QuestItem BaseballBat { get; private set; }
@@ -47,6 +60,17 @@ namespace Memories.Bootstrap
             Require(BenPitcher, "Бен-питчер");
             Require(SeatedBen, "сидящий Бен");
             Require(BackyardVariables, "переменные двора");
+            Require(FenceInscriptionLighting, "освещение надписи на заборе");
+            Require(BenHomeLighting, "освещение Бена у дома");
+            Require(FishingRodsLighting, "освещение удочек");
+            Require(BaseballEquipmentLighting, "освещение биты и мяча");
+            Require(HoseLighting, "освещение шланга");
+            Require(BriefcaseLighting, "освещение портфеля");
+            Require(BicycleLighting, "освещение велосипеда");
+            Require(SeatedBenLighting, "освещение Бена под деревом");
+            Require(WheelbarrowLighting, "освещение тачки");
+            Require(WatergunsLighting, "освещение водяных пистолетов");
+            Require(BaseballCapLighting, "освещение кепки");
             Require(BaseballBat, "бита");
             Require(BaseballAreaNormal, "обычная площадка");
             Require(BaseballAreaReady, "готовая площадка");

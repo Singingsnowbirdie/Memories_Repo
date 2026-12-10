@@ -284,6 +284,78 @@ MonoBehaviour:
   hintId: 
   hintGraph: {fileID: 0}
   repeatHint: 1
+--- !u!114 &-611910607280702463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd260b234eb14d4cbcafbe381aa00ee1, type: 3}
+  m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
+  graph: {fileID: 11400000}
+  position: {x: 1260, y: 420}
+  ports:
+    keys:
+    - previous
+    - next
+    values:
+    - _fieldName: previous
+      _node: {fileID: -611910607280702463}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: branch_4
+        node: {fileID: 4818907493266442768}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -611910607280702463}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 0
+      _dynamic: 0
+  previous: {fileID: 0}
+  next: {fileID: 0}
+  kind: 13
+  pauseDuration: 1
+  reactionGraph: {fileID: 0}
+  textGraph: {fileID: 0}
+  memoryGraph: {fileID: 0}
+  memoryId: 
+  firstCompletionText: {fileID: 0}
+  memoryStartedReactionKey: 
+  locationScenePath: 
+  arrivalMarker: 
+  variableBank: {fileID: 0}
+  variableId: 
+  variableValue: 1
+  variableIntValue: 0
+  addToIntValue: 0
+  objectKey: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043D\u0430\u0434\u043F\u0438\u0441\u0438
+    \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
+  lightingBrightness: 0
+  lightingDuration: 2
+  waitForLighting: 0
+  waitForAnimation: 0
+  lookDuration: 1.2
+  lookMaxSpeed: 60
+  active: 1
+  revealDuration: 0
+  revealDelay: 0
+  revealShader: {fileID: 0}
+  interactionEnabled: 0
+  item: {fileID: 0}
+  hintId: 
+  hintGraph: {fileID: 0}
+  repeatHint: 1
 --- !u!114 &-256344876401640846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,6 +471,8 @@ MonoBehaviour:
   - {fileID: -6203229425158784012}
   - {fileID: 4997168112252853871}
   - {fileID: 4818907493266442768}
+  - {fileID: -611910607280702463}
+  - {fileID: 7891624091156261024}
   objectKeys:
   - ben
   - fishing_rod
@@ -410,6 +484,9 @@ MonoBehaviour:
   - water_pistol
   - briefcase
   - wheelbarrow
+  - "\u0424\u043E\u043D\u0430\u0440\u0438 \u043D\u0430\u0434\u043F\u0438\u0441\u0438
+    \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
+  - "\u0424\u043E\u043D\u0430\u0440\u0438 \u0411\u0435\u043D\u0430 \u0443 \u0434\u043E\u043C\u0430"
 --- !u!114 &4818907493266442768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,6 +508,8 @@ MonoBehaviour:
     - branch_1
     - branch_2
     - branch_3
+    - branch_4
+    - branch_5
     values:
     - _fieldName: previous
       _node: {fileID: 4818907493266442768}
@@ -487,13 +566,37 @@ MonoBehaviour:
       _connectionType: 1
       _typeConstraint: 0
       _dynamic: 1
+    - _fieldName: branch_4
+      _node: {fileID: 4818907493266442768}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: previous
+        node: {fileID: -611910607280702463}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 0
+      _dynamic: 1
+    - _fieldName: branch_5
+      _node: {fileID: 4818907493266442768}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: previous
+        node: {fileID: 7891624091156261024}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 0
+      _dynamic: 1
   previous: {fileID: 0}
   branches:
   - branch_0
   - branch_1
   - branch_2
   - branch_3
-  nextPortId: 4
+  - branch_4
+  - branch_5
+  nextPortId: 6
 --- !u!114 &4997168112252853871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -552,6 +655,78 @@ MonoBehaviour:
   objectKey: 
   lightingBrightness: 1
   lightingDuration: 4
+  waitForLighting: 0
+  waitForAnimation: 0
+  lookDuration: 1.2
+  lookMaxSpeed: 60
+  active: 1
+  revealDuration: 0
+  revealDelay: 0
+  revealShader: {fileID: 0}
+  interactionEnabled: 0
+  item: {fileID: 0}
+  hintId: 
+  hintGraph: {fileID: 0}
+  repeatHint: 1
+--- !u!114 &7891624091156261024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd260b234eb14d4cbcafbe381aa00ee1, type: 3}
+  m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
+  graph: {fileID: 11400000}
+  position: {x: 1680, y: 420}
+  ports:
+    keys:
+    - previous
+    - next
+    values:
+    - _fieldName: previous
+      _node: {fileID: 7891624091156261024}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: branch_5
+        node: {fileID: 4818907493266442768}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 7891624091156261024}
+      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 0
+      _dynamic: 0
+  previous: {fileID: 0}
+  next: {fileID: 0}
+  kind: 13
+  pauseDuration: 1
+  reactionGraph: {fileID: 0}
+  textGraph: {fileID: 0}
+  memoryGraph: {fileID: 0}
+  memoryId: 
+  firstCompletionText: {fileID: 0}
+  memoryStartedReactionKey: 
+  locationScenePath: 
+  arrivalMarker: 
+  variableBank: {fileID: 0}
+  variableId: 
+  variableValue: 1
+  variableIntValue: 0
+  addToIntValue: 0
+  objectKey: "\u0424\u043E\u043D\u0430\u0440\u0438 \u0411\u0435\u043D\u0430 \u0443
+    \u0434\u043E\u043C\u0430"
+  lightingBrightness: 1
+  lightingDuration: 2
   waitForLighting: 0
   waitForAnimation: 0
   lookDuration: 1.2

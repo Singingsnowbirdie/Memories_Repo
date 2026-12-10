@@ -35,12 +35,12 @@ namespace Memories.Gameplay.Interaction
                 {
                     SavedInventory saved = JsonUtility.FromJson<SavedInventory>(PlayerPrefs.GetString(key));
                     if (saved != null && saved.version == 1 && saved.consumedIds != null)
-                        foreach (string id in saved.consumedIds) inventory.RestoreConsumed(id);
+                        foreach (string id in saved.consumedIds) inventory.RestoreConsumed(MigrateBaseballItemId(id));
                     if (saved != null && saved.version == 1 && saved.ids != null)
                         foreach (string id in saved.ids)
                         {
                             if (string.IsNullOrWhiteSpace(id)) continue;
-                            if (itemsById.TryGetValue(id, out QuestItem item)) inventory.TryAdd(item);
+                            if (itemsById.TryGetValue(MigrateBaseballItemId(id), out QuestItem item)) inventory.TryAdd(item);
                             else if (!unresolved.Contains(id)) unresolved.Add(id);
                         }
                 }
@@ -51,6 +51,11 @@ namespace Memories.Gameplay.Interaction
             }
             inventory.Changed += Save;
         }
+
+        // The bat asset keeps its permanent ID and now represents the bat-and-ball set.
+        // Consumed legacy balls take precedence over either legacy inventory entry.
+        private static string MigrateBaseballItemId(string id) =>
+            id == "quest.baseball_ball" ? "quest.baseball_bat" : id;
 
         private void Save()
         {

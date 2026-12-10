@@ -39,7 +39,7 @@ namespace Memories.Bootstrap
             if (checkpoint != TesterCheckpoint.BackyardMemoryComplete && checkpoint != TesterCheckpoint.GarageCorridorOpen && checkpoint != TesterCheckpoint.SchoolCourtyardOpen && checkpoint != TesterCheckpoint.ParkExitOpen) return;
             foreach (string id in new [] {"ben_alex_inscription_read", "ben_home_first_interaction", "optional_interactives_memory_started",
                 "fishing_rods_inspected", "hose_inspected", "bicycle_inspected", "waterguns_inspected", "briefcase_inspected", "wheelbarrow_inspected",
-                "baseball_equipment_revealed", "ben_received_baseball", "ben_received_cap", "baseball_bat_found", "baseball_ball_found", "baseball_cap_found"})
+                "baseball_equipment_revealed", "ben_received_baseball", "ben_received_cap", "baseball_set_found", "baseball_cap_found"})
                 variables.Set(backyardVariables, id, true);
             variables.Set(backyardVariables, "optional_interactives_inspected", 6);
             foreach (QuestItem item in backyardItems) inventory.RestoreConsumed(item.Id);
@@ -199,6 +199,7 @@ namespace Memories.Bootstrap
             bindings.BrokenBaseballWindow.SetActive(true);
             bindings.BenPitcher.SetActive(false);
             bindings.SeatedBen.SetActive(true);
+            bindings.SeatedBenLighting.RestoreBrightness(1);
             bindings.BaseballAreaNormal.SetActive(true);
             bindings.BaseballAreaReady.SetActive(false);
         }
