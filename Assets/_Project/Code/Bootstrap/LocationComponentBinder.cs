@@ -25,8 +25,10 @@ namespace Memories.Bootstrap
                     focus.Initialize(scope.Container.Resolve<PlayerMotor>(), scope.Container.Resolve<Memories.Gameplay.UI.GameplayModeState>());
             foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
                 foreach (ReactionGraphBinding graphBinding in root.GetComponentsInChildren<ReactionGraphBinding>(true))
-                    if (scene.path != TestLocationLauncher.GaragePath ||
-                        graphBinding != LocationBindings.For<GarageBindings>(scene).GymEntrance.GraphBinding)
+                    if ((graphBinding.GetComponentInParent<Gameplay.Triggers.SceneEnterExitTrigger>(true) == null ||
+                         !graphBinding.GetComponentInParent<Gameplay.Triggers.SceneEnterExitTrigger>(true).OwnsBinding(graphBinding)) &&
+                        (scene.path != TestLocationLauncher.GaragePath ||
+                         graphBinding != LocationBindings.For<GarageBindings>(scene).GymEntrance.GraphBinding))
                         graphBinding.Initialize(scope.Container.Resolve<ReactionManager>());
             foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
             {
@@ -37,6 +39,8 @@ namespace Memories.Bootstrap
                     if (scene.path != TestLocationLauncher.GaragePath ||
                         trigger != LocationBindings.For<GarageBindings>(scene).GymEntrance)
                         trigger.Initialize(scope.Container.Resolve<ReactionManager>());
+                foreach (Gameplay.Triggers.SceneEnterExitTrigger trigger in root.GetComponentsInChildren<Gameplay.Triggers.SceneEnterExitTrigger>(true))
+                    trigger.Initialize(scope.Container.Resolve<ReactionManager>());
                 foreach (ReactionInteractable interactable in root.GetComponentsInChildren<ReactionInteractable>(true))
                     interactable.Initialize(scope.Container.Resolve<ReactionManager>(), scope.Container.Resolve<QuestInventory>());
             }

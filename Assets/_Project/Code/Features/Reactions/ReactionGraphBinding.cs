@@ -20,8 +20,8 @@ namespace Memories.Gameplay.Reactions
             manager.RegisterGraph(this, graph, GetObjects(), customReactions);
         }
 
-        internal void BindSource(ReactionManager manager, Object source) =>
-            manager.Bind(source, graph, GetObjects(), customReactions);
+        internal void BindSource(ReactionManager manager, Object source, ReactionObjectBinding[] additionalObjects = null) =>
+            manager.Bind(source, graph, additionalObjects == null ? GetObjects() : GetObjects().Concat(additionalObjects).ToArray(), customReactions);
 
         private ReactionObjectBinding[] GetObjects() => connectedObjects == null
             ? objectBindings : objectBindings.Concat(connectedObjects).ToArray();

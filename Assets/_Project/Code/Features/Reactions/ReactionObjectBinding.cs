@@ -33,6 +33,26 @@ namespace Memories.Gameplay.Reactions
         [SerializeField] private string key;
         [SerializeField] private GameObject target;
         public ReactionObjectBinding(string key, GameObject target) { this.key = key; this.target = target; }
+        private GameObject[] targets;
+        public static ReactionObjectBinding ForArray(string key, GameObject[] targets) =>
+            new ReactionObjectBinding(key, null) { targets = targets ?? Array.Empty<GameObject>() };
+
+        public static bool TryResolveArray(IReadOnlyList<ReactionObjectBinding> bindings, string key,
+            out IReadOnlyList<GameObject> targets)
+        {
+            targets = null;
+            if (bindings == null || string.IsNullOrWhiteSpace(key)) return false;
+            bool found = false;
+            foreach (ReactionObjectBinding binding in bindings)
+            {
+                if (binding == null || binding.key != key) continue;
+                if (found) { targets = null; return false; }
+                found = true;
+                if (binding.targets != null) targets = binding.targets;
+                else if (binding.target != null) targets = new[] { binding.target };
+            }
+            return found && targets != null;
+        }
 
         public static bool TryResolve(IReadOnlyList<ReactionObjectBinding> bindings, string key, out GameObject target)
         {

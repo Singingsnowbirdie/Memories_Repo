@@ -38,13 +38,19 @@ namespace Memories.Gameplay.Reactions
             {
                 case ReactionKind.ObjectActivity:
                 {
-                    if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject target))
-                        throw new InvalidOperationException("Объект графа недоступен: " + action.ObjectKey);
-                    if (action.Active && !target.activeSelf && action.RevealDuration > 0 && action.RevealShader != null)
-                        ObjectReveal.Play(target, action.RevealShader, action.RevealDuration, action.RevealDelay);
-                    else if (!action.Active && target.activeInHierarchy && action.RevealDuration > 0 && action.RevealShader != null)
-                        await ObjectReveal.DissolveAsync(target, action.RevealShader, action.RevealDuration, action.RevealDelay, token);
-                    else target.SetActive(action.Active);
+                    if (!ReactionObjectBinding.TryResolveArray(objectBindings, action.ObjectKey,
+                            out System.Collections.Generic.IReadOnlyList<GameObject> targets))
+                        throw new InvalidOperationException("Объекты графа недоступны: " + action.ObjectKey);
+                    System.Collections.Generic.HashSet<GameObject> visited = new System.Collections.Generic.HashSet<GameObject>();
+                    foreach (GameObject target in targets)
+                    {
+                        if (target == null || !visited.Add(target)) continue;
+                        if (action.Active && !target.activeSelf && action.RevealDuration > 0 && action.RevealShader != null)
+                            ObjectReveal.Play(target, action.RevealShader, action.RevealDuration, action.RevealDelay);
+                        else if (!action.Active && target.activeInHierarchy && action.RevealDuration > 0 && action.RevealShader != null)
+                            await ObjectReveal.DissolveAsync(target, action.RevealShader, action.RevealDuration, action.RevealDelay, token);
+                        else target.SetActive(action.Active);
+                    }
                     return true;
                 }
                 case ReactionKind.Pause:

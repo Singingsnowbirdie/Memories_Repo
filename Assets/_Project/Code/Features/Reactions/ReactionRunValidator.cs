@@ -95,7 +95,7 @@ namespace Memories.Gameplay.Reactions
                     (locations == null || !locations.CanChangeLocation(action.LocationScenePath))) return false;
             }
             foreach (ReactionNode activity in actions.Where(action => action.Kind == ReactionKind.ObjectActivity))
-                if (!ReactionObjectBinding.TryResolve(objectBindings, activity.ObjectKey, out _))
+                if (!ReactionObjectBinding.TryResolveArray(objectBindings, activity.ObjectKey, out _))
                 { Debug.LogWarning("Не назначен объект графа или имя повторяется: " + activity.ObjectKey, owner); return false; }
             return true;
         }
