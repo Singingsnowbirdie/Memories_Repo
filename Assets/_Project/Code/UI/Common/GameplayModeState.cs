@@ -9,6 +9,7 @@ namespace Memories.Gameplay.UI
     public sealed class GameplayModeState
     {
         private readonly IPauseInput input;
+        private readonly LocationMusicManager music;
         private readonly HashSet<object> controlLocks = new HashSet<object>();
 
         private float previousTimeScale;
@@ -20,7 +21,11 @@ namespace Memories.Gameplay.UI
         /// <summary>
         /// Создаётся контейнером VContainer, который передаёт управление паузой ввода.
         /// </summary>
-        public GameplayModeState(IPauseInput input) => this.input = input;
+        public GameplayModeState(IPauseInput input, LocationMusicManager music)
+        {
+            this.input = input;
+            this.music = music;
+        }
 
         /// <summary>
         /// Регистрирует блокировку управления от владельца. Повторный вызов для него не добавляет новую блокировку.
@@ -43,6 +48,7 @@ namespace Memories.Gameplay.UI
             previousTimeScale = Time.timeScale;
             previousAudioPause = AudioListener.pause;
             Mode = mode;
+            music.SetMode(Mode);
             if (mode != GameplayMode.Reading) Time.timeScale = 0;
             AudioListener.pause = true;
             input.SetPaused(true);
@@ -57,6 +63,7 @@ namespace Memories.Gameplay.UI
         {
             if (Mode != from || from == GameplayMode.Playing || to == GameplayMode.Playing) return false;
             Mode = to;
+            music.SetMode(Mode);
             return true;
         }
 
@@ -68,6 +75,7 @@ namespace Memories.Gameplay.UI
         {
             if (Mode != mode || mode == GameplayMode.Playing) return;
             Mode = GameplayMode.Playing;
+            music.SetMode(Mode);
             Time.timeScale = previousTimeScale;
             AudioListener.pause = previousAudioPause;
             if (restoreControl) input.SetPaused(false);

@@ -22,6 +22,7 @@ namespace Memories.Bootstrap
         private readonly Func<SessionLifetimeScope> getSessionScope;
         private readonly Action<Scene, LocationLifetimeScope> BindDoors;
         private readonly Func<UniTask> CleanupAsync;
+        private readonly Action<string> selectMusic;
         private bool transitioning;
         private bool busy { get => transitioning || isSessionBusy(); set => transitioning = value; }
         private bool disposed => isDisposed();
@@ -60,7 +61,7 @@ namespace Memories.Bootstrap
         public LocationTransitions(CancellationToken applicationToken, CancellationToken shutdownToken,
             Func<bool> isDisposed, Func<bool> isSessionBusy,
             Func<LocationLifetimeScope> getLocationScope, Func<SessionLifetimeScope> getSessionScope,
-            Action<Scene, LocationLifetimeScope> bindDoors, Func<UniTask> cleanupAsync)
+            Action<Scene, LocationLifetimeScope> bindDoors, Func<UniTask> cleanupAsync, Action<string> selectMusic)
         {
             this.applicationToken = applicationToken;
             this.shutdownToken = shutdownToken;
@@ -70,6 +71,7 @@ namespace Memories.Bootstrap
             this.getSessionScope = getSessionScope;
             BindDoors = bindDoors;
             CleanupAsync = cleanupAsync;
+            this.selectMusic = selectMusic;
         }
 
         public async UniTask LoadInitialScenesAsync(string path, bool useOpenScene,
@@ -99,7 +101,11 @@ namespace Memories.Bootstrap
             }
         }
 
-        public void ActivateCurrentScene() => SceneManager.SetActiveScene(locationScene);
+        public void ActivateCurrentScene()
+        {
+            SceneManager.SetActiveScene(locationScene);
+            selectMusic(locationScene.path);
+        }
 
         public async UniTask UnloadAllAsync()
         {
@@ -332,7 +338,7 @@ namespace Memories.Bootstrap
                 // Локации используют общие мировые координаты; игрок и камера в Bootstrap остаются на месте.
                 Scene previous = locationScene;
                 locationScene = nextScene;
-                SceneManager.SetActiveScene(nextScene);
+                ActivateCurrentScene();
                 committed = true;
                 SessionScope.Container.Resolve<ObjectStateStore>().UnloadScene(previous);
                 await SceneManager.UnloadSceneAsync(previous);
@@ -594,7 +600,7 @@ namespace Memories.Bootstrap
             Scene previous = locationScene;
             additionalScenes.Remove(scene);
             locationScene = scene;
-            SceneManager.SetActiveScene(scene);
+            ActivateCurrentScene();
             SessionScope.Container.Resolve<ObjectStateStore>().UnloadScene(previous);
             foreach (GameObject root in previous.GetRootGameObjects()) root.SetActive(false);
             await SceneManager.UnloadSceneAsync(previous);

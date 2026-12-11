@@ -17,6 +17,7 @@ namespace Memories.Bootstrap
     {
         private readonly AppLifetimeScope applicationScope;
         private readonly ApplicationContext application;
+        private readonly Memories.Gameplay.UI.LocationMusicManager music;
         private readonly CancellationTokenSource shutdown = new CancellationTokenSource();
         private readonly LocationTransitions transitions;
         private readonly LocationBinder binder;
@@ -67,6 +68,20 @@ namespace Memories.Bootstrap
                 trackHouseCheckpoint = false;
             }
             previousEntrancePosition = current;
+        }
+
+        // Дом и шоссе одновременно загружены и используют одного игрока.
+        // Это только пространственный выбор фоновой музыки, без изменений прогресса.
+        public void UpdateLocationMusic()
+        {
+            if (disposed || busy || !IsRunning || locationScene.path != TestLocationLauncher.HighwayPath) return;
+            Scene house = SceneManager.GetSceneByPath(TestLocationLauncher.HousePath);
+            if (!house.isLoaded) return;
+            Transform entrance = LocationBindings.For<HouseBindings>(house).EntranceFrame;
+            if (entrance == null) return;
+            PlayerMotor player = LocationScope.Container.Resolve<PlayerMotor>();
+            bool inside = entrance.InverseTransformPoint(player.transform.position).z > 0;
+            music.SetLocation(inside ? TestLocationLauncher.HousePath : TestLocationLauncher.HighwayPath);
         }
 
         public SessionLifetimeScope SessionScope { get; private set; }
@@ -157,13 +172,15 @@ namespace Memories.Bootstrap
             return true;
         }
 
-        public GameSession(AppLifetimeScope applicationScope, ApplicationContext application)
+        public GameSession(AppLifetimeScope applicationScope, ApplicationContext application,
+            Memories.Gameplay.UI.LocationMusicManager music)
         {
             this.applicationScope = applicationScope;
             this.application = application;
+            this.music = music;
             transitions = new LocationTransitions(application.Token, shutdown.Token,
                 () => disposed, () => lifecycleBusy, () => LocationScope, () => SessionScope,
-                BindLocation, CleanupAsync);
+                BindLocation, CleanupAsync, music.SetLocation);
             binder = new LocationBinder(transitions);
             checkpoints = new TesterCheckpointRunner(() => LocationScope, () => locationScene,
                 () => !disposed && !busy, PrepareTesterSessionAsync, path => StartAsync(path), shutdown.Token);
@@ -326,6 +343,7 @@ namespace Memories.Bootstrap
 
         private void ReleaseScopes()
         {
+            music.StopImmediately();
             // Cancel graph executions before disposing their presenters and player services.
             if (LocationScope != null) LocationScope.Container.Resolve<ReactionManager>().Dispose();
             transitions.RestoreConnectionCovers();

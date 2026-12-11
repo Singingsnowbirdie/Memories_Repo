@@ -46,6 +46,16 @@ namespace Memories.Bootstrap
             Instantiate(Resources.Load<GameObject>("SharedSky"), transform);
             builder.Register<ApplicationContext>(Lifetime.Singleton);
             builder.Register<AudioVolumeSettings>(Lifetime.Singleton);
+            builder.Register<LocationMusicManager>(container =>
+            {
+                LocationMusicConfig config = Resources.Load<LocationMusicConfig>("LocationMusicConfig");
+                if (config == null) throw new System.InvalidOperationException("LocationMusicConfig is missing.");
+                GameObject audio = new GameObject("Location music");
+                audio.transform.SetParent(transform, false);
+                LocationMusicManager music = audio.AddComponent<LocationMusicManager>();
+                music.Initialize(config, container.Resolve<AudioVolumeSettings>());
+                return music;
+            }, Lifetime.Singleton);
             builder.Register<HintFrequencySettings>(Lifetime.Singleton);
             builder.Register<DisplaySettings>(Lifetime.Singleton);
             builder.Register<BrightnessSettings>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();

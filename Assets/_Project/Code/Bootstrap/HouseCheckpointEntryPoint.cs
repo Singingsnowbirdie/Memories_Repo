@@ -7,7 +7,11 @@ namespace Memories.Bootstrap
     {
         private readonly GameSession session;
         public HouseCheckpointEntryPoint(GameSession session) => this.session = session;
-        public void Tick() => session.UpdateHouseCheckpoint();
+        public void Tick()
+        {
+            session.UpdateHouseCheckpoint();
+            session.UpdateLocationMusic();
+        }
 
         public static bool CrossedEntrance(Vector3 previous, Vector3 current)
         {
