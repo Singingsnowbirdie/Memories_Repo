@@ -54,6 +54,10 @@ namespace Memories.Bootstrap
 
         public async UniTask JumpToCheckpointAsync(TesterCheckpoint checkpoint)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            await UniTask.CompletedTask;
+            throw new NotSupportedException("Checkpoint jumps are unavailable in WebGL builds.");
+#else
             if (!canJump() || IsJumping) throw new InvalidOperationException("Дождитесь завершения загрузки.");
             if (!Enum.IsDefined(typeof(TesterCheckpoint), checkpoint)) throw new ArgumentOutOfRangeException(nameof(checkpoint));
             TesterCheckpointCatalog catalog = Resources.Load<TesterCheckpointCatalog>("TesterCheckpoints");
@@ -93,6 +97,7 @@ namespace Memories.Bootstrap
                 }
             }
             finally { IsJumping = false; }
+#endif
         }
     }
 }

@@ -19,16 +19,22 @@ namespace Memories.Bootstrap
 
         private void Update()
         {
+#if !UNITY_WEBGL || UNITY_EDITOR
             if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame) Toggle();
             if (visible && !loading) PauseGameplay();
+#endif
         }
 
         public void Toggle()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return;
+#else
             if (loading) return;
             visible = !visible;
             error = null;
             if (visible) PauseGameplay(); else ReleaseGameplay();
+#endif
         }
 
         private void PauseGameplay()

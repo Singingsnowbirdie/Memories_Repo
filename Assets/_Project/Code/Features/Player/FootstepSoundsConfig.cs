@@ -12,7 +12,7 @@ namespace Memories.Gameplay.Player
         [InspectorName("Трава")] public AudioClip grass;
         [InspectorName("Металл")] public AudioClip metal;
         [InspectorName("Дерево")] public AudioClip wood;
-        [Min(0f), InspectorName("Громкость дерева (множитель)")] public float woodVolumeMultiplier = 1.1f;
+        [Min(0f), InspectorName("Громкость дерева (множитель)")] public float woodVolumeMultiplier = 1f;
         [Min(.1f)] public float walkStepDistance = 1.8f;
         [Min(.1f)] public float runStepDistance = 2.3f;
         public Vector2 pitchRange = new Vector2(.94f, 1.06f);
