@@ -170,12 +170,8 @@ namespace Memories.Bootstrap
                     bindings.BenHomeLighting.RestoreBrightness(
                         variables.Get(bindings.BackyardVariables, "ben_home_first_interaction") ? 0 : 1);
                 }
-                bool ready = variables.Get(bindings.BackyardVariables, "baseball_set_found") &&
-                    variables.Get(bindings.BackyardVariables, "ben_received_baseball") &&
-                    variables.Get(bindings.BackyardVariables, "ben_received_cap") &&
-                    !variables.Get(bindings.BackyardVariables, "baseball_game_completed");
-                bindings.BaseballAreaNormal.SetActive(!ready);
-                bindings.BaseballAreaReady.SetActive(ready);
+                bindings.BaseballAreaNormal.SetActive(true);
+                bindings.BaseballAreaReady.SetActive(false);
             }
             if (scene.path == TestLocationLauncher.HousePath)
                 transitions.RestoreCourtyard(LocationBindings.For<HouseBindings>(scene),
