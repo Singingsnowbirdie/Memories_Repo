@@ -32,6 +32,8 @@ namespace Memories.Bootstrap
                         graphBinding.Initialize(scope.Container.Resolve<ReactionManager>());
             foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
             {
+                foreach (Gameplay.UI.RandomAmbientSound ambientSound in root.GetComponentsInChildren<Gameplay.UI.RandomAmbientSound>(true))
+                    ambientSound.Initialize(scope.Container.Resolve<Gameplay.UI.AudioVolumeSettings>());
                 foreach (Gameplay.Triggers.TriggerEvent trigger in root.GetComponentsInChildren<Memories.Gameplay.Triggers.TriggerEvent>(true))
                     trigger.Initialize(scope.Container.Resolve<Memories.Gameplay.UI.StoryTextPresenter>(),
                         scope.Container.Resolve<Memories.Gameplay.Memories.MemoryPresenter>());
