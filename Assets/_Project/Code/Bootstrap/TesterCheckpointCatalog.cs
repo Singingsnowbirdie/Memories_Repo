@@ -201,8 +201,6 @@ namespace Memories.Bootstrap
             bindings.BenPitcher.SetActive(false);
             bindings.SeatedBen.SetActive(true);
             bindings.SeatedBenLighting.RestoreBrightness(1);
-            bindings.BaseballAreaNormal.SetActive(true);
-            bindings.BaseballAreaReady.SetActive(false);
         }
 
         private static void RestoreGarage(GarageBindings bindings)

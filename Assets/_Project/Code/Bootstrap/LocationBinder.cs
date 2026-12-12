@@ -170,8 +170,6 @@ namespace Memories.Bootstrap
                     bindings.BenHomeLighting.RestoreBrightness(
                         variables.Get(bindings.BackyardVariables, "ben_home_first_interaction") ? 0 : 1);
                 }
-                bindings.BaseballAreaNormal.SetActive(true);
-                bindings.BaseballAreaReady.SetActive(false);
             }
             if (scene.path == TestLocationLauncher.HousePath)
                 transitions.RestoreCourtyard(LocationBindings.For<HouseBindings>(scene),

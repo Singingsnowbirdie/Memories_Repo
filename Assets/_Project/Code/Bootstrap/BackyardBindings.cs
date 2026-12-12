@@ -37,8 +37,6 @@ namespace Memories.Bootstrap
 
         [field: Header("БЕЙСБОЛЬНАЯ ПЛОЩАДКА"), Space]
         [field: SerializeField] public Memories.Gameplay.Interaction.QuestItem BaseballBat { get; private set; }
-        [field: SerializeField] public GameObject BaseballAreaNormal { get; private set; }
-        [field: SerializeField] public GameObject BaseballAreaReady { get; private set; }
 
 
         [field: Header("ОКНО"), Space]
@@ -72,8 +70,6 @@ namespace Memories.Bootstrap
             Require(WatergunsLighting, "освещение водяных пистолетов");
             Require(BaseballCapLighting, "освещение кепки");
             Require(BaseballBat, "бита");
-            Require(BaseballAreaNormal, "обычная площадка");
-            Require(BaseballAreaReady, "готовая площадка");
             Require(IntactBaseballWindow, "целое окно");
             Require(BrokenBaseballWindow, "разбитое окно");
             Require(BackyardEntrance, "вход во двор");
