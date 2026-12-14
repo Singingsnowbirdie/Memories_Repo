@@ -205,6 +205,19 @@ namespace Memories.Bootstrap
             using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, application.Token, shutdown.Token);
             try
             {
+                // Без контрольной точки начинаем заново, до создания хранилищ сессии.
+                // Иначе сохранённые флаги шоссе могут пропустить вступление.
+                if (saveLocationProgress && !resumeLocation && !checkpoints.HasSelection &&
+                    scenePath == TestLocationLauncher.HighwayPath && applicationScope.PersistProgress)
+                {
+                    progress.Reset();
+                    Memories.Gameplay.UI.StoryTextView.ClearProgress();
+                    QuestInventorySave.Clear();
+                    CustomVariableStore.Clear();
+                    Memories.Gameplay.Memories.MemoryCollection.Clear();
+                    new ObjectStateStore().Reset();
+                }
+
                 // Контрольные точки обходят вступление: прицел доступен сразу, без ожидания сюжетного текста.
                 Memories.Gameplay.UI.StoryTextView.BeginSession(
                     checkpoints.HasSelection || resumeLocation || scenePath != TestLocationLauncher.HighwayPath,

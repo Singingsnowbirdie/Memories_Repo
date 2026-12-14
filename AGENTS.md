@@ -1,5 +1,7 @@
 # Project rules
 
+- Do not implement migrations, including migration of saves, quest variables, inventory IDs, or legacy gameplay state. Do not add compatibility conversions when changing data formats. Resetting incompatible saves requires explicit user authorization; never silently migrate or erase progress.
+
 - Before building or troubleshooting WebGL, read [Docs/WebGLBuild.md](Docs/WebGLBuild.md). It records the demo-only build preparation, restoration requirements, known compatibility issues, and verification limits. Recheck current asset paths and scene dependencies before applying the recipe.
 
 - Do only the requested work. Preserve existing user changes; inspect diffs before editing.

@@ -18,9 +18,6 @@ namespace Memories.Bootstrap
         public void Bind(Scene scene, LocationLifetimeScope scope, bool isCurrentLocation,
             TesterCheckpoint? testerCheckpoint, TesterCheckpointCatalog checkpointCatalog)
         {
-            if (scene.path == TestLocationLauncher.BackyardPath)
-                RestoreBaseballEquipment(LocationBindings.For<BackyardBindings>(scene),
-                    scope.Container.Resolve<CustomVariableStore>(), scope.Container.Resolve<QuestInventory>());
             ApplyInitialVisibility(scene);
             LocationComponentBinder.BindTeleports(scene, scope);
             PrepareEntrances(scene, isCurrentLocation);
@@ -29,27 +26,6 @@ namespace Memories.Bootstrap
             RestoreSavedState(scene, scope);
             if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);
             RestoreLocationState(scene, scope, isCurrentLocation);
-        }
-
-        private static void RestoreBaseballEquipment(BackyardBindings bindings, CustomVariableStore variables,
-            QuestInventory inventory)
-        {
-            CustomVariableBank bank = bindings.BackyardVariables;
-            if (variables.HasSavedValue(bank, "baseball_set_found")) return;
-            bool delivered = variables.Get(bank, "ben_received_baseball") || variables.Get(bank, "baseball_game_completed") ||
-                inventory.IsConsumed(bindings.BaseballBat.Id);
-            bool collected = delivered || variables.Get(bank, "baseball_bat_found") ||
-                variables.Get(bank, "baseball_ball_found") || inventory.WasCollected(bindings.BaseballBat.Id);
-            variables.Set(bank, "baseball_set_found", collected);
-            if (!collected) return;
-            variables.Set(bank, "baseball_bat_visible", false);
-            variables.Set(bank, "baseball_ball_visible", false);
-            if (delivered)
-            {
-                variables.Set(bank, "ben_received_baseball", true);
-                inventory.RestoreConsumed(bindings.BaseballBat.Id);
-            }
-            else inventory.TryAdd(bindings.BaseballBat);
         }
 
         // Применяет исходную видимость до подключения компонентов и загрузки состояния.
