@@ -169,7 +169,7 @@ namespace Memories.Bootstrap
             }
             State(bindings.SpectatorCommentator, true, false);
             State(bindings.Lily, false, false);
-            State(bindings.Giles, true, false);
+            State(bindings.Giles, false, false);
             State(bindings.Coach, false, false);
             State(bindings.FirstAidCabinet, true, false);
             State(bindings.IceContainer, true, false);

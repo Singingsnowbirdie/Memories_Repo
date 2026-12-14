@@ -190,11 +190,39 @@ namespace Memories.Bootstrap
                         if (tracker.PersistentId == "school.tissue_lighting")
                             tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
             if (scene.path == TestLocationLauncher.SchoolPath &&
+                scope.Container.Resolve<QuestInventory>().WasCollected("school_ice_pack"))
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                        if (tracker.PersistentId == "school.ice_lighting")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
+            if (scene.path == TestLocationLauncher.SchoolPath &&
                 scope.Container.Resolve<QuestInventory>().WasCollected("school_teacher_ruler"))
                 foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
                     foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                         if (tracker.PersistentId == "school.ruler_lighting")
                             tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
+            if (scene.path == TestLocationLauncher.SchoolPath)
+            {
+                SchoolBindings school = LocationBindings.For<SchoolBindings>(scene);
+                MemoryCollection schoolMemories = scope.Container.Resolve<MemoryCollection>();
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                        if (tracker.PersistentId == "school.phone_lighting")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(
+                                schoolMemories.Contains("school_coach_fourth_memory") &&
+                                !schoolMemories.Contains("school_call_ambulance") ? 1 : 0);
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                        if (tracker.PersistentId == "school.coin_lighting")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(
+                                schoolMemories.Contains("school_coach_fourth_memory") &&
+                                !scope.Container.Resolve<QuestInventory>().WasCollected("school_vending_coin") ? 1 : 0);
+                bool courtyardOpen = school.CourtyardRightOpen.gameObject.activeSelf;
+                if (courtyardOpen)
+                    school.Giles.gameObject.SetActive(false);
+                school.Ambulance.gameObject.SetActive(courtyardOpen);
+                school.AmbulanceBeacons.gameObject.SetActive(courtyardOpen);
+            }
             if (scene.path == TestLocationLauncher.HighwayPath)
                 HighwaySceneInitializer.PrepareSky(LocationBindings.For<HighwayBindings>(scene), scope.Container.Resolve<CustomVariableStore>());
             // Direct starts outside the highway skip its sky reveal.
