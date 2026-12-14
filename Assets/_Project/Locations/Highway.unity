@@ -192881,7 +192881,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &369009231
 Transform:
   m_ObjectHideFlags: 0
@@ -488616,8 +488616,7 @@ Transform:
   m_LocalPosition: {x: 36, y: 0, z: -18.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1649017509}
+  m_Children: []
   m_Father: {fileID: 1739344555}
   m_LocalEulerAnglesHint: {x: 0, y: 15.683, z: 0}
 --- !u!169 &956342427
@@ -488673,8 +488672,8 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d09e63ffbc953bd4c9f8940c2973f013, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.367
-  m_Pitch: 0.96
+  m_Volume: 1
+  m_Pitch: 1
   Loop: 1
   Mute: 0
   Spatialize: 0
@@ -488701,8 +488700,8 @@ AudioSource:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.36049068
-      value: 0.14193988
+      time: 0.4397372
+      value: 0.35304523
       inSlope: -0.65763706
       outSlope: -0.65763706
       tangentMode: 0
@@ -488711,7 +488710,7 @@ AudioSource:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0
+      value: 0.011108398
       inSlope: -1.0169492
       outSlope: -1.0169492
       tangentMode: 0
@@ -488756,7 +488755,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.691
+      value: 0.149
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -488779,6 +488778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.RandomAmbientSound
   clips: []
+  withoutPause: 1
   delayRange: {x: 5, y: 15}
   pitchRange: {x: 0.9, y: 1.1}
   volumeRange: {x: 0.85, y: 1}
@@ -823422,7 +823422,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1649017509
 Transform:
   m_ObjectHideFlags: 0
@@ -823431,12 +823431,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1649017508}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -56.536396, y: 0, z: -16.382187}
+  m_LocalRotation: {x: -0, y: 0.13643052, z: -0, w: 0.9906497}
+  m_LocalPosition: {x: -22.860004, y: 0, z: -18.89}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 956342426}
+  m_Father: {fileID: 1739344555}
   m_LocalEulerAnglesHint: {x: 0, y: 15.683, z: 0}
 --- !u!169 &1649017510
 AudioLowPassFilter:
@@ -867653,6 +867653,7 @@ Transform:
   - {fileID: 710734919}
   - {fileID: 547374778}
   - {fileID: 369009231}
+  - {fileID: 1649017509}
   - {fileID: 956342426}
   - {fileID: 1876167522}
   - {fileID: 695767724}
@@ -938246,7 +938247,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1876167522
 Transform:
   m_ObjectHideFlags: 0
@@ -938420,7 +938421,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f141b83cf82542f3bbcca1487f17188b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.RandomAmbientSound
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: 40c27b8ae63cec24885e7552d3a3f344, type: 3}
+  withoutPause: 1
   delayRange: {x: 0.05, y: 0.05}
   pitchRange: {x: 0.95, y: 1.05}
   volumeRange: {x: 0.85, y: 1}
