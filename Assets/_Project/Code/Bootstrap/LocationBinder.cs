@@ -109,6 +109,9 @@ namespace Memories.Bootstrap
         {
             if (scene.path == TestLocationLauncher.HousePath)
             {
+                HouseBindings house = LocationBindings.For<HouseBindings>(scene);
+                if (scope.Container.Resolve<MemoryCollection>().Contains("house-tv-baseball"))
+                    house.TvBaseballScreen.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
                 ObjectStateTracker remote = null;
                 LightingGroup remoteLighting = null;
                 foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
@@ -174,6 +177,24 @@ namespace Memories.Bootstrap
             if (scene.path == TestLocationLauncher.HousePath)
                 transitions.RestoreCourtyard(LocationBindings.For<HouseBindings>(scene),
                     scope.Container.Resolve<MemoryCollection>());
+            if (scene.path == TestLocationLauncher.SchoolPath &&
+                scope.Container.Resolve<QuestInventory>().WasCollected("school_first_aid_kit"))
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                        if (tracker.PersistentId == "school.first_aid_lighting")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
+            if (scene.path == TestLocationLauncher.SchoolPath &&
+                scope.Container.Resolve<QuestInventory>().WasCollected("school_tissue_box"))
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                        if (tracker.PersistentId == "school.tissue_lighting")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
+            if (scene.path == TestLocationLauncher.SchoolPath &&
+                scope.Container.Resolve<QuestInventory>().WasCollected("school_teacher_ruler"))
+                foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+                    foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
+                        if (tracker.PersistentId == "school.ruler_lighting")
+                            tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
             if (scene.path == TestLocationLauncher.HighwayPath)
                 HighwaySceneInitializer.PrepareSky(LocationBindings.For<HighwayBindings>(scene), scope.Container.Resolve<CustomVariableStore>());
             // Direct starts outside the highway skip its sky reveal.
