@@ -132,7 +132,7 @@ namespace Memories.Gameplay.UI
 
         private void ApplyVolume()
         {
-            if (ready && activeSource != null) activeSource.volume = callVolume * (settings?.Gain(AudioChannel.Sounds) ?? 1);
+            if (ready && activeSource != null) activeSource.volume = callVolume * (settings?.Gain(AudioChannel.Ambient) ?? 1);
         }
 
         private void PruneOccupants() => occupants.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy);
