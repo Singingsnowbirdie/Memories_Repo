@@ -12,7 +12,10 @@ namespace Memories.Editor
             serializedObject.Update();
             DrawArray("clips", "Звуки", "Звук");
             EditorGUILayout.HelpBox("Используется AudioSource на этом же объекте. Звук выбирается случайно, без повторов подряд. Если список звуков пуст, используется клип этого AudioSource.", MessageType.Info);
-            DrawRange("delayRange", "Пауза между звуками, секунды");
+            SerializedProperty withoutPause = serializedObject.FindProperty("withoutPause");
+            EditorGUILayout.PropertyField(withoutPause, new GUIContent("Без паузы"));
+            using (new EditorGUI.DisabledScope(withoutPause.boolValue))
+                DrawRange("delayRange", "Пауза между звуками, секунды");
             DrawRange("pitchRange", "Высота тона (1 — обычная)");
             DrawRange("volumeRange", "Множитель громкости (1 — полная)");
             serializedObject.ApplyModifiedProperties();

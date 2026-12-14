@@ -13,6 +13,7 @@ namespace Memories.Gameplay.UI
     {
         private AudioSource source;
         [SerializeField, InspectorName("Звуки (AudioClip, необязательно)")] private AudioClip[] clips = new AudioClip[0];
+        [SerializeField, InspectorName("Без паузы")] private bool withoutPause;
         [SerializeField, InspectorName("Пауза между звуками, секунды")] private Vector2 delayRange = new Vector2(5, 15);
         [SerializeField, InspectorName("Высота тона (Pitch)")] private Vector2 pitchRange = new Vector2(0.9f, 1.1f);
         [SerializeField, InspectorName("Множитель громкости")] private Vector2 volumeRange = new Vector2(0.85f, 1);
@@ -118,7 +119,7 @@ namespace Memories.Gameplay.UI
                 }
                 activeSource.Stop();
                 activeSource = null;
-                float remaining = UnityEngine.Random.Range(delayRange.x, delayRange.y);
+                float remaining = withoutPause ? 0f : UnityEngine.Random.Range(delayRange.x, delayRange.y);
                 while (remaining > 0 && occupants.Count > 0)
                 {
                     yield return null;
