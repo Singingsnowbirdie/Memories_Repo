@@ -8,11 +8,10 @@ using UnityEngine;
 namespace Memories.Gameplay.UI
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(Rigidbody))]
+    [RequireComponent(typeof(Rigidbody), typeof(AudioSource))]
     public sealed class RandomAmbientSound : MonoBehaviour
     {
-        [SerializeField, HideInInspector] private AudioSource source;
-        [SerializeField, InspectorName("Источники звука (дочерние AudioSource)")] private AudioSource[] sources = new AudioSource[0];
+        private AudioSource source;
         [SerializeField, InspectorName("Звуки (AudioClip, необязательно)")] private AudioClip[] clips = new AudioClip[0];
         [SerializeField, InspectorName("Пауза между звуками, секунды")] private Vector2 delayRange = new Vector2(5, 15);
         [SerializeField, InspectorName("Высота тона (Pitch)")] private Vector2 pitchRange = new Vector2(0.9f, 1.1f);
@@ -22,12 +21,10 @@ namespace Memories.Gameplay.UI
         private Coroutine playback;
         private AudioVolumeSettings settings;
         private IDisposable volumeSubscription;
-        private readonly Dictionary<AudioSource, float> authoredVolumes = new Dictionary<AudioSource, float>();
-        private readonly List<AudioSource> playableSources = new List<AudioSource>();
+        private float authoredVolume;
         private readonly List<AudioClip> playableClips = new List<AudioClip>();
         private AudioClip previousClip;
         private AudioSource activeSource;
-        private AudioSource previousSource;
         private float callVolume;
         private bool ready;
 
@@ -41,32 +38,22 @@ namespace Memories.Gameplay.UI
 
         private void Awake()
         {
-            ImportLegacySource();
+            source = GetComponent<AudioSource>();
+            if (source == null)
+            {
+                enabled = false;
+                return;
+            }
             if (clips != null)
             {
                 foreach (AudioClip clip in clips)
                     if (clip != null && !playableClips.Contains(clip)) playableClips.Add(clip);
             }
-            foreach (AudioSource candidate in sources)
-            {
-                if (candidate == null || candidate.transform == transform || !candidate.transform.IsChildOf(transform))
-                {
-                    Debug.LogError("RandomAmbientSound: назначьте AudioSource на дочерних объектах.", this);
-                    enabled = false;
-                    return;
-                }
-            }
-            foreach (AudioSource candidate in sources)
-            {
-                if (authoredVolumes.ContainsKey(candidate)) continue;
-                authoredVolumes.Add(candidate, candidate.volume);
-                candidate.loop = false;
-                candidate.playOnAwake = false;
-                candidate.ignoreListenerPause = false;
-                candidate.Stop();
-                candidate.gameObject.SetActive(false);
-                if (playableClips.Count > 0 || candidate.clip != null) playableSources.Add(candidate);
-            }
+            authoredVolume = source.volume;
+            source.loop = false;
+            source.playOnAwake = false;
+            source.ignoreListenerPause = false;
+            source.Stop();
             ready = true;
             Rigidbody body = GetComponent<Rigidbody>();
             body.isKinematic = true;
@@ -74,11 +61,8 @@ namespace Memories.Gameplay.UI
             SphereCollider trigger = GetComponent<SphereCollider>();
             if (trigger == null) trigger = gameObject.AddComponent<SphereCollider>();
             trigger.isTrigger = true;
-            Vector3 center = sources.Length > 0 ? sources[0].transform.position : transform.position;
-            trigger.center = transform.InverseTransformPoint(center);
-            float radius = 0;
-            foreach (AudioSource candidate in sources)
-                radius = Mathf.Max(radius, Vector3.Distance(center, candidate.transform.position) + candidate.maxDistance);
+            trigger.center = Vector3.zero;
+            float radius = source.maxDistance;
             Vector3 scale = transform.lossyScale;
             float largestScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z));
             trigger.radius = radius / Mathf.Max(largestScale, 0.0001f);
@@ -89,7 +73,7 @@ namespace Memories.Gameplay.UI
             if (!isActiveAndEnabled || other.GetComponentInParent<PlayerMotor>() == null) return;
             PruneOccupants();
             if (!occupants.Add(other) || occupants.Count != 1 || playback != null) return;
-            if (playableSources.Count > 0) playback = StartCoroutine(RepeatCalls());
+            if (playableClips.Count > 0 || source.clip != null) playback = StartCoroutine(RepeatCalls());
         }
 
         private void OnTriggerExit(Collider other)
@@ -110,13 +94,7 @@ namespace Memories.Gameplay.UI
                     yield return null;
                 }
                 if (occupants.Count == 0) break;
-                int previousIndex = playableSources.IndexOf(previousSource);
-                int index = previousIndex >= 0 && playableSources.Count > 1
-                    ? UnityEngine.Random.Range(0, playableSources.Count - 1)
-                    : UnityEngine.Random.Range(0, playableSources.Count);
-                if (previousIndex >= 0 && playableSources.Count > 1 && index >= previousIndex) index++;
-                activeSource = playableSources[index];
-                previousSource = activeSource;
+                activeSource = source;
                 if (playableClips.Count > 0)
                 {
                     int previousClipIndex = playableClips.IndexOf(previousClip);
@@ -128,9 +106,8 @@ namespace Memories.Gameplay.UI
                     previousClip = activeSource.clip;
                 }
                 activeSource.pitch = UnityEngine.Random.Range(pitchRange.x, pitchRange.y);
-                callVolume = authoredVolumes[activeSource] * UnityEngine.Random.Range(volumeRange.x, volumeRange.y);
+                callVolume = authoredVolume * UnityEngine.Random.Range(volumeRange.x, volumeRange.y);
                 ApplyVolume();
-                activeSource.gameObject.SetActive(true);
                 activeSource.Play();
                 yield return null;
                 while (activeSource.isPlaying || AudioListener.pause)
@@ -140,7 +117,6 @@ namespace Memories.Gameplay.UI
                     yield return null;
                 }
                 activeSource.Stop();
-                activeSource.gameObject.SetActive(false);
                 activeSource = null;
                 float remaining = UnityEngine.Random.Range(delayRange.x, delayRange.y);
                 while (remaining > 0 && occupants.Count > 0)
@@ -166,7 +142,6 @@ namespace Memories.Gameplay.UI
             playback = null;
             if (activeSource == null) return;
             activeSource.Stop();
-            activeSource.gameObject.SetActive(false);
             activeSource = null;
         }
 
@@ -175,7 +150,6 @@ namespace Memories.Gameplay.UI
 
         private void OnValidate()
         {
-            ImportLegacySource();
             delayRange = ClampRange(delayRange, 0.05f, 86400);
             pitchRange = ClampRange(pitchRange, 0.01f, 3);
             volumeRange = ClampRange(volumeRange, 0, 1);
@@ -188,21 +162,11 @@ namespace Memories.Gameplay.UI
             return new Vector2(Mathf.Min(first, second), Mathf.Max(first, second));
         }
 
-        private void ImportLegacySource()
-        {
-            if (sources == null) sources = new AudioSource[0];
-            if (sources.Length == 0 && source != null) sources = new[] { source };
-        }
-
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = new Color(1, 0.75f, 0.2f);
-            if (sources != null && sources.Length > 0)
-            {
-                foreach (AudioSource candidate in sources)
-                    if (candidate != null) Gizmos.DrawWireSphere(candidate.transform.position, candidate.maxDistance);
-            }
-            else if (source != null) Gizmos.DrawWireSphere(source.transform.position, source.maxDistance);
+            AudioSource localSource = GetComponent<AudioSource>();
+            if (localSource != null) Gizmos.DrawWireSphere(transform.position, localSource.maxDistance);
         }
     }
 }

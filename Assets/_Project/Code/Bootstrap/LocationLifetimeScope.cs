@@ -87,14 +87,6 @@ namespace Memories.Bootstrap
                 player.Initialize(container.Resolve<AudioVolumeSettings>());
                 return player;
             }, Lifetime.Singleton);
-            builder.Register<IMemoryMusic>(container =>
-            {
-                GameObject audio = new GameObject("Memory music");
-                audio.transform.SetParent(transform, false);
-                MemoryMusicPlayer player = audio.AddComponent<MemoryMusicPlayer>();
-                player.Initialize(container.Resolve<AudioVolumeSettings>());
-                return player;
-            }, Lifetime.Singleton);
             builder.RegisterBuildCallback(container =>
             {
                 // Регистрируем обработку Escape после паузы: режим чтения перехватывает клавишу, закрывая своё окно.
