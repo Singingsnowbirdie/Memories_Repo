@@ -192908,7 +192908,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -6818710755768515543, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d09e63ffbc953bd4c9f8940c2973f013, type: 3}
+  m_Resource: {fileID: 8300000, guid: 95ae66754ef1e4a4c8ebd46756cb6465, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.357
   m_Pitch: 0.99
@@ -488778,9 +488778,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f141b83cf82542f3bbcca1487f17188b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.RandomAmbientSound
-  source: {fileID: 0}
-  sources:
-  - {fileID: 956342429}
   clips: []
   delayRange: {x: 5, y: 15}
   pitchRange: {x: 0.9, y: 1.1}
@@ -938241,6 +938238,8 @@ GameObject:
   - component: {fileID: 1876167525}
   - component: {fileID: 1876167524}
   - component: {fileID: 1876167523}
+  - component: {fileID: 1876167527}
+  - component: {fileID: 1876167526}
   m_Layer: 0
   m_Name: "\u0446\u0438\u043A\u0430\u0434\u0430 (3)"
   m_TagString: Untagged
@@ -938409,6 +938408,49 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1876167526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876167521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f141b83cf82542f3bbcca1487f17188b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.RandomAmbientSound
+  clips: []
+  delayRange: {x: 5, y: 15}
+  pitchRange: {x: 0.9, y: 1.1}
+  volumeRange: {x: 0.85, y: 1}
+--- !u!54 &1876167527
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876167521}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &1876315214
 PrefabInstance:
   m_ObjectHideFlags: 0
