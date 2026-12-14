@@ -10,9 +10,8 @@ namespace Memories.Editor
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            DrawArray("sources", "Источники звука", "Источник");
             DrawArray("clips", "Звуки", "Звук");
-            EditorGUILayout.HelpBox("Источник и звук выбираются случайно, без повторов подряд. Если список звуков пуст, используются звуки самих источников.", MessageType.Info);
+            EditorGUILayout.HelpBox("Используется AudioSource на этом же объекте. Звук выбирается случайно, без повторов подряд. Если список звуков пуст, используется клип этого AudioSource.", MessageType.Info);
             DrawRange("delayRange", "Пауза между звуками, секунды");
             DrawRange("pitchRange", "Высота тона (1 — обычная)");
             DrawRange("volumeRange", "Множитель громкости (1 — полная)");
