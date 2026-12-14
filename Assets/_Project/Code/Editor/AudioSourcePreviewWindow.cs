@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -14,7 +13,6 @@ namespace Memories.Editor
         private SceneView listeningView;
         private bool previousSceneAudio;
         private AudioVelocityUpdateMode previousVelocityUpdateMode;
-        private readonly List<AudioSource> suppressedAutoplay = new List<AudioSource>();
         private static readonly System.Type audioUtil = typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.AudioUtil");
         private static readonly MethodInfo setListener = audioUtil?.GetMethod("SetListenerTransform", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
         private static readonly MethodInfo updateAudio = audioUtil?.GetMethod("UpdateAudio", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
@@ -113,13 +111,6 @@ namespace Memories.Editor
             Stop();
             if (!EditorApplication.isPlaying)
             {
-                // Scene View otherwise starts every source with Play On Awake.
-                foreach (AudioSource candidate in Resources.FindObjectsOfTypeAll<AudioSource>())
-                {
-                    if (EditorUtility.IsPersistent(candidate) || !candidate.gameObject.scene.IsValid() || !candidate.playOnAwake) continue;
-                    suppressedAutoplay.Add(candidate);
-                    candidate.playOnAwake = false;
-                }
                 listeningView = SceneView.lastActiveSceneView;
                 if (listeningView == null) listeningView = GetWindow<SceneView>();
                 previousSceneAudio = listeningView.audioPlay;
@@ -143,9 +134,6 @@ namespace Memories.Editor
             playingSource = null;
             if (listeningView != null) listeningView.audioPlay = previousSceneAudio;
             listeningView = null;
-            foreach (AudioSource candidate in suppressedAutoplay)
-                if (candidate != null) candidate.playOnAwake = true;
-            suppressedAutoplay.Clear();
             SceneView.RepaintAll();
             Repaint();
         }
