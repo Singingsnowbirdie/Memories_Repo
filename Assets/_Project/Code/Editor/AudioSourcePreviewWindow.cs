@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -11,6 +13,11 @@ namespace Memories.Editor
         private AudioSource playingSource;
         private SceneView listeningView;
         private bool previousSceneAudio;
+        private AudioVelocityUpdateMode previousVelocityUpdateMode;
+        private readonly List<AudioSource> suppressedAutoplay = new List<AudioSource>();
+        private static readonly System.Type audioUtil = typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.AudioUtil");
+        private static readonly MethodInfo setListener = audioUtil?.GetMethod("SetListenerTransform", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+        private static readonly MethodInfo updateAudio = audioUtil?.GetMethod("UpdateAudio", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
         [MenuItem("Tools/Memories/Прослушивание AudioSource")]
         private static void Open()
@@ -78,6 +85,13 @@ namespace Memories.Editor
                     if (GUILayout.Button("Стоп")) Stop();
             }
             if (unavailable != null) EditorGUILayout.HelpBox(unavailable, MessageType.Warning);
+            if (playingSource != null && listeningView != null && listeningView.camera != null)
+            {
+                float distance = Vector3.Distance(listeningView.camera.transform.position, playingSource.transform.position);
+                EditorGUILayout.LabelField("Расстояние до источника: " + distance.ToString("F1") + " м");
+                if (distance > playingSource.maxDistance)
+                    EditorGUILayout.HelpBox("Камера Scene View за пределами Max Distance источника. Приблизьтесь к источнику для проверки затухания.", MessageType.Info);
+            }
             if (playingSource != null)
                 EditorGUILayout.LabelField(playingSource.isPlaying ? "Воспроизведение: " + playingSource.name : "Звук завершён. Можно прослушать снова или нажать «Стоп».");
         }
@@ -99,12 +113,21 @@ namespace Memories.Editor
             Stop();
             if (!EditorApplication.isPlaying)
             {
+                // Scene View otherwise starts every source with Play On Awake.
+                foreach (AudioSource candidate in Resources.FindObjectsOfTypeAll<AudioSource>())
+                {
+                    if (EditorUtility.IsPersistent(candidate) || !candidate.gameObject.scene.IsValid() || !candidate.playOnAwake) continue;
+                    suppressedAutoplay.Add(candidate);
+                    candidate.playOnAwake = false;
+                }
                 listeningView = SceneView.lastActiveSceneView;
                 if (listeningView == null) listeningView = GetWindow<SceneView>();
                 previousSceneAudio = listeningView.audioPlay;
                 listeningView.audioPlay = true;
             }
             playingSource = source;
+            previousVelocityUpdateMode = playingSource.velocityUpdateMode;
+            if (!EditorApplication.isPlaying) playingSource.velocityUpdateMode = AudioVelocityUpdateMode.Dynamic;
             playingSource.Play();
             EditorApplication.QueuePlayerLoopUpdate();
             SceneView.RepaintAll();
@@ -112,10 +135,17 @@ namespace Memories.Editor
 
         private void Stop()
         {
-            if (playingSource != null) playingSource.Stop();
+            if (playingSource != null)
+            {
+                playingSource.Stop();
+                playingSource.velocityUpdateMode = previousVelocityUpdateMode;
+            }
             playingSource = null;
             if (listeningView != null) listeningView.audioPlay = previousSceneAudio;
             listeningView = null;
+            foreach (AudioSource candidate in suppressedAutoplay)
+                if (candidate != null) candidate.playOnAwake = true;
+            suppressedAutoplay.Clear();
             SceneView.RepaintAll();
             Repaint();
         }
@@ -128,6 +158,12 @@ namespace Memories.Editor
                 return;
             }
             if (!playingSource.isActiveAndEnabled) { Stop(); return; }
+            if (!EditorApplication.isPlaying && listeningView != null && listeningView.camera != null)
+            {
+                // Keep the editor listener on this Scene camera even while the preview window has focus.
+                setListener?.Invoke(null, new object[] { listeningView.camera.transform });
+                updateAudio?.Invoke(null, null);
+            }
             EditorApplication.QueuePlayerLoopUpdate();
             SceneView.RepaintAll();
             Repaint();
