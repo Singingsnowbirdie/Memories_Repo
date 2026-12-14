@@ -15,7 +15,6 @@ namespace Memories.Gameplay.Memories
         private readonly GameplayModeState state;
         private readonly IMemoryView view;
         private readonly IPauseInput input;
-        private readonly IMemoryMusic music;
         private readonly IMemorySound sounds;
         private readonly StoryTextPresenter texts;
         private CancellationTokenSource playback;
@@ -57,13 +56,12 @@ namespace Memories.Gameplay.Memories
         public bool HasCollected(string id) => collection.Contains(id);
         public bool CanStartPlayback => !disposed && state.Mode == GameplayMode.Playing;
 
-        public MemoryPresenter(MemoryCollection collection, GameplayModeState state, IMemoryView view, IPauseInput input, IMemoryMusic music, IMemorySound sounds, StoryTextPresenter texts = null)
+        public MemoryPresenter(MemoryCollection collection, GameplayModeState state, IMemoryView view, IPauseInput input, IMemorySound sounds, StoryTextPresenter texts = null)
         {
             this.collection = collection;
             this.state = state;
             this.view = view;
             this.input = input;
-            this.music = music;
             this.sounds = sounds;
             this.texts = texts;
             input.PauseRequested += OnEscape;
@@ -119,9 +117,9 @@ namespace Memories.Gameplay.Memories
                 foreach (Node step in frames)
                 {
                     source.Token.ThrowIfCancellationRequested();
-                    if (step is MemoryMusicNode musicNode)
+                    if (step is MemoryMusicNode)
                     {
-                        music.Execute(musicNode);
+                        // Legacy music nodes do not interrupt the location soundtrack.
                         continue;
                     }
                     if (step is MemorySoundNode soundNode)
@@ -181,7 +179,6 @@ namespace Memories.Gameplay.Memories
                     if (completed && !returnToPause) collection.Collect(currentId, currentGraph);
                     currentId = null;
                     currentGraph = null;
-                    music.StopImmediately();
                     sounds.StopAll();
                     view.Hide();
                     RestoreMode(true);
@@ -215,7 +212,6 @@ namespace Memories.Gameplay.Memories
             currentId = null;
             currentGraph = null;
             source.Cancel();
-            music.StopImmediately();
             sounds.StopAll();
             view.Hide();
             RestoreMode(restoreControl);
