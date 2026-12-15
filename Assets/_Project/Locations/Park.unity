@@ -6279,6 +6279,134 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 13508938}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &13758343
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 13758344}
+  - component: {fileID: 13758345}
+  - component: {fileID: 13758346}
+  m_Layer: 0
+  m_Name: "\u041C\u044F\u0433\u043A\u0438\u0439 \u0441\u0432\u0435\u0442 \u0444\u043E\u043D\u0430\u0440\u044F
+    \u043D\u0430 \u041B\u0438\u043B\u0438"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &13758344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13758343}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.16098043, y: -0.83204746, z: 0.42963785, w: 0.31175888}
+  m_LocalPosition: {x: 0.000053783213, y: 22.770231, z: -0.0000014662094}
+  m_LocalScale: {x: 7.989554, y: 7.989555, z: 7.989554}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 705351787}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &13758345
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13758343}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 0
+  m_Color: {r: 1, g: 0.9, b: 0.76, a: 1}
+  m_Intensity: 0.9
+  m_Range: 4.5
+  m_SpotAngle: 75
+  m_InnerSpotAngle: 15
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!114 &13758346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13758343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &13780444
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41549,7 +41677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd14158a76054520bd36bc41c4ab05ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Triggers.SceneTrigger
-  graph: {fileID: 11400000, guid: a84f25c286a53e34599068afec729914, type: 2}
+  activateOnExit: 0
   triggerEvent: {fileID: 0}
   triggerOnce: 1
 --- !u!54 &91697021
@@ -75306,9 +75434,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &167176478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89951,9 +90077,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &201549602
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -177557,9 +177681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &403500999
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -200195,9 +200317,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &455239383
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -223822,9 +223942,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &507768908
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -228976,9 +229094,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &518348715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -251195,9 +251311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &567921575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -257953,9 +258067,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &578727509
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -279176,9 +279288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &622394153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -280915,7 +281025,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd14158a76054520bd36bc41c4ab05ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Triggers.SceneTrigger
-  graph: {fileID: 11400000, guid: 14c048f903f198f46abc68bee6a8dcbf, type: 2}
+  activateOnExit: 0
   triggerEvent: {fileID: 0}
   triggerOnce: 1
 --- !u!54 &625650158
@@ -314857,6 +314967,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1917378591}
+  - {fileID: 13758344}
   m_Father: {fileID: 2930000001}
   m_LocalEulerAnglesHint: {x: 0, y: 51.23, z: 0}
 --- !u!23 &705351788
@@ -376222,9 +376333,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &850835600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -426281,9 +426390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &958228073
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -444960,6 +445067,36 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6b4f2d2f6b544cf2ac96f4ce4179654d, type: 3}
   m_PrefabInstance: {fileID: 997960614}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &998090001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91697017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: a84f25c286a53e34599068afec729914, type: 2}
+  objectBindings: []
+  customReactions: []
+--- !u!114 &998090002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625650155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: 14c048f903f198f46abc68bee6a8dcbf, type: 2}
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &998119821
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -459353,9 +459490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1031354118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -477915,9 +478050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1073110932
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -483418,9 +483551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &1087505198
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -549238,8 +549369,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.320705414, y: 0.319946292, z: 0.275097509}
-  m_Center: {x: -1.0532707, y: -0.330000013, z: 0.4425143}
+  m_Size: {x: 0.3207054, y: 0.3199463, z: 0.27509752}
+  m_Center: {x: -1.0532707, y: -0.33, z: 0.4425143}
 --- !u!1001 &1234951274
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -558871,9 +559002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &1258852663
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -561891,9 +562020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &1265471571
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -595310,9 +595437,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &1341700235
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -612816,9 +612941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1382201517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -628379,9 +628502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 5
-  clip: {fileID: 0}
 --- !u!1001 &1415283354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -638651,9 +638772,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1438400616
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -657748,9 +657867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &1482476121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -690953,6 +691070,87 @@ Transform:
   - {fileID: 1358234261}
   m_Father: {fileID: 47715952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1554078247
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2902000001}
+    m_Modifications:
+    - target: {fileID: 207799934224739434, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0000030144777
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.1800003
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000007986848
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3657616545751238930, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d9e268519861af141896e3c514c3cf18, type: 2}
+    - target: {fileID: 6033763624768653540, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+      propertyPath: m_Name
+      value: "\u041F\u043E\u0434\u0432\u0435\u0441\u043D\u043E\u0439 \u0444\u043E\u043D\u0430\u0440\u044C
+        \u043F\u043E\u0434 \u043A\u0443\u043F\u043E\u043B\u043E\u043C"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+--- !u!4 &1554078248 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3198585780108642451, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+  m_PrefabInstance: {fileID: 1554078247}
+  m_PrefabAsset: {fileID: 0}
+--- !u!108 &1554078249 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 207799934224739434, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+  m_PrefabInstance: {fileID: 1554078247}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1554078250 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3657616545751238930, guid: c8e8b83ce3d55584fbba14c4f2e64daa, type: 3}
+  m_PrefabInstance: {fileID: 1554078247}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1554381501
 GameObject:
   m_ObjectHideFlags: 0
@@ -694044,9 +694242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1561362164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -741701,9 +741897,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &1668380418
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -749713,9 +749907,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1687175130
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -752975,9 +753167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!4 &1695499183 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2716707633085104317, guid: 9f8712d9a066efa48862424553a53b34, type: 3}
@@ -792245,9 +792435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &1780472824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -817008,9 +817196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &1838813028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -915968,9 +916154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 2
-  clip: {fileID: 0}
 --- !u!1001 &2068169724
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -929175,9 +929359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1001 &2096908704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -952812,9 +952994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05691199df45f344b9c5f6a63df9ad2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Player.FootstepSurface
-  profile: {fileID: 0}
   kind: 0
-  clip: {fileID: 0}
 --- !u!1 &2400000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -955959,6 +956139,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100001, guid: fc69e8f454af497389764ed7814671c9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 507273350}
+    - targetCorrespondingSourceObject: {fileID: 100001, guid: fc69e8f454af497389764ed7814671c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1554078248}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc69e8f454af497389764ed7814671c9, type: 3}
 --- !u!4 &2902000001 stripped
@@ -956037,18 +956220,21 @@ MonoBehaviour:
   - {fileID: 2903000147}
   - {fileID: 2903000167}
   - {fileID: 1248019335}
+  - {fileID: 1554078249}
   glowingRenderers:
   - {fileID: 2903000102}
   - {fileID: 2903000122}
   - {fileID: 2903000142}
   - {fileID: 2903000162}
   - {fileID: 1727378511}
+  - {fileID: 1554078250}
   sourceIntensities:
   - 2
   - 2
   - 2
   - 2
   - 2
+  - 1.35
   initialBrightness: 0
   affectBaseColor: 1
   glowMaterial: {fileID: 0}
@@ -958764,6 +958950,7 @@ MonoBehaviour:
   - {fileID: 1917378593}
   - {fileID: 1958905524}
   - {fileID: 2121478680}
+  - {fileID: 13758345}
   glowingRenderers:
   - {fileID: 2920001042}
   - {fileID: 868922892}
@@ -958790,6 +958977,7 @@ MonoBehaviour:
   - 2
   - 2
   - 2
+  - 0.9
   initialBrightness: 0
   affectBaseColor: 1
   glowMaterial: {fileID: 0}
@@ -980306,33 +980494,3 @@ SceneRoots:
   - {fileID: 1101978362}
   - {fileID: 604968301}
   - {fileID: 1752477715}
---- !u!114 &998090001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 91697017}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
-  graph: {fileID: 11400000, guid: a84f25c286a53e34599068afec729914, type: 2}
-  objectBindings: []
-  customReactions: []
---- !u!114 &998090002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 625650155}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
-  graph: {fileID: 11400000, guid: 14c048f903f198f46abc68bee6a8dcbf, type: 2}
-  objectBindings: []
-  customReactions: []
