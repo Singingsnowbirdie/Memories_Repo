@@ -13,6 +13,8 @@ namespace Memories.Gameplay.UI
         public Observable<float> MasterChanged => masterChanged;
         private readonly Subject<float> musicChanged = new Subject<float>();
         public Observable<float> MusicChanged => musicChanged;
+        private readonly Subject<float> ambientChanged = new Subject<float>();
+        public Observable<float> AmbientChanged => ambientChanged;
         private readonly Subject<float> soundsChanged = new Subject<float>();
         public Observable<float> SoundsChanged => soundsChanged;
         private readonly Subject<float> hintIntervalChanged = new Subject<float>();
@@ -26,7 +28,7 @@ namespace Memories.Gameplay.UI
         public Observable<Unit> BackRequested => settingsBack.OnClickAsObservable();
         public Observable<Unit> BrightnessRequested => brightnessButton.OnClickAsObservable();
         [SerializeField] private GameObject panel;
-        [SerializeField] private Slider masterSlider, musicSlider, soundsSlider;
+        [SerializeField] private Slider masterSlider, musicSlider, soundsSlider, ambientSlider;
         [SerializeField] private Slider hintIntervalSlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
         [SerializeField] private Button fullScreenButton;
@@ -44,6 +46,7 @@ namespace Memories.Gameplay.UI
             masterChanged.AddTo(this);
             musicChanged.AddTo(this);
             soundsChanged.AddTo(this);
+            ambientChanged.AddTo(this);
             hintIntervalChanged.AddTo(this);
             invertXChanged.AddTo(this);
             invertYChanged.AddTo(this);
@@ -54,6 +57,7 @@ namespace Memories.Gameplay.UI
             masterSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(masterSlider, value, "Общая громкость"); masterChanged.OnNext(value); }).AddTo(this);
             musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, "Музыка"); musicChanged.OnNext(value); }).AddTo(this);
             soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
+            ambientSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(ambientSlider, value, "Окружение"); ambientChanged.OnNext(value); }).AddTo(this);
             hintIntervalSlider.onValueChanged.AsObservable().Subscribe(value => { SetHintInterval(value); hintIntervalChanged.OnNext(value); }).AddTo(this);
             invertXButton.OnClickAsObservable().Subscribe(_ => { invertXValue = !invertXValue; SetInversionCaption(invertXButton, "X", invertXValue); invertXChanged.OnNext(invertXValue); }).AddTo(this);
             invertYButton.OnClickAsObservable().Subscribe(_ => { invertYValue = !invertYValue; SetInversionCaption(invertYButton, "Y", invertYValue); invertYChanged.OnNext(invertYValue); }).AddTo(this);
@@ -88,7 +92,7 @@ namespace Memories.Gameplay.UI
                 .GetComponent<TextMeshProUGUI>().text = "Подсказки: каждые " + Mathf.RoundToInt(seconds) + " сек.";
         }
 
-        public void Show(float master, float music, float sounds, bool invertX = false, bool invertY = false,
+        public void Show(float master, float music, float sounds, float ambient, bool invertX = false, bool invertY = false,
             int hintInterval = HintFrequencySettings.DefaultSeconds, bool fullScreen = false)
         {
             panel.SetActive(true);
@@ -101,6 +105,7 @@ namespace Memories.Gameplay.UI
             SetSlider(masterSlider, master, "Общая громкость");
             SetSlider(musicSlider, music, "Музыка");
             SetSlider(soundsSlider, sounds, "Другие звуки");
+            SetSlider(ambientSlider, ambient, "Окружение");
             SetHintInterval(hintInterval);
             ShowTab(SettingsTab.Sound);
         }

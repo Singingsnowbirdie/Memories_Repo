@@ -39,6 +39,7 @@ namespace Memories.Gameplay.UI
             view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
             view.MusicChanged.Subscribe(audio.SetMusic).AddTo(subscriptions);
             view.SoundsChanged.Subscribe(audio.SetSounds).AddTo(subscriptions);
+            view.AmbientChanged.Subscribe(audio.SetAmbient).AddTo(subscriptions);
             view.HintIntervalChanged.Subscribe(hints.SetInterval).AddTo(subscriptions);
             view.InvertXChanged.Subscribe(cursor.SetInvertX).AddTo(subscriptions);
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
@@ -52,7 +53,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed || open || !pause.OpenPage(Close)) return;
             open = true;
-            view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen);
+            view.Show(audio.Master, audio.Music, audio.Sounds, audio.Ambient, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen);
         }
 
         // Сохраняет изменения и возвращает управление меню паузы.
@@ -78,7 +79,7 @@ namespace Memories.Gameplay.UI
                 calibrating = false;
                 if (!disposed && open)
                 {
-                    view.Show(audio.Master, audio.Music, audio.Sounds, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen);
+                    view.Show(audio.Master, audio.Music, audio.Sounds, audio.Ambient, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen);
                     view.ShowGameTab();
                 }
             }
