@@ -29,6 +29,21 @@ namespace Memories.Gameplay.UI
         private float callVolume;
         private bool ready;
 
+        public AudioClip ChooseClip(AudioClip previous, AudioClip fallback)
+        {
+            List<AudioClip> choices = new List<AudioClip>();
+            if (clips != null)
+                foreach (AudioClip clip in clips)
+                    if (clip != null && !choices.Contains(clip)) choices.Add(clip);
+            if (choices.Count == 0) return fallback;
+            if (choices.Count > 1) choices.Remove(previous);
+            return choices[UnityEngine.Random.Range(0, choices.Count)];
+        }
+
+        public float ChoosePitch() => UnityEngine.Random.Range(pitchRange.x, pitchRange.y);
+        public float ChooseVolumeMultiplier() => UnityEngine.Random.Range(volumeRange.x, volumeRange.y);
+        public float ChooseDelay() => withoutPause ? 0f : UnityEngine.Random.Range(delayRange.x, delayRange.y);
+
         public void Initialize(AudioVolumeSettings audioSettings)
         {
             volumeSubscription?.Dispose();
@@ -96,18 +111,10 @@ namespace Memories.Gameplay.UI
                 }
                 if (occupants.Count == 0) break;
                 activeSource = source;
-                if (playableClips.Count > 0)
-                {
-                    int previousClipIndex = playableClips.IndexOf(previousClip);
-                    int clipIndex = previousClipIndex >= 0 && playableClips.Count > 1
-                        ? UnityEngine.Random.Range(0, playableClips.Count - 1)
-                        : UnityEngine.Random.Range(0, playableClips.Count);
-                    if (previousClipIndex >= 0 && playableClips.Count > 1 && clipIndex >= previousClipIndex) clipIndex++;
-                    activeSource.clip = playableClips[clipIndex];
-                    previousClip = activeSource.clip;
-                }
-                activeSource.pitch = UnityEngine.Random.Range(pitchRange.x, pitchRange.y);
-                callVolume = authoredVolume * UnityEngine.Random.Range(volumeRange.x, volumeRange.y);
+                activeSource.clip = ChooseClip(previousClip, source.clip);
+                previousClip = activeSource.clip;
+                activeSource.pitch = ChoosePitch();
+                callVolume = authoredVolume * ChooseVolumeMultiplier();
                 ApplyVolume();
                 activeSource.Play();
                 yield return null;
@@ -119,7 +126,7 @@ namespace Memories.Gameplay.UI
                 }
                 activeSource.Stop();
                 activeSource = null;
-                float remaining = withoutPause ? 0f : UnityEngine.Random.Range(delayRange.x, delayRange.y);
+                float remaining = ChooseDelay();
                 while (remaining > 0 && occupants.Count > 0)
                 {
                     yield return null;

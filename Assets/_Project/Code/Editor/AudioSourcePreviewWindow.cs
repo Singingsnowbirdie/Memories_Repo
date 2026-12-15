@@ -10,6 +10,8 @@ namespace Memories.Editor
     {
         [SerializeField] private AudioSource source;
         private AudioSource playingSource;
+        private readonly AmbientSoundPreview ambience = new AmbientSoundPreview();
+        private bool listeningAmbience;
         private SceneView listeningView;
         private bool previousSceneAudio;
         private AudioVelocityUpdateMode previousVelocityUpdateMode;
@@ -74,12 +76,18 @@ namespace Memories.Editor
             EditorGUILayout.HelpBox("Воспроизводится сам AudioSource: его громкость, Pitch, фильтры, эффекты и Audio Mixer. Настройки можно менять в обычном Inspector во время прослушивания.", MessageType.Info);
             EditorGUILayout.LabelField("В режиме редактирования 3D-звук слышен из камеры Scene View.", EditorStyles.wordWrappedLabel);
             EditorGUILayout.Space();
+            using (new EditorGUI.DisabledScope(EditorApplication.isPlaying || listeningAmbience || EditorUtility.audioMasterMute))
+                if (GUILayout.Button("Слушать окружение")) PlayAmbience();
+            if (listeningAmbience)
+                EditorGUILayout.HelpBox("Окружение: " + ambience.Count + " источников. Перемещайте камеру Scene View. Учитываются активные RandomAmbientSound и обычные источники с Play On Awake; сюжетные реакции не запускаются.", MessageType.Info);
+            if (listeningAmbience)
+                EditorGUILayout.HelpBox("Окружение звучит через временные копии. После изменения настроек AudioSource или фильтров перезапустите прослушивание. Параметры рандомизации читаются перед каждым звуком.", MessageType.Info);
             string unavailable = UnavailableReason();
             using (new EditorGUILayout.HorizontalScope())
             {
                 using (new EditorGUI.DisabledScope((playingSource != null && playingSource.isPlaying) || unavailable != null))
                     if (GUILayout.Button("Прослушать")) Play();
-                using (new EditorGUI.DisabledScope(playingSource == null && listeningView == null))
+                using (new EditorGUI.DisabledScope(playingSource == null && listeningView == null && !listeningAmbience))
                     if (GUILayout.Button("Стоп")) Stop();
             }
             if (unavailable != null) EditorGUILayout.HelpBox(unavailable, MessageType.Warning);
@@ -124,8 +132,21 @@ namespace Memories.Editor
             SceneView.RepaintAll();
         }
 
+        private void PlayAmbience()
+        {
+            Stop();
+            listeningView = SceneView.lastActiveSceneView;
+            if (listeningView == null) listeningView = GetWindow<SceneView>();
+            previousSceneAudio = listeningView.audioPlay;
+            listeningView.audioPlay = true;
+            ambience.Start();
+            listeningAmbience = true;
+        }
+
         private void Stop()
         {
+            ambience.Stop();
+            listeningAmbience = false;
             if (playingSource != null)
             {
                 playingSource.Stop();
@@ -140,6 +161,17 @@ namespace Memories.Editor
 
         private void RefreshPlayback()
         {
+            if (listeningAmbience)
+            {
+                if (listeningView == null || listeningView.camera == null) { Stop(); return; }
+                setListener?.Invoke(null, new object[] { listeningView.camera.transform });
+                ambience.Tick(listeningView.camera.transform.position);
+                updateAudio?.Invoke(null, null);
+                EditorApplication.QueuePlayerLoopUpdate();
+                SceneView.RepaintAll();
+                Repaint();
+                return;
+            }
             if (playingSource == null)
             {
                 if (listeningView != null) Stop();
