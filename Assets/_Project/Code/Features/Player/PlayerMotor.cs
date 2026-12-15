@@ -57,11 +57,16 @@ namespace Memories.Gameplay.Player
             Vector3 before = transform.position;
             CollisionFlags flags = controller.Move(displacement);
             FootstepSurfaceKind? groundSurface = null;
-            if (controller.isGrounded && Physics.Raycast(transform.position + Vector3.up * .2f,
+            bool footstepSupported = controller.isGrounded;
+            // Descending steps briefly lose controller contact; nearby walkable ground still supports footsteps.
+            if (Physics.Raycast(transform.position + Vector3.up * .2f,
                     Vector3.down, out RaycastHit ground, .2f + controller.stepOffset + controller.skinWidth,
                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
                 groundSurface = ground.collider.GetComponentInParent<FootstepSurface>()?.kind;
-            footsteps?.Moved(transform.position - before, controller.isGrounded && new Vector2(displacement.x, displacement.z).sqrMagnitude > .000001f, groundSurface, Time.deltaTime);
+                footstepSupported |= displacement.y <= 0 && ground.normal.y >= Mathf.Cos(controller.slopeLimit * Mathf.Deg2Rad);
+            }
+            footsteps?.Moved(transform.position - before, footstepSupported && new Vector2(displacement.x, displacement.z).sqrMagnitude > .000001f, groundSurface, Time.deltaTime);
             return flags;
         }
 
