@@ -144,7 +144,8 @@ namespace Memories.Bootstrap
                 if (variables.Get(bindings.BackyardVariables, "ben_alex_inscription_read"))
                 {
                     bindings.FenceInscriptionLighting.RestoreBrightness(
-                        variables.Get(bindings.BackyardVariables, "baseball_equipment_revealed") &&
+                        variables.Get(bindings.BackyardVariables, "baseball_cap_found") &&
+                        variables.Get(bindings.BackyardVariables, "baseball_set_found") &&
                         !variables.Get(bindings.BackyardVariables, "baseball_game_completed") ? 1 : 0);
                     bindings.BenHomeLighting.RestoreBrightness(
                         variables.Get(bindings.BackyardVariables, "ben_home_first_interaction") ? 0 : 1);

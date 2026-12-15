@@ -41512,6 +41512,7 @@ GameObject:
   - component: {fileID: 91697022}
   - component: {fileID: 91697021}
   - component: {fileID: 91697020}
+  - component: {fileID: 998090001}
   - component: {fileID: 1892906456}
   m_Layer: 0
   m_Name: "\u0422\u0440\u0438\u0433\u0433\u0435\u0440 \u2014 \u0432\u043E\u0441\u043F\u043E\u043C\u0438\u043D\u0430\u043D\u0438\u0435
@@ -280879,6 +280880,7 @@ GameObject:
   - component: {fileID: 625650159}
   - component: {fileID: 625650158}
   - component: {fileID: 625650157}
+  - component: {fileID: 998090002}
   m_Layer: 0
   m_Name: "Exit \u2014 discarded bouquet memory trigger"
   m_TagString: Untagged
@@ -549236,8 +549238,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.27062988, y: 0.18063952, z: 0.3199463}
-  m_Center: {x: -0.0000076293945, y: 0.09031975, z: 0}
+  m_Size: {x: 0.320705414, y: 0.319946292, z: 0.275097509}
+  m_Center: {x: -1.0532707, y: -0.330000013, z: 0.4425143}
 --- !u!1001 &1234951274
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -980304,3 +980306,33 @@ SceneRoots:
   - {fileID: 1101978362}
   - {fileID: 604968301}
   - {fileID: 1752477715}
+--- !u!114 &998090001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91697017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: a84f25c286a53e34599068afec729914, type: 2}
+  objectBindings: []
+  customReactions: []
+--- !u!114 &998090002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625650155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: 14c048f903f198f46abc68bee6a8dcbf, type: 2}
+  objectBindings: []
+  customReactions: []
