@@ -18,6 +18,7 @@ namespace Memories.Bootstrap
         private readonly AppLifetimeScope applicationScope;
         private readonly ApplicationContext application;
         private readonly Memories.Gameplay.UI.LocationMusicManager music;
+        private readonly Memories.Gameplay.UI.AudioVolumeSettings audio;
         private readonly CancellationTokenSource shutdown = new CancellationTokenSource();
         private readonly LocationTransitions transitions;
         private readonly LocationBinder binder;
@@ -173,11 +174,12 @@ namespace Memories.Bootstrap
         }
 
         public GameSession(AppLifetimeScope applicationScope, ApplicationContext application,
-            Memories.Gameplay.UI.LocationMusicManager music)
+            Memories.Gameplay.UI.LocationMusicManager music, Memories.Gameplay.UI.AudioVolumeSettings audio)
         {
             this.applicationScope = applicationScope;
             this.application = application;
             this.music = music;
+            this.audio = audio;
             transitions = new LocationTransitions(application.Token, shutdown.Token,
                 () => disposed, () => lifecycleBusy, () => LocationScope, () => SessionScope,
                 BindLocation, CleanupAsync, music.SetLocation);
@@ -230,6 +232,7 @@ namespace Memories.Bootstrap
                     SessionScope.Container.Resolve<Memories.Gameplay.Memories.MemoryCollection>().Contains("house-tv-baseball"))
                     checkpoints.ResumeCheckpoint = TesterCheckpoint.HouseMemoryComplete;
                 bool restoreHighway = resumeHouse && Application.CanStreamedLevelBeLoaded(TestLocationLauncher.HighwayPath);
+                audio.MuteForLoading();
                 await transitions.LoadInitialScenesAsync(scenePath, useOpenScene,
                     restoreHighway ? new[] { TestLocationLauncher.HighwayPath } :
                     resumeLocation || resumeHouse || checkpoints.HasSelection ? Array.Empty<string>() : applicationScope.AdditionalLocationScenes,
@@ -254,6 +257,7 @@ namespace Memories.Bootstrap
                 busy = false;
                 transitions.PrepareCurrentSceneDependencies();
                 await transitions.RestoreBackyardGarageAsync();
+                audio.FadeInAsync(SessionScope.Container.Resolve<SessionContext>().Token).Forget();
                 if (locationScene.path == TestLocationLauncher.HighwayPath)
                 {
                     HighwayBindings bindings = LocationBindings.For<HighwayBindings>(locationScene);

@@ -1,5 +1,7 @@
 using R3;
 using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Memories.Gameplay.UI
@@ -9,6 +11,8 @@ namespace Memories.Gameplay.UI
     public sealed class AudioVolumeSettings : IDisposable
     {
         private const string Prefix = "Memories.Audio.";
+        private const float EntryFadeSeconds = 3f;
+        private float entryGain;
         private readonly Subject<Unit> changed = new Subject<Unit>();
         public Observable<Unit> Changed => changed;
         public float Master { get; private set; }
@@ -22,10 +26,30 @@ namespace Memories.Gameplay.UI
             Music = Read("Music");
             Sounds = Read("Sounds");
             Ambient = Read("Ambient");
-            AudioListener.volume = Master;
+            MuteForLoading();
         }
 
-        public void SetMaster(float value) { Master = Clamp(value); AudioListener.volume = Master; Change("Master", Master); }
+        public void MuteForLoading()
+        {
+            entryGain = 0;
+            ApplyMaster();
+        }
+
+        public async UniTask FadeInAsync(CancellationToken sessionToken)
+        {
+            float elapsed = 0;
+            while (elapsed < EntryFadeSeconds)
+            {
+                await UniTask.NextFrame(cancellationToken: sessionToken);
+                elapsed += Time.unscaledDeltaTime;
+                entryGain = Mathf.SmoothStep(0, 1, elapsed / EntryFadeSeconds);
+                ApplyMaster();
+            }
+        }
+
+        private void ApplyMaster() => AudioListener.volume = Master * entryGain;
+
+        public void SetMaster(float value) { Master = Clamp(value); ApplyMaster(); Change("Master", Master); }
         public void SetMusic(float value) { Music = Clamp(value); Change("Music", Music); }
         public void SetSounds(float value) { Sounds = Clamp(value); Change("Sounds", Sounds); }
         public void SetAmbient(float value) { Ambient = Clamp(value); Change("Ambient", Ambient); }
