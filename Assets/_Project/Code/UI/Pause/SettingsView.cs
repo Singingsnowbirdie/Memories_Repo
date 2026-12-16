@@ -83,13 +83,13 @@ namespace Memories.Gameplay.UI
         }
 
         private void SetFullScreenCaption() => fullScreenButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
-            "Режим экрана: " + (fullScreenValue ? "Полный экран" : "В окне");
+            "Режим экрана: " + (fullScreenValue ? "полный экран" : "в окне");
 
         private void SetHintInterval(float seconds)
         {
             hintIntervalSlider.SetValueWithoutNotify(seconds);
             hintIntervalSlider.transform.parent.GetChild(hintIntervalSlider.transform.GetSiblingIndex() - 1)
-                .GetComponent<TextMeshProUGUI>().text = "Подсказки: каждые " + Mathf.RoundToInt(seconds) + " сек.";
+                .GetComponent<TextMeshProUGUI>().text = "Подсказки: каждые " + Mathf.RoundToInt(seconds) + " с";
         }
 
         public void Show(float master, float music, float sounds, float ambient, bool invertX = false, bool invertY = false,
