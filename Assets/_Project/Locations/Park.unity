@@ -44843,12 +44843,6 @@ MonoBehaviour:
     target: {fileID: 98740814}
   - key: "\u0417\u0430\u043A\u0430\u0437"
     target: {fileID: 555673110}
-  - key: "\u041A\u043E\u0444\u0435 1"
-    target: {fileID: 555673114}
-  - key: "\u041A\u043E\u0444\u0435 2"
-    target: {fileID: 555673113}
-  - key: "\u0421\u0430\u043B\u0444\u0435\u0442\u043A\u0430"
-    target: {fileID: 555673112}
   - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043A\u0430\u0444\u0435"
     target: {fileID: 1692745134}
   - key: "\u041B\u0438\u043B\u0438 \u043D\u0430 \u043F\u0440\u0438\u0447\u0430\u043B\u0435"
@@ -249472,37 +249466,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3339302251883953264, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3997496048834730394, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
       insertIndex: -1
       addedObject: {fileID: 555673115}
-    - targetCorrespondingSourceObject: {fileID: 2372796589529501923, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 3997496048834730394, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
       insertIndex: -1
       addedObject: {fileID: 555673127}
-    - targetCorrespondingSourceObject: {fileID: 2372796589529501923, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 555673128}
-    - targetCorrespondingSourceObject: {fileID: 2372796589529501923, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 3997496048834730394, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
       insertIndex: -1
       addedObject: {fileID: 555673129}
-    - targetCorrespondingSourceObject: {fileID: 7562521876570830515, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 555673124}
-    - targetCorrespondingSourceObject: {fileID: 7562521876570830515, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 555673125}
-    - targetCorrespondingSourceObject: {fileID: 7562521876570830515, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 555673126}
-    - targetCorrespondingSourceObject: {fileID: 5334186689379463558, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 555673117}
-    - targetCorrespondingSourceObject: {fileID: 5334186689379463558, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 555673116}
   m_SourcePrefab: {fileID: 100100000, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
 --- !u!1 &555673110 stripped
 GameObject:
@@ -249512,21 +249489,6 @@ GameObject:
 --- !u!4 &555673111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3812569316102125720, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-  m_PrefabInstance: {fileID: 555673109}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &555673112 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5334186689379463558, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-  m_PrefabInstance: {fileID: 555673109}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &555673113 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7562521876570830515, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
-  m_PrefabInstance: {fileID: 555673109}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &555673114 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2372796589529501923, guid: 2994d6224bfd92944bbfbb01e9002c13, type: 3}
   m_PrefabInstance: {fileID: 555673109}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &555673115
@@ -249543,134 +249505,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: park.cafe.order
   initiallyActive: 0
---- !u!114 &555673116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: park.cafe.napkin
-  initiallyActive: 1
---- !u!114 &555673117
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: b0e41fa0439d8e749ad9f875363d252e, type: 2}
-  initiallyInteractable: 1
-  initiallyVisible: 1
-  prompt: "\u0421\u043C\u044F\u0442\u0430\u044F \u0441\u0430\u043B\u0444\u0435\u0442\u043A\u0430"
-  objectBindings:
-  - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043E\u0437\u0435\u0440\u0430"
-    target: {fileID: 2800000000}
-  - key: "\u041B\u0438\u043B\u0438 \u0432 \u043A\u0430\u0444\u0435"
-    target: {fileID: 6534561972551216859}
-  - key: "\u0424\u0443\u0440\u0433\u043E\u043D"
-    target: {fileID: 98740814}
-  - key: "\u0417\u0430\u043A\u0430\u0437"
-    target: {fileID: 555673110}
-  - key: "\u041A\u043E\u0444\u0435 1"
-    target: {fileID: 555673114}
-  - key: "\u041A\u043E\u0444\u0435 2"
-    target: {fileID: 555673113}
-  - key: "\u0421\u0430\u043B\u0444\u0435\u0442\u043A\u0430"
-    target: {fileID: 555673112}
-  - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043A\u0430\u0444\u0435"
-    target: {fileID: 1692745134}
-  - key: "\u041B\u0438\u043B\u0438 \u043D\u0430 \u043F\u0440\u0438\u0447\u0430\u043B\u0435"
-    target: {fileID: 6534561973966048710}
-  customReactions: []
---- !u!114 &555673124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 3618ec595a7dd9c44ba6b4eeb74a52a8, type: 2}
-  initiallyInteractable: 1
-  initiallyVisible: 1
-  prompt: "\u041A\u043E\u0444\u0435"
-  objectBindings:
-  - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043E\u0437\u0435\u0440\u0430"
-    target: {fileID: 2800000000}
-  - key: "\u041B\u0438\u043B\u0438 \u0432 \u043A\u0430\u0444\u0435"
-    target: {fileID: 6534561972551216859}
-  - key: "\u0424\u0443\u0440\u0433\u043E\u043D"
-    target: {fileID: 98740814}
-  - key: "\u0417\u0430\u043A\u0430\u0437"
-    target: {fileID: 555673110}
-  - key: "\u041A\u043E\u0444\u0435 1"
-    target: {fileID: 555673114}
-  - key: "\u041A\u043E\u0444\u0435 2"
-    target: {fileID: 555673113}
-  - key: "\u0421\u0430\u043B\u0444\u0435\u0442\u043A\u0430"
-    target: {fileID: 555673112}
-  - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043A\u0430\u0444\u0435"
-    target: {fileID: 1692745134}
-  - key: "\u041B\u0438\u043B\u0438 \u043D\u0430 \u043F\u0440\u0438\u0447\u0430\u043B\u0435"
-    target: {fileID: 6534561973966048710}
-  customReactions: []
---- !u!114 &555673125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: park.cafe.coffee.two
-  initiallyActive: 1
---- !u!65 &555673126
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673113}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.19732724, y: 0.22973791, z: 0.20037131}
-  m_Center: {x: 0.00000035762795, y: 0.11486933, z: 0.000030517578}
 --- !u!114 &555673127
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673114}
+  m_GameObject: {fileID: 555673110}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
@@ -249679,7 +249520,7 @@ MonoBehaviour:
   graph: {fileID: 11400000, guid: 3618ec595a7dd9c44ba6b4eeb74a52a8, type: 2}
   initiallyInteractable: 1
   initiallyVisible: 1
-  prompt: "\u041A\u043E\u0444\u0435"
+  prompt: "\u041E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u0442\u043E\u043B\u0438\u043A"
   objectBindings:
   - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043E\u0437\u0435\u0440\u0430"
     target: {fileID: 2800000000}
@@ -249689,38 +249530,18 @@ MonoBehaviour:
     target: {fileID: 98740814}
   - key: "\u0417\u0430\u043A\u0430\u0437"
     target: {fileID: 555673110}
-  - key: "\u041A\u043E\u0444\u0435 1"
-    target: {fileID: 555673114}
-  - key: "\u041A\u043E\u0444\u0435 2"
-    target: {fileID: 555673113}
-  - key: "\u0421\u0430\u043B\u0444\u0435\u0442\u043A\u0430"
-    target: {fileID: 555673112}
   - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043A\u0430\u0444\u0435"
     target: {fileID: 1692745134}
   - key: "\u041B\u0438\u043B\u0438 \u043D\u0430 \u043F\u0440\u0438\u0447\u0430\u043B\u0435"
     target: {fileID: 6534561973966048710}
   customReactions: []
---- !u!114 &555673128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673114}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: park.cafe.coffee.one
-  initiallyActive: 1
 --- !u!65 &555673129
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555673114}
+  m_GameObject: {fileID: 555673110}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -249733,8 +249554,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1973272, y: 0.22973791, z: 0.20037127}
-  m_Center: {x: 0.00000035762787, y: 0.11486933, z: -1.0658141e-14}
+  m_Size: {x: 0.78, y: 1.16, z: 0.73}
+  m_Center: {x: 0, y: -0.353, z: 0}
 --- !u!1001 &555880564
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -504608,12 +504429,6 @@ MonoBehaviour:
     target: {fileID: 98740814}
   - key: "\u0417\u0430\u043A\u0430\u0437"
     target: {fileID: 555673110}
-  - key: "\u041A\u043E\u0444\u0435 1"
-    target: {fileID: 555673114}
-  - key: "\u041A\u043E\u0444\u0435 2"
-    target: {fileID: 555673113}
-  - key: "\u0421\u0430\u043B\u0444\u0435\u0442\u043A\u0430"
-    target: {fileID: 555673112}
   - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043A\u0430\u0444\u0435"
     target: {fileID: 1692745134}
   - key: "\u041B\u0438\u043B\u0438 \u043D\u0430 \u043F\u0440\u0438\u0447\u0430\u043B\u0435"
@@ -973412,10 +973227,7 @@ MonoBehaviour:
     receipt: {fileID: 11400000, guid: f151613222b513f48a0a6819d5d52c6f, type: 2}
     lily: {fileID: 1118195133}
     truck: {fileID: 98740815}
-    coffeeOne: {fileID: 555673127}
-    coffeeTwo: {fileID: 555673124}
-    napkin: {fileID: 555673117}
-    order: {fileID: 555673110}
+    table: {fileID: 555673127}
     lighting: {fileID: 1692745137}
     lakeLighting: {fileID: 2800000003}
     dockVariables: {fileID: 11400000, guid: 1dcea12b710dce4458e07062ae7209ad, type: 2}

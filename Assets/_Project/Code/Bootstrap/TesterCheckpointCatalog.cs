@@ -67,7 +67,7 @@ namespace Memories.Bootstrap
                 variables.Set(parkVariables, id, true);
             variables.Set(parkVariables, "17ac1f87d5534776ac8743fb8e0aa992", true);
             variables.Set(parkVariables, "mimes_purchase_unlocked", true);
-            foreach (string id in new[] { "unlocked", "ordered", "coffee_read", "napkin_read", "completed" })
+            foreach (string id in new[] { "unlocked", "ordered", "completed" })
                 variables.Set(parkVariables, id, true);
             foreach (string id in new[] { "lily_spoken", "gazebo_reached", "exit_reached", "bouquet_returned", "bouquet_discarded" })
                 variables.Set(parkVariables, id, true);
@@ -240,10 +240,8 @@ namespace Memories.Bootstrap
             cafe.lily.gameObject.SetActive(false);
             cafe.lily.SetInteractionEnabled(false);
             cafe.truck.SetInteractionEnabled(false);
-            cafe.order.SetActive(false);
-            cafe.coffeeOne.SetInteractionEnabled(false);
-            cafe.coffeeTwo.SetInteractionEnabled(false);
-            cafe.napkin.SetInteractionEnabled(false);
+            cafe.table.SetInteractionEnabled(false);
+            cafe.table.gameObject.SetActive(false);
             cafe.lighting.RestoreBrightness(0);
             if (cafe.lakeLighting != null) cafe.lakeLighting.RestoreBrightness(0);
             if (cafe.gazeboLighting != null) cafe.gazeboLighting.RestoreBrightness(0);

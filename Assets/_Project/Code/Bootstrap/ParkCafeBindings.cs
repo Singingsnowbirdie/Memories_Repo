@@ -11,8 +11,7 @@ namespace Memories.Bootstrap
         public CustomVariableBank variables;
         [Header("ЗАКАЗ И ВЗАИМОДЕЙСТВИЕ"), Space]
         public Memories.Gameplay.Interaction.QuestItem receipt;
-        public Memories.Gameplay.Interaction.ReactionInteractable lily, truck, coffeeOne, coffeeTwo, napkin;
-        public GameObject order;
+        public Memories.Gameplay.Interaction.ReactionInteractable lily, truck, table;
         [Header("ОСВЕЩЕНИЕ КАФЕ И ОЗЕРА"), Space]
         public LightingGroup lighting;
         public LightingGroup lakeLighting;
