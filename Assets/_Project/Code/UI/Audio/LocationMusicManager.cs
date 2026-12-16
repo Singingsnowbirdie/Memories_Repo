@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Memories.Gameplay.UI
@@ -6,17 +5,12 @@ namespace Memories.Gameplay.UI
     // Только звуковое представление: локацию и режим передают явно их владельцы.
     public sealed class LocationMusicManager : MonoBehaviour
     {
-        private sealed class Voice
-        {
-            public AudioSource source;
-            public AudioVolumeBinding binding;
-            public float start, gain, target;
-        }
-
-        private readonly List<Voice> voices = new List<Voice>();
+        private const float SilenceDuration = .75f;
         private LocationMusicConfig config;
-        private AudioVolumeSettings settings;
-        private Voice current;
+        private AudioSource source;
+        private AudioVolumeBinding binding;
+        private AudioClip requestedClip;
+        private float requestedVolume, gain, startGain, silenceRemaining;
         private string location;
         private float transitionTime;
         private float duck = 1, duckStart = 1, duckTarget = 1, duckTime;
@@ -24,7 +18,15 @@ namespace Memories.Gameplay.UI
         public void Initialize(LocationMusicConfig config, AudioVolumeSettings settings)
         {
             this.config = config;
-            this.settings = settings;
+            source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = true;
+            source.spatialBlend = 0;
+            source.ignoreListenerPause = true;
+            source.volume = 0;
+            source.outputAudioMixerGroup = config.outputGroup;
+            binding = gameObject.AddComponent<AudioVolumeBinding>();
+            binding.Initialize(settings, AudioChannel.Music);
         }
 
         public void SetLocation(string scenePath)
@@ -35,33 +37,14 @@ namespace Memories.Gameplay.UI
             AudioClip clip = entry?.clip;
             float target = entry != null ? Mathf.Clamp01(entry.volume) : 0;
             // Одна дорожка для нескольких сцен не перезапускается.
-            if (current != null && current.source.clip == clip && current.target == target) return;
-            Voice next = clip == null ? null : voices.Find(voice => voice.source.clip == clip);
-            if (clip != null && next == null)
-            {
-                GameObject audio = new GameObject("Location music: " + clip.name);
-                audio.transform.SetParent(transform, false);
-                AudioSource source = audio.AddComponent<AudioSource>();
-                source.playOnAwake = false;
-                source.loop = true;
-                source.spatialBlend = 0;
-                source.ignoreListenerPause = true;
-                source.volume = 0;
-                source.clip = clip;
-                source.outputAudioMixerGroup = config.outputGroup;
-                AudioVolumeBinding binding = audio.AddComponent<AudioVolumeBinding>();
-                binding.Initialize(settings, AudioChannel.Music);
-                next = new Voice { source = source, binding = binding };
-                voices.Add(next);
-                source.Play();
-            }
-            current = next;
+            if (requestedClip == clip && requestedVolume == target) return;
+            bool fadingOut = source.clip != null && source.clip != requestedClip;
+            requestedClip = clip;
+            requestedVolume = target;
+            // Смена следующего трека не продлевает уже начатое затухание.
+            if (fadingOut && source.clip != requestedClip) return;
+            startGain = gain;
             transitionTime = 0;
-            foreach (Voice voice in voices)
-            {
-                voice.start = voice.gain;
-                voice.target = voice == current ? target : 0;
-            }
             Advance(0);
         }
 
@@ -84,34 +67,41 @@ namespace Memories.Gameplay.UI
         private void Advance(float deltaTime)
         {
             if (config == null) return;
-            transitionTime += deltaTime;
             duckTime += deltaTime;
-            float fade = config.crossfadeDuration <= 0 ? 1 : Mathf.Clamp01(transitionTime / config.crossfadeDuration);
             float attenuation = config.duckDuration <= 0 ? 1 : Mathf.Clamp01(duckTime / config.duckDuration);
             duck = Mathf.Lerp(duckStart, duckTarget, attenuation);
-            for (int i = voices.Count - 1; i >= 0; i--)
+            if (source.clip == null)
             {
-                Voice voice = voices[i];
-                voice.gain = Mathf.Lerp(voice.start, voice.target, fade);
-                voice.binding.Volume = voice.gain * duck;
-                if (voice != current && fade >= 1)
-                {
-                    voice.source.Stop();
-                    Destroy(voice.source.gameObject);
-                    voices.RemoveAt(i);
-                }
+                silenceRemaining = Mathf.Max(0, silenceRemaining - deltaTime);
+                if (silenceRemaining > 0 || requestedClip == null) return;
+                source.clip = requestedClip;
+                source.Play();
+                deltaTime = 0;
             }
+
+            transitionTime += deltaTime;
+            float fade = config.crossfadeDuration <= 0 ? 1 : Mathf.Clamp01(transitionTime / config.crossfadeDuration);
+            bool fadingOut = source.clip != requestedClip;
+            gain = Mathf.Lerp(startGain, fadingOut ? 0 : requestedVolume, fade);
+            binding.Volume = gain * duck;
+            if (!fadingOut || gain > 0) return;
+
+            source.Stop();
+            source.clip = null;
+            startGain = transitionTime = 0;
+            silenceRemaining = SilenceDuration;
         }
 
         public void StopImmediately()
         {
-            foreach (Voice voice in voices)
+            if (source != null)
             {
-                voice.source.Stop();
-                Destroy(voice.source.gameObject);
+                source.Stop();
+                source.clip = null;
+                binding.Volume = 0;
             }
-            voices.Clear();
-            current = null;
+            requestedClip = null;
+            requestedVolume = gain = startGain = transitionTime = silenceRemaining = 0;
             location = null;
             duck = duckStart = duckTarget = 1;
         }
