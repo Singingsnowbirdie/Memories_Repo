@@ -59,6 +59,9 @@ namespace Memories.Bootstrap
         public ObjectStateTracker Coach { get; private set; }
 
         [field: SerializeField]
+        public ObjectStateTracker Spectators { get; private set; }
+
+        [field: SerializeField]
         public ObjectStateTracker SpectatorCommentator { get; private set; }
 
         [field: SerializeField]

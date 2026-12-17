@@ -168,6 +168,7 @@ namespace Memories.Bootstrap
                 target.gameObject.SetActive(active);
             }
             State(bindings.SpectatorCommentator, true, false);
+            State(bindings.Spectators, false, false);
             State(bindings.Lily, false, false);
             State(bindings.Giles, false, false);
             State(bindings.Coach, false, false);
