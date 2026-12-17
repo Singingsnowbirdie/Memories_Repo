@@ -279,6 +279,8 @@ namespace Memories.Gameplay.Reactions
                 {
                     await memoryFinished;
                     ownsMemory = false;
+                    if (action.MarkMemoryViewed && memories.HasCollected(action.MemoryId))
+                        variables.Set(action.VariableBank, action.VariableId, true);
                 }
                 await UniTask.WhenAll(ReleaseMemoryAsync(),
                     RunPathAsync(ReactionGraph.Next(action), source, checkedCustomCondition, returns));

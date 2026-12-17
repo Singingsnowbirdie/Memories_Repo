@@ -214,6 +214,8 @@ namespace Memories.Editor
             EditorGUILayout.Space(8);
             EditorGUILayout.LabelField("Текст после первого просмотра");
             EditorGUILayout.PropertyField(serializedObject.FindProperty("firstCompletionText"), GUIContent.none);
+            EditorGUILayout.LabelField("Отметка просмотра (необязательно)");
+            DrawVariableSettings(true);
             EditorGUILayout.Space(8);
             EditorGUILayout.LabelField("Реакция при начале воспоминания");
             EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryStartedReactionKey"), GUIContent.none);
@@ -258,7 +260,7 @@ namespace Memories.Editor
             else EditorGUILayout.HelpBox("Переход завершает цепочку. Сцена должна быть включена в Build Settings.", MessageType.Info);
         }
 
-        private void DrawVariableSettings()
+        private void DrawVariableSettings(bool flagOnly = false)
         {
             SerializedProperty bankProperty = serializedObject.FindProperty("variableBank");
             EditorGUILayout.LabelField("Банк переменных");
@@ -282,8 +284,9 @@ namespace Memories.Editor
                 int chosen = EditorGUILayout.Popup(selected, names);
                 if (EditorGUI.EndChangeCheck()) id.stringValue = chosen == 0 ? "" : bank.Variables[chosen - 1].Id;
             }
-            else EditorGUILayout.HelpBox("Создайте банк через Assets → Create → Memories → Custom Variable Bank или назначьте готовый.", MessageType.Info);
+            else if (!flagOnly) EditorGUILayout.HelpBox("Создайте банк через Assets → Create → Memories → Custom Variable Bank или назначьте готовый.", MessageType.Info);
             EditorGUILayout.Space(8);
+            if (flagOnly) return;
             EditorGUILayout.LabelField("Значение");
             if (bank?.Find(serializedObject.FindProperty("variableId").stringValue)?.Type == CustomVariableType.Integer)
             {

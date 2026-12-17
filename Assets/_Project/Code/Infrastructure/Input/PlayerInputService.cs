@@ -13,10 +13,12 @@ namespace Memories.Infrastructure.Input
         private readonly InputAction release = new InputAction("ReleaseCursor", InputActionType.Button, "<Keyboard>/escape");
         private readonly InputAction capture = new InputAction("CaptureCursor", InputActionType.Button, "<Mouse>/leftButton");
         private readonly InputAction interact = new InputAction("Interact", InputActionType.Button, "<Keyboard>/e");
+        private readonly InputAction hint = new InputAction("Hint", InputActionType.Button, "<Keyboard>/q");
         private readonly InputAction advance = new InputAction("Advance", InputActionType.Button, "<Keyboard>/enter");
         public event Action AdvanceRequested;
         public bool InteractionEnabled => active && captured && Application.isFocused && Cursor.lockState == CursorLockMode.Locked;
         public bool InteractPressed => InteractionEnabled && Time.frameCount > captureFrame && interact.WasPressedThisFrame();
+        public bool HintPressed => InteractionEnabled && Time.frameCount > captureFrame && hint.WasPressedThisFrame();
         private bool active;
         private bool paused;
         private bool advancePending;
@@ -113,6 +115,7 @@ namespace Memories.Infrastructure.Input
                 sprint.Enable();
                 look.Enable();
                 interact.Enable();
+                hint.Enable();
             }
             else
             {
@@ -120,6 +123,7 @@ namespace Memories.Infrastructure.Input
                 sprint.Disable();
                 look.Disable();
                 interact.Disable();
+                hint.Disable();
             }
             Cursor.lockState = value ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !value;
@@ -154,6 +158,7 @@ namespace Memories.Infrastructure.Input
             release.Dispose();
             capture.Dispose();
             interact.Dispose();
+            hint.Dispose();
             advance.Dispose();
         }
     }

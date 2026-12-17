@@ -25,6 +25,9 @@ namespace Memories.Gameplay.Reactions
         private readonly CancellationTokenSource shutdown = new();
         private readonly CancellationToken sessionToken;
         private readonly ReactionRunnerFactory runnerFactory;
+        private readonly List<(ReactionHints Source, ReactionNode Action)> manualHints = new();
+        private readonly Func<bool> canRequestHint;
+        internal string ManualHintScene { get; }
         private bool disposed;
 
         public int ActiveExecutionCount => executions.Count;
@@ -32,12 +35,50 @@ namespace Memories.Gameplay.Reactions
 
         public ReactionManager(StoryTextPresenter texts, MemoryPresenter memories, ILocationTransition locations,
             QuestInventory inventory, CustomVariableStore variables, PlayerLookAction playerLook, GameplayModeState gameplayMode,
-            HintFrequencySettings hintSettings)
+            HintFrequencySettings hintSettings, string manualHintScene, Func<bool> canRequestHint)
         {
+            ManualHintScene = manualHintScene;
+            this.canRequestHint = canRequestHint;
             HintSettings = hintSettings;
             sessionToken = shutdown.Token;
             runnerFactory = new ReactionRunnerFactory(this, sessionToken, texts, memories, locations,
                 inventory, variables, playerLook, gameplayMode);
+        }
+
+        internal void RegisterHint(ReactionHints source, ReactionNode action)
+        {
+            UnregisterHints(source, action.HintId);
+            manualHints.Add((source, action));
+        }
+
+        internal void UnregisterHints(ReactionHints source, string id = null) =>
+            manualHints.RemoveAll(entry => entry.Source == source && (id == null || entry.Action.HintId == id));
+
+        private Component locationHint;
+
+        public void BindLocationHint(Component source, ReactionGraph graph)
+        {
+            if (graph == null) return;
+            Bind(source, graph);
+            locationHint = source;
+        }
+
+        internal bool CanRequestHint => !disposed && (locationHint != null || manualHints.Count > 0) && canRequestHint();
+
+        internal void RequestHint()
+        {
+            if (!CanRequestHint) return;
+            if (locationHint != null)
+            {
+                TryRun(locationHint);
+                return;
+            }
+            // Завершённая цель может сразу выполнить StopHints. В этом случае пробуем предыдущую.
+            for (int i = manualHints.Count - 1; i >= 0; i--)
+            {
+                (ReactionHints source, ReactionNode action) = manualHints[i];
+                if (source.TryShowHint(action)) return;
+            }
         }
 
         public void Bind(UnityEngine.Object source, ReactionGraph graph,

@@ -6,6 +6,9 @@ namespace Memories.Bootstrap
     [AddComponentMenu("Memories/Locations/House Bindings")]
     public sealed class HouseBindings : LocationBindings
     {
+        [field: SerializeField, InspectorName("Подсказки по запросу")]
+        public ReactionGraph HouseHints { get; private set; }
+
         [field: Header("ПЕРЕХОД ВО ДВОР"), Space]
         [field: SerializeField, InspectorName("Дом: загрузка двора")]
         public Transform CourtyardConnection { get; private set; }

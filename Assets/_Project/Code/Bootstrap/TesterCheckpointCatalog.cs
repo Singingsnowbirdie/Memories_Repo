@@ -32,6 +32,8 @@ namespace Memories.Bootstrap
             variables.Set(houseVariables, "a658183a452d4c2b9ef92252e09264ec", true);
             variables.Set(houseVariables, "woman_missing_remote_read", true);
             variables.Set(houseVariables, "television_on", true);
+            variables.Set(houseVariables, "baseball_memory_viewed", true);
+            variables.Set(houseVariables, "player_exited_to_backyard", HasCompletedBackyard(checkpoint));
             foreach (string id in new[] { "remote_found", "remote_battery_first_found", "remote_battery_second_found" })
                 variables.Set(houseVariables, id, true);
             foreach (QuestItem item in houseItems) inventory.RestoreConsumed(item.Id);
@@ -123,7 +125,9 @@ namespace Memories.Bootstrap
                     group.RestoreBrightness(1);
             foreach (GameObject root in scene.GetRootGameObjects())
                 foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
-                    if (tracker.PersistentId == "house.remote_search_lighting")
+                    if (checkpoint == TesterCheckpoint.HouseMemoryComplete && tracker.PersistentId == "house.tv_remote")
+                        tracker.GetComponent<ReactionInteractable>().RestoreState("{\"active\":[\"remote.missing_batteries\"]}");
+                    else if (tracker.PersistentId == "house.remote_search_lighting")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 1 : 0);
                     else if (tracker.PersistentId == "house.remote_search_objects")
                         tracker.gameObject.SetActive(completed);

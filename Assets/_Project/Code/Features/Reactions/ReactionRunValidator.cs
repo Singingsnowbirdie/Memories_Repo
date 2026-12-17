@@ -52,7 +52,8 @@ namespace Memories.Gameplay.Reactions
             if (inventory == null && actions.Any(action => action.Kind == ReactionKind.AddInventoryItem || action.Kind == ReactionKind.ConsumeInventoryItem))
             { Debug.LogWarning("Для добавления или передачи предмета нужен инвентарь игрока.", owner); return false; }
             if (variables == null && (conditions.Any(condition => condition.Kind == ReactionConditionKind.CustomVariable) ||
-                actions.Any(action => action.Kind == ReactionKind.SetCustomVariable)))
+                actions.Any(action => action.Kind == ReactionKind.SetCustomVariable ||
+                    (action.Kind == ReactionKind.Memory && action.MarkMemoryViewed))))
             { Debug.LogWarning("Хранилище кастомных переменных не подключено.", owner); return false; }
             foreach (ReactionNode action in actions)
             {

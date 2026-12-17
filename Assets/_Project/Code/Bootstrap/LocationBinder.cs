@@ -23,6 +23,11 @@ namespace Memories.Bootstrap
             PrepareEntrances(scene, isCurrentLocation);
             RestorePhotos(scene, scope);
             LocationComponentBinder.BindInteractions(scene, scope);
+            if (scene.path == TestLocationLauncher.HousePath)
+            {
+                HouseBindings house = LocationBindings.For<HouseBindings>(scene);
+                scope.Container.Resolve<ReactionManager>().BindLocationHint(house, house.HouseHints);
+            }
             RestoreSavedState(scene, scope);
             if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);
             RestoreLocationState(scene, scope, isCurrentLocation);

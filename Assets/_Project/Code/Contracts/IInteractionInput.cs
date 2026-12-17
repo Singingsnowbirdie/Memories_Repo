@@ -4,5 +4,6 @@ namespace Memories.Contracts
     {
         bool InteractionEnabled { get; }
         bool InteractPressed { get; }
+        bool HintPressed { get; }
     }
 }

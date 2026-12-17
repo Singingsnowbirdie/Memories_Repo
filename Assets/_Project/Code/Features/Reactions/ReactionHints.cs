@@ -42,7 +42,7 @@ namespace Memories.Gameplay.Reactions
 
         public string CaptureHints() => JsonUtility.ToJson(new HintState { active = activeHints.ToList() });
 
-        // Возобновляем только сохранённые таймеры. Не повторяем диалог и не проверяем прогресс задания здесь.
+        // Возобновляем только сохранённые подсказки, без повторного запуска диалога.
         public void RestoreHints(ReactionGraph graph, string state)
         {
             if (string.IsNullOrEmpty(state) || graph == null ||
@@ -57,6 +57,7 @@ namespace Memories.Gameplay.Reactions
         // Останавливает выполнение, сохраняя список активных подсказок для сохранения.
         public void StopAll()
         {
+            manager.UnregisterHints(this);
             foreach (ReactionRunner child in hintRuns.ToArray()) child.Stop();
             StopHintTimers();
         }
@@ -73,6 +74,7 @@ namespace Memories.Gameplay.Reactions
 
         public void Stop(string id)
         {
+            manager.UnregisterHints(this, id);
             activeHints.Remove(id);
             if (owner is Component component && component != null) component.GetComponent<ObjectStateTracker>()?.Capture();
             if (!hintTimers.TryGetValue(id, out CancellationTokenSource timer)) return;
@@ -83,10 +85,39 @@ namespace Memories.Gameplay.Reactions
         public void Start(ReactionNode action)
         {
             if (sessionToken.IsCancellationRequested || hintTimers.ContainsKey(action.HintId)) return;
+            if (owner is Component component && component != null && component.gameObject.scene.path == manager.ManualHintScene)
+            {
+                activeHints.Add(action.HintId);
+                manager.RegisterHint(this, action);
+                return;
+            }
             activeHints.Add(action.HintId);
             CancellationTokenSource timer = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
             hintTimers.Add(action.HintId, timer);
             RunHintAsync(action.HintId, action.HintGraph, action.RepeatHint, timer).Forget();
+        }
+
+        internal bool TryShowHint(ReactionNode action)
+        {
+            if (owner == null)
+            {
+                manager.UnregisterHints(this, action.HintId);
+                return false;
+            }
+            if (runner.IsRunning || hintRuns.Count != 0 || texts.IsPlaying ||
+                (memories != null && !memories.CanStartPlayback) || Time.timeScale <= 0) return true;
+
+            ReactionRunner child = manager.CreateRunner(owner, objectBindings, customReactions);
+            child.SetHintContext(this, action.HintId);
+            hintRuns.Add(child);
+            if (!child.TryRun(action.HintGraph))
+            {
+                hintRuns.Remove(child);
+                return true;
+            }
+            if (!activeHints.Contains(action.HintId)) return child.IsRunning || texts.IsPlaying;
+            if (!action.RepeatHint) Stop(action.HintId);
+            return true;
         }
 
         private async UniTask RunHintAsync(string id, ReactionGraph graph, bool repeat,

@@ -24,6 +24,7 @@ namespace Memories.Gameplay.Reactions
         [SerializeField] private string memoryId;
         [SerializeField] private StoryTextGraph firstCompletionText;
         public StoryTextGraph FirstCompletionText => firstCompletionText;
+        public bool MarkMemoryViewed => kind == ReactionKind.Memory && variableBank != null;
         [SerializeField] private string memoryStartedReactionKey;
         public string MemoryStartedReactionKey => memoryStartedReactionKey;
         [SerializeField] private string locationScenePath;
@@ -189,6 +190,8 @@ namespace Memories.Gameplay.Reactions
             }
             if (kind == ReactionKind.Memory)
             {
+                if (MarkMemoryViewed && variableBank.Find(variableId)?.Type != CustomVariableType.Boolean)
+                { error = "Выберите логическую переменную для отметки просмотра."; return false; }
                 if (memoryGraph == null || string.IsNullOrWhiteSpace(memoryId))
                 { error = "Назначьте граф воспоминания и его ID."; return false; }
                 return memoryGraph.TryGetSequence(out _, out error) &&

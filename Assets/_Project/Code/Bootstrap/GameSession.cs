@@ -72,17 +72,22 @@ namespace Memories.Bootstrap
         }
 
         // Дом и шоссе одновременно загружены и используют одного игрока.
-        // Это только пространственный выбор фоновой музыки, без изменений прогресса.
+        private bool insideHouseFromHighway;
+        internal bool CanRequestHouseHint() => !disposed && IsRunning && !IsTransitioning &&
+            (locationScene.path == TestLocationLauncher.HousePath ||
+             (locationScene.path == TestLocationLauncher.HighwayPath && insideHouseFromHighway));
+
         public void UpdateLocationMusic()
         {
+            insideHouseFromHighway = false;
             if (disposed || busy || !IsRunning || locationScene.path != TestLocationLauncher.HighwayPath) return;
             Scene house = SceneManager.GetSceneByPath(TestLocationLauncher.HousePath);
             if (!house.isLoaded) return;
             Transform entrance = LocationBindings.For<HouseBindings>(house).EntranceFrame;
             if (entrance == null) return;
             PlayerMotor player = LocationScope.Container.Resolve<PlayerMotor>();
-            bool inside = entrance.InverseTransformPoint(player.transform.position).z > 0;
-            music.SetLocation(inside ? TestLocationLauncher.HousePath : TestLocationLauncher.HighwayPath);
+            insideHouseFromHighway = entrance.InverseTransformPoint(player.transform.position).z > 0;
+            music.SetLocation(insideHouseFromHighway ? TestLocationLauncher.HousePath : TestLocationLauncher.HighwayPath);
         }
 
         public SessionLifetimeScope SessionScope { get; private set; }
