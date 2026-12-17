@@ -62,7 +62,12 @@ Shader "Memories/Night Vegetation"
   Varyings Vert(Attributes v){Varyings o=(Varyings)0;UNITY_SETUP_INSTANCE_ID(v);UNITY_TRANSFER_INSTANCE_ID(v,o);UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
    VertexPositionInputs p=GetVertexPositionInputs(Position(v));o.positionCS=p.positionCS;o.positionWS=p.positionWS;o.normalWS=TransformObjectToWorldNormal(v.normalOS);o.uv=TRANSFORM_TEX(v.uv,_BaseMap);o.height=v.positionOS.y;o.fog=ComputeFogFactor(p.positionCS.z);return o;}
   half4 Surface(Varyings i){half4 t=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv);clip(t.a*_BaseColor.a-_Cutoff);half3 gradient=lerp(_GroundColor.rgb,_TopColor.rgb,clamp((.5+i.height*1.5)*_Gradient,-1,1));half detail=saturate(dot(t.rgb,half3(.2126,.7152,.0722))*_TextureLuminanceScale); half3 tint=lerp(_BaseColor.rgb,saturate(gradient),_UseGradient); half3 original=lerp(t.rgb*_BaseColor.rgb,saturate(gradient),_UseGradient); return half4(lerp(original,detail*tint,_NeutralTexture),1);}
-  half3 Diffuse(Light l,half3 n){return l.color*(l.distanceAttenuation*l.shadowAttenuation*saturate(dot(n,l.direction)));}
+  half3 Diffuse(Light l,half3 n){
+   #if defined(_LIGHT_LAYERS)
+    if (!IsMatchingLightLayer(l.layerMask,GetMeshRenderingLayer())) return 0;
+   #endif
+   return l.color*(l.distanceAttenuation*l.shadowAttenuation*saturate(dot(n,l.direction)));
+  }
   ENDHLSL
   Pass
   {
@@ -72,6 +77,8 @@ Shader "Memories/Night Vegetation"
    #pragma vertex Vert
    #pragma fragment Frag
    #pragma multi_compile_instancing
+   #pragma instancing_options renderinglayer
+   #pragma multi_compile _ _LIGHT_LAYERS
    #pragma multi_compile_fog
    #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
    #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
