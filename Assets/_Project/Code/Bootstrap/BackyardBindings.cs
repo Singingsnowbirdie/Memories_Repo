@@ -6,6 +6,9 @@ namespace Memories.Bootstrap
     [AddComponentMenu("Memories/Locations/Backyard Bindings")]
     public sealed class BackyardBindings : LocationBindings
     {
+        [field: SerializeField, InspectorName("Подсказки по запросу")]
+        public ReactionGraph BackyardHints { get; private set; }
+
         [field: Header("ВХОД ИЗ ДОМА"), Space]
         [field: SerializeField, InspectorName("Двор: вход")] public Memories.Gameplay.Triggers.SceneTrigger BackyardEntrance { get; private set; }
         [field: SerializeField, InspectorName("Двор: освещение входа")] public Transform BackyardEntranceLighting { get; private set; }

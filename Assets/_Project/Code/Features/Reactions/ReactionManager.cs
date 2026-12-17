@@ -26,7 +26,7 @@ namespace Memories.Gameplay.Reactions
         private readonly CancellationToken sessionToken;
         private readonly ReactionRunnerFactory runnerFactory;
         private readonly List<(ReactionHints Source, ReactionNode Action)> manualHints = new();
-        private readonly Func<bool> canRequestHint;
+        private readonly Func<string> currentHintScene;
         internal string ManualHintScene { get; }
         private bool disposed;
 
@@ -35,10 +35,10 @@ namespace Memories.Gameplay.Reactions
 
         public ReactionManager(StoryTextPresenter texts, MemoryPresenter memories, ILocationTransition locations,
             QuestInventory inventory, CustomVariableStore variables, PlayerLookAction playerLook, GameplayModeState gameplayMode,
-            HintFrequencySettings hintSettings, string manualHintScene, Func<bool> canRequestHint)
+            HintFrequencySettings hintSettings, string manualHintScene, Func<string> currentHintScene)
         {
             ManualHintScene = manualHintScene;
-            this.canRequestHint = canRequestHint;
+            this.currentHintScene = currentHintScene;
             HintSettings = hintSettings;
             sessionToken = shutdown.Token;
             runnerFactory = new ReactionRunnerFactory(this, sessionToken, texts, memories, locations,
@@ -54,21 +54,32 @@ namespace Memories.Gameplay.Reactions
         internal void UnregisterHints(ReactionHints source, string id = null) =>
             manualHints.RemoveAll(entry => entry.Source == source && (id == null || entry.Action.HintId == id));
 
-        private Component locationHint;
+        private readonly Dictionary<string, Component> locationHints = new();
+
+        internal bool HasLocationHint(string path) =>
+            path != null && locationHints.TryGetValue(path, out Component source) && source != null;
 
         public void BindLocationHint(Component source, ReactionGraph graph)
         {
             if (graph == null) return;
             Bind(source, graph);
-            locationHint = source;
+            locationHints[source.gameObject.scene.path] = source;
         }
 
-        internal bool CanRequestHint => !disposed && (locationHint != null || manualHints.Count > 0) && canRequestHint();
+        internal bool CanRequestHint
+        {
+            get
+            {
+                if (disposed) return false;
+                string path = currentHintScene();
+                return HasLocationHint(path) || (path == ManualHintScene && manualHints.Count > 0);
+            }
+        }
 
         internal void RequestHint()
         {
             if (!CanRequestHint) return;
-            if (locationHint != null)
+            if (locationHints.TryGetValue(currentHintScene(), out Component locationHint) && locationHint != null)
             {
                 TryRun(locationHint);
                 return;

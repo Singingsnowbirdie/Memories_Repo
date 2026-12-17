@@ -73,9 +73,13 @@ namespace Memories.Bootstrap
 
         // Дом и шоссе одновременно загружены и используют одного игрока.
         private bool insideHouseFromHighway;
-        internal bool CanRequestHouseHint() => !disposed && IsRunning && !IsTransitioning &&
-            (locationScene.path == TestLocationLauncher.HousePath ||
-             (locationScene.path == TestLocationLauncher.HighwayPath && insideHouseFromHighway));
+        internal string CurrentHintScene()
+        {
+            if (disposed || !IsRunning || IsTransitioning) return null;
+            string path = locationScene.path;
+            return path == TestLocationLauncher.HighwayPath && insideHouseFromHighway
+                ? TestLocationLauncher.HousePath : path;
+        }
 
         public void UpdateLocationMusic()
         {

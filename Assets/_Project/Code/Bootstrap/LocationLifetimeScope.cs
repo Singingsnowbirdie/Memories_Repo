@@ -26,7 +26,7 @@ namespace Memories.Bootstrap
                 container.Resolve<QuestInventory>(), container.Resolve<CustomVariableStore>(),
                 container.Resolve<PlayerLookAction>(), container.Resolve<GameplayModeState>(),
                 container.Resolve<HintFrequencySettings>(), TestLocationLauncher.HousePath,
-                container.Resolve<GameSession>().CanRequestHouseHint), Lifetime.Singleton)
+                container.Resolve<GameSession>().CurrentHintScene), Lifetime.Singleton)
                 .AsSelf().AsImplementedInterfaces();
             builder.RegisterBuildCallback(container => container.Resolve<LocationContext>());
             builder.Register<PlayerMotor>(container => PlayerFactory.Create(this, container.Resolve<PlayerMovementSettings>()), Lifetime.Singleton)

@@ -22,12 +22,17 @@ namespace Memories.Bootstrap
             LocationComponentBinder.BindTeleports(scene, scope);
             PrepareEntrances(scene, isCurrentLocation);
             RestorePhotos(scene, scope);
-            LocationComponentBinder.BindInteractions(scene, scope);
             if (scene.path == TestLocationLauncher.HousePath)
             {
                 HouseBindings house = LocationBindings.For<HouseBindings>(scene);
                 scope.Container.Resolve<ReactionManager>().BindLocationHint(house, house.HouseHints);
             }
+            else if (scene.path == TestLocationLauncher.BackyardPath)
+            {
+                BackyardBindings yard = LocationBindings.For<BackyardBindings>(scene);
+                scope.Container.Resolve<ReactionManager>().BindLocationHint(yard, yard.BackyardHints);
+            }
+            LocationComponentBinder.BindInteractions(scene, scope);
             RestoreSavedState(scene, scope);
             if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);
             RestoreLocationState(scene, scope, isCurrentLocation);

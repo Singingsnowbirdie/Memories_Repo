@@ -85,6 +85,8 @@ namespace Memories.Gameplay.Reactions
         public void Start(ReactionNode action)
         {
             if (sessionToken.IsCancellationRequested || hintTimers.ContainsKey(action.HintId)) return;
+            if (owner is Component boundOwner && boundOwner != null && manager.HasLocationHint(boundOwner.gameObject.scene.path))
+                return;
             if (owner is Component component && component != null && component.gameObject.scene.path == manager.ManualHintScene)
             {
                 activeHints.Add(action.HintId);
