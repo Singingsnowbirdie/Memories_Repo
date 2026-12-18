@@ -49,9 +49,10 @@ namespace Memories.Bootstrap
             memories.Collect("backyard_baseball_second_memory", backyardSecondMemory);
             variables.Set(backyardVariables, "baseball_game_completed", true);
             if (checkpoint != TesterCheckpoint.GarageCorridorOpen && checkpoint != TesterCheckpoint.SchoolCourtyardOpen && checkpoint != TesterCheckpoint.ParkExitOpen) return;
-            foreach (string id in new[] { "father_compressor_requested", "father_hood_items_requested", "father_hood_items_delivered",
+            foreach (string id in new[] { "father_first_memory_viewed", "father_final_items_requested",
+                "father_compressor_requested", "father_hood_items_requested", "hood_items_found", "father_hood_items_delivered",
                 "father_compressor_delivered", "father_final_items_delivered", "compressor_found", "headlamp_found", "toolbox_found",
-                "vacuum_hose_found", "silicone_spray_found", "paper_wipes_found" })
+                "vacuum_hose_found", "silicone_spray_found", "paper_wipes_found", "final_items_found" })
                 variables.Set(garageVariables, id, true);
             foreach (QuestItem item in garageItems) inventory.RestoreConsumed(item.Id);
             string[] memoryIds = { "garage_first_memory", "garage_second_memory", "garage_third_memory", "garage_final_memory" };

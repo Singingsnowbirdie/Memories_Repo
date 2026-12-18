@@ -143,7 +143,7 @@ MonoBehaviour:
   m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
   graph: {fileID: 11400000}
-  position: {x: 1608, y: 456}
+  position: {x: 1592, y: 664}
   ports:
     keys:
     - previous
@@ -220,7 +220,6 @@ MonoBehaviour:
     - previous
     - branch_0
     - branch_1
-    - branch_2
     - branch_3
     values:
     - _fieldName: previous
@@ -256,17 +255,6 @@ MonoBehaviour:
       _connectionType: 1
       _typeConstraint: 0
       _dynamic: 1
-    - _fieldName: branch_2
-      _node: {fileID: -2960939110270819028}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: previous
-        node: {fileID: 3618552758909924208}
-        reroutePoints: []
-      _direction: 1
-      _connectionType: 1
-      _typeConstraint: 0
-      _dynamic: 1
     - _fieldName: branch_3
       _node: {fileID: -2960939110270819028}
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -282,7 +270,6 @@ MonoBehaviour:
   branches:
   - branch_0
   - branch_1
-  - branch_2
   - branch_3
   nextPortId: 4
 --- !u!114 &-2691219253524265263
@@ -364,7 +351,6 @@ MonoBehaviour:
   - {fileID: -7820602623227221645}
   - {fileID: 795227823833055045}
   - {fileID: -6137104579297663461}
-  - {fileID: 3618552758909924208}
   - {fileID: -2691219253524265263}
   - {fileID: 1939677524416791235}
   - {fileID: -7126245691105875279}
@@ -466,7 +452,7 @@ MonoBehaviour:
   m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
   graph: {fileID: 11400000}
-  position: {x: 2264, y: 856}
+  position: {x: 1576, y: 1336}
   ports:
     keys:
     - previous
@@ -537,7 +523,7 @@ MonoBehaviour:
   m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
   graph: {fileID: 11400000}
-  position: {x: 1608, y: 776}
+  position: {x: 1592, y: 952}
   ports:
     keys:
     - previous
@@ -754,7 +740,7 @@ MonoBehaviour:
   m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
   graph: {fileID: 11400000}
-  position: {x: 1272, y: -536}
+  position: {x: 1256, y: -536}
   ports:
     keys:
     - previous
@@ -883,77 +869,6 @@ MonoBehaviour:
   - branch_1
   - branch_2
   nextPortId: 4
---- !u!114 &3618552758909924208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd260b234eb14d4cbcafbe381aa00ee1, type: 3}
-  m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
-  graph: {fileID: 11400000}
-  position: {x: 1608, y: 1176}
-  ports:
-    keys:
-    - previous
-    - next
-    values:
-    - _fieldName: previous
-      _node: {fileID: 3618552758909924208}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: branch_2
-        node: {fileID: -2960939110270819028}
-        reroutePoints: []
-      _direction: 0
-      _connectionType: 0
-      _typeConstraint: 0
-      _dynamic: 0
-    - _fieldName: next
-      _node: {fileID: 3618552758909924208}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections: []
-      _direction: 1
-      _connectionType: 1
-      _typeConstraint: 0
-      _dynamic: 0
-  previous: {fileID: 0}
-  next: {fileID: 0}
-  kind: 7
-  pauseDuration: 1
-  reactionGraph: {fileID: 0}
-  textGraph: {fileID: 0}
-  memoryGraph: {fileID: 0}
-  memoryId: 
-  firstCompletionText: {fileID: 0}
-  memoryStartedReactionKey: 
-  locationScenePath: 
-  arrivalMarker: 
-  variableBank: {fileID: 0}
-  variableId: 
-  variableValue: 1
-  variableIntValue: 0
-  addToIntValue: 0
-  objectKey: 
-  lightingBrightness: 1
-  lightingDuration: 4
-  waitForLighting: 0
-  waitForAnimation: 0
-  lookDuration: 1.2
-  lookMaxSpeed: 60
-  active: 1
-  revealDuration: 0
-  revealDelay: 0
-  revealShader: {fileID: 0}
-  interactionEnabled: 0
-  item: {fileID: 0}
-  hintId: garage_compressor
-  hintGraph: {fileID: 11400000, guid: a1db3aa1f21badc47908d362ebaccc32, type: 2}
-  repeatHint: 1
 --- !u!114 &6478304240678915661
 MonoBehaviour:
   m_ObjectHideFlags: 0

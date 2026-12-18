@@ -6,6 +6,9 @@ namespace Memories.Bootstrap
     [AddComponentMenu("Memories/Locations/Garage Bindings")]
     public sealed class GarageBindings : LocationBindings
     {
+        [field: SerializeField, InspectorName("Подсказки по запросу")]
+        public ReactionGraph GarageHints { get; private set; }
+
         [field: Header("ВЫХОД В ШКОЛУ"), Space]
         [field: SerializeField, InspectorName("Гараж: соединение со школой")]
         public Transform SchoolConnection { get; private set; }

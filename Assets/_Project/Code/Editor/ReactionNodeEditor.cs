@@ -1,6 +1,7 @@
 using Memories.Gameplay.Interaction;
 using System.Linq;
 using Memories.Gameplay.Reactions;
+using Memories.Gameplay.Story;
 using UnityEditor;
 using UnityEngine;
 using XNodeEditor;
@@ -201,7 +202,20 @@ namespace Memories.Editor
         private void DrawTextSettings()
         {
             EditorGUILayout.LabelField("Граф текста");
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("textGraph"), GUIContent.none);
+            SerializedProperty textGraph = serializedObject.FindProperty("textGraph");
+            EditorGUILayout.PropertyField(textGraph, GUIContent.none);
+            if (!(textGraph.objectReferenceValue is StoryTextGraph graph) || graph.nodes == null) return;
+
+            foreach (XNode.Node node in graph.nodes)
+            {
+                if (!(node is StoryTextStartNode start) || start == null) continue;
+                XNode.NodePort next = start.GetOutputPort("next");
+                if (next != null && next.ConnectionCount == 1 &&
+                    next.GetConnection(0)?.node is StoryTextNode first && first != null &&
+                    first.graph == graph && !string.IsNullOrWhiteSpace(first.Text))
+                    EditorGUILayout.HelpBox(first.Text, MessageType.None);
+                break;
+            }
         }
 
         private void DrawMemorySettings()

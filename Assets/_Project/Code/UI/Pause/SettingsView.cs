@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using Memories.Gameplay.Player;
 
 namespace Memories.Gameplay.UI
 {
@@ -19,6 +20,8 @@ namespace Memories.Gameplay.UI
         public Observable<float> SoundsChanged => soundsChanged;
         private readonly Subject<float> hintIntervalChanged = new Subject<float>();
         public Observable<float> HintIntervalChanged => hintIntervalChanged;
+        private readonly Subject<float> sensitivityChanged = new Subject<float>();
+        public Observable<float> SensitivityChanged => sensitivityChanged;
         private readonly Subject<bool> invertXChanged = new Subject<bool>();
         public Observable<bool> InvertXChanged => invertXChanged;
         private readonly Subject<bool> invertYChanged = new Subject<bool>();
@@ -30,6 +33,7 @@ namespace Memories.Gameplay.UI
         [SerializeField] private GameObject panel;
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider, ambientSlider;
         [SerializeField] private Slider hintIntervalSlider;
+        [SerializeField] private Slider sensitivitySlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
         [SerializeField] private Button fullScreenButton;
         [SerializeField] private Button brightnessButton;
@@ -48,6 +52,7 @@ namespace Memories.Gameplay.UI
             soundsChanged.AddTo(this);
             ambientChanged.AddTo(this);
             hintIntervalChanged.AddTo(this);
+            sensitivityChanged.AddTo(this);
             invertXChanged.AddTo(this);
             invertYChanged.AddTo(this);
             fullScreenChanged.AddTo(this);
@@ -59,6 +64,11 @@ namespace Memories.Gameplay.UI
             soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
             ambientSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(ambientSlider, value, "Окружение"); ambientChanged.OnNext(value); }).AddTo(this);
             hintIntervalSlider.onValueChanged.AsObservable().Subscribe(value => { SetHintInterval(value); hintIntervalChanged.OnNext(value); }).AddTo(this);
+            sensitivitySlider.onValueChanged.AsObservable().Subscribe(value =>
+            {
+                SetSlider(sensitivitySlider, value, "Чувствительность мыши");
+                sensitivityChanged.OnNext(value);
+            }).AddTo(this);
             invertXButton.OnClickAsObservable().Subscribe(_ => { invertXValue = !invertXValue; SetInversionCaption(invertXButton, "X", invertXValue); invertXChanged.OnNext(invertXValue); }).AddTo(this);
             invertYButton.OnClickAsObservable().Subscribe(_ => { invertYValue = !invertYValue; SetInversionCaption(invertYButton, "Y", invertYValue); invertYChanged.OnNext(invertYValue); }).AddTo(this);
             fullScreenButton.OnClickAsObservable().Subscribe(_ =>
@@ -93,7 +103,8 @@ namespace Memories.Gameplay.UI
         }
 
         public void Show(float master, float music, float sounds, float ambient, bool invertX = false, bool invertY = false,
-            int hintInterval = HintFrequencySettings.DefaultSeconds, bool fullScreen = false)
+            int hintInterval = HintFrequencySettings.DefaultSeconds, bool fullScreen = false,
+            float sensitivity = CursorSettings.DefaultSensitivity)
         {
             panel.SetActive(true);
             invertXValue = invertX;
@@ -107,6 +118,7 @@ namespace Memories.Gameplay.UI
             SetSlider(soundsSlider, sounds, "Другие звуки");
             SetSlider(ambientSlider, ambient, "Окружение");
             SetHintInterval(hintInterval);
+            SetSlider(sensitivitySlider, sensitivity, "Чувствительность мыши");
             ShowTab(SettingsTab.Sound);
         }
 
