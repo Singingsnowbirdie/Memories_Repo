@@ -157,7 +157,9 @@ namespace Memories.Bootstrap
             if (disposed || busy || !IsRunning) return;
             if (locationScene.path == "Assets/_Project/Locations/Park.unity")
             {
+#if !MEMORIES_PARK_BENCHMARK
                 PreloadSegment("Assets/_Project/Locations/Hangar.unity");
+#endif
                 return;
             }
             if (locationScene.path == TestLocationLauncher.SchoolPath)
