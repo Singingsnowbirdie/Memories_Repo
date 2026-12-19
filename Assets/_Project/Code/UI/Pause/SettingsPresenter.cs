@@ -24,7 +24,7 @@ namespace Memories.Gameplay.UI
 
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
             AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints, DisplaySettings display,
-            BrightnessCalibration calibration)
+            BrightnessCalibration calibration, PlayerMotor player)
         {
             this.view = view;
             this.menu = menu;
@@ -45,6 +45,14 @@ namespace Memories.Gameplay.UI
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
             view.SensitivityChanged.Subscribe(cursor.SetSensitivity).AddTo(subscriptions);
             view.FullScreenChanged.Subscribe(display.SetFullScreen).AddTo(subscriptions);
+            Camera camera = player.GetComponentInChildren<Camera>(true);
+            bool supported = display.ApplyContactShadows(camera);
+            view.SetContactShadows(display.ContactShadows, supported);
+            view.ContactShadowsRequested.Subscribe(_ =>
+            {
+                display.CycleContactShadows(camera);
+                view.SetContactShadows(display.ContactShadows, supported);
+            }).AddTo(subscriptions);
             view.BrightnessRequested.Subscribe(_ => CalibrateBrightnessAsync().Forget(Debug.LogException)).AddTo(subscriptions);
             view.Hide();
         }

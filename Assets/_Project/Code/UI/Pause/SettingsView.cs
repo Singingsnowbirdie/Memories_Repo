@@ -30,6 +30,7 @@ namespace Memories.Gameplay.UI
         public Observable<bool> FullScreenChanged => fullScreenChanged;
         public Observable<Unit> BackRequested => settingsBack.OnClickAsObservable();
         public Observable<Unit> BrightnessRequested => brightnessButton.OnClickAsObservable();
+        public Observable<Unit> ContactShadowsRequested => contactShadowsButton.OnClickAsObservable();
         [SerializeField] private GameObject panel;
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider, ambientSlider;
         [SerializeField] private Slider hintIntervalSlider;
@@ -37,6 +38,7 @@ namespace Memories.Gameplay.UI
         [SerializeField] private Button invertXButton, invertYButton, settingsBack;
         [SerializeField] private Button fullScreenButton;
         [SerializeField] private Button brightnessButton;
+        [SerializeField] private Button contactShadowsButton;
         [SerializeField] private Button soundTabButton, controlsTabButton, gameTabButton;
         [SerializeField] private GameObject soundPanel, controlsPanel, gamePanel;
         private bool invertXValue, invertYValue;
@@ -94,6 +96,19 @@ namespace Memories.Gameplay.UI
 
         private void SetFullScreenCaption() => fullScreenButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
             "Режим экрана: " + (fullScreenValue ? "полный экран" : "в окне");
+
+        public void SetContactShadows(ContactShadowQuality quality, bool supported)
+        {
+            contactShadowsButton.gameObject.SetActive(supported);
+            string caption = quality switch
+            {
+                ContactShadowQuality.High => "высокое",
+                ContactShadowQuality.Off => "выключено",
+                _ => "среднее"
+            };
+            contactShadowsButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
+                "Качество контактных теней: " + caption;
+        }
 
         private void SetHintInterval(float seconds)
         {

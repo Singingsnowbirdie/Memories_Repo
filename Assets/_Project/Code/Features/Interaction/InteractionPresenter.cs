@@ -12,7 +12,6 @@ namespace Memories.Gameplay.Interaction
         private readonly UI.StoryTextPresenter texts;
         private readonly UI.GameplayModeState gameplayState;
         private readonly ReactionManager reactions;
-        private float hintPromptRemaining = 5f;
 
         public InteractionPresenter(IInteractionInput input, InteractionProbe probe, IInteractionView view,
             ReactionManager reactions, UI.StoryTextPresenter texts = null, UI.GameplayModeState gameplayState = null)
@@ -46,19 +45,9 @@ namespace Memories.Gameplay.Interaction
             }
             string prompt = target != null ? "[E] " + target.Prompt : "";
             if (!input.InteractPressed && texts?.IsPlaying != true && gameplayState?.Mode == UI.GameplayMode.Playing &&
-                Time.timeScale > 0 && (input.HintPressed || (target == null && hintPromptRemaining > 0)) &&
-                reactions.CanRequestHint)
+                Time.timeScale > 0 && input.HintPressed && reactions.CanRequestHint)
             {
-                if (input.HintPressed)
-                {
-                    hintPromptRemaining = 0;
-                    reactions.RequestHint();
-                }
-                else
-                {
-                    prompt = "Нажмите Q, чтобы получить подсказку";
-                    hintPromptRemaining -= Time.deltaTime;
-                }
+                reactions.RequestHint();
             }
             view.Show(true, target != null, prompt);
         }
