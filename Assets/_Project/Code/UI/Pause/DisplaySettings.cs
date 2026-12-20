@@ -12,6 +12,32 @@ namespace Memories.Gameplay.UI
         private const string ShadowsKey = "Memories.Options.ContactShadows";
         public ContactShadowQuality ContactShadows { get; private set; } = ContactShadowQuality.Medium;
 
+        private const string PlatformsKey = "Memories.Options.SimpleParkPlatforms";
+        private static bool MobileQuality => QualitySettings.names[QualitySettings.GetQualityLevel()] == "Mobile";
+        private static string PlatformPreference(bool mobile) => mobile ? PlatformsKey + ".Mobile" : PlatformsKey;
+
+        public static bool SimpleParkPlatforms
+        {
+            get
+            {
+                bool mobile = MobileQuality;
+                return PlayerPrefs.GetInt(PlatformPreference(mobile), mobile ? 1 : 0) != 0;
+            }
+        }
+
+        public void SetSimpleParkPlatforms(bool simple)
+        {
+            PlayerPrefs.SetInt(PlatformPreference(MobileQuality), simple ? 1 : 0);
+            PlayerPrefs.Save();
+            ApplyParkPlatforms(simple);
+        }
+
+        public void ApplyParkPlatforms(bool simple)
+        {
+            foreach (ParkPlatformView platform in Object.FindObjectsByType<ParkPlatformView>(FindObjectsSortMode.None))
+                platform.Apply(simple);
+        }
+
         public bool FullScreen => Screen.fullScreen;
 
         public DisplaySettings()

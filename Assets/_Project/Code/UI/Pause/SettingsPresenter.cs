@@ -45,6 +45,13 @@ namespace Memories.Gameplay.UI
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
             view.SensitivityChanged.Subscribe(cursor.SetSensitivity).AddTo(subscriptions);
             view.FullScreenChanged.Subscribe(display.SetFullScreen).AddTo(subscriptions);
+            view.SetParkPlatforms(DisplaySettings.SimpleParkPlatforms);
+            QualitySettings.activeQualityLevelChanged += OnQualityLevelChanged;
+            view.ParkPlatformsRequested.Subscribe(_ =>
+            {
+                display.SetSimpleParkPlatforms(!DisplaySettings.SimpleParkPlatforms);
+                view.SetParkPlatforms(DisplaySettings.SimpleParkPlatforms);
+            }).AddTo(subscriptions);
             Camera camera = player.GetComponentInChildren<Camera>(true);
             bool supported = display.ApplyContactShadows(camera);
             view.SetContactShadows(display.ContactShadows, supported);
@@ -55,6 +62,13 @@ namespace Memories.Gameplay.UI
             }).AddTo(subscriptions);
             view.BrightnessRequested.Subscribe(_ => CalibrateBrightnessAsync().Forget(Debug.LogException)).AddTo(subscriptions);
             view.Hide();
+        }
+
+        private void OnQualityLevelChanged(int previous, int current)
+        {
+            bool simple = DisplaySettings.SimpleParkPlatforms;
+            display.ApplyParkPlatforms(simple);
+            view.SetParkPlatforms(simple);
         }
 
         // Открывает настройки с актуальными значениями.
@@ -98,6 +112,7 @@ namespace Memories.Gameplay.UI
         {
             if (disposed) return;
             disposed = true;
+            QualitySettings.activeQualityLevelChanged -= OnQualityLevelChanged;
             lifetime.Cancel();
             lifetime.Dispose();
             subscriptions.Dispose();

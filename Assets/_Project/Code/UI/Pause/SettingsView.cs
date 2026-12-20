@@ -39,6 +39,13 @@ namespace Memories.Gameplay.UI
         [SerializeField] private Button fullScreenButton;
         [SerializeField] private Button brightnessButton;
         [SerializeField] private Button contactShadowsButton;
+        [SerializeField] private Button parkPlatformsButton;
+        public Observable<Unit> ParkPlatformsRequested => parkPlatformsButton.OnClickAsObservable();
+
+        public void SetParkPlatforms(bool simple) =>
+            parkPlatformsButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
+                "Площадки в парке: " + (simple ? "упрощённые" : "обычные");
+
         [SerializeField] private Button soundTabButton, controlsTabButton, gameTabButton;
         [SerializeField] private GameObject soundPanel, controlsPanel, gamePanel;
         private bool invertXValue, invertYValue;
