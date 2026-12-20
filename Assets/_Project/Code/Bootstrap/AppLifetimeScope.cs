@@ -59,7 +59,7 @@ namespace Memories.Bootstrap
         protected override void Configure(IContainerBuilder builder)
         {
             ResetIncompatibleProgress();
-            gameObject.AddComponent<FpsCounter>();
+            builder.RegisterInstance(gameObject.AddComponent<FpsCounter>());
             Instantiate(Resources.Load<GameObject>("SharedSky"), transform);
             builder.Register<ApplicationContext>(Lifetime.Singleton);
             builder.Register<AudioVolumeSettings>(Lifetime.Singleton);
@@ -74,7 +74,7 @@ namespace Memories.Bootstrap
                 return music;
             }, Lifetime.Singleton);
             builder.Register<HintFrequencySettings>(Lifetime.Singleton);
-            builder.Register<DisplaySettings>(Lifetime.Singleton);
+            builder.Register<DisplaySettings>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<BrightnessSettings>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<BrightnessCalibrationView>(container =>
             {

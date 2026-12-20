@@ -7,13 +7,15 @@ namespace Memories.Gameplay.UI
     public sealed class FpsCounter : MonoBehaviour
     {
         private const double SampleInterval = 0.5;
+        private const string Key = "Memories.Options.ShowFps";
+        private GameObject overlay;
         private TextMeshProUGUI label;
         private double sampleStart;
         private int frames;
 
         private void Awake()
         {
-            GameObject overlay = new GameObject("FPS overlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            overlay = new GameObject("FPS overlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             overlay.transform.SetParent(transform, false);
             Canvas canvas = overlay.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -42,12 +44,27 @@ namespace Memories.Gameplay.UI
             label.color = Color.white;
             label.alignment = TextAlignmentOptions.MidlineLeft;
             label.raycastTarget = false;
-            label.text = "FPS: —";
             RectTransform textRect = label.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
             textRect.offsetMin = new Vector2(10, 0);
             textRect.offsetMax = new Vector2(-10, 0);
+            SetVisible(PlayerPrefs.GetInt(Key, 0) == 1);
+        }
+
+        public void Toggle()
+        {
+            SetVisible(!enabled);
+            PlayerPrefs.SetInt(Key, enabled ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        private void SetVisible(bool visible)
+        {
+            enabled = visible;
+            overlay.SetActive(visible);
+            frames = 0;
+            label.text = "FPS: —";
             sampleStart = Time.realtimeSinceStartupAsDouble;
         }
 

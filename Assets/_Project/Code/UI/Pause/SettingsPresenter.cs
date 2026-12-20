@@ -24,7 +24,7 @@ namespace Memories.Gameplay.UI
 
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
             AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints, DisplaySettings display,
-            BrightnessCalibration calibration, PlayerMotor player)
+            BrightnessCalibration calibration, PlayerMotor player, FpsCounter fpsCounter)
         {
             this.view = view;
             this.menu = menu;
@@ -45,37 +45,60 @@ namespace Memories.Gameplay.UI
             view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
             view.SensitivityChanged.Subscribe(cursor.SetSensitivity).AddTo(subscriptions);
             view.FullScreenChanged.Subscribe(display.SetFullScreen).AddTo(subscriptions);
-            view.SetParkPlatforms(DisplaySettings.SimpleParkPlatforms);
-            QualitySettings.activeQualityLevelChanged += OnQualityLevelChanged;
-            view.ParkPlatformsRequested.Subscribe(_ =>
+            view.ResolutionChanged.Subscribe(display.SetResolution).AddTo(subscriptions);
+            view.SetFrameTiming(display.FrameLimit, display.VSync);
+            view.FrameLimitChanged.Subscribe(limit =>
             {
-                display.SetSimpleParkPlatforms(!DisplaySettings.SimpleParkPlatforms);
-                view.SetParkPlatforms(DisplaySettings.SimpleParkPlatforms);
+                display.SetFrameLimit(limit);
+                view.SetFrameTiming(display.FrameLimit, display.VSync);
             }).AddTo(subscriptions);
+            view.VSyncChanged.Subscribe(enabled =>
+            {
+                display.SetVSync(enabled);
+                view.SetFrameTiming(display.FrameLimit, display.VSync);
+            }).AddTo(subscriptions);
+            view.SetFpsCounter(fpsCounter.enabled);
+            view.FpsCounterChanged.Subscribe(visible =>
+            {
+                if (visible != fpsCounter.enabled) fpsCounter.Toggle();
+            }).AddTo(subscriptions);
+
             Camera camera = player.GetComponentInChildren<Camera>(true);
-            bool supported = display.ApplyContactShadows(camera);
-            view.SetContactShadows(display.ContactShadows, supported);
-            view.ContactShadowsRequested.Subscribe(_ =>
+            bool shadowsSupported = display.ApplyGraphics(camera);
+            bool contactSupported = display.ApplyContactShadows(camera);
+            view.SetQuality(display, shadowsSupported, contactSupported);
+
+            void BindQuality<T>(Observable<T> changes, Action<T> apply)
             {
-                display.CycleContactShadows(camera);
-                view.SetContactShadows(display.ContactShadows, supported);
-            }).AddTo(subscriptions);
+                changes.Subscribe(value =>
+                {
+                    apply(value);
+                    view.SetQuality(display, shadowsSupported, contactSupported);
+                }).AddTo(subscriptions);
+            }
+
+            BindQuality(view.PresetChanged, preset => display.SetPreset(camera, preset));
+            BindQuality(view.SimpleGeometryChanged, display.SetSimpleGeometry);
+            BindQuality(view.GrassDensityChanged, display.SetGrassDensity);
+            BindQuality(view.AntiAliasingChanged, mode => display.SetAntiAliasing(camera, mode));
+            BindQuality(view.RenderScaleChanged, percent => display.SetRenderScale(camera, percent));
+            BindQuality(view.ShadowDistanceChanged, meters => display.SetShadowDistance(camera, meters));
+            BindQuality(view.RealtimeShadowsChanged, quality => display.SetRealtimeShadows(camera, quality));
+            BindQuality(view.ContactShadowsChanged, quality => display.SetContactShadows(camera, quality));
             view.BrightnessRequested.Subscribe(_ => CalibrateBrightnessAsync().Forget(Debug.LogException)).AddTo(subscriptions);
             view.Hide();
         }
 
-        private void OnQualityLevelChanged(int previous, int current)
-        {
-            bool simple = DisplaySettings.SimpleParkPlatforms;
-            display.ApplyParkPlatforms(simple);
-            view.SetParkPlatforms(simple);
-        }
+        private void ShowResolution() =>
+            view.SetResolutions(display.Resolutions, display.SelectedResolution, display.CanChangeResolution);
 
         // Открывает настройки с актуальными значениями.
         private void Open()
         {
             if (disposed || open || !pause.OpenPage(Close)) return;
             open = true;
+            display.RefreshResolutions();
+            ShowResolution();
             view.Show(audio.Master, audio.Music, audio.Sounds, audio.Ambient, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen, cursor.Sensitivity);
         }
 
@@ -112,7 +135,6 @@ namespace Memories.Gameplay.UI
         {
             if (disposed) return;
             disposed = true;
-            QualitySettings.activeQualityLevelChanged -= OnQualityLevelChanged;
             lifetime.Cancel();
             lifetime.Dispose();
             subscriptions.Dispose();

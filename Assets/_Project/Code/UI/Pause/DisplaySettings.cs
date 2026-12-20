@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -6,46 +7,296 @@ namespace Memories.Gameplay.UI
 {
     public enum ContactShadowQuality { High, Medium, Off }
 
-    public sealed class DisplaySettings
+    public enum RealtimeShadowQuality { Off, Low, Medium, High }
+
+    public enum GraphicsPreset { Custom, Low, Medium, High }
+
+    public sealed class DisplaySettings : System.IDisposable
     {
+        private const string GeometryKey = "Memories.Options.SimpleGeometry";
+        public bool SimpleGeometry { get; private set; }
+
+        internal static bool SavedSimpleGeometry => ReadGeometry((GraphicsPreset)PlayerPrefs.GetInt(PresetKey, 0));
+
+        private static bool ReadGeometry(GraphicsPreset preset)
+        {
+            if (preset == GraphicsPreset.Low) return true;
+            if (preset == GraphicsPreset.Medium || preset == GraphicsPreset.High) return false;
+            bool mobile = QualitySettings.names[QualitySettings.GetQualityLevel()] == "Mobile";
+            return PlayerPrefs.GetInt(GeometryKey, mobile ? 1 : 0) == 1;
+        }
+
+        public void SetSimpleGeometry(bool simple)
+        {
+            if (SimpleGeometry == simple) return;
+            SimpleGeometry = simple;
+            SaveCustomQuality();
+            ApplyGeometry();
+        }
+
+        private void ApplyGeometry()
+        {
+            foreach (GeometryVariantView geometry in Object.FindObjectsByType<GeometryVariantView>(FindObjectsSortMode.None))
+                geometry.Apply(SimpleGeometry);
+        }
+
         private const string PreferenceKey = "Memories.Options.FullScreen";
+        private const string WidthKey = "Memories.Options.ResolutionWidth";
+        private const string HeightKey = "Memories.Options.ResolutionHeight";
+        private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
+        public Vector2Int SelectedResolution { get; private set; }
+        public IReadOnlyList<Vector2Int> Resolutions => resolutions;
+        public bool CanChangeResolution => resolutions.Count > 1 ||
+            (resolutions.Count == 1 && resolutions[0] != SelectedResolution);
         private const string ShadowsKey = "Memories.Options.ContactShadows";
+        private const string RealtimeShadowsKey = "Memories.Options.RealtimeShadows";
+        private const string ShadowDistanceKey = "Memories.Options.ShadowDistance";
+        private const string RenderScaleKey = "Memories.Options.RenderScalePercent";
+        private const string FrameLimitKey = "Memories.Options.FrameLimit";
+        private const string VSyncKey = "Memories.Options.VSync";
+        private const string AntiAliasingKey = "Memories.Options.AntiAliasing";
+        public AntialiasingMode AntiAliasing { get; private set; } = AntialiasingMode.None;
+        private readonly int originalVSync = QualitySettings.vSyncCount;
+        private readonly int originalFrameRate = Application.targetFrameRate;
+        public int FrameLimit { get; private set; } = -1;
+        public bool VSync { get; private set; }
+        public const int RenderScaleStep = 5;
+        public int RenderScalePercent { get; private set; } = 100;
+        internal GrassDensitySettings GrassDensity { get; }
+        private const string PresetKey = "Memories.Options.GraphicsPreset";
+        public GraphicsPreset Preset { get; private set; }
+        public int ShadowDistance { get; private set; } = 50;
+        private RenderPipelineAsset originalOverride;
+        private UniversalRenderPipelineAsset sourcePipeline;
+        private UniversalRenderPipelineAsset runtimePipeline;
+        public RealtimeShadowQuality RealtimeShadows { get; private set; } = RealtimeShadowQuality.High;
         public ContactShadowQuality ContactShadows { get; private set; } = ContactShadowQuality.Medium;
-
-        private const string PlatformsKey = "Memories.Options.SimpleParkPlatforms";
-        private static bool MobileQuality => QualitySettings.names[QualitySettings.GetQualityLevel()] == "Mobile";
-        private static string PlatformPreference(bool mobile) => mobile ? PlatformsKey + ".Mobile" : PlatformsKey;
-
-        public static bool SimpleParkPlatforms
-        {
-            get
-            {
-                bool mobile = MobileQuality;
-                return PlayerPrefs.GetInt(PlatformPreference(mobile), mobile ? 1 : 0) != 0;
-            }
-        }
-
-        public void SetSimpleParkPlatforms(bool simple)
-        {
-            PlayerPrefs.SetInt(PlatformPreference(MobileQuality), simple ? 1 : 0);
-            PlayerPrefs.Save();
-            ApplyParkPlatforms(simple);
-        }
-
-        public void ApplyParkPlatforms(bool simple)
-        {
-            foreach (ParkPlatformView platform in Object.FindObjectsByType<ParkPlatformView>(FindObjectsSortMode.None))
-                platform.Apply(simple);
-        }
 
         public bool FullScreen => Screen.fullScreen;
 
         public DisplaySettings()
         {
-            if (PlayerPrefs.HasKey(PreferenceKey)) Apply(PlayerPrefs.GetInt(PreferenceKey) != 0);
+            RefreshResolutions();
+            bool hasMode = PlayerPrefs.HasKey(PreferenceKey);
+            Vector2Int savedSize = SavedResolution();
+            if (hasMode || resolutions.Contains(savedSize))
+                Apply(hasMode ? PlayerPrefs.GetInt(PreferenceKey) != 0 : FullScreen, savedSize);
+            int preset = PlayerPrefs.GetInt(PresetKey, 0);
+            Preset = preset >= 0 && preset <= (int)GraphicsPreset.High ? (GraphicsPreset)preset : GraphicsPreset.Custom;
+            GrassDensity = new GrassDensitySettings(LoadQuality(Preset));
+            int limit = PlayerPrefs.GetInt(FrameLimitKey, -1);
+            if (limit == 30 || limit == 60 || limit == 90 || limit == 120)
+                FrameLimit = limit;
+            VSync = PlayerPrefs.GetInt(VSyncKey, 0) == 1;
+            ApplyFrameTiming();
+        }
+
+        // Fixed presets leave the individual preferences intact for the return to Custom.
+        private int LoadQuality(GraphicsPreset preset)
+        {
+            SimpleGeometry = ReadGeometry(preset);
+            if (preset != GraphicsPreset.Custom)
+            {
+                int grass;
+                (RealtimeShadows, ShadowDistance, ContactShadows, grass, RenderScalePercent, AntiAliasing) = preset switch
+                {
+                    GraphicsPreset.Low => (RealtimeShadowQuality.Low, 15, ContactShadowQuality.Off, 25, 75, AntialiasingMode.None),
+                    GraphicsPreset.Medium => (RealtimeShadowQuality.Medium, 30, ContactShadowQuality.Medium, 50, 90, AntialiasingMode.FastApproximateAntialiasing),
+                    _ => (RealtimeShadowQuality.High, 50, ContactShadowQuality.High, 100, 100, AntialiasingMode.SubpixelMorphologicalAntiAliasing)
+                };
+                return grass;
+            }
+
             int saved = PlayerPrefs.GetInt(ShadowsKey, (int)ContactShadowQuality.Medium);
+            ContactShadows = ContactShadowQuality.Medium;
             if (saved >= 0 && saved <= (int)ContactShadowQuality.Off)
                 ContactShadows = (ContactShadowQuality)saved;
+            int shadows = PlayerPrefs.GetInt(RealtimeShadowsKey, (int)RealtimeShadowQuality.High);
+            RealtimeShadows = RealtimeShadowQuality.High;
+            if (shadows >= 0 && shadows <= (int)RealtimeShadowQuality.High)
+                RealtimeShadows = (RealtimeShadowQuality)shadows;
+            int distance = PlayerPrefs.GetInt(ShadowDistanceKey, 50);
+            ShadowDistance = 50;
+            if (distance == 15 || distance == 30 || distance == 50)
+                ShadowDistance = distance;
+            int scale = PlayerPrefs.GetInt(RenderScaleKey, 100);
+            RenderScalePercent = 100;
+            if (IsValidScale(scale)) RenderScalePercent = scale;
+            AntialiasingMode savedMode = (AntialiasingMode)PlayerPrefs.GetInt(AntiAliasingKey, 0);
+            AntiAliasing = AntialiasingMode.None;
+            if (savedMode == AntialiasingMode.FastApproximateAntialiasing ||
+                savedMode == AntialiasingMode.SubpixelMorphologicalAntiAliasing)
+                AntiAliasing = savedMode;
+            int density = PlayerPrefs.GetInt(GrassDensitySettings.Key, 100);
+            return density == 25 || density == 50 || density == 75 ? density : 100;
+        }
+
+        public void SetPreset(Camera camera, GraphicsPreset preset)
+        {
+            if (camera == null || !(GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset)) return;
+            if (preset == Preset) return;
+            Preset = preset;
+            GrassDensity.SetPercent(LoadQuality(Preset));
+            ApplyGraphics(camera);
+            ApplyContactShadows(camera);
+            PlayerPrefs.SetInt(PresetKey, (int)Preset);
+            PlayerPrefs.Save();
+            ApplyGeometry();
+        }
+
+        public void SetGrassDensity(int percent)
+        {
+            if (percent < 25 || percent > 100 || percent % 25 != 0 || percent == GrassDensity.Percent) return;
+            GrassDensity.SetPercent(percent);
+            SaveCustomQuality();
+        }
+
+        private void SaveCustomQuality()
+        {
+            Preset = GraphicsPreset.Custom;
+            PlayerPrefs.SetInt(PresetKey, (int)Preset);
+            PlayerPrefs.SetInt(GeometryKey, SimpleGeometry ? 1 : 0);
+            PlayerPrefs.SetInt(GrassDensitySettings.Key, GrassDensity.Percent);
+            PlayerPrefs.SetInt(RealtimeShadowsKey, (int)RealtimeShadows);
+            PlayerPrefs.SetInt(ShadowDistanceKey, ShadowDistance);
+            PlayerPrefs.SetInt(ShadowsKey, (int)ContactShadows);
+            PlayerPrefs.SetInt(RenderScaleKey, RenderScalePercent);
+            PlayerPrefs.SetInt(AntiAliasingKey, (int)AntiAliasing);
+            PlayerPrefs.Save();
+        }
+
+        public void SetAntiAliasing(Camera camera, AntialiasingMode mode)
+        {
+            if (camera == null) return;
+            AntiAliasing = mode;
+            ApplyAntiAliasing(camera.GetUniversalAdditionalCameraData());
+            SaveCustomQuality();
+        }
+
+        private void ApplyAntiAliasing(UniversalAdditionalCameraData data)
+        {
+            data.antialiasing = AntiAliasing;
+            data.renderPostProcessing = AntiAliasing != AntialiasingMode.None;
+            if (AntiAliasing == AntialiasingMode.SubpixelMorphologicalAntiAliasing)
+                data.antialiasingQuality = AntialiasingQuality.High;
+        }
+
+        private void ApplyFrameTiming()
+        {
+            QualitySettings.vSyncCount = VSync ? 1 : 0;
+            Application.targetFrameRate = VSync ? -1 : FrameLimit;
+        }
+
+        public void SetVSync(bool enabled)
+        {
+            VSync = enabled;
+            ApplyFrameTiming();
+            PlayerPrefs.SetInt(VSyncKey, VSync ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        public void SetFrameLimit(int limit)
+        {
+            if (VSync) return;
+            FrameLimit = limit;
+            ApplyFrameTiming();
+            PlayerPrefs.SetInt(FrameLimitKey, FrameLimit);
+            PlayerPrefs.Save();
+        }
+
+        private static bool IsValidScale(int percent) =>
+            percent >= 50 && percent <= 100 && percent % RenderScaleStep == 0;
+
+        public void SetRenderScale(Camera camera, int percent)
+        {
+            if (!IsValidScale(percent) || percent == RenderScalePercent) return;
+            int previous = RenderScalePercent;
+            RenderScalePercent = percent;
+            if (!ApplyGraphics(camera))
+            {
+                RenderScalePercent = previous;
+                return;
+            }
+            SaveCustomQuality();
+        }
+
+        public bool ApplyGraphics(Camera camera)
+        {
+            if (camera == null || !(GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset pipeline))
+                return false;
+
+            UniversalAdditionalCameraData data = camera.GetUniversalAdditionalCameraData();
+            ApplyAntiAliasing(data);
+            data.renderShadows = RealtimeShadows != RealtimeShadowQuality.Off;
+            UniversalRenderPipelineAsset source = runtimePipeline == null ? pipeline : sourcePipeline;
+            bool off = RealtimeShadows == RealtimeShadowQuality.Off;
+            bool high = RealtimeShadows == RealtimeShadowQuality.High || off;
+            float scale = RenderScalePercent / 100f;
+            if (source.renderScale == scale && (off || (high && source.shadowDistance == ShadowDistance)))
+            {
+                RestorePipeline();
+                return true;
+            }
+
+            // Only modify a runtime copy. Keep the project's renderer list (including SSAO) intact.
+            if (runtimePipeline == null)
+            {
+                originalOverride = QualitySettings.renderPipeline;
+                sourcePipeline = pipeline;
+                runtimePipeline = Object.Instantiate(pipeline);
+                runtimePipeline.hideFlags = HideFlags.DontSave;
+            }
+            bool low = RealtimeShadows == RealtimeShadowQuality.Low;
+            runtimePipeline.mainLightShadowmapResolution = high ? source.mainLightShadowmapResolution : low ? 512 : 1024;
+            runtimePipeline.additionalLightsShadowmapResolution = high ? source.additionalLightsShadowmapResolution : low ? 1024 : 2048;
+            runtimePipeline.shadowCascadeCount = high ? source.shadowCascadeCount : low ? 1 : 2;
+            runtimePipeline.shadowDistance = off ? source.shadowDistance : ShadowDistance;
+            runtimePipeline.renderScale = scale;
+            if (QualitySettings.renderPipeline != runtimePipeline)
+                QualitySettings.renderPipeline = runtimePipeline;
+            return true;
+        }
+
+        public void SetShadowDistance(Camera camera, int meters)
+        {
+            int previous = ShadowDistance;
+            ShadowDistance = meters;
+            if (!ApplyGraphics(camera))
+            {
+                ShadowDistance = previous;
+                return;
+            }
+            SaveCustomQuality();
+        }
+
+        public void SetRealtimeShadows(Camera camera, RealtimeShadowQuality quality)
+        {
+            RealtimeShadowQuality previous = RealtimeShadows;
+            RealtimeShadows = quality;
+            if (!ApplyGraphics(camera))
+            {
+                RealtimeShadows = previous;
+                return;
+            }
+            SaveCustomQuality();
+        }
+
+        private void RestorePipeline()
+        {
+            if (runtimePipeline == null) return;
+            if (QualitySettings.renderPipeline == runtimePipeline)
+                QualitySettings.renderPipeline = originalOverride;
+            Object.Destroy(runtimePipeline);
+            runtimePipeline = null;
+            sourcePipeline = null;
+        }
+
+        public void Dispose()
+        {
+            QualitySettings.vSyncCount = originalVSync;
+            Application.targetFrameRate = originalFrameRate;
+            GrassDensity.Dispose();
+            RestorePipeline();
         }
 
         public bool ApplyContactShadows(Camera camera)
@@ -73,35 +324,59 @@ namespace Memories.Gameplay.UI
             return true;
         }
 
-        public void CycleContactShadows(Camera camera)
+        public void SetContactShadows(Camera camera, ContactShadowQuality quality)
         {
             ContactShadowQuality previous = ContactShadows;
-            ContactShadows = previous switch
-            {
-                ContactShadowQuality.Medium => ContactShadowQuality.High,
-                ContactShadowQuality.High => ContactShadowQuality.Off,
-                _ => ContactShadowQuality.Medium
-            };
+            ContactShadows = quality;
             if (!ApplyContactShadows(camera))
             {
                 ContactShadows = previous;
                 return;
             }
-            PlayerPrefs.SetInt(ShadowsKey, (int)ContactShadows);
-            PlayerPrefs.Save();
+            SaveCustomQuality();
         }
 
         public void SetFullScreen(bool enabled)
         {
-            Apply(enabled);
+            RefreshResolutions();
+            Apply(enabled, SavedResolution());
             PlayerPrefs.SetInt(PreferenceKey, enabled ? 1 : 0);
             PlayerPrefs.Save();
         }
 
-        private static void Apply(bool enabled)
+        private static Vector2Int SavedResolution() =>
+            new Vector2Int(PlayerPrefs.GetInt(WidthKey, 0), PlayerPrefs.GetInt(HeightKey, 0));
+
+        public void RefreshResolutions()
         {
+            SelectedResolution = new Vector2Int(Screen.width, Screen.height);
+            resolutions.Clear();
+            foreach (Resolution mode in Screen.resolutions)
+            {
+                Vector2Int size = new Vector2Int(mode.width, mode.height);
+                if (size.x > 0 && size.y > 0 && !resolutions.Contains(size))
+                    resolutions.Add(size);
+            }
+            resolutions.Sort((a, b) => a.x == b.x ? b.y.CompareTo(a.y) : b.x.CompareTo(a.x));
+        }
+
+        public void SetResolution(Vector2Int size)
+        {
+            if (!resolutions.Contains(size)) return;
+            Apply(FullScreen, size);
+            PlayerPrefs.SetInt(WidthKey, SelectedResolution.x);
+            PlayerPrefs.SetInt(HeightKey, SelectedResolution.y);
+            PlayerPrefs.Save();
+        }
+
+        private void Apply(bool enabled, Vector2Int size)
+        {
+            bool supported = resolutions.Contains(size);
+            if (supported) SelectedResolution = size;
 #if !UNITY_EDITOR
-            Screen.fullScreenMode = enabled ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+            FullScreenMode mode = enabled ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+            if (supported) Screen.SetResolution(size.x, size.y, mode);
+            else Screen.fullScreenMode = mode;
 #endif
         }
     }
