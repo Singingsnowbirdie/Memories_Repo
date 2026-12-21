@@ -215,6 +215,12 @@ namespace Memories.Bootstrap
                 school.Ambulance.gameObject.SetActive(courtyardOpen);
                 school.AmbulanceBeacons.gameObject.SetActive(courtyardOpen);
             }
+            if (scene.path == "Assets/_Project/Locations/Park.unity")
+            {
+                ParkMimeBindings mimes = LocationBindings.For<ParkBindings>(scene).ParkMimes;
+                if (scope.Container.Resolve<QuestInventory>().WasCollected(mimes.pendants.Id))
+                    mimes.suitcase.transform.Find("Парные кулоны 2").gameObject.SetActive(false);
+            }
             if (scene.path == TestLocationLauncher.HighwayPath)
                 HighwaySceneInitializer.PrepareSky(LocationBindings.For<HighwayBindings>(scene), scope.Container.Resolve<CustomVariableStore>());
             // Direct starts outside the highway skip its sky reveal.
