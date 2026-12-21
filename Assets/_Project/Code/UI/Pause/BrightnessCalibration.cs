@@ -22,12 +22,11 @@ namespace Memories.Gameplay.UI
             view.Confirmed.Subscribe(_ =>
             {
                 if (completion == null) return;
-                settings.ConfirmCalibration();
                 completion.TrySetResult();
             }).AddTo(subscriptions);
         }
 
-        public async UniTask ShowAsync(CancellationToken cancellationToken)
+        public async UniTask ShowAsync(CancellationToken cancellationToken, bool saveOnConfirm = true)
         {
             if (disposed) throw new ObjectDisposedException(nameof(BrightnessCalibration));
             if (completion != null) throw new InvalidOperationException("Калибровка яркости уже открыта.");
@@ -38,6 +37,7 @@ namespace Memories.Gameplay.UI
             {
                 view.Show(settings.Value);
                 await completion.Task.AttachExternalCancellation(cancellationToken);
+                if (saveOnConfirm) settings.ConfirmCalibration();
                 confirmed = true;
             }
             finally

@@ -28,7 +28,8 @@ namespace Memories.Gameplay.UI
         public Observable<bool> InvertXChanged => invertXChanged;
         private readonly Subject<bool> invertYChanged = new Subject<bool>();
         public Observable<bool> InvertYChanged => invertYChanged;
-        public Observable<Unit> BackRequested => settingsBack.OnClickAsObservable();
+        public Observable<Unit> AcceptRequested => settingsAccept.OnClickAsObservable();
+        public Observable<Unit> CancelRequested => settingsCancel.OnClickAsObservable();
         public Observable<Unit> BrightnessRequested => brightnessButton.OnClickAsObservable();
         private static readonly int[] Distances = { 15, 30, 50 };
         private static readonly int[] FrameLimits = { -1, 30, 60, 90, 120 };
@@ -56,7 +57,7 @@ namespace Memories.Gameplay.UI
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider, ambientSlider;
         [SerializeField] private Slider hintIntervalSlider;
         [SerializeField] private Slider sensitivitySlider;
-        [SerializeField] private Button invertXButton, invertYButton, settingsBack;
+        [SerializeField] private Button invertXButton, invertYButton, settingsAccept, settingsCancel;
         [SerializeField] private TMP_Dropdown geometryDropdown;
         [SerializeField] private Button brightnessButton;
         [SerializeField] private TMP_Dropdown presetDropdown, fullScreenDropdown, resolutionDropdown;
@@ -206,6 +207,10 @@ namespace Memories.Gameplay.UI
         }
 
         public void Hide() => panel.SetActive(false);
-        public void ShowGameTab() => ShowTab(SettingsTab.Game);
+        public void ShowGameTab()
+        {
+            panel.SetActive(true);
+            ShowTab(SettingsTab.Game);
+        }
     }
 }

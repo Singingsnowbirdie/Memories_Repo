@@ -49,19 +49,30 @@ namespace Memories.Gameplay.UI
 
         private void ApplyMaster() => AudioListener.volume = Master * entryGain;
 
-        public void SetMaster(float value) { Master = Clamp(value); ApplyMaster(); Change("Master", Master); }
-        public void SetMusic(float value) { Music = Clamp(value); Change("Music", Music); }
-        public void SetSounds(float value) { Sounds = Clamp(value); Change("Sounds", Sounds); }
-        public void SetAmbient(float value) { Ambient = Clamp(value); Change("Ambient", Ambient); }
+        public void SetMaster(float value) { Master = Clamp(value); ApplyMaster(); changed.OnNext(Unit.Default); }
+        public void SetMusic(float value) { Music = Clamp(value); changed.OnNext(Unit.Default); }
+        public void SetSounds(float value) { Sounds = Clamp(value); changed.OnNext(Unit.Default); }
+        public void SetAmbient(float value) { Ambient = Clamp(value); changed.OnNext(Unit.Default); }
         public float Gain(AudioChannel channel) => channel == AudioChannel.Music ? Music :
             channel == AudioChannel.Ambient ? Ambient : Sounds;
         public void Dispose() => changed.Dispose();
-        public void Save() => PlayerPrefs.Save();
-        private void Change(string key, float value)
+        public void Save()
         {
-            PlayerPrefs.SetFloat(Prefix + key, value);
-            changed.OnNext(Unit.Default);
+            PlayerPrefs.SetFloat(Prefix + "Master", Master);
+            PlayerPrefs.SetFloat(Prefix + "Music", Music);
+            PlayerPrefs.SetFloat(Prefix + "Sounds", Sounds);
+            PlayerPrefs.SetFloat(Prefix + "Ambient", Ambient);
+            PlayerPrefs.Save();
         }
+
+        public void DiscardChanges()
+        {
+            SetMaster(Read("Master"));
+            SetMusic(Read("Music"));
+            SetSounds(Read("Sounds"));
+            SetAmbient(Read("Ambient"));
+        }
+
         private static float Read(string key) => Clamp(PlayerPrefs.GetFloat(Prefix + key, 1));
         private static float Clamp(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 1 : Mathf.Clamp01(value);
     }

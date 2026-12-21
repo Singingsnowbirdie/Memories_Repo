@@ -19,12 +19,22 @@ namespace Memories.Gameplay.UI
         private readonly DisplaySettings display;
         private readonly BrightnessCalibration calibration;
         private readonly CancellationTokenSource lifetime = new CancellationTokenSource();
+        private readonly Camera camera;
+        private readonly FpsCounter fpsCounter;
+        private readonly BrightnessSettings brightness;
+        private readonly bool shadowsSupported, contactSupported;
+        private bool invertX, invertY, fullScreen, vSync, showFps;
+        private float sensitivity, hintInterval, initialBrightness;
+        private Vector2Int resolution;
+        private int frameLimit;
+        private GraphicsPreset initialPreset;
+        private bool qualityChanged, brightnessChanged;
         private bool calibrating;
         private bool open, disposed;
 
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
             AudioVolumeSettings audio, CursorSettings cursor, HintFrequencySettings hints, DisplaySettings display,
-            BrightnessCalibration calibration, PlayerMotor player, FpsCounter fpsCounter)
+            BrightnessCalibration calibration, PlayerMotor player, FpsCounter fpsCounter, BrightnessSettings brightness)
         {
             this.view = view;
             this.menu = menu;
@@ -34,44 +44,38 @@ namespace Memories.Gameplay.UI
             this.hints = hints;
             this.display = display;
             this.calibration = calibration;
+            this.brightness = brightness;
+            this.fpsCounter = fpsCounter;
             menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
-            view.BackRequested.Subscribe(_ => Close()).AddTo(subscriptions);
+            view.AcceptRequested.Subscribe(_ => Close(true)).AddTo(subscriptions);
+            view.CancelRequested.Subscribe(_ => Close(false)).AddTo(subscriptions);
             view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
             view.MusicChanged.Subscribe(audio.SetMusic).AddTo(subscriptions);
             view.SoundsChanged.Subscribe(audio.SetSounds).AddTo(subscriptions);
             view.AmbientChanged.Subscribe(audio.SetAmbient).AddTo(subscriptions);
-            view.HintIntervalChanged.Subscribe(hints.SetInterval).AddTo(subscriptions);
-            view.InvertXChanged.Subscribe(cursor.SetInvertX).AddTo(subscriptions);
-            view.InvertYChanged.Subscribe(cursor.SetInvertY).AddTo(subscriptions);
-            view.SensitivityChanged.Subscribe(cursor.SetSensitivity).AddTo(subscriptions);
-            view.FullScreenChanged.Subscribe(display.SetFullScreen).AddTo(subscriptions);
-            view.ResolutionChanged.Subscribe(display.SetResolution).AddTo(subscriptions);
-            view.SetFrameTiming(display.FrameLimit, display.VSync);
-            view.FrameLimitChanged.Subscribe(limit =>
+            view.HintIntervalChanged.Subscribe(value => hintInterval = value).AddTo(subscriptions);
+            view.InvertXChanged.Subscribe(value => invertX = value).AddTo(subscriptions);
+            view.InvertYChanged.Subscribe(value => invertY = value).AddTo(subscriptions);
+            view.SensitivityChanged.Subscribe(value => sensitivity = value).AddTo(subscriptions);
+            view.FullScreenChanged.Subscribe(value => fullScreen = value).AddTo(subscriptions);
+            view.ResolutionChanged.Subscribe(value => resolution = value).AddTo(subscriptions);
+            view.FrameLimitChanged.Subscribe(value => frameLimit = value).AddTo(subscriptions);
+            view.VSyncChanged.Subscribe(value =>
             {
-                display.SetFrameLimit(limit);
-                view.SetFrameTiming(display.FrameLimit, display.VSync);
+                vSync = value;
+                view.SetFrameTiming(frameLimit, vSync);
             }).AddTo(subscriptions);
-            view.VSyncChanged.Subscribe(enabled =>
-            {
-                display.SetVSync(enabled);
-                view.SetFrameTiming(display.FrameLimit, display.VSync);
-            }).AddTo(subscriptions);
-            view.SetFpsCounter(fpsCounter.enabled);
-            view.FpsCounterChanged.Subscribe(visible =>
-            {
-                if (visible != fpsCounter.enabled) fpsCounter.Toggle();
-            }).AddTo(subscriptions);
+            view.FpsCounterChanged.Subscribe(value => showFps = value).AddTo(subscriptions);
 
-            Camera camera = player.GetComponentInChildren<Camera>(true);
-            bool shadowsSupported = display.ApplyGraphics(camera);
-            bool contactSupported = display.ApplyContactShadows(camera);
-            view.SetQuality(display, shadowsSupported, contactSupported);
+            camera = player.GetComponentInChildren<Camera>(true);
+            shadowsSupported = display.ApplyGraphics(camera);
+            contactSupported = display.ApplyContactShadows(camera);
 
             void BindQuality<T>(Observable<T> changes, Action<T> apply)
             {
                 changes.Subscribe(value =>
                 {
+                    qualityChanged = true;
                     apply(value);
                     view.SetQuality(display, shadowsSupported, contactSupported);
                 }).AddTo(subscriptions);
@@ -95,20 +99,53 @@ namespace Memories.Gameplay.UI
         // Открывает настройки с актуальными значениями.
         private void Open()
         {
-            if (disposed || open || !pause.OpenPage(Close)) return;
+            if (disposed || open || !pause.OpenPage(() => Close(false))) return;
             open = true;
             display.RefreshResolutions();
             ShowResolution();
-            view.Show(audio.Master, audio.Music, audio.Sounds, audio.Ambient, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen, cursor.Sensitivity);
+            initialPreset = display.Preset;
+            initialBrightness = brightness.Value;
+            qualityChanged = brightnessChanged = false;
+            invertX = cursor.InvertX;
+            invertY = cursor.InvertY;
+            sensitivity = cursor.Sensitivity;
+            hintInterval = hints.IntervalSeconds;
+            resolution = display.SelectedResolution;
+            fullScreen = display.FullScreen;
+            frameLimit = display.FrameLimit;
+            vSync = display.VSync;
+            showFps = fpsCounter.enabled;
+            view.SetFrameTiming(frameLimit, vSync);
+            view.SetFpsCounter(showFps);
+            view.SetQuality(display, shadowsSupported, contactSupported);
+            view.Show(audio.Master, audio.Music, audio.Sounds, audio.Ambient, invertX, invertY, hints.IntervalSeconds, fullScreen, sensitivity);
         }
 
-        // Сохраняет изменения и возвращает управление меню паузы.
-        private void Close()
+        private void DiscardPreview()
+        {
+            audio.DiscardChanges();
+            if (qualityChanged) display.ApplyPreset(camera, initialPreset);
+            if (brightnessChanged) brightness.SetBrightness(initialBrightness);
+        }
+
+        private void Close(bool accept)
         {
             if (disposed || !open || calibrating) return;
             open = false;
-            audio.Save();
-            hints.Save();
+            if (accept)
+            {
+                if (invertX != cursor.InvertX) cursor.SetInvertX(invertX);
+                if (invertY != cursor.InvertY) cursor.SetInvertY(invertY);
+                if (sensitivity != cursor.Sensitivity) cursor.SetSensitivity(sensitivity);
+                hints.SetInterval(hintInterval);
+                audio.Save();
+                if (brightnessChanged) brightness.ConfirmCalibration();
+                if (qualityChanged) display.SaveQuality();
+                display.SetFrameTiming(frameLimit, vSync);
+                display.SetScreen(fullScreen, resolution);
+                if (showFps != fpsCounter.enabled) fpsCounter.Toggle();
+            }
+            else DiscardPreview();
             view.Hide();
             pause.ClosePage();
         }
@@ -118,14 +155,17 @@ namespace Memories.Gameplay.UI
             if (disposed || !open || calibrating) return;
             calibrating = true;
             view.Hide();
-            try { await calibration.ShowAsync(lifetime.Token); }
+            try
+            {
+                await calibration.ShowAsync(lifetime.Token, saveOnConfirm: false);
+                brightnessChanged = true;
+            }
             catch (OperationCanceledException) { }
             finally
             {
                 calibrating = false;
                 if (!disposed && open)
                 {
-                    view.Show(audio.Master, audio.Music, audio.Sounds, audio.Ambient, cursor.InvertX, cursor.InvertY, hints.IntervalSeconds, display.FullScreen, cursor.Sensitivity);
                     view.ShowGameTab();
                 }
             }
@@ -138,8 +178,7 @@ namespace Memories.Gameplay.UI
             lifetime.Cancel();
             lifetime.Dispose();
             subscriptions.Dispose();
-            audio.Save();
-            hints.Save();
+            if (open) DiscardPreview();
         }
     }
 }

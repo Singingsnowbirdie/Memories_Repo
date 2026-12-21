@@ -30,7 +30,7 @@ namespace Memories.Gameplay.UI
         {
             if (SimpleGeometry == simple) return;
             SimpleGeometry = simple;
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
             ApplyGeometry();
         }
 
@@ -135,26 +135,33 @@ namespace Memories.Gameplay.UI
         {
             if (camera == null || !(GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset)) return;
             if (preset == Preset) return;
-            Preset = preset;
-            GrassDensity.SetPercent(LoadQuality(Preset));
-            ApplyGraphics(camera);
-            ApplyContactShadows(camera);
-            PlayerPrefs.SetInt(PresetKey, (int)Preset);
-            PlayerPrefs.Save();
-            ApplyGeometry();
+            ApplyPreset(camera, preset);
         }
 
         public void SetGrassDensity(int percent)
         {
             if (percent < 25 || percent > 100 || percent % 25 != 0 || percent == GrassDensity.Percent) return;
             GrassDensity.SetPercent(percent);
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
         }
 
-        private void SaveCustomQuality()
+        public void ApplyPreset(Camera camera, GraphicsPreset preset)
         {
-            Preset = GraphicsPreset.Custom;
+            Preset = preset;
+            GrassDensity.SetPercent(LoadQuality(preset));
+            ApplyGraphics(camera);
+            ApplyContactShadows(camera);
+            ApplyGeometry();
+        }
+
+        public void SaveQuality()
+        {
             PlayerPrefs.SetInt(PresetKey, (int)Preset);
+            if (Preset != GraphicsPreset.Custom)
+            {
+                PlayerPrefs.Save();
+                return;
+            }
             PlayerPrefs.SetInt(GeometryKey, SimpleGeometry ? 1 : 0);
             PlayerPrefs.SetInt(GrassDensitySettings.Key, GrassDensity.Percent);
             PlayerPrefs.SetInt(RealtimeShadowsKey, (int)RealtimeShadows);
@@ -170,7 +177,7 @@ namespace Memories.Gameplay.UI
             if (camera == null) return;
             AntiAliasing = mode;
             ApplyAntiAliasing(camera.GetUniversalAdditionalCameraData());
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
         }
 
         private void ApplyAntiAliasing(UniversalAdditionalCameraData data)
@@ -187,19 +194,13 @@ namespace Memories.Gameplay.UI
             Application.targetFrameRate = VSync ? -1 : FrameLimit;
         }
 
-        public void SetVSync(bool enabled)
+        public void SetFrameTiming(int limit, bool vSync)
         {
-            VSync = enabled;
+            if (FrameLimit == limit && VSync == vSync) return;
+            FrameLimit = limit;
+            VSync = vSync;
             ApplyFrameTiming();
             PlayerPrefs.SetInt(VSyncKey, VSync ? 1 : 0);
-            PlayerPrefs.Save();
-        }
-
-        public void SetFrameLimit(int limit)
-        {
-            if (VSync) return;
-            FrameLimit = limit;
-            ApplyFrameTiming();
             PlayerPrefs.SetInt(FrameLimitKey, FrameLimit);
             PlayerPrefs.Save();
         }
@@ -217,7 +218,7 @@ namespace Memories.Gameplay.UI
                 RenderScalePercent = previous;
                 return;
             }
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
         }
 
         public bool ApplyGraphics(Camera camera)
@@ -266,7 +267,7 @@ namespace Memories.Gameplay.UI
                 ShadowDistance = previous;
                 return;
             }
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
         }
 
         public void SetRealtimeShadows(Camera camera, RealtimeShadowQuality quality)
@@ -278,7 +279,7 @@ namespace Memories.Gameplay.UI
                 RealtimeShadows = previous;
                 return;
             }
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
         }
 
         private void RestorePipeline()
@@ -333,14 +334,20 @@ namespace Memories.Gameplay.UI
                 ContactShadows = previous;
                 return;
             }
-            SaveCustomQuality();
+            Preset = GraphicsPreset.Custom;
         }
 
-        public void SetFullScreen(bool enabled)
+        public void SetScreen(bool fullScreen, Vector2Int size)
         {
-            RefreshResolutions();
-            Apply(enabled, SavedResolution());
-            PlayerPrefs.SetInt(PreferenceKey, enabled ? 1 : 0);
+            bool resize = size != SelectedResolution && resolutions.Contains(size);
+            if (!resize && fullScreen == FullScreen) return;
+            Apply(fullScreen, resize ? size : SavedResolution());
+            PlayerPrefs.SetInt(PreferenceKey, fullScreen ? 1 : 0);
+            if (resize)
+            {
+                PlayerPrefs.SetInt(WidthKey, size.x);
+                PlayerPrefs.SetInt(HeightKey, size.y);
+            }
             PlayerPrefs.Save();
         }
 
@@ -358,15 +365,6 @@ namespace Memories.Gameplay.UI
                     resolutions.Add(size);
             }
             resolutions.Sort((a, b) => a.x == b.x ? b.y.CompareTo(a.y) : b.x.CompareTo(a.x));
-        }
-
-        public void SetResolution(Vector2Int size)
-        {
-            if (!resolutions.Contains(size)) return;
-            Apply(FullScreen, size);
-            PlayerPrefs.SetInt(WidthKey, SelectedResolution.x);
-            PlayerPrefs.SetInt(HeightKey, SelectedResolution.y);
-            PlayerPrefs.Save();
         }
 
         private void Apply(bool enabled, Vector2Int size)
