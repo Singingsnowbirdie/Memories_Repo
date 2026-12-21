@@ -317996,6 +317996,78 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3083940697397960599, guid: 46b631f3dd3242547a36afcbe053e548, type: 3}
   m_PrefabInstance: {fileID: 821256418}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &821380392
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 821380395}
+  - component: {fileID: 821380394}
+  - component: {fileID: 821380393}
+  m_Layer: 0
+  m_Name: "\u041E\u0441\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u043A\u0443\u0445\u043D\u0438"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &821380393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821380392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.kitchen_lighting
+  initiallyActive: 1
+--- !u!114 &821380394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821380392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f84c55c5be4065a0d5e10248eb25da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.LightingGroup
+  lights:
+  - {fileID: 75555940}
+  - {fileID: 441098864}
+  glowingRenderers:
+  - {fileID: 1737020851}
+  sourceIntensities:
+  - 4.8
+  - 0
+  initialBrightness: 0
+  affectBaseColor: 0
+  glowMaterial: {fileID: 0}
+  overrideEmission: 0
+  emission: {r: 1, g: 1, b: 1, a: 1}
+--- !u!4 &821380395
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821380392}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &821503672
 GameObject:
   m_ObjectHideFlags: 0
@@ -631584,9 +631656,8 @@ GameObject:
   - component: {fileID: 1640609322}
   - component: {fileID: 1640609321}
   m_Layer: 0
-  m_Name: "\u041E\u0441\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u043A\u0443\u0445\u043D\u0438
-    \u0438 \u0432\u0430\u043D\u043D\u043E\u0439 \u2014 \u043F\u043E\u0441\u043B\u0435
-    \u0440\u0430\u0437\u0433\u043E\u0432\u043E\u0440\u0430"
+  m_Name: "\u041E\u0441\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u0432\u0430\u043D\u043D\u043E\u0439
+    \u2014 \u043F\u043E\u0441\u043B\u0435 \u0440\u0430\u0437\u0433\u043E\u0432\u043E\u0440\u0430"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -631620,15 +631691,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.LightingGroup
   lights:
   - {fileID: 864050464}
-  - {fileID: 75555940}
-  - {fileID: 441098864}
   glowingRenderers:
-  - {fileID: 1737020851}
   - {fileID: 1571513589}
   sourceIntensities:
   - 6
-  - 4.8
-  - 0
   initialBrightness: 0
   affectBaseColor: 0
   glowMaterial: {fileID: 0}
@@ -763331,6 +763397,8 @@ MonoBehaviour:
     target: {fileID: 913217142}
   - key: "\u0422\u043E\u0440\u0448\u0435\u0440 \u0443 \u0436\u0435\u043D\u0449\u0438\u043D\u044B"
     target: {fileID: 657885662}
+  - key: "\u041E\u0441\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u043A\u0443\u0445\u043D\u0438"
+    target: {fileID: 821380392}
   customReactions: []
 --- !u!65 &1978083519
 BoxCollider:
@@ -835796,6 +835864,8 @@ MonoBehaviour:
     target: {fileID: 1640609320}
   - key: "\u041F\u043E\u0434\u0441\u0432\u0435\u0442\u043A\u0430 \u043F\u0443\u043B\u044C\u0442\u0430"
     target: {fileID: 1386716837}
+  - key: "\u041E\u0441\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u043A\u0443\u0445\u043D\u0438"
+    target: {fileID: 821380392}
   customReactions: []
 --- !u!114 &8516035423531171491
 MonoBehaviour:
@@ -836872,3 +836942,4 @@ SceneRoots:
   - {fileID: 131755543}
   - {fileID: 59189611}
   - {fileID: 195126195}
+  - {fileID: 821380395}

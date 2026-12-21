@@ -128,6 +128,8 @@ namespace Memories.Bootstrap
                 foreach (ObjectStateTracker tracker in root.GetComponentsInChildren<ObjectStateTracker>(true))
                     if (checkpoint == TesterCheckpoint.HouseMemoryComplete && tracker.PersistentId == "house.tv_remote")
                         tracker.GetComponent<ReactionInteractable>().RestoreState("{\"active\":[\"remote.missing_batteries\"]}");
+                    else if (tracker.PersistentId == "house.kitchen_lighting")
+                        tracker.GetComponent<LightingGroup>().RestoreBrightness(0);
                     else if (tracker.PersistentId == "house.remote_search_lighting")
                         tracker.GetComponent<LightingGroup>().RestoreBrightness(completed ? 1 : 0);
                     else if (tracker.PersistentId == "house.remote_search_objects")
