@@ -44,7 +44,7 @@ namespace Memories.Gameplay.Interaction
                 target = probe.FindTarget();
             }
             string prompt = target != null ? "[E] " + target.Prompt : "";
-            if (!input.InteractPressed && texts?.IsPlaying != true && gameplayState?.Mode == UI.GameplayMode.Playing &&
+            if (!input.InteractPressed && gameplayState?.Mode == UI.GameplayMode.Playing &&
                 Time.timeScale > 0 && input.HintPressed && reactions.CanRequestHint)
             {
                 reactions.RequestHint();

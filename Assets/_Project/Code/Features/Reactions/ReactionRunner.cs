@@ -31,6 +31,8 @@ namespace Memories.Gameplay.Reactions
         private readonly ReactionHints hints;
         private ReactionHints hintOwner;
         private string currentHintId;
+        private bool isManualHint;
+        internal bool ShowedHintText { get; private set; }
         public string CaptureHints() => hints.CaptureHints();
         public void RestoreHints(ReactionGraph graph, string state) => hints.RestoreHints(graph, state);
 
@@ -66,10 +68,12 @@ namespace Memories.Gameplay.Reactions
         public bool CanRun(ReactionGraph graph, bool allowDuringMemory = false) => !sessionToken.IsCancellationRequested && graph != null && !IsRunning &&
             !(graph.RunOnce && fired) && (memories == null || memories.CanStartPlayback ||
                 (allowDuringMemory && memories.IsPlaying));
-        public bool TryRun(ReactionGraph graph, bool allowDuringMemory = false)
+        public bool TryRun(ReactionGraph graph, bool allowDuringMemory = false, bool manualHint = false)
         {
             if (!CanRun(graph, allowDuringMemory)) return false;
             if (!validator.Validate(graph, hintOwner != null, currentHintId)) return false;
+            isManualHint = manualHint;
+            ShowedHintText = false;
             fired = true;
             playback = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
             manager.Started(this);
@@ -154,7 +158,7 @@ namespace Memories.Gameplay.Reactions
                 ReactionNode action = (ReactionNode)node;
                 if (action.Kind == ReactionKind.RunBoundGraph)
                 {
-                    if (!manager.TryRunGraph(action.ReactionGraph))
+                    if (!manager.TryRunGraph(action.ReactionGraph, isManualHint))
                         throw new InvalidOperationException("Не удалось вызвать граф с собственными привязками: " + action.ReactionGraph.name);
                     node = ReactionGraph.Next(node);
                     continue;
@@ -178,8 +182,9 @@ namespace Memories.Gameplay.Reactions
                     node = ReactionGraph.Next(action.ReactionGraph.nodes.OfType<ReactionStartNode>().Single());
                     continue;
                 }
-                if (await actions.TryExecuteAsync(action, source.Token))
+                if (await actions.TryExecuteAsync(action, source.Token, isManualHint))
                 {
+                    if (isManualHint && action.Kind == ReactionKind.StoryText) ShowedHintText = true;
                     node = ReactionGraph.Next(node);
                     continue;
                 }

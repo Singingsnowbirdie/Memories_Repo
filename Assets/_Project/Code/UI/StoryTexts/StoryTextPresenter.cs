@@ -21,6 +21,9 @@ namespace Memories.Gameplay.UI
 
         private readonly IStoryTextView view;
         private readonly Queue<Request> pending = new Queue<Request>();
+        private readonly Queue<Request> manualHints = new Queue<Request>();
+        private bool HasPending => manualHints.Count > 0 || pending.Count > 0;
+        private Request Dequeue() => manualHints.Count > 0 ? manualHints.Dequeue() : pending.Dequeue();
         private readonly HashSet<Request> requests = new HashSet<Request>();
         private Request current;
         private bool pumping, disposed;
@@ -40,20 +43,20 @@ namespace Memories.Gameplay.UI
 
         public StoryTextPresenter(IStoryTextView view) => this.view = view;
 
-        public UniTask ShowAsync(StoryTextGraph graph, CancellationToken token = default)
+        public UniTask ShowAsync(StoryTextGraph graph, CancellationToken token = default, bool manualHint = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(StoryTextPresenter));
             if (graph == null) throw new ArgumentNullException(nameof(graph));
             if (!graph.TryGetSequence(out List<StoryTextFragment> fragments, out string error))
                 throw new ArgumentException(error, nameof(graph));
-            return ShowAsync(fragments, token, graph.PauseBetweenFragments, graph.BlockInteractionsForWholeSequence);
+            return ShowAsync(fragments, token, graph.PauseBetweenFragments, graph.BlockInteractionsForWholeSequence, manualHint);
         }
 
         public UniTask ShowAsync(string text, float duration = 3f, CancellationToken token = default)
             => ShowAsync(new[] { new StoryTextFragment(text, duration) }, token);
 
         public UniTask ShowAsync(IReadOnlyList<StoryTextFragment> fragments, CancellationToken token = default,
-            float pauseBetweenFragments = 0, bool blockInteractionsForWholeSequence = false)
+            float pauseBetweenFragments = 0, bool blockInteractionsForWholeSequence = false, bool manualHint = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(StoryTextPresenter));
             if (float.IsNaN(pauseBetweenFragments) || float.IsInfinity(pauseBetweenFragments) || pauseBetweenFragments < 0)
@@ -82,7 +85,7 @@ namespace Memories.Gameplay.UI
                 if (ReferenceEquals(current, request)) HideImmediately();
             });
             requests.Add(request);
-            pending.Enqueue(request);
+            (manualHint ? manualHints : pending).Enqueue(request);
             if (!pumping) PumpAsync().Forget();
             return task;
         }
@@ -92,7 +95,7 @@ namespace Memories.Gameplay.UI
             pumping = true;
             try
             {
-                while (pending.Count > 0) await PlayAsync(pending.Dequeue());
+                while (HasPending) await PlayAsync(Dequeue());
             }
             finally
             {
@@ -120,27 +123,28 @@ namespace Memories.Gameplay.UI
                     while (elapsed < request.Fragments[i].Duration)
                     {
                         token.ThrowIfCancellationRequested();
-                        if (!request.Uninterruptible && pending.Count > 0 && elapsed >= MinimumReadTimeBeforeInterruption) break;
+                        if (!request.Uninterruptible && (manualHints.Count > 0 ||
+                            (pending.Count > 0 && elapsed >= MinimumReadTimeBeforeInterruption))) break;
                         await UniTask.NextFrame(cancellationToken: token);
                         elapsed += Time.deltaTime;
                     }
                     // Передаём существующую панель без анимации скрытия и повторного появления.
-                    while (i < request.Fragments.Length - 1 && !request.Uninterruptible && pending.Count > 0)
+                    while (i < request.Fragments.Length - 1 && !request.Uninterruptible && HasPending)
                     {
                         token.ThrowIfCancellationRequested();
-                        await PlayAsync(pending.Dequeue());
+                        await PlayAsync(Dequeue());
                     }
                     if (i == request.Fragments.Length - 1) continue;
-                    if (request.Pause <= 0 && (request.Uninterruptible || pending.Count == 0)) continue;
+                    if (request.Pause <= 0 && (request.Uninterruptible || !HasPending)) continue;
                     await view.ChangeTextAsync(string.Empty, token);
                     float remaining = request.Pause;
-                    while (remaining > 0 || (!request.Uninterruptible && pending.Count > 0))
+                    while (remaining > 0 || (!request.Uninterruptible && HasPending))
                     {
                         token.ThrowIfCancellationRequested();
-                        if (!request.Uninterruptible && pending.Count > 0)
+                        if (!request.Uninterruptible && HasPending)
                         {
                             // Только одно воспроизведение управляет представлением. Приостанавливаем оставшуюся задержку родительского воспроизведения.
-                            await PlayAsync(pending.Dequeue());
+                            await PlayAsync(Dequeue());
                             token.ThrowIfCancellationRequested();
                             await view.ChangeTextAsync(string.Empty, token);
                             continue;
@@ -149,7 +153,7 @@ namespace Memories.Gameplay.UI
                         remaining -= Time.deltaTime;
                     }
                 }
-                if (parent == null && pending.Count == 0)
+                if (parent == null && !HasPending)
                 {
                     await view.HideAsync(token);
                     panelVisible = false;

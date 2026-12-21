@@ -32,7 +32,7 @@ namespace Memories.Gameplay.Reactions
         }
 
         // Возвращает false для узлов, которыми управляет сам исполнитель графа.
-        internal async UniTask<bool> TryExecuteAsync(ReactionNode action, CancellationToken token)
+        internal async UniTask<bool> TryExecuteAsync(ReactionNode action, CancellationToken token, bool manualHint)
         {
             switch (action.Kind)
             {
@@ -140,7 +140,7 @@ namespace Memories.Gameplay.Reactions
                 {
                     // Background text belongs to the presenter/location lifetime, not this graph run.
                     // The interactable is released immediately, so another item can be handed over.
-                    texts.ShowAsync(action.TextGraph).Forget();
+                    texts.ShowAsync(action.TextGraph, manualHint: manualHint).Forget();
                     return true;
                 }
                 default:

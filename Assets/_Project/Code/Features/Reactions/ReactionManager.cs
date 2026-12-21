@@ -81,7 +81,7 @@ namespace Memories.Gameplay.Reactions
             if (!CanRequestHint) return;
             if (locationHints.TryGetValue(currentHintScene(), out Component locationHint) && locationHint != null)
             {
-                TryRun(locationHint);
+                TryRun(locationHint, manualHint: true);
                 return;
             }
             // Завершённая цель может сразу выполнить StopHints. В этом случае пробуем предыдущую.
@@ -117,14 +117,14 @@ namespace Memories.Gameplay.Reactions
             registeredGraphs[graph] = source;
         }
 
-        public bool TryRunGraph(ReactionGraph graph)
+        public bool TryRunGraph(ReactionGraph graph, bool manualHint = false)
         {
             if (disposed || graph == null || !registeredGraphs.TryGetValue(graph, out ReactionGraphBinding source) ||
                 source == null || !source.isActiveAndEnabled) return false;
-            return TryRun(source, allowDuringMemory: true);
+            return TryRun(source, allowDuringMemory: true, manualHint: manualHint);
         }
-        public bool TryRun(UnityEngine.Object source, bool allowDuringMemory = false) =>
-            !disposed && TryGet(source, out Binding binding) && binding.Runner.TryRun(binding.Graph, allowDuringMemory);
+        public bool TryRun(UnityEngine.Object source, bool allowDuringMemory = false, bool manualHint = false) =>
+            !disposed && TryGet(source, out Binding binding) && binding.Runner.TryRun(binding.Graph, allowDuringMemory, manualHint);
         public bool IsRunning(UnityEngine.Object source) => TryGet(source, out Binding binding) && binding.Runner.IsRunning;
         public string CaptureHints(UnityEngine.Object source) => TryGet(source, out Binding binding) ? binding.Runner.CaptureHints() : "";
         public void RestoreHints(UnityEngine.Object source, string state)

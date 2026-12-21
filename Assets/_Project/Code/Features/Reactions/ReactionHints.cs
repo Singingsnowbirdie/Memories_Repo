@@ -106,18 +106,18 @@ namespace Memories.Gameplay.Reactions
                 manager.UnregisterHints(this, action.HintId);
                 return false;
             }
-            if (runner.IsRunning || hintRuns.Count != 0 || texts.IsPlaying ||
+            if (runner.IsRunning || hintRuns.Count != 0 ||
                 (memories != null && !memories.CanStartPlayback) || Time.timeScale <= 0) return true;
 
             ReactionRunner child = manager.CreateRunner(owner, objectBindings, customReactions);
             child.SetHintContext(this, action.HintId);
             hintRuns.Add(child);
-            if (!child.TryRun(action.HintGraph))
+            if (!child.TryRun(action.HintGraph, manualHint: true))
             {
                 hintRuns.Remove(child);
                 return true;
             }
-            if (!activeHints.Contains(action.HintId)) return child.IsRunning || texts.IsPlaying;
+            if (!activeHints.Contains(action.HintId)) return child.IsRunning || child.ShowedHintText;
             if (!action.RepeatHint) Stop(action.HintId);
             return true;
         }
