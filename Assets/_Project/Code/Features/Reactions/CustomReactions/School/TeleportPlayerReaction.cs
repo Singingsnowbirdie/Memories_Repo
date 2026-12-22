@@ -9,7 +9,6 @@ namespace Memories.Gameplay.Reactions
         [SerializeField] private float arrivalYaw;
         private PlayerMotor player;
         private PlayerMovementModel movement;
-        public override bool TransfersMemoryOwnership => true;
 
         public void Initialize(PlayerMotor player, PlayerMovementModel movement)
         {

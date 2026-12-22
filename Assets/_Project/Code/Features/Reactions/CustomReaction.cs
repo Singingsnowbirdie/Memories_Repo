@@ -13,8 +13,6 @@ namespace Memories.Gameplay.Reactions
             Execute();
             return UniTask.CompletedTask;
         }
-        // При замене сцены воспроизведение остаётся у постоянного презентера воспоминаний.
-        public virtual bool TransfersMemoryOwnership => false;
 
         public static bool TryFind(Object owner, out CustomReaction reaction)
         {

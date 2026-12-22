@@ -25,8 +25,6 @@ namespace Memories.Gameplay.Reactions
         [SerializeField] private StoryTextGraph firstCompletionText;
         public StoryTextGraph FirstCompletionText => firstCompletionText;
         public bool MarkMemoryViewed => kind == ReactionKind.Memory && variableBank != null;
-        [SerializeField] private string memoryStartedReactionKey;
-        public string MemoryStartedReactionKey => memoryStartedReactionKey;
         [SerializeField] private string locationScenePath;
         [SerializeField] private string arrivalMarker;
         public string ArrivalMarker => arrivalMarker;

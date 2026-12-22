@@ -19,7 +19,6 @@ namespace Memories.Gameplay.Reactions
         private readonly ILocationTransition locations;
         private readonly CustomVariableStore variables;
         private readonly ReactionObjectBinding[] objectBindings;
-        private readonly CustomReactionBinding[] customReactions;
         private readonly GameplayModeState gameplayMode;
         private readonly ReactionManager manager;
         private readonly CancellationToken sessionToken;
@@ -57,7 +56,6 @@ namespace Memories.Gameplay.Reactions
             this.locations = locations;
             this.variables = variables;
             this.objectBindings = objectBindings;
-            this.customReactions = customReactions;
             this.gameplayMode = gameplayMode;
             this.actions = actions;
             this.validator = validator;
@@ -271,18 +269,6 @@ namespace Memories.Gameplay.Reactions
                 ownsMemory = true;
                 UniTask memoryFinished = memories.WaitForCompletionAsync(source.Token);
                 await memories.WaitForFirstFrameAsync(source.Token);
-                if (!string.IsNullOrEmpty(action.MemoryStartedReactionKey))
-                {
-                    if (!CustomReactionBinding.TryResolve(customReactions, action.MemoryStartedReactionKey, out CustomReaction started))
-                        throw new InvalidOperationException("Missing memory start reaction: " + action.MemoryStartedReactionKey);
-                    started.Execute();
-                    if (started.TransfersMemoryOwnership)
-                    {
-                        ownsMemory = false;
-                        await RunPathAsync(ReactionGraph.Next(action), source, checkedCustomCondition, returns);
-                        return;
-                    }
-                }
                 // Continue the explicit graph behind the comic; navigation remains independent.
                 async UniTask ReleaseMemoryAsync()
                 {
