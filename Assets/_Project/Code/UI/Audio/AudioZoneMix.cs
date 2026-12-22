@@ -14,13 +14,61 @@ namespace Memories.Gameplay.UI
             public float Gain { get; internal set; }
             internal float Envelope;
             internal readonly List<Voice> Voices = new List<Voice>();
+            private readonly List<int> playableSets = new List<int>();
+            private int previousSet;
+            private float pause;
+            internal int ActiveSet { get; private set; }
 
             internal Track(AudioZone zone) => Zone = zone;
+
+            internal void UpdateSet(float dt, System.Random random)
+            {
+                if (ActiveSet != 0)
+                {
+                    for (int i = 0; i < Voices.Count; i++)
+                    {
+                        AudioZone.Layer layer = Zone.layers[i];
+                        if (layer != null && layer.enabled && layer.playback == AudioZone.Playback.RandomSet &&
+                            layer.setNumber == ActiveSet && Voices[i].Busy) return;
+                    }
+                    previousSet = ActiveSet;
+                    ActiveSet = 0;
+                    pause = Zone.setsWithoutPause ? 0 :
+                        Mathf.Lerp(Zone.setInterval.x, Zone.setInterval.y, (float)random.NextDouble());
+                }
+                pause = Mathf.Max(0, pause - dt);
+                if (pause > 0 && !Zone.setsWithoutPause) return;
+
+                // Один шанс на набор независимо от количества слоёв в нём.
+                playableSets.Clear();
+                foreach (AudioZone.Layer layer in Zone.layers)
+                {
+                    if (layer == null || !layer.enabled || layer.playback != AudioZone.Playback.RandomSet ||
+                        playableSets.Contains(layer.setNumber)) continue;
+                    foreach (AudioClip clip in layer.clips)
+                    {
+                        if (clip == null) continue;
+                        playableSets.Add(layer.setNumber);
+                        break;
+                    }
+                }
+                if (playableSets.Count == 0) return;
+                if (Zone.avoidRepeatSet && playableSets.Count > 1) playableSets.Remove(previousSet);
+                ActiveSet = playableSets[random.Next(playableSets.Count)];
+                for (int i = 0; i < Voices.Count; i++)
+                {
+                    AudioZone.Layer layer = Zone.layers[i];
+                    if (layer != null && layer.playback == AudioZone.Playback.RandomSet && layer.setNumber == ActiveSet)
+                        Voices[i].BeginSet();
+                }
+            }
 
             internal void Stop()
             {
                 foreach (Voice voice in Voices) voice.Stop();
                 Voices.Clear();
+                ActiveSet = previousSet = 0;
+                pause = 0;
                 Gain = Envelope = 0;
             }
         }
@@ -29,6 +77,9 @@ namespace Memories.Gameplay.UI
         {
             private AudioSource source;
             private AudioClip last;
+            private int slot = -1;
+            private float pitchSample;
+            private float volumeSample;
             private float delay;
             private bool started, waiting;
             private AudioZone.Playback mode;
@@ -41,6 +92,9 @@ namespace Memories.Gameplay.UI
 #endif
 
             public bool Playing => source != null && source.isPlaying;
+            public bool Busy => Playing || (started && last != null && last.loadState == AudioDataLoadState.Loading);
+
+            public void BeginSet() => started = false;
 
             private void Create(AudioZone zone)
             {
@@ -53,12 +107,21 @@ namespace Memories.Gameplay.UI
                 source.velocityUpdateMode = AudioVelocityUpdateMode.Dynamic;
             }
 
-            private void Configure(AudioZone zone, AudioZone.Layer layer, bool spatial)
+            private void Configure(AudioZone zone, AudioZone.Layer layer, AudioZone.ClipSettings settings, bool audition)
             {
                 if (source.outputAudioMixerGroup != zone.output) source.outputAudioMixerGroup = zone.output;
-                source.spatialBlend = spatial ? 1 : 0;
-                source.maxDistance = layer.maxDistance;
-                source.minDistance = layer.minDistance;
+                source.spatialBlend = audition ? 0 : (settings?.spatialBlend ?? (layer.spatial ? 1 : 0));
+                source.reverbZoneMix = settings?.reverbZoneMix ?? 1;
+                source.dopplerLevel = audition ? 0 : (settings?.dopplerLevel ?? 0);
+                source.spread = settings?.spread ?? 0;
+                source.minDistance = 0.01f;
+                source.maxDistance = settings?.maxDistance ?? layer.maxDistance;
+                source.minDistance = settings?.minDistance ?? layer.minDistance;
+                source.rolloffMode = settings?.rolloff ?? AudioRolloffMode.Linear;
+                if (source.rolloffMode == AudioRolloffMode.Custom)
+                    source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, settings.curve);
+                Vector2 pitch = settings?.pitch ?? layer.pitch;
+                source.pitch = Mathf.Lerp(pitch.x, pitch.y, pitchSample);
 #if !UNITY_WEBGL || UNITY_EDITOR
                 if (zone.echo && echo == null) echo = source.gameObject.AddComponent<AudioEchoFilter>();
                 if (echo != null)
@@ -108,25 +171,19 @@ namespace Memories.Gameplay.UI
                     Stop();
                     return;
                 }
-                bool spatial = layer.spatial && !audition;
 #if UNITY_EDITOR
-                if (source != null && (mode != layer.playback || last == null || Array.IndexOf(layer.clips, last) < 0)) Stop();
+                if (source != null && (mode != layer.playback || last == null || slot >= layer.clips.Length || layer.clips[slot] != last)) Stop();
 #endif
-                if (source == null)
+                if (source != null)
                 {
-                    if (!HasClip(layer)) return;
-                    Create(zone);
-                    mode = layer.playback;
-                    Configure(zone, layer, spatial);
-                }
+                    AudioZone.ClipSettings current = layer.SettingsAt(slot);
 #if UNITY_EDITOR
-                else if (!Application.isPlaying) Configure(zone, layer, spatial);
+                    if (!Application.isPlaying) Configure(zone, layer, current, audition);
 #endif
-                if (spatial) source.transform.position = layer.anchor != null ? layer.anchor.position : zone.WorldCenter;
-                source.volume = gain * layer.volume;
-                if (Playing || (started && mode == AudioZone.Playback.OnEnter)) return;
-                if (started && last != null && last.loadState == AudioDataLoadState.Loading) return;
-                if (started && mode == AudioZone.Playback.Random)
+                    UpdatePositionAndVolume(zone, layer, current, gain);
+                }
+                if (Busy || (started && (mode == AudioZone.Playback.OnEnter || mode == AudioZone.Playback.RandomSet))) return;
+                if (started && mode == AudioZone.Playback.Random && !layer.withoutPause)
                 {
                     if (!waiting)
                     {
@@ -136,20 +193,32 @@ namespace Memories.Gameplay.UI
                     delay -= dt;
                     if (delay > 0) return;
                 }
-                last = layer.Choose(last, random);
-                if (last == null) return;
+                slot = layer.ChooseIndex(last, random);
+                if (slot < 0) { Stop(); return; }
+                last = layer.clips[slot];
+                if (source == null) Create(zone);
+                mode = layer.playback;
                 waiting = false;
                 source.clip = last;
-                source.pitch = Mathf.Lerp(layer.pitch.x, layer.pitch.y, (float)random.NextDouble());
+                pitchSample = (float)random.NextDouble();
+                if (mode == AudioZone.Playback.Random || mode == AudioZone.Playback.RandomSet)
+                    volumeSample = (float)random.NextDouble();
+                AudioZone.ClipSettings settings = layer.SettingsAt(slot);
+                Configure(zone, layer, settings, audition);
+                UpdatePositionAndVolume(zone, layer, settings, gain);
                 source.loop = mode == AudioZone.Playback.Loop;
                 source.Play();
                 started = true;
             }
 
-            private static bool HasClip(AudioZone.Layer layer)
+            private void UpdatePositionAndVolume(AudioZone zone, AudioZone.Layer layer, AudioZone.ClipSettings settings, float gain)
             {
-                foreach (AudioClip clip in layer.clips) if (clip != null) return true;
-                return false;
+                source.volume = gain * (settings?.volume ?? layer.volume);
+                if (mode == AudioZone.Playback.Random || mode == AudioZone.Playback.RandomSet)
+                    source.volume *= Mathf.Lerp(layer.volumeRange.x, layer.volumeRange.y, volumeSample);
+                if (source.spatialBlend <= 0) return;
+                Transform anchor = settings != null ? settings.anchor : layer.anchor;
+                source.transform.position = anchor != null ? anchor.position : zone.WorldCenter;
             }
 
             public void Stop()
@@ -216,12 +285,16 @@ namespace Memories.Gameplay.UI
                     track.Voices[last].Stop();
                     track.Voices.RemoveAt(last);
                 }
+                if (auditionLayer < 0) track.UpdateSet(dt, random);
                 for (int i = 0; i < zone.layers.Length; i++)
                 {
                     if (i == track.Voices.Count) track.Voices.Add(new Voice());
                     Voice voice = track.Voices[i];
                     if (auditionLayer >= 0 && auditionLayer != i) { voice.Stop(); continue; }
-                    voice.Tick(zone, zone.layers[i], track.Gain, dt, random, auditionLayer >= 0);
+                    AudioZone.Layer layer = zone.layers[i];
+                    if (auditionLayer < 0 && layer != null && layer.playback == AudioZone.Playback.RandomSet &&
+                        layer.setNumber != track.ActiveSet) { voice.Stop(); continue; }
+                    voice.Tick(zone, layer, track.Gain, dt, random, auditionLayer >= 0);
                     if (voice.Playing) PlayingCount++;
                 }
             }

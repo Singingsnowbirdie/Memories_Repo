@@ -18,7 +18,25 @@ namespace Memories.Gameplay.UI
         {
             [InspectorName("Зациклить")] Loop,
             [InspectorName("Случайные звуки")] Random,
-            [InspectorName("Один раз при входе")] OnEnter
+            [InspectorName("Один раз при входе")] OnEnter,
+            [InspectorName("В случайном наборе")] RandomSet
+        }
+
+        [Serializable]
+        public sealed class ClipSettings
+        {
+            public bool individual;
+            [Range(0, 1)] public float volume = 1;
+            public Vector2 pitch = Vector2.one;
+            public Transform anchor;
+            [Range(0, 1)] public float spatialBlend;
+            [Range(0, 1.1f)] public float reverbZoneMix = 1;
+            [Range(0, 5)] public float dopplerLevel;
+            [Range(0, 360)] public float spread;
+            public AudioRolloffMode rolloff = AudioRolloffMode.Linear;
+            [Min(0.01f)] public float minDistance = 1;
+            [Min(0.02f)] public float maxDistance = 20;
+            public AnimationCurve curve = AnimationCurve.Linear(0, 1, 1, 0);
         }
 
         [Serializable]
@@ -28,27 +46,40 @@ namespace Memories.Gameplay.UI
             public bool enabled = true;
             public Playback playback;
             public AudioClip[] clips = Array.Empty<AudioClip>();
+            // Слоты, а не ссылки на ассеты: один клип может звучать из разных точек.
+            public ClipSettings[] clipSettings = Array.Empty<ClipSettings>();
             [Range(0, 1)] public float volume = 0.8f;
             public Vector2 pitch = Vector2.one;
             public Vector2 interval = new Vector2(5, 15);
+            public bool withoutPause;
+            public Vector2 volumeRange = Vector2.one;
+            [Min(1)] public int setNumber = 1;
             public bool avoidRepeat = true;
             public bool spatial;
             public Transform anchor;
             [Min(0.01f)] public float minDistance = 1;
             [Min(0.02f)] public float maxDistance = 20;
 
-            public AudioClip Choose(AudioClip previous, System.Random random)
+            public ClipSettings SettingsAt(int index)
             {
-                AudioClip selected = null;
+                if (index < 0 || index >= clipSettings.Length) return null;
+                ClipSettings settings = clipSettings[index];
+                return settings != null && settings.individual ? settings : null;
+            }
+
+            public int ChooseIndex(AudioClip previous, System.Random random)
+            {
+                int selected = -1;
                 int count = 0;
-                bool canRepeat = false;
-                foreach (AudioClip clip in clips)
+                int fallback = -1;
+                for (int i = 0; i < clips.Length; i++)
                 {
+                    AudioClip clip = clips[i];
                     if (clip == null) continue;
-                    if (avoidRepeat && clip == previous) { canRepeat = true; continue; }
-                    if (random.Next(++count) == 0) selected = clip;
+                    if (avoidRepeat && clip == previous) { fallback = i; continue; }
+                    if (random.Next(++count) == 0) selected = i;
                 }
-                return selected != null ? selected : canRepeat ? previous : null;
+                return selected >= 0 ? selected : fallback;
             }
         }
 
@@ -64,6 +95,9 @@ namespace Memories.Gameplay.UI
         [Range(0, 1)] public float lowerVolume = 0.35f;
         public AudioMixerGroup output;
         public Layer[] layers = { new Layer() };
+        public Vector2 setInterval = new Vector2(5, 15);
+        public bool setsWithoutPause;
+        public bool avoidRepeatSet = true;
         public bool echo;
         [Range(10, 5000)] public float echoDelay = 350;
         [Range(0, 1)] public float echoDecay = 0.3f;
@@ -105,14 +139,26 @@ namespace Memories.Gameplay.UI
         private void OnValidate()
         {
             size = Vector3.Max(size, Vector3.one * 0.01f);
+            setInterval.x = Mathf.Max(0, setInterval.x);
+            setInterval.y = Mathf.Max(setInterval.x, setInterval.y);
             foreach (Layer layer in layers)
             {
                 if (layer == null) continue;
                 layer.interval.x = Mathf.Max(0, layer.interval.x);
                 layer.interval.y = Mathf.Max(layer.interval.x, layer.interval.y);
+                layer.setNumber = Mathf.Max(1, layer.setNumber);
+                layer.volumeRange.x = Mathf.Clamp01(layer.volumeRange.x);
+                layer.volumeRange.y = Mathf.Clamp(layer.volumeRange.y, layer.volumeRange.x, 1);
                 layer.pitch.x = Mathf.Clamp(layer.pitch.x, 0.1f, 3);
                 layer.pitch.y = Mathf.Clamp(layer.pitch.y, layer.pitch.x, 3);
                 layer.maxDistance = Mathf.Max(layer.minDistance + 0.01f, layer.maxDistance);
+                foreach (ClipSettings settings in layer.clipSettings)
+                {
+                    if (settings == null) continue;
+                    settings.pitch.x = Mathf.Clamp(settings.pitch.x, 0.1f, 3);
+                    settings.pitch.y = Mathf.Clamp(settings.pitch.y, settings.pitch.x, 3);
+                    settings.maxDistance = Mathf.Max(settings.minDistance + 0.01f, settings.maxDistance);
+                }
             }
         }
 
