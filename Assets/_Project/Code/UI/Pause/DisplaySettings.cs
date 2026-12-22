@@ -64,6 +64,12 @@ namespace Memories.Gameplay.UI
         public int RenderScalePercent { get; private set; } = 100;
         internal GrassDensitySettings GrassDensity { get; }
         private const string PresetKey = "Memories.Options.GraphicsPreset";
+        private const string GlobalIlluminationKey = "Memories.Options.GlobalIllumination";
+        public bool GlobalIllumination
+        {
+            get => MemoriesGI.RuntimeEnabled;
+            private set => MemoriesGI.RuntimeEnabled = value;
+        }
         public GraphicsPreset Preset { get; private set; }
         public int ShadowDistance { get; private set; } = 50;
         private RenderPipelineAsset originalOverride;
@@ -94,6 +100,8 @@ namespace Memories.Gameplay.UI
         // Fixed presets leave the individual preferences intact for the return to Custom.
         private int LoadQuality(GraphicsPreset preset)
         {
+            GlobalIllumination = preset == GraphicsPreset.High ||
+                (preset == GraphicsPreset.Custom && PlayerPrefs.GetInt(GlobalIlluminationKey, 0) == 1);
             SimpleGeometry = ReadGeometry(preset);
             if (preset != GraphicsPreset.Custom)
             {
@@ -138,6 +146,13 @@ namespace Memories.Gameplay.UI
             ApplyPreset(camera, preset);
         }
 
+        public void SetGlobalIllumination(bool enabled)
+        {
+            if (GlobalIllumination == enabled) return;
+            GlobalIllumination = enabled;
+            Preset = GraphicsPreset.Custom;
+        }
+
         public void SetGrassDensity(int percent)
         {
             if (percent < 25 || percent > 100 || percent % 25 != 0 || percent == GrassDensity.Percent) return;
@@ -163,6 +178,7 @@ namespace Memories.Gameplay.UI
                 return;
             }
             PlayerPrefs.SetInt(GeometryKey, SimpleGeometry ? 1 : 0);
+            PlayerPrefs.SetInt(GlobalIlluminationKey, GlobalIllumination ? 1 : 0);
             PlayerPrefs.SetInt(GrassDensitySettings.Key, GrassDensity.Percent);
             PlayerPrefs.SetInt(RealtimeShadowsKey, (int)RealtimeShadows);
             PlayerPrefs.SetInt(ShadowDistanceKey, ShadowDistance);

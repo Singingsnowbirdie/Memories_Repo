@@ -26,7 +26,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: 880700001}
-  m_RendererFeatureMap: 616a7e3400000000
+  - {fileID: 880700002}
+  m_RendererFeatureMap: 616a7e3400000000626a7e3400000000
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -55,6 +56,20 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+--- !u!114 &880700002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60c349756179ff4bac80c480b4b2c0c, type: 3}
+  m_Name: Memories GI
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.MemoriesGI
+  m_Active: 1
+  settings: {fileID: 2100000, guid: e4d77ec01c474e543b290b82dcfdac19, type: 2}
 --- !u!114 &880700001
 MonoBehaviour:
   m_ObjectHideFlags: 0

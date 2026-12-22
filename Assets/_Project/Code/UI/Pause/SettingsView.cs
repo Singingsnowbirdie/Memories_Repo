@@ -46,6 +46,7 @@ namespace Memories.Gameplay.UI
         public Observable<int> ShadowDistanceChanged => shadowDistanceDropdown.onValueChanged.AsObservable().Select(i => Distances[i]);
         public Observable<ContactShadowQuality> ContactShadowsChanged => contactShadowsDropdown.onValueChanged.AsObservable().Select(i => ContactModes[i]);
         public Observable<bool> SimpleGeometryChanged => geometryDropdown.onValueChanged.AsObservable().Select(i => i == 1);
+        public Observable<bool> GlobalIlluminationChanged => globalIlluminationDropdown.onValueChanged.AsObservable().Select(i => i == 1);
         public Observable<int> GrassDensityChanged => grassDensityDropdown.onValueChanged.AsObservable().Select(i => (i + 1) * 25);
         public Observable<AntialiasingMode> AntiAliasingChanged => antiAliasingDropdown.onValueChanged.AsObservable().Select(i => AntiAliasingModes[i]);
         public Observable<int> RenderScaleChanged => renderScaleDropdown.onValueChanged.AsObservable().Select(i => 50 + i * DisplaySettings.RenderScaleStep);
@@ -59,6 +60,7 @@ namespace Memories.Gameplay.UI
         [SerializeField] private Slider sensitivitySlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsAccept, settingsCancel;
         [SerializeField] private TMP_Dropdown geometryDropdown;
+        [SerializeField] private TMP_Dropdown globalIlluminationDropdown;
         [SerializeField] private Button brightnessButton;
         [SerializeField] private TMP_Dropdown presetDropdown, fullScreenDropdown, resolutionDropdown;
         [SerializeField] private TMP_Dropdown realtimeShadowsDropdown, shadowDistanceDropdown, contactShadowsDropdown;
@@ -155,6 +157,7 @@ namespace Memories.Gameplay.UI
             contactShadowsDropdown.interactable = contactSupported;
             contactShadowsDropdown.SetValueWithoutNotify(Array.IndexOf(ContactModes, display.ContactShadows));
             geometryDropdown.SetValueWithoutNotify(display.SimpleGeometry ? 1 : 0);
+            globalIlluminationDropdown.SetValueWithoutNotify(display.GlobalIllumination ? 1 : 0);
             grassDensityDropdown.SetValueWithoutNotify(display.GrassDensity.Percent / 25 - 1);
             antiAliasingDropdown.SetValueWithoutNotify(Array.IndexOf(AntiAliasingModes, display.AntiAliasing));
             renderScaleDropdown.SetValueWithoutNotify((display.RenderScalePercent - 50) / DisplaySettings.RenderScaleStep);

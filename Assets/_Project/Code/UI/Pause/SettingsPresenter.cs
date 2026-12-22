@@ -82,6 +82,7 @@ namespace Memories.Gameplay.UI
             }
 
             BindQuality(view.PresetChanged, preset => display.SetPreset(camera, preset));
+            BindQuality(view.GlobalIlluminationChanged, display.SetGlobalIllumination);
             BindQuality(view.SimpleGeometryChanged, display.SetSimpleGeometry);
             BindQuality(view.GrassDensityChanged, display.SetGrassDensity);
             BindQuality(view.AntiAliasingChanged, mode => display.SetAntiAliasing(camera, mode));
