@@ -36,6 +36,7 @@ namespace Memories.Gameplay.UI
             private AudioEchoFilter echo;
             private AudioLowPassFilter lowPass;
             private AudioHighPassFilter highPass;
+            private AudioChorusFilter chorus;
             private AudioReverbFilter reverb;
 #endif
 
@@ -77,6 +78,18 @@ namespace Memories.Gameplay.UI
                 {
                     highPass.enabled = zone.highPass;
                     highPass.cutoffFrequency = zone.highPassCutoff;
+                }
+                if (zone.chorus && chorus == null) chorus = source.gameObject.AddComponent<AudioChorusFilter>();
+                if (chorus != null)
+                {
+                    chorus.enabled = zone.chorus;
+                    chorus.dryMix = zone.chorusDryMix;
+                    chorus.wetMix1 = zone.chorusWetMix1;
+                    chorus.wetMix2 = zone.chorusWetMix2;
+                    chorus.wetMix3 = zone.chorusWetMix3;
+                    chorus.delay = zone.chorusDelay;
+                    chorus.rate = zone.chorusRate;
+                    chorus.depth = zone.chorusDepth;
                 }
                 if (zone.reverb != AudioReverbPreset.Off && reverb == null)
                     reverb = source.gameObject.AddComponent<AudioReverbFilter>();

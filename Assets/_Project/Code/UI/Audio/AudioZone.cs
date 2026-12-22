@@ -72,6 +72,14 @@ namespace Memories.Gameplay.UI
         [Range(10, 22000)] public float cutoff = 3200;
         public bool highPass;
         [Range(10, 22000)] public float highPassCutoff = 100;
+        public bool chorus;
+        [Range(0, 1)] public float chorusDryMix = 0.5f;
+        [Range(0, 1)] public float chorusWetMix1 = 0.5f;
+        [Range(0, 1)] public float chorusWetMix2 = 0.5f;
+        [Range(0, 1)] public float chorusWetMix3 = 0.5f;
+        [Range(0.1f, 100)] public float chorusDelay = 40;
+        [Range(0, 20)] public float chorusRate = 0.8f;
+        [Range(0, 1)] public float chorusDepth = 0.03f;
 
         public Vector3 WorldCenter => transform.TransformPoint(center);
         public Vector3 WorldSize

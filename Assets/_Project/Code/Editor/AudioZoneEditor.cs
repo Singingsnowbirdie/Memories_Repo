@@ -116,6 +116,16 @@ namespace Memories.Editor
                 Field("reverb", "Реверберация");
                 if (Field("lowPass", "Фильтр низких частот").boolValue) Field("cutoff", "Частота среза, Гц");
                 if (Field("highPass", "Фильтр высоких частот").boolValue) Field("highPassCutoff", "Частота среза, Гц");
+                if (Field("chorus", "Хорус").boolValue)
+                {
+                    Field("chorusDryMix", "Исходный сигнал");
+                    Field("chorusWetMix1", "Голос 1");
+                    Field("chorusWetMix2", "Голос 2");
+                    Field("chorusWetMix3", "Голос 3");
+                    Field("chorusDelay", "Задержка, мс");
+                    Field("chorusRate", "Частота модуляции, Гц");
+                    Field("chorusDepth", "Глубина модуляции");
+                }
                 EditorGUILayout.HelpBox("В WebGL эти фильтры отключены.", MessageType.Info);
             }
             if (serializedObject.ApplyModifiedProperties()) SceneView.RepaintAll();
