@@ -29,6 +29,7 @@ namespace Memories.Gameplay.Memories
         private int exitHolds;
         private int diagnosticFrame;
 
+        [System.Diagnostics.Conditional("MEMORIES_MEMORY_DIAGNOSTICS")]
         private void TraceMemory(string message) => Debug.Log(
             $"[MemoryDiag][Comic] t={Time.realtimeSinceStartupAsDouble:F3} frame={Time.frameCount} id={currentId} page={diagnosticFrame} showing={showingFrame} advance={advanceRequested} holds={exitHolds} {message}");
 

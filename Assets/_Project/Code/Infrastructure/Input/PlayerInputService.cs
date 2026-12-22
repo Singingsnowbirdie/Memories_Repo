@@ -144,6 +144,7 @@ namespace Memories.Infrastructure.Input
             Cursor.visible = previousVisibility;
         }
 
+        [System.Diagnostics.Conditional("MEMORIES_MEMORY_DIAGNOSTICS")]
         private void TraceAdvance(string message) => Debug.Log(
             $"[MemoryDiag][Input] t={Time.realtimeSinceStartupAsDouble:F3} frame={Time.frameCount} active={active} paused={paused} pending={advancePending} {message}");
 

@@ -30,6 +30,7 @@ namespace Memories.Bootstrap
         private SessionLifetimeScope SessionScope => getSessionScope();
         private bool IsRunning => LocationScope != null;
         public bool IsBusy => transitioning;
+        [System.Diagnostics.Conditional("MEMORIES_MEMORY_DIAGNOSTICS")]
         private static void TraceLoad(string path, string message) => Debug.Log(
             $"[MemoryDiag][Load] t={Time.realtimeSinceStartupAsDouble:F3} frame={Time.frameCount} path={path} {message}");
         public Scene CurrentScene { get; private set; }
