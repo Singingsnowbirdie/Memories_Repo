@@ -123,8 +123,10 @@ namespace Memories.Gameplay.Reactions
                 source == null || !source.isActiveAndEnabled) return false;
             return TryRun(source, allowDuringMemory: true, manualHint: manualHint);
         }
-        public bool TryRun(UnityEngine.Object source, bool allowDuringMemory = false, bool manualHint = false) =>
-            !disposed && TryGet(source, out Binding binding) && binding.Runner.TryRun(binding.Graph, allowDuringMemory, manualHint);
+        public bool TryRun(UnityEngine.Object source, bool allowDuringMemory = false, bool manualHint = false,
+            Action onCompleted = null) =>
+            !disposed && TryGet(source, out Binding binding) &&
+            binding.Runner.TryRun(binding.Graph, allowDuringMemory, manualHint, onCompleted);
         public bool IsRunning(UnityEngine.Object source) => TryGet(source, out Binding binding) && binding.Runner.IsRunning;
         public string CaptureHints(UnityEngine.Object source) => TryGet(source, out Binding binding) ? binding.Runner.CaptureHints() : "";
         public void RestoreHints(UnityEngine.Object source, string state)

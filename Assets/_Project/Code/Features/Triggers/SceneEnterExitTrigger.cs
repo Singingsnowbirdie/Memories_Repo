@@ -74,17 +74,28 @@ namespace Memories.Gameplay.Triggers
             if (exitBinding != null) reactions?.RestoreHints(exitBinding, saved.exitHints);
         }
 
-        public bool TryActivateEnter() => TryActivate(enterBinding, ref entered);
-        public bool TryActivateExit() => TryActivate(exitBinding, ref exited);
+        public bool TryActivateEnter() => TryActivate(enterBinding, entered, MarkEntered);
+        public bool TryActivateExit() => TryActivate(exitBinding, exited, MarkExited);
 
-        private bool TryActivate(ReactionGraphBinding binding, ref bool fired)
+        private bool TryActivate(ReactionGraphBinding binding, bool fired, System.Action onCompleted)
         {
             if (!isActiveAndEnabled || reactions == null || binding == null || !binding.isActiveAndEnabled ||
                 binding.Graph == null || (binding.Graph.RunOnce && fired)) return false;
-            if (!reactions.TryRun(binding)) return false;
-            fired = true;
+            return reactions.TryRun(binding, onCompleted: onCompleted);
+        }
+
+        private void MarkEntered()
+        {
+            if (this == null) return;
+            entered = true;
             GetComponent<ObjectStateTracker>()?.Capture();
-            return true;
+        }
+
+        private void MarkExited()
+        {
+            if (this == null) return;
+            exited = true;
+            GetComponent<ObjectStateTracker>()?.Capture();
         }
 
         private void Awake()

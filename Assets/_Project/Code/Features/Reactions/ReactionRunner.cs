@@ -25,7 +25,7 @@ namespace Memories.Gameplay.Reactions
         private readonly CancellationToken sessionToken;
         private bool controlsHeld;
         private CancellationTokenSource playback;
-        private bool fired;
+        private bool completed;
         private readonly ReactionActionExecutor actions;
         private readonly ReactionRunValidator validator;
         private readonly ReactionHints hints;
@@ -66,18 +66,18 @@ namespace Memories.Gameplay.Reactions
         }
 
         public bool CanRun(ReactionGraph graph, bool allowDuringMemory = false) => !sessionToken.IsCancellationRequested && graph != null && !IsRunning &&
-            !(graph.RunOnce && fired) && (memories == null || memories.CanStartPlayback ||
+            !(graph.RunOnce && completed) && (memories == null || memories.CanStartPlayback ||
                 (allowDuringMemory && memories.IsPlaying));
-        public bool TryRun(ReactionGraph graph, bool allowDuringMemory = false, bool manualHint = false)
+        public bool TryRun(ReactionGraph graph, bool allowDuringMemory = false, bool manualHint = false,
+            Action onCompleted = null)
         {
             if (!CanRun(graph, allowDuringMemory)) return false;
             if (!validator.Validate(graph, hintOwner != null, currentHintId)) return false;
             isManualHint = manualHint;
             ShowedHintText = false;
-            fired = true;
             playback = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
             manager.Started(this);
-            RunAsync(graph, playback).Forget();
+            RunAsync(graph, playback, onCompleted).Forget();
             return true;
         }
         public void Stop()
@@ -88,7 +88,7 @@ namespace Memories.Gameplay.Reactions
 
         public void Dispose() => Stop();
 
-        private async UniTask RunAsync(ReactionGraph graph, CancellationTokenSource source)
+        private async UniTask RunAsync(ReactionGraph graph, CancellationTokenSource source, Action onCompleted)
         {
             try
             {
@@ -98,6 +98,9 @@ namespace Memories.Gameplay.Reactions
                     controlsHeld = true;
                 }
                 await RunPathAsync(ReactionGraph.Next(graph.nodes.OfType<ReactionStartNode>().Single()), source);
+                source.Token.ThrowIfCancellationRequested();
+                completed = true;
+                onCompleted?.Invoke();
             }
             catch (OperationCanceledException) { }
             catch (Exception exception) { Debug.LogException(exception, owner); }
@@ -263,7 +266,8 @@ namespace Memories.Gameplay.Reactions
                 if (!memories.CanOpen(action.MemoryId, true))
                     await UniTask.WaitUntil(() => memories.CanOpen(action.MemoryId, true), cancellationToken: source.Token);
                 bool alreadyCollected = memories.HasCollected(action.MemoryId);
-                if (!memories.Open(action.MemoryId, action.MemoryGraph, true)) return;
+                if (!memories.Open(action.MemoryId, action.MemoryGraph, true))
+                    throw new InvalidOperationException("Не удалось открыть воспоминание: " + action.MemoryId);
                 ownsMemory = true;
                 UniTask memoryFinished = memories.WaitForCompletionAsync(source.Token);
                 await memories.WaitForFirstFrameAsync(source.Token);
@@ -289,7 +293,9 @@ namespace Memories.Gameplay.Reactions
                 }
                 await UniTask.WhenAll(ReleaseMemoryAsync(),
                     RunPathAsync(ReactionGraph.Next(action), source, checkedCustomCondition, returns));
-                if (!alreadyCollected && memories.HasCollected(action.MemoryId) && action.FirstCompletionText != null)
+                // Прерванный первый просмотр тоже завершает ожидание, но не добавляет воспоминание.
+                if (!memories.HasCollected(action.MemoryId)) throw new OperationCanceledException();
+                if (!alreadyCollected && action.FirstCompletionText != null)
                     await texts.ShowAsync(action.FirstCompletionText, source.Token);
                 return;
             }

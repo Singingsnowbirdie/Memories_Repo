@@ -49,17 +49,20 @@ namespace Memories.Gameplay.Triggers
             if (GraphBinding != null)
             {
                 if (!graphBinding.isActiveAndEnabled || Graph == null || reactions == null || (Graph.RunOnce && fired)) return false;
-                bool wasFired = fired;
-                fired = true;
-                if (!reactions.TryRun(this)) { fired = wasFired; return false; }
-                GetComponent<ObjectStateTracker>()?.Capture();
-                return true;
+                return reactions.TryRun(this, onCompleted: MarkCompleted);
             }
             if (triggerOnce && fired) return false;
             if (triggerEvent == null || !triggerEvent.isActiveAndEnabled || !triggerEvent.TryExecute()) return false;
             fired = true;
             return true;
         }
+        private void MarkCompleted()
+        {
+            if (this == null) return;
+            fired = true;
+            GetComponent<ObjectStateTracker>()?.Capture();
+        }
+
         private void Awake()
         {
             graphBinding = GetComponent<ReactionGraphBinding>();

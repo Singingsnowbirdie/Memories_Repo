@@ -24,7 +24,7 @@ MonoBehaviour:
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       connections:
       - fieldName: next
-        node: {fileID: 910000000000000012}
+        node: {fileID: 990830001}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -33,10 +33,7 @@ MonoBehaviour:
     - _fieldName: next
       _node: {fileID: -3774899795682490377}
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: previous
-        node: {fileID: 990830001}
-        reroutePoints: []
+      connections: []
       _direction: 1
       _connectionType: 1
       _typeConstraint: 0
@@ -118,7 +115,7 @@ MonoBehaviour:
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       connections:
       - fieldName: next
-        node: {fileID: -3774899795682490377}
+        node: {fileID: 910000000000000012}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -127,7 +124,10 @@ MonoBehaviour:
     - _fieldName: next
       _node: {fileID: 990830001}
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections: []
+      connections:
+      - fieldName: previous
+        node: {fileID: -3774899795682490377}
+        reroutePoints: []
       _direction: 1
       _connectionType: 1
       _typeConstraint: 0
@@ -200,7 +200,7 @@ MonoBehaviour:
       _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       connections:
       - fieldName: previous
-        node: {fileID: -3774899795682490377}
+        node: {fileID: 990830001}
         reroutePoints: []
       _direction: 1
       _connectionType: 1
