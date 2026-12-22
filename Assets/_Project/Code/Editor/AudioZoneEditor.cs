@@ -9,6 +9,8 @@ namespace Memories.Editor
     public sealed class AudioZoneEditor : UnityEditor.Editor
     {
         private readonly BoxBoundsHandle bounds = new BoxBoundsHandle();
+        private static readonly GUIContent PanLabel = new GUIContent("Панорама (Л / П)",
+            "−1 — левый канал, 0 — центр, +1 — правый канал. Для фиксированной панорамы используйте 2D (Spatial Blend = 0).");
         private bool effects;
         private bool editBounds = true;
 
@@ -103,6 +105,11 @@ namespace Memories.Editor
                         using (new EditorGUI.DisabledScope(!CanListen(zone) || !enabled.boolValue))
                             if (GUILayout.Button(new GUIContent("▶", "Слушать только этот слой без привязки к камере"), GUILayout.Width(32)))
                                 AudioSourcePreviewWindow.Listen(zone, i);
+                        if (GUILayout.Button(new GUIContent("Копия", "Дублировать слой"), GUILayout.Width(52)))
+                        {
+                            DuplicateLayer(layers, i);
+                            break;
+                        }
                         if (GUILayout.Button(new GUIContent("×", "Удалить слой"), GUILayout.Width(25)))
                         {
                             layers.DeleteArrayElementAtIndex(i);
@@ -145,6 +152,16 @@ namespace Memories.Editor
                 EditorGUILayout.HelpBox("В WebGL эти фильтры отключены.", MessageType.Info);
             }
             if (serializedObject.ApplyModifiedProperties()) SceneView.RepaintAll();
+        }
+
+        private static void DuplicateLayer(SerializedProperty layers, int index)
+        {
+            AudioZone.Layer original = (AudioZone.Layer)layers.GetArrayElementAtIndex(index).boxedValue;
+            layers.InsertArrayElementAtIndex(index + 1);
+            SerializedProperty copy = layers.GetArrayElementAtIndex(index + 1);
+            copy.boxedValue = original;
+            copy.FindPropertyRelative("title").stringValue = original.title + " (копия)";
+            copy.isExpanded = true;
         }
 
         private static bool CanListen(AudioZone zone) => !EditorApplication.isPlayingOrWillChangePlaymode &&
@@ -255,6 +272,7 @@ namespace Memories.Editor
             EditorGUILayout.LabelField("Для клипов без своих настроек", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(layer.FindPropertyRelative("volume"), new GUIContent("Громкость"));
             EditorGUILayout.PropertyField(layer.FindPropertyRelative("pitch"), new GUIContent("Pitch, от / до"));
+            EditorGUILayout.PropertyField(layer.FindPropertyRelative("panStereo"), PanLabel);
             SerializedProperty spatial = layer.FindPropertyRelative("spatial");
             EditorGUILayout.PropertyField(spatial, new GUIContent("3D-звук"));
             if (spatial.boolValue)
@@ -274,6 +292,7 @@ namespace Memories.Editor
                 {
                     volume = layer.FindPropertyRelative("volume").floatValue,
                     pitch = layer.FindPropertyRelative("pitch").vector2Value,
+                    panStereo = layer.FindPropertyRelative("panStereo").floatValue,
                     spatialBlend = layer.FindPropertyRelative("spatial").boolValue ? 1 : 0,
                     anchor = layer.FindPropertyRelative("anchor").objectReferenceValue as Transform,
                     minDistance = layer.FindPropertyRelative("minDistance").floatValue,
@@ -293,6 +312,7 @@ namespace Memories.Editor
 
             Draw("volume", "Громкость");
             Draw("pitch", "Pitch, от / до");
+            EditorGUILayout.PropertyField(entry.FindPropertyRelative("panStereo"), PanLabel);
             Draw("anchor", "Источник");
             float blend = Draw("spatialBlend", "Spatial Blend (2D → 3D)").floatValue;
             float reverb = Draw("reverbZoneMix", "Reverb Zone Mix").floatValue;

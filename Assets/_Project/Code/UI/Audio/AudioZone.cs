@@ -27,6 +27,7 @@ namespace Memories.Gameplay.UI
         {
             public bool individual;
             [Range(0, 1)] public float volume = 1;
+            [Range(-1, 1)] public float panStereo;
             public Vector2 pitch = Vector2.one;
             public Transform anchor;
             [Range(0, 1)] public float spatialBlend;
@@ -49,6 +50,7 @@ namespace Memories.Gameplay.UI
             // Слоты, а не ссылки на ассеты: один клип может звучать из разных точек.
             public ClipSettings[] clipSettings = Array.Empty<ClipSettings>();
             [Range(0, 1)] public float volume = 0.8f;
+            [Range(-1, 1)] public float panStereo;
             public Vector2 pitch = Vector2.one;
             public Vector2 interval = new Vector2(5, 15);
             public bool withoutPause;

@@ -111,6 +111,7 @@ namespace Memories.Gameplay.UI
             {
                 if (source.outputAudioMixerGroup != zone.output) source.outputAudioMixerGroup = zone.output;
                 source.spatialBlend = audition ? 0 : (settings?.spatialBlend ?? (layer.spatial ? 1 : 0));
+                source.panStereo = settings?.panStereo ?? layer.panStereo;
                 source.reverbZoneMix = settings?.reverbZoneMix ?? 1;
                 source.dopplerLevel = audition ? 0 : (settings?.dopplerLevel ?? 0);
                 source.spread = settings?.spread ?? 0;

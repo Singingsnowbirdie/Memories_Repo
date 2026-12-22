@@ -20,6 +20,15 @@ namespace Memories.Gameplay.UI
             subscription?.Dispose();
             this.settings = settings;
             this.channel = channel;
+            if (channel == AudioChannel.Music)
+            {
+                // Музыка локаций и воспоминаний не участвует в акустике сцены.
+                if (source == null) source = GetComponent<AudioSource>();
+                source.bypassEffects = true;
+                source.bypassListenerEffects = true;
+                source.bypassReverbZones = true;
+                source.reverbZoneMix = 0f;
+            }
             subscription = settings.Changed.Subscribe(_ => Apply());
             Apply();
         }
