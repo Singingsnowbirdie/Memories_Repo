@@ -50,11 +50,12 @@ namespace Memories.Editor
             }
         }
 
-        public void Tick(Vector3 listener)
+        public void Tick(Vector3 listener, bool soloZone)
         {
             foreach (Voice voice in voices)
             {
                 if (voice.Copy == null) continue;
+                voice.Copy.mute = soloZone || (voice.Original != null && voice.Original.mute);
                 if (voice.Original == null || !voice.Original.isActiveAndEnabled ||
                     (voice.Randomizer != null && !voice.Randomizer.isActiveAndEnabled))
                 {

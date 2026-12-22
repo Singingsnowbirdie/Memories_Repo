@@ -1,0 +1,119 @@
+using System;
+using UnityEngine;
+using UnityEngine.Audio;
+
+namespace Memories.Gameplay.UI
+{
+    [DisallowMultipleComponent, AddComponentMenu("Memories/Аудиозона")]
+    public sealed class AudioZone : MonoBehaviour
+    {
+        public enum Blend
+        {
+            [InspectorName("Смешивать")] Mix,
+            [InspectorName("Приглушать нижние")] Duck,
+            [InspectorName("Замещать нижние")] Replace
+        }
+
+        public enum Playback
+        {
+            [InspectorName("Зациклить")] Loop,
+            [InspectorName("Случайные звуки")] Random,
+            [InspectorName("Один раз при входе")] OnEnter
+        }
+
+        [Serializable]
+        public sealed class Layer
+        {
+            public string title = "Новый слой";
+            public bool enabled = true;
+            public Playback playback;
+            public AudioClip[] clips = Array.Empty<AudioClip>();
+            [Range(0, 1)] public float volume = 0.8f;
+            public Vector2 pitch = Vector2.one;
+            public Vector2 interval = new Vector2(5, 15);
+            public bool avoidRepeat = true;
+            public bool spatial;
+            public Transform anchor;
+            [Min(0.01f)] public float minDistance = 1;
+            [Min(0.02f)] public float maxDistance = 20;
+
+            public AudioClip Choose(AudioClip previous, System.Random random)
+            {
+                AudioClip selected = null;
+                int count = 0;
+                bool canRepeat = false;
+                foreach (AudioClip clip in clips)
+                {
+                    if (clip == null) continue;
+                    if (avoidRepeat && clip == previous) { canRepeat = true; continue; }
+                    if (random.Next(++count) == 0) selected = clip;
+                }
+                return selected != null ? selected : canRepeat ? previous : null;
+            }
+        }
+
+        public Vector3 center;
+        public Vector3 size = new Vector3(8, 4, 8);
+        public Color color = new Color(0.18f, 0.8f, 0.65f);
+        [Min(0)] public float transition = 2;
+        [Min(0)] public float fadeIn = 1;
+        [Min(0)] public float fadeOut = 1.5f;
+        [Range(0, 1)] public float volume = 1;
+        public int priority;
+        public Blend blend;
+        [Range(0, 1)] public float lowerVolume = 0.35f;
+        public AudioMixerGroup output;
+        public Layer[] layers = { new Layer() };
+        public bool echo;
+        [Range(10, 5000)] public float echoDelay = 350;
+        [Range(0, 1)] public float echoDecay = 0.3f;
+        public AudioReverbPreset reverb = AudioReverbPreset.Off;
+        public bool lowPass;
+        [Range(10, 22000)] public float cutoff = 3200;
+
+        public Vector3 WorldCenter => transform.TransformPoint(center);
+        public Vector3 WorldSize
+        {
+            get
+            {
+                Vector3 scale = transform.lossyScale;
+                return Vector3.Scale(size, new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z)));
+            }
+        }
+
+        // Обе границы — ориентированные параллелепипеды. Ширина перехода всегда в метрах.
+        public float Weight(Vector3 listener)
+        {
+            Vector3 local = Quaternion.Inverse(transform.rotation) * (listener - WorldCenter);
+            Vector3 half = WorldSize * 0.5f;
+            float outside = Mathf.Max(Mathf.Abs(local.x) - half.x,
+                Mathf.Max(Mathf.Abs(local.y) - half.y, Mathf.Abs(local.z) - half.z));
+            if (outside <= 0) return 1;
+            return transition <= 0 ? 0 : Mathf.SmoothStep(1, 0, outside / transition);
+        }
+
+        private void OnValidate()
+        {
+            size = Vector3.Max(size, Vector3.one * 0.01f);
+            foreach (Layer layer in layers)
+            {
+                if (layer == null) continue;
+                layer.interval.x = Mathf.Max(0, layer.interval.x);
+                layer.interval.y = Mathf.Max(layer.interval.x, layer.interval.y);
+                layer.pitch.x = Mathf.Clamp(layer.pitch.x, 0.1f, 3);
+                layer.pitch.y = Mathf.Clamp(layer.pitch.y, layer.pitch.x, 3);
+                layer.maxDistance = Mathf.Max(layer.minDistance + 0.01f, layer.maxDistance);
+            }
+        }
+
+#if UNITY_EDITOR
+        private void Reset()
+        {
+            AudioMixer mixer = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioMixer>("Assets/_Project/MainAudioMixer.mixer");
+            if (mixer != null)
+                foreach (AudioMixerGroup group in mixer.FindMatchingGroups("Ambience"))
+                    if (group.name == "Ambience") { output = group; break; }
+        }
+#endif
+    }
+}

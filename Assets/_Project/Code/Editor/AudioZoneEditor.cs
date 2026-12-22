@@ -1,0 +1,222 @@
+using Memories.Gameplay.UI;
+using UnityEditor;
+using UnityEditor.IMGUI.Controls;
+using UnityEngine;
+
+namespace Memories.Editor
+{
+    [CustomEditor(typeof(AudioZone))]
+    public sealed class AudioZoneEditor : UnityEditor.Editor
+    {
+        private readonly BoxBoundsHandle bounds = new BoxBoundsHandle();
+        private bool effects;
+        private bool editBounds = true;
+
+        private void OnEnable()
+        {
+            SerializedProperty layers = serializedObject.FindProperty("layers");
+            if (layers.arraySize == 1) layers.GetArrayElementAtIndex(0).isExpanded = true;
+        }
+
+        [MenuItem("GameObject/Memories/Аудиозона", false, 10)]
+        private static void Create(MenuCommand command)
+        {
+            GameObject parent = command.context as GameObject;
+            GameObject obj = new GameObject("Аудиозона");
+            GameObjectUtility.SetParentAndAlign(obj, parent);
+            if (parent == null && SceneView.lastActiveSceneView != null)
+                obj.transform.position = SceneView.lastActiveSceneView.pivot;
+            obj.AddComponent<AudioZone>();
+            GameObjectUtility.EnsureUniqueNameForSibling(obj);
+            Undo.RegisterCreatedObjectUndo(obj, "Создать аудиозону");
+            Selection.activeGameObject = obj;
+        }
+
+        private SerializedProperty Field(string key, string label)
+        {
+            SerializedProperty property = serializedObject.FindProperty(key);
+            EditorGUILayout.PropertyField(property, new GUIContent(label));
+            return property;
+        }
+
+        public override void OnInspectorGUI()
+        {
+            AudioZone zone = (AudioZone)target;
+            serializedObject.Update();
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                editBounds = GUILayout.Toggle(editBounds, "Изменить границы", "Button");
+                using (new EditorGUI.DisabledScope(!CanListen(zone)))
+                    if (GUILayout.Button("Слушать зону")) AudioSourcePreviewWindow.Listen(zone);
+                if (GUILayout.Button("Стоп", GUILayout.Width(54))) AudioSourcePreviewWindow.StopPreview();
+            }
+            if (EditorUtility.audioMasterMute)
+                EditorGUILayout.HelpBox("Звук редактора отключён (Mute Audio).", MessageType.Info);
+            Field("color", "Цвет зоны");
+            Field("center", "Центр");
+            Field("size", "Размер");
+            Field("transition", "Переход снаружи, м");
+            Field("fadeIn", "Появление, с");
+            Field("fadeOut", "Затухание, с");
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Сведение", EditorStyles.boldLabel);
+            Field("volume", "Громкость зоны");
+            if (Field("output", "Группа микшера").objectReferenceValue == null)
+                EditorGUILayout.HelpBox("Группа не выбрана. Для окружения используйте MainAudioMixer / Ambience.", MessageType.Warning);
+            Field("priority", "Приоритет");
+            SerializedProperty blend = Field("blend", "При пересечении");
+            if (blend.enumValueIndex == (int)AudioZone.Blend.Duck)
+                Field("lowerVolume", "Оставить от фона");
+            if (blend.enumValueIndex != 0)
+                EditorGUILayout.HelpBox("Влияет только на аудиозоны с меньшим приоритетом.", MessageType.None);
+
+            EditorGUILayout.Space();
+            SerializedProperty layers = serializedObject.FindProperty("layers");
+            EditorGUILayout.LabelField("Звуковые слои  ·  " + layers.arraySize, EditorStyles.boldLabel);
+            for (int i = 0; i < layers.arraySize; i++)
+            {
+                SerializedProperty layer = layers.GetArrayElementAtIndex(i);
+                using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+                {
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        layer.isExpanded = EditorGUI.Foldout(GUILayoutUtility.GetRect(16, 18, GUILayout.Width(16)), layer.isExpanded, GUIContent.none, true);
+                        SerializedProperty enabled = layer.FindPropertyRelative("enabled");
+                        enabled.boolValue = GUILayout.Toggle(enabled.boolValue, GUIContent.none, GUILayout.Width(17));
+                        EditorGUILayout.PropertyField(layer.FindPropertyRelative("title"), GUIContent.none, GUILayout.MinWidth(65));
+                        using (new EditorGUI.DisabledScope(!CanListen(zone) || !enabled.boolValue))
+                            if (GUILayout.Button(new GUIContent("▶", "Слушать только этот слой без привязки к камере"), GUILayout.Width(32)))
+                                AudioSourcePreviewWindow.Listen(zone, i);
+                        if (GUILayout.Button(new GUIContent("×", "Удалить слой"), GUILayout.Width(25)))
+                        {
+                            layers.DeleteArrayElementAtIndex(i);
+                            break;
+                        }
+                    }
+                    if (layer.isExpanded) DrawLayer(layer);
+                }
+            }
+            if (GUILayout.Button("+ Добавить слой"))
+            {
+                int index = layers.arraySize;
+                layers.arraySize++;
+                SerializedProperty added = layers.GetArrayElementAtIndex(index);
+                added.boxedValue = new AudioZone.Layer();
+                added.isExpanded = true;
+            }
+
+            effects = EditorGUILayout.Foldout(effects, "Эффекты зоны", true);
+            if (effects)
+            {
+                if (Field("echo", "Эхо").boolValue)
+                {
+                    Field("echoDelay", "Задержка, мс");
+                    Field("echoDecay", "Повтор");
+                }
+                Field("reverb", "Реверберация");
+                if (Field("lowPass", "Фильтр низких частот").boolValue) Field("cutoff", "Частота среза, Гц");
+                EditorGUILayout.HelpBox("В WebGL эти фильтры отключены.", MessageType.Info);
+            }
+            if (serializedObject.ApplyModifiedProperties()) SceneView.RepaintAll();
+        }
+
+        private static bool CanListen(AudioZone zone) => !EditorApplication.isPlayingOrWillChangePlaymode &&
+            !EditorUtility.audioMasterMute && zone.isActiveAndEnabled && !EditorUtility.IsPersistent(zone);
+
+        private static void DrawLayer(SerializedProperty layer)
+        {
+            SerializedProperty mode = layer.FindPropertyRelative("playback");
+            EditorGUILayout.PropertyField(mode, new GUIContent("Режим"));
+            SerializedProperty clips = layer.FindPropertyRelative("clips");
+            EditorGUILayout.PropertyField(clips, new GUIContent("Клипы"), true);
+            Rect drop = GUILayoutUtility.GetRect(0, 30, GUILayout.ExpandWidth(true));
+            GUI.Box(drop, "Перетащите сюда один или несколько клипов", EditorStyles.helpBox);
+            Event current = Event.current;
+            if (drop.Contains(current.mousePosition) &&
+                (current.type == EventType.DragUpdated || current.type == EventType.DragPerform))
+            {
+                bool accepted = false;
+                foreach (Object asset in DragAndDrop.objectReferences)
+                {
+                    if (!(asset is AudioClip clip)) continue;
+                    accepted = true;
+                    if (current.type != EventType.DragPerform) continue;
+                    int slot = 0;
+                    while (slot < clips.arraySize && clips.GetArrayElementAtIndex(slot).objectReferenceValue != null) slot++;
+                    if (slot == clips.arraySize) clips.arraySize++;
+                    clips.GetArrayElementAtIndex(slot).objectReferenceValue = clip;
+                    clips.isExpanded = true;
+                }
+                DragAndDrop.visualMode = accepted ? DragAndDropVisualMode.Copy : DragAndDropVisualMode.Rejected;
+                if (accepted && current.type == EventType.DragPerform) DragAndDrop.AcceptDrag();
+                current.Use();
+            }
+            if (mode.enumValueIndex == 0 && clips.arraySize > 1)
+                EditorGUILayout.HelpBox("При входе случайно выбирается один клип для цикла.", MessageType.None);
+            EditorGUILayout.PropertyField(layer.FindPropertyRelative("volume"), new GUIContent("Громкость"));
+            EditorGUILayout.PropertyField(layer.FindPropertyRelative("pitch"), new GUIContent("Pitch, от / до"));
+            if (mode.enumValueIndex == (int)AudioZone.Playback.Random)
+            {
+                EditorGUILayout.PropertyField(layer.FindPropertyRelative("interval"), new GUIContent("Пауза, от / до, с"));
+                EditorGUILayout.PropertyField(layer.FindPropertyRelative("avoidRepeat"), new GUIContent("Без повторов подряд"));
+            }
+            SerializedProperty spatial = layer.FindPropertyRelative("spatial");
+            EditorGUILayout.PropertyField(spatial, new GUIContent("3D-звук"));
+            if (spatial.boolValue)
+            {
+                EditorGUILayout.PropertyField(layer.FindPropertyRelative("anchor"), new GUIContent("Источник", "По умолчанию в центре зоны"));
+                EditorGUILayout.PropertyField(layer.FindPropertyRelative("minDistance"), new GUIContent("Полная громкость, м"));
+                EditorGUILayout.PropertyField(layer.FindPropertyRelative("maxDistance"), new GUIContent("Дальность, м"));
+            }
+        }
+
+        private void OnSceneGUI()
+        {
+            if (!editBounds) return;
+            AudioZone zone = (AudioZone)target;
+            using (new Handles.DrawingScope(zone.color, zone.transform.localToWorldMatrix))
+            {
+                bounds.center = zone.center;
+                bounds.size = zone.size;
+                EditorGUI.BeginChangeCheck();
+                bounds.DrawHandle();
+                if (EditorGUI.EndChangeCheck())
+                {
+                    Undo.RecordObject(zone, "Изменить границы аудиозоны");
+                    zone.center = bounds.center;
+                    zone.size = Vector3.Max(bounds.size, Vector3.one * 0.01f);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(zone);
+                }
+            }
+        }
+
+        [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
+        private static void DrawZone(AudioZone zone, GizmoType type)
+        {
+            if (Camera.current == null || Camera.current.cameraType != CameraType.SceneView) return;
+            Color color = zone.color;
+            float gain = AudioSourcePreviewWindow.PreviewGain(zone);
+            Color oldColor = Gizmos.color;
+            Matrix4x4 oldMatrix = Gizmos.matrix;
+            Gizmos.matrix = Matrix4x4.TRS(zone.WorldCenter, zone.transform.rotation, Vector3.one);
+            Gizmos.color = new Color(color.r, color.g, color.b, gain > 0 ? 0.14f : 0.035f);
+            Gizmos.DrawCube(Vector3.zero, zone.WorldSize);
+            Gizmos.color = color;
+            Gizmos.DrawWireCube(Vector3.zero, zone.WorldSize);
+            Gizmos.color = new Color(color.r, color.g, color.b, 0.4f);
+            if (zone.transition > 0) Gizmos.DrawWireCube(Vector3.zero, zone.WorldSize + Vector3.one * (2 * zone.transition));
+            Gizmos.matrix = oldMatrix;
+            Gizmos.color = oldColor;
+            Handles.Label(zone.WorldCenter, zone.name + (gain >= 0 ? "   " + gain.ToString("P0") : ""), EditorStyles.whiteBoldLabel);
+            if ((type & GizmoType.Selected) == 0) return;
+            using (new Handles.DrawingScope(color))
+                foreach (AudioZone.Layer layer in zone.layers)
+                    if (layer != null && layer.enabled && layer.spatial)
+                    {
+                        Vector3 point = layer.anchor != null ? layer.anchor.position : zone.WorldCenter;
+                        Handles.DrawWireDisc(point, Vector3.up, layer.maxDistance);
+                        Handles.Label(point + Vector3.up * 0.3f, layer.title);
+                    }
+        }
+    }
+}

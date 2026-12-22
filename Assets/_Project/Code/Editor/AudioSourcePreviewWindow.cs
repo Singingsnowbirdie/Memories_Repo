@@ -1,4 +1,5 @@
 using System.Reflection;
+using Memories.Gameplay.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -11,6 +12,11 @@ namespace Memories.Editor
         [SerializeField] private AudioSource source;
         private AudioSource playingSource;
         private readonly AmbientSoundPreview ambience = new AmbientSoundPreview();
+        private readonly AudioZoneMix zones = new AudioZoneMix();
+        private static AudioSourcePreviewWindow activePreview;
+        private Vector2 zoneScroll;
+        private int auditionLayer = -1;
+        private double lastUpdate;
         private bool listeningAmbience;
         private SceneView listeningView;
         private bool previousSceneAudio;
@@ -33,6 +39,25 @@ namespace Memories.Editor
         {
             Open();
             GetWindow<AudioSourcePreviewWindow>().source = (AudioSource)command.context;
+        }
+
+        internal static void Listen(AudioZone zone, int layer = -1)
+        {
+            Open();
+            GetWindow<AudioSourcePreviewWindow>().PlayAmbience(zone, layer);
+        }
+
+        internal static void StopPreview()
+        {
+            if (activePreview != null) activePreview.Stop();
+        }
+
+        internal static float PreviewGain(AudioZone zone)
+        {
+            if (activePreview != null)
+                foreach (AudioZoneMix.Track track in activePreview.zones.Tracks)
+                    if (track.Zone == zone) return track.Gain;
+            return -1;
         }
 
         private void OnEnable()
@@ -69,19 +94,16 @@ namespace Memories.Editor
 
         private void OnGUI()
         {
-            EditorGUILayout.LabelField("Прослушивание настроенного AudioSource", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Прослушивание звука и окружения", EditorStyles.boldLabel);
             using (new EditorGUI.DisabledScope(playingSource != null))
                 source = (AudioSource)EditorGUILayout.ObjectField("Источник", source, typeof(AudioSource), true);
 
-            EditorGUILayout.HelpBox("Воспроизводится сам AudioSource: его громкость, Pitch, фильтры, эффекты и Audio Mixer. Настройки можно менять в обычном Inspector во время прослушивания.", MessageType.Info);
+            if (source != null && !listeningAmbience)
+                EditorGUILayout.HelpBox("Воспроизводится сам AudioSource: его громкость, Pitch, фильтры, эффекты и Audio Mixer. Настройки можно менять в обычном Inspector во время прослушивания.", MessageType.Info);
             EditorGUILayout.LabelField("В режиме редактирования 3D-звук слышен из камеры Scene View.", EditorStyles.wordWrappedLabel);
             EditorGUILayout.Space();
             using (new EditorGUI.DisabledScope(EditorApplication.isPlaying || listeningAmbience || EditorUtility.audioMasterMute))
                 if (GUILayout.Button("Слушать окружение")) PlayAmbience();
-            if (listeningAmbience)
-                EditorGUILayout.HelpBox("Окружение: " + ambience.Count + " источников. Перемещайте камеру Scene View. Учитываются активные RandomAmbientSound и обычные источники с Play On Awake; сюжетные реакции не запускаются.", MessageType.Info);
-            if (listeningAmbience)
-                EditorGUILayout.HelpBox("Окружение звучит через временные копии. После изменения настроек AudioSource или фильтров перезапустите прослушивание. Параметры рандомизации читаются перед каждым звуком.", MessageType.Info);
             string unavailable = UnavailableReason();
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -90,7 +112,9 @@ namespace Memories.Editor
                 using (new EditorGUI.DisabledScope(playingSource == null && listeningView == null && !listeningAmbience))
                     if (GUILayout.Button("Стоп")) Stop();
             }
-            if (unavailable != null) EditorGUILayout.HelpBox(unavailable, MessageType.Warning);
+            if (listeningAmbience) DrawZones();
+            else if (EditorUtility.audioMasterMute) EditorGUILayout.HelpBox("Звук редактора отключён (Mute Audio).", MessageType.Warning);
+            else if (unavailable != null && source != null) EditorGUILayout.HelpBox(unavailable, MessageType.Warning);
             if (playingSource != null && listeningView != null && listeningView.camera != null)
             {
                 float distance = Vector3.Distance(listeningView.camera.transform.position, playingSource.transform.position);
@@ -132,19 +156,58 @@ namespace Memories.Editor
             SceneView.RepaintAll();
         }
 
-        private void PlayAmbience()
+        private void DrawZones()
+        {
+            EditorGUILayout.LabelField("Аудиозоны: " + zones.Tracks.Count + "    Звучащие слои: " + zones.PlayingCount +
+                "    Другие источники: " + ambience.Count, EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox(auditionLayer >= 0 ? "Прослушивание отдельного слоя в 2D." :
+                "Перемещайте камеру Scene View. Solo и Mute действуют только при прослушивании. После добавления зон перезапустите прослушивание.", MessageType.Info);
+            if (auditionLayer < 0 && zones.Tracks.Count == 1 && zones.Tracks[0].Zone != null &&
+                listeningView != null && listeningView.camera != null &&
+                zones.Tracks[0].Zone.Weight(listeningView.camera.transform.position) == 0)
+                EditorGUILayout.HelpBox("Камера за пределами зоны. Переместите её внутрь или используйте ▶ у слоя для прослушивания в 2D.", MessageType.Warning);
+            using (EditorGUILayout.ScrollViewScope scroll = new EditorGUILayout.ScrollViewScope(zoneScroll))
+            {
+                zoneScroll = scroll.scrollPosition;
+                foreach (AudioZoneMix.Track track in zones.Tracks)
+                {
+                    if (track.Zone == null) continue;
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        if (GUILayout.Button(track.Zone.name, EditorStyles.linkLabel, GUILayout.MinWidth(80)))
+                            Selection.activeGameObject = track.Zone.gameObject;
+                        EditorGUI.ProgressBar(GUILayoutUtility.GetRect(80, 18, GUILayout.Width(80)), track.Gain, track.Gain.ToString("P0"));
+                        track.Solo = GUILayout.Toggle(track.Solo, "Solo", "Button", GUILayout.Width(45));
+                        track.Mute = GUILayout.Toggle(track.Mute, "Mute", "Button", GUILayout.Width(45));
+                    }
+                }
+            }
+        }
+
+        private void PlayAmbience(AudioZone selected = null, int layer = -1)
         {
             Stop();
             listeningView = SceneView.lastActiveSceneView;
             if (listeningView == null) listeningView = GetWindow<SceneView>();
             previousSceneAudio = listeningView.audioPlay;
             listeningView.audioPlay = true;
-            ambience.Start();
+            if (selected == null)
+            {
+                ambience.Start();
+                foreach (AudioZone zone in Object.FindObjectsByType<AudioZone>(FindObjectsSortMode.None))
+                    if (zone.gameObject.scene.IsValid()) zones.Add(zone);
+            }
+            else zones.Add(selected);
+            auditionLayer = layer;
+            lastUpdate = EditorApplication.timeSinceStartup;
+            activePreview = this;
             listeningAmbience = true;
         }
 
         private void Stop()
         {
+            if (activePreview == this) activePreview = null;
+            zones.Dispose();
             ambience.Stop();
             listeningAmbience = false;
             if (playingSource != null)
@@ -165,7 +228,11 @@ namespace Memories.Editor
             {
                 if (listeningView == null || listeningView.camera == null) { Stop(); return; }
                 setListener?.Invoke(null, new object[] { listeningView.camera.transform });
-                ambience.Tick(listeningView.camera.transform.position);
+                double now = EditorApplication.timeSinceStartup;
+                Vector3 position = listeningView.camera.transform.position;
+                zones.Tick(position, Mathf.Min(0.1f, (float)(now - lastUpdate)), 1, auditionLayer);
+                lastUpdate = now;
+                ambience.Tick(position, zones.HasSolo);
                 updateAudio?.Invoke(null, null);
                 EditorApplication.QueuePlayerLoopUpdate();
                 SceneView.RepaintAll();
