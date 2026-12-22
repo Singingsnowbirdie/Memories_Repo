@@ -12,6 +12,8 @@ namespace Memories.Gameplay.Triggers
     {
         [SerializeField, InspectorName("При входе")] private ReactionGraphBinding enterBinding;
         [SerializeField, InspectorName("При выходе")] private ReactionGraphBinding exitBinding;
+        [SerializeField] private bool enterOnce;
+        [SerializeField] private bool exitOnce;
         [SerializeField] private GameObject[] enableOnEnter = new GameObject[0];
         [SerializeField] private GameObject[] disableOnEnter = new GameObject[0];
         [SerializeField] private GameObject[] enableOnExit = new GameObject[0];
@@ -32,10 +34,10 @@ namespace Memories.Gameplay.Triggers
         }
 
         public string StateKey => "enter-exit-reactions";
-        public bool RequiresPersistence => NeedsPersistence(enterBinding) || NeedsPersistence(exitBinding);
+        public bool RequiresPersistence => NeedsPersistence(enterBinding, enterOnce) || NeedsPersistence(exitBinding, exitOnce);
 
-        private static bool NeedsPersistence(ReactionGraphBinding binding) => binding != null && binding.Graph != null &&
-            (binding.Graph.RunOnce || binding.Graph.nodes.Exists(node =>
+        private static bool NeedsPersistence(ReactionGraphBinding binding, bool once) => binding != null && binding.Graph != null &&
+            (once || binding.Graph.RunOnce || binding.Graph.nodes.Exists(node =>
                 node is ReactionNode action && action.Kind == ReactionKind.StartHints));
 
         public void Initialize(ReactionManager manager)
@@ -74,13 +76,13 @@ namespace Memories.Gameplay.Triggers
             if (exitBinding != null) reactions?.RestoreHints(exitBinding, saved.exitHints);
         }
 
-        public bool TryActivateEnter() => TryActivate(enterBinding, entered, MarkEntered);
-        public bool TryActivateExit() => TryActivate(exitBinding, exited, MarkExited);
+        public bool TryActivateEnter() => TryActivate(enterBinding, enterOnce, entered, MarkEntered);
+        public bool TryActivateExit() => TryActivate(exitBinding, exitOnce, exited, MarkExited);
 
-        private bool TryActivate(ReactionGraphBinding binding, bool fired, System.Action onCompleted)
+        private bool TryActivate(ReactionGraphBinding binding, bool once, bool fired, System.Action onCompleted)
         {
             if (!isActiveAndEnabled || reactions == null || binding == null || !binding.isActiveAndEnabled ||
-                binding.Graph == null || (binding.Graph.RunOnce && fired)) return false;
+                binding.Graph == null || (fired && (once || binding.Graph.RunOnce))) return false;
             return reactions.TryRun(binding, onCompleted: onCompleted);
         }
 

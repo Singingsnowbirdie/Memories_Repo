@@ -12,14 +12,15 @@ namespace Memories.Editor
         {
             serializedObject.Update();
             DrawBinding("enterBinding", "При входе", "Граф входа");
-            DrawArrays("enableOnEnter", "disableOnEnter");
+            DrawOptions("enterOnce", "enableOnEnter", "disableOnEnter");
             DrawBinding("exitBinding", "При выходе", "Граф выхода");
-            DrawArrays("enableOnExit", "disableOnExit");
+            DrawOptions("exitOnce", "enableOnExit", "disableOnExit");
             serializedObject.ApplyModifiedProperties();
         }
 
-        private void DrawArrays(string enableProperty, string disableProperty)
+        private void DrawOptions(string onceProperty, string enableProperty, string disableProperty)
         {
+            EditorGUILayout.PropertyField(serializedObject.FindProperty(onceProperty), new GUIContent("Одноразовый"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty(enableProperty), new GUIContent("Включить"), true);
             EditorGUILayout.PropertyField(serializedObject.FindProperty(disableProperty), new GUIContent("Выключить"), true);
             EditorGUILayout.Space();

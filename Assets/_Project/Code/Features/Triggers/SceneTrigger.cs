@@ -12,6 +12,7 @@ namespace Memories.Gameplay.Triggers
     {
         private ReactionGraphBinding graphBinding;
         [SerializeField] private bool activateOnExit;
+        [SerializeField] private bool runOnce;
         [SerializeField, HideInInspector] private TriggerEvent triggerEvent;
         [SerializeField, HideInInspector] private bool triggerOnce = true;
         private readonly HashSet<Collider> occupants = new HashSet<Collider>();
@@ -26,8 +27,8 @@ namespace Memories.Gameplay.Triggers
             public string hints;
         }
         public string StateKey => "reactionHints";
-        public bool RequiresPersistence => Graph != null && Graph.nodes.Exists(node =>
-            node is ReactionNode action && action.Kind == ReactionKind.StartHints);
+        public bool RequiresPersistence => Graph != null && (runOnce || Graph.nodes.Exists(node =>
+            node is ReactionNode action && action.Kind == ReactionKind.StartHints));
         public string CaptureState() => JsonUtility.ToJson(new SavedState { fired = fired, hints = reactions?.CaptureHints(this) });
         public void RestoreState(string state)
         {
@@ -48,7 +49,7 @@ namespace Memories.Gameplay.Triggers
             if (!isActiveAndEnabled) return false;
             if (GraphBinding != null)
             {
-                if (!graphBinding.isActiveAndEnabled || Graph == null || reactions == null || (Graph.RunOnce && fired)) return false;
+                if (!graphBinding.isActiveAndEnabled || Graph == null || reactions == null || (fired && (runOnce || Graph.RunOnce))) return false;
                 return reactions.TryRun(this, onCompleted: MarkCompleted);
             }
             if (triggerOnce && fired) return false;
