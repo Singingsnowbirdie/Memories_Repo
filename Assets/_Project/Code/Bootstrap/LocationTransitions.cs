@@ -443,6 +443,7 @@ namespace Memories.Bootstrap
             cancellation.Token.ThrowIfCancellationRequested();
             LocationBindings.For<GarageBindings>(connection.gameObject.scene).SchoolPassage.SetActive(true);
             gate.RestorePose(true);
+            gate.GetComponent<ObjectStateTracker>()?.Capture();
         }
 
         public async UniTask<Scene> LoadConnectedSceneAsync(string path, Transform connection, string arrivalMarker)

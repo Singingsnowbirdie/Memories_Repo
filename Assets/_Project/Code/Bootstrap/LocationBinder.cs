@@ -41,6 +41,7 @@ namespace Memories.Bootstrap
             RestoreSavedState(scene, scope);
             if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);
             RestoreLocationState(scene, scope, isCurrentLocation);
+            scope.Container.Resolve<ObjectStateStore>().CaptureScene(scene);
         }
 
         // Применяет исходную видимость до подключения компонентов и загрузки состояния.

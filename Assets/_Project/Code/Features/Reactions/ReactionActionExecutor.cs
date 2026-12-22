@@ -50,6 +50,9 @@ namespace Memories.Gameplay.Reactions
                         else if (!action.Active && target.activeInHierarchy && action.RevealDuration > 0 && action.RevealShader != null)
                             await ObjectReveal.DissolveAsync(target, action.RevealShader, action.RevealDuration, action.RevealDelay, token);
                         else target.SetActive(action.Active);
+                        // Под неактивным родителем изменение activeSelf не вызывает OnEnable/OnDisable.
+                        if (target != null && target.TryGetComponent(out ObjectStateTracker tracker))
+                            tracker.CaptureActivityChange();
                     }
                     return true;
                 }

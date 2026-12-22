@@ -74,8 +74,12 @@ namespace Memories.Gameplay.Reactions
             previousInteraction = interaction;
             store.Write(id, current);
         }
+        internal void CaptureActivityChange()
+        {
+            if (gameObject.activeSelf != previousActive) Capture();
+        }
         private void OnEnable() => Capture();
-        private void OnDisable() => Capture();
+        private void OnDisable() => CaptureActivityChange();
         internal void Detach() => store = null;
     }
 }

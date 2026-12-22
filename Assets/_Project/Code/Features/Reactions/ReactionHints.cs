@@ -72,11 +72,22 @@ namespace Memories.Gameplay.Reactions
         }
 
 
+        private void SetHintActive(string id, bool active)
+        {
+            bool changed = active ? activeHints.Add(id) : activeHints.Remove(id);
+            if (!changed || !(owner is Component component) || component == null) return;
+            if (component is ReactionGraphBinding binding)
+            {
+                Triggers.SceneEnterExitTrigger trigger = binding.GetComponentInParent<Triggers.SceneEnterExitTrigger>(true);
+                if (trigger != null && trigger.OwnsBinding(binding)) component = trigger;
+            }
+            component.GetComponent<ObjectStateTracker>()?.Capture();
+        }
+
         public void Stop(string id)
         {
             manager.UnregisterHints(this, id);
-            activeHints.Remove(id);
-            if (owner is Component component && component != null) component.GetComponent<ObjectStateTracker>()?.Capture();
+            SetHintActive(id, false);
             if (!hintTimers.TryGetValue(id, out CancellationTokenSource timer)) return;
             hintTimers.Remove(id);
             timer.Cancel();
@@ -87,13 +98,12 @@ namespace Memories.Gameplay.Reactions
             if (sessionToken.IsCancellationRequested || hintTimers.ContainsKey(action.HintId)) return;
             if (owner is Component boundOwner && boundOwner != null && manager.HasLocationHint(boundOwner.gameObject.scene.path))
                 return;
+            SetHintActive(action.HintId, true);
             if (owner is Component component && component != null && component.gameObject.scene.path == manager.ManualHintScene)
             {
-                activeHints.Add(action.HintId);
                 manager.RegisterHint(this, action);
                 return;
             }
-            activeHints.Add(action.HintId);
             CancellationTokenSource timer = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
             hintTimers.Add(action.HintId, timer);
             RunHintAsync(action.HintId, action.HintGraph, action.RepeatHint, timer).Forget();
@@ -146,7 +156,7 @@ namespace Memories.Gameplay.Reactions
                     await UniTask.WaitUntil(() => !child.IsRunning, cancellationToken: timer.Token);
                     hintRuns.Remove(child);
                     child = null;
-                    if (!repeat) activeHints.Remove(id);
+                    if (!repeat) SetHintActive(id, false);
                 } while (repeat);
             }
             catch (OperationCanceledException) { }

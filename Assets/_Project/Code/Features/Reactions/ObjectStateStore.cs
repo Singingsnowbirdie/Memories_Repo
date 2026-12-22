@@ -89,11 +89,25 @@ namespace Memories.Gameplay.Reactions
             dirty = true;
         }
 
+        // После привязки учитываем восстановление освещения и применение контрольной точки.
+        public void CaptureScene(Scene scene)
+        {
+            if (stopped) return;
+            foreach (ObjectStateTracker tracker in trackers.Values)
+                if (tracker != null && tracker.gameObject.scene == scene) tracker.Capture();
+        }
+
+        // Полная сверка перед выгрузкой, паузой, выходом и на контрольных точках.
         public void Flush()
         {
             if (stopped) return;
             foreach (ObjectStateTracker tracker in trackers.Values) if (tracker != null) tracker.Capture();
-            if (!dirty || !persist) return;
+            FlushPending();
+        }
+
+        internal void FlushPending()
+        {
+            if (!dirty || stopped || !persist) return;
             ObjectStateSaveData data = new ObjectStateSaveData();
             foreach (KeyValuePair<string, string> pair in states) data.entries.Add(new ObjectStateSaveEntry { id = pair.Key, state = pair.Value });
             PlayerPrefs.SetString(saveKey, JsonUtility.ToJson(data));
