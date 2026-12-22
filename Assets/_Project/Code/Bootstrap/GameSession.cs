@@ -98,6 +98,7 @@ namespace Memories.Bootstrap
             if (entrance == null) return;
             PlayerMotor player = LocationScope.Container.Resolve<PlayerMotor>();
             insideHouseFromHighway = entrance.InverseTransformPoint(player.transform.position).z > 0;
+            Gameplay.GhostCosmosSky.SetAmbientLocation(insideHouseFromHighway ? house.name : locationScene.name);
             music.SetLocation(insideHouseFromHighway ? TestLocationLauncher.HousePath : TestLocationLauncher.HighwayPath);
         }
 
@@ -246,7 +247,7 @@ namespace Memories.Bootstrap
                     graphBinding.Initialize(LocationScope.Container.Resolve<ReactionManager>());
                 BindLocation(locationScene, LocationScope);
                 foreach (Scene additional in transitions.AdditionalScenes) BindLocation(additional, LocationScope);
-                transitions.ActivateCurrentScene();
+                transitions.ActivateCurrentScene(immediateLighting: true);
                 busy = false;
                 transitions.PrepareCurrentSceneDependencies();
                 await transitions.RestoreBackyardGarageAsync();

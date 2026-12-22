@@ -102,9 +102,10 @@ namespace Memories.Bootstrap
             }
         }
 
-        public void ActivateCurrentScene()
+        public void ActivateCurrentScene(bool immediateLighting = false)
         {
             SceneManager.SetActiveScene(locationScene);
+            Gameplay.GhostCosmosSky.SetAmbientLocation(locationScene.name, immediateLighting);
             selectMusic(locationScene.path);
         }
 

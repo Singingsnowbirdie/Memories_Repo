@@ -29,13 +29,13 @@ namespace Memories.Gameplay.UI
         public async UniTask ShowAsync(CancellationToken cancellationToken, bool saveOnConfirm = true)
         {
             if (disposed) throw new ObjectDisposedException(nameof(BrightnessCalibration));
-            if (completion != null) throw new InvalidOperationException("Калибровка яркости уже открыта.");
+            if (completion != null) throw new InvalidOperationException("Настройка освещённости уже открыта.");
             float previous = settings.Value;
             bool confirmed = false;
             completion = new UniTaskCompletionSource();
             try
             {
-                view.Show(settings.Value);
+                view.Show(settings.Value, previewLocation: !saveOnConfirm);
                 await completion.Task.AttachExternalCancellation(cancellationToken);
                 if (saveOnConfirm) settings.ConfirmCalibration();
                 confirmed = true;

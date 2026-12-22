@@ -30,11 +30,18 @@ namespace Memories.Gameplay
         private float starIntensity;
         private float blueIntensity;
         private float redIntensity;
+        private AmbientLightingConfig ambientConfig;
+        private string ambientLocation;
+        private Color ambientFrom;
+        private Color ambientTarget;
+        private float ambientProgress = 1f;
+        private Color CurrentAmbient => Color.Lerp(ambientFrom, ambientTarget, Mathf.SmoothStep(0f, 1f, ambientProgress));
 
         private void Awake()
         {
             if (skyMaterial == null) return;
             shared = this;
+            ambientConfig = Resources.Load<AmbientLightingConfig>("AmbientLightingConfig");
             instance = new Material(skyMaterial);
             tint = instance.GetColor("_Color");
             starIntensity = instance.GetFloat("_D2I");
@@ -49,6 +56,16 @@ namespace Memories.Gameplay
                 OnSceneLoaded(SceneManager.GetSceneAt(i), LoadSceneMode.Additive);
             RenderSettings.skybox = instance;
             Apply();
+        }
+
+        public static void SetAmbientLocation(string location, bool immediate = false)
+        {
+            if (shared == null || (!immediate && shared.ambientLocation == location)) return;
+            shared.ambientFrom = shared.CurrentAmbient;
+            shared.ambientTarget = shared.ambientConfig.LinearColor(location);
+            shared.ambientProgress = immediate || shared.ambientConfig.TransitionSeconds <= 0f ? 1f : 0f;
+            shared.ambientLocation = location;
+            shared.Apply();
         }
 
         public static void Bind(Camera camera)
@@ -80,6 +97,11 @@ namespace Memories.Gameplay
         private void LateUpdate()
         {
             if (revealing) revealElapsed += Time.deltaTime;
+            if (ambientProgress < 1f)
+            {
+                float duration = ambientConfig.TransitionSeconds;
+                ambientProgress = duration > 0f ? Mathf.Min(1f, ambientProgress + Time.deltaTime / duration) : 1f;
+            }
             Apply();
             for (int i = cameras.Count - 1; i >= 0; i--)
             {
@@ -102,16 +124,15 @@ namespace Memories.Gameplay
             instance.SetFloat("_D2I", starIntensity * stars);
             instance.SetFloat("_BlueIntensity", blueIntensity * nebula);
             instance.SetFloat("_RedIntensity", redIntensity * nebula);
-            // All locations share the sky's ambient light, regardless of which scene is active.
-            // The highway reveal still animates it; direct starts use the fully revealed value.
             float ambient = !sequenceActive ? 1 : Mathf.SmoothStep(0, 1,
                 Mathf.Clamp01(revealElapsed / (starsDuration + Mathf.Max(0.1f, nebulaFadeDuration))));
-            Color ambientColor = new Color(0.25f, 0.28f, 0.33f) * ambient;
+            Color linearAmbient = CurrentAmbient * (ambient * UI.BrightnessSettings.AmbientMultiplier);
+            linearAmbient.a = 1f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientIntensity = 1;
-            RenderSettings.ambientLight = ambientColor;
+            RenderSettings.ambientLight = linearAmbient.gamma;
             UnityEngine.Rendering.SphericalHarmonicsL2 probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
-            probe.AddAmbientLight(ambientColor.linear);
+            probe.AddAmbientLight(linearAmbient);
             RenderSettings.ambientProbe = probe;
         }
 

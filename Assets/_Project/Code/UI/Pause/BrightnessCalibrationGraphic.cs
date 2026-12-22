@@ -3,9 +3,16 @@ using UnityEngine.UI;
 
 namespace Memories.Gameplay.UI
 {
-    // A simple house silhouette, rendered by the calibration camera through the same brightness pass as the game.
+    // До загрузки локации показываем образец фонового света на нейтральной поверхности.
     public sealed class BrightnessCalibrationGraphic : Graphic
     {
+        public void SetLevel(float level)
+        {
+            Color preview = (new Color(0.25f, 0.28f, 0.33f).linear * level).gamma;
+            preview.a = 1f;
+            color = preview;
+        }
+
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
