@@ -28,7 +28,7 @@ namespace Memories.Bootstrap
         private bool busy { get => lifecycleBusy || transitions.IsBusy; set => lifecycleBusy = value; }
         private bool disposed;
         private readonly TesterCheckpointRunner checkpoints;
-        private readonly LocationProgressStore progress = new LocationProgressStore();
+        private LocationProgressStore progress;
         private bool trackHouseCheckpoint;
         private bool saveLocationProgress;
         private Transform houseEntrance;
@@ -40,12 +40,19 @@ namespace Memories.Bootstrap
 #if UNITY_EDITOR
             useProgress &= !applicationScope.UseOpenLocationForEditorPlay;
 #endif
-            string savedScene = useProgress ? progress.ScenePath : string.Empty;
+            LocationProgressStore loaded = new LocationProgressStore(applicationScope.PersistProgress);
+            string savedScene = useProgress ? loaded.ScenePath : string.Empty;
             bool resume = !string.IsNullOrEmpty(savedScene) && Application.CanStreamedLevelBeLoaded(savedScene);
+            if (useProgress && !resume)
+            {
+                if (!string.IsNullOrEmpty(savedScene))
+                    loaded.Save.DisableSaving("Сохранённая сцена недоступна: " + savedScene);
+                loaded.Save.BeginIntro();
+            }
             saveLocationProgress = useProgress;
-            checkpoints.ResumeCheckpoint = resume ? progress.Checkpoint : null;
+            checkpoints.ResumeCheckpoint = resume ? loaded.Checkpoint : null;
             trackHouseCheckpoint = useProgress && !resume;
-            return StartAsync(resume ? savedScene : scenePath, cancellationToken,
+            return StartAsync(resume ? savedScene : scenePath, loaded, cancellationToken,
                 resume && savedScene == TestLocationLauncher.HousePath, resume);
         }
 
@@ -103,9 +110,10 @@ namespace Memories.Bootstrap
         public async UniTask JumpToCheckpointAsync(TesterCheckpoint checkpoint)
         {
             await checkpoints.JumpToCheckpointAsync(checkpoint);
-            SessionScope.Container.Resolve<QuestInventorySave>().Flush();
-            SessionScope.Container.Resolve<ObjectStateStore>().Flush();
+            // RestoreConsumed при подготовке контрольной точки не вызывает Changed.
+            SessionScope.Container.Resolve<QuestInventorySave>().Capture();
             progress.SaveCheckpoint(locationScene.path, checkpoint);
+            SessionScope.Container.Resolve<ObjectStateStore>().Flush();
             saveLocationProgress = true;
         }
 
@@ -117,11 +125,6 @@ namespace Memories.Bootstrap
             finally { busy = false; }
             applicationScope.IsTesterSession = true;
             trackHouseCheckpoint = false;
-            progress.Reset();
-            QuestInventorySave.Clear();
-            CustomVariableStore.Clear();
-            Memories.Gameplay.Memories.MemoryCollection.Clear();
-            new ObjectStateStore().Reset();
         }
         public bool RestartGame()
         {
@@ -142,15 +145,7 @@ namespace Memories.Bootstrap
                 if (disposed) return;
                 trackHouseCheckpoint = false;
                 saveLocationProgress = false;
-                SessionScope.Container.Resolve<QuestInventorySave>().Dispose();
-                SessionScope.Container.Resolve<ObjectStateStore>().Reset();
-                // Explicitly starting over clears progress even when the current editor
-                // session does not persist it. The new Bootstrap must not resume an older save.
-                progress.Reset();
-                Memories.Gameplay.UI.StoryTextView.ClearProgress();
-                QuestInventorySave.Clear();
-                CustomVariableStore.Clear();
-                Memories.Gameplay.Memories.MemoryCollection.Clear();
+                progress.Save.StopAndClear();
                 AsyncOperation loading = SceneManager.LoadSceneAsync(bootstrap, LoadSceneMode.Single);
                 if (loading == null) busy = false;
             }
@@ -194,10 +189,10 @@ namespace Memories.Bootstrap
                 BindLocation, CleanupAsync, music.SetLocation);
             binder = new LocationBinder(transitions);
             checkpoints = new TesterCheckpointRunner(() => LocationScope, () => locationScene,
-                () => !disposed && !busy, PrepareTesterSessionAsync, path => StartAsync(path), shutdown.Token);
+                () => !disposed && !busy, PrepareTesterSessionAsync, path => StartAsync(path, new LocationProgressStore(true, newCheckpoint: true)), shutdown.Token);
         }
 
-        public async UniTask StartAsync(string scenePath, CancellationToken cancellationToken = default,
+        private async UniTask StartAsync(string scenePath, LocationProgressStore loaded, CancellationToken cancellationToken = default,
             bool resumeHouse = false, bool resumeLocation = false)
         {
             if (disposed) throw new ObjectDisposedException(nameof(GameSession));
@@ -216,24 +211,13 @@ namespace Memories.Bootstrap
             using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, application.Token, shutdown.Token);
             try
             {
-                // Без контрольной точки начинаем заново, до создания хранилищ сессии.
-                // Иначе сохранённые флаги шоссе могут пропустить вступление.
-                if (saveLocationProgress && !resumeLocation && !checkpoints.HasSelection &&
-                    scenePath == TestLocationLauncher.HighwayPath && applicationScope.PersistProgress)
-                {
-                    progress.Reset();
-                    Memories.Gameplay.UI.StoryTextView.ClearProgress();
-                    QuestInventorySave.Clear();
-                    CustomVariableStore.Clear();
-                    Memories.Gameplay.Memories.MemoryCollection.Clear();
-                    new ObjectStateStore().Reset();
-                }
-
+                progress = loaded;
                 // Контрольные точки обходят вступление: прицел доступен сразу, без ожидания сюжетного текста.
                 Memories.Gameplay.UI.StoryTextView.BeginSession(
                     checkpoints.HasSelection || resumeLocation || scenePath != TestLocationLauncher.HighwayPath,
-                    applicationScope.PersistProgress);
-                SessionScope = applicationScope.CreateChild<SessionLifetimeScope>(childScopeName: "SessionLifetimeScope");
+                    progress.Save);
+                SessionScope = applicationScope.CreateChild<SessionLifetimeScope>(
+                    builder => builder.RegisterInstance(progress.Save), childScopeName: "SessionLifetimeScope");
                 checkpoints.Seed(SessionScope);
                 // The completed TV memory closes the front door. Resume inside it,
                 // even when an older save still names the entrance checkpoint.

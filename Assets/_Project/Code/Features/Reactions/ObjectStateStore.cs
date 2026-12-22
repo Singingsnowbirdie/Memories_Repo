@@ -10,26 +10,15 @@ namespace Memories.Gameplay.Reactions
         public static bool RequiresPersistence(IObjectStateParticipant participant) =>
             !(participant is IConditionalObjectStateParticipant conditional) || conditional.RequiresPersistence;
 
-        public const string DefaultKey = "Memories.Progress.Objects.v1";
-        private readonly Dictionary<string, string> states = new Dictionary<string, string>();
+        private readonly Dictionary<string, ObjectStateSaveEntry> states = new Dictionary<string, ObjectStateSaveEntry>();
         private readonly Dictionary<string, ObjectStateTracker> trackers = new Dictionary<string, ObjectStateTracker>();
-        private readonly string saveKey;
-        private readonly bool persist;
-        private bool dirty, stopped;
+        private readonly GameSaveService save;
+        private bool stopped;
 
-        public ObjectStateStore(bool persistProgress = true, string saveKey = DefaultKey)
+        public ObjectStateStore(GameSaveService save)
         {
-            persist = persistProgress;
-            this.saveKey = saveKey;
-            if (!persist || !PlayerPrefs.HasKey(saveKey)) return;
-            try
-            {
-                ObjectStateSaveData data = JsonUtility.FromJson<ObjectStateSaveData>(PlayerPrefs.GetString(saveKey));
-                if (data?.entries != null)
-                    foreach (ObjectStateSaveEntry entry in data.entries)
-                        if (!string.IsNullOrEmpty(entry.id)) states[entry.id] = entry.state;
-            }
-            catch (ArgumentException) { Debug.LogWarning("Не удалось прочитать состояния объектов."); }
+            this.save = save;
+            foreach (ObjectStateSaveEntry entry in save.Objects) states.Add(entry.id, entry);
         }
 
         public void RestoreScene(Scene scene)
@@ -78,15 +67,22 @@ namespace Memories.Gameplay.Reactions
             }
             ObjectStateTracker tracker = target.GetComponent<ObjectStateTracker>() ?? target.AddComponent<ObjectStateTracker>();
             trackers[id] = tracker;
-            states.TryGetValue(id, out string saved);
-            tracker.Initialize(this, id, saved);
+            states.TryGetValue(id, out ObjectStateSaveEntry saved);
+            tracker.Initialize(this, id, saved?.state);
         }
 
         internal void Write(string id, string state)
         {
-            if (stopped || (states.TryGetValue(id, out string old) && old == state)) return;
-            states[id] = state;
-            dirty = true;
+            if (stopped) return;
+            if (!states.TryGetValue(id, out ObjectStateSaveEntry entry))
+            {
+                entry = new ObjectStateSaveEntry { id = id };
+                states.Add(id, entry);
+                save.Objects.Add(entry);
+            }
+            if (entry.state == state) return;
+            entry.state = state;
+            save.MarkDirty();
         }
 
         // После привязки учитываем восстановление освещения и применение контрольной точки.
@@ -102,25 +98,14 @@ namespace Memories.Gameplay.Reactions
         {
             if (stopped) return;
             foreach (ObjectStateTracker tracker in trackers.Values) if (tracker != null) tracker.Capture();
-            FlushPending();
+            save.Flush();
         }
 
         internal void FlushPending()
         {
-            if (!dirty || stopped || !persist) return;
-            ObjectStateSaveData data = new ObjectStateSaveData();
-            foreach (KeyValuePair<string, string> pair in states) data.entries.Add(new ObjectStateSaveEntry { id = pair.Key, state = pair.Value });
-            PlayerPrefs.SetString(saveKey, JsonUtility.ToJson(data));
-            PlayerPrefs.Save();
-            dirty = false;
+            if (!stopped) save.FlushPending();
         }
 
-        public void Reset()
-        {
-            stopped = true;
-            states.Clear();
-            if (persist) { PlayerPrefs.DeleteKey(saveKey); PlayerPrefs.Save(); }
-        }
         public void UnloadScene(Scene scene)
         {
             Flush();

@@ -1,46 +1,28 @@
-using UnityEngine;
+using Memories.Gameplay;
 
 namespace Memories.Bootstrap
 {
     public sealed class LocationProgressStore
     {
-        private readonly string key;
-        public LocationProgressStore(string key = "Memories.Progress.Checkpoint.v1") => this.key = key;
-        public bool HasReachedHouse => PlayerPrefs.GetInt(key, 0) == 1;
-        public string ScenePath => PlayerPrefs.GetString(key + ".Scene",
-            HasReachedHouse ? TestLocationLauncher.HousePath : string.Empty);
-        public TesterCheckpoint? Checkpoint => PlayerPrefs.HasKey(key + ".Point") &&
-            System.Enum.IsDefined(typeof(TesterCheckpoint), PlayerPrefs.GetInt(key + ".Point"))
-                ? (TesterCheckpoint)PlayerPrefs.GetInt(key + ".Point") : null;
+        public GameSaveService Save { get; }
+        public string ScenePath => Save.Location;
+        public TesterCheckpoint? Checkpoint => System.Enum.IsDefined(typeof(TesterCheckpoint), Save.Checkpoint)
+            ? (TesterCheckpoint)Save.Checkpoint : null;
 
-        public void SaveCheckpoint(string scenePath, TesterCheckpoint checkpoint)
+        public LocationProgressStore(bool persist, bool newCheckpoint = false)
         {
-            SaveLocation(scenePath);
-            PlayerPrefs.SetInt(key + ".Point", (int)checkpoint);
-            PlayerPrefs.Save();
+            Save = new GameSaveService(persist ? GameSaveService.DefaultDirectory : null, newCheckpoint);
         }
+
+        public void SaveCheckpoint(string scenePath, TesterCheckpoint checkpoint) =>
+            Save.SetLocation(scenePath, (int)checkpoint);
 
         public void SaveLocation(string scenePath)
         {
-            if (string.IsNullOrWhiteSpace(scenePath)) throw new System.ArgumentException(nameof(scenePath));
-            PlayerPrefs.SetString(key + ".Scene", scenePath);
-            PlayerPrefs.DeleteKey(key + ".Point");
-            PlayerPrefs.Save();
+            Save.SetLocation(scenePath);
+            Save.Flush();
         }
 
-        public void Reset()
-        {
-            PlayerPrefs.DeleteKey(key);
-            PlayerPrefs.DeleteKey(key + ".Scene");
-            PlayerPrefs.DeleteKey(key + ".Point");
-            PlayerPrefs.Save();
-        }
-
-        public void SaveHouse()
-        {
-            PlayerPrefs.SetInt(key, 1);
-            PlayerPrefs.SetString(key + ".Scene", TestLocationLauncher.HousePath);
-            PlayerPrefs.Save();
-        }
+        public void SaveHouse() => SaveLocation(TestLocationLauncher.HousePath);
     }
 }

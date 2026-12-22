@@ -1,32 +1,18 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Memories.Gameplay.Reactions
 {
     public sealed class CustomVariableStore
     {
-        public const string DefaultKey = "Memories.Progress.CustomVariables.v1";
-        [Serializable] private sealed class Entry { public string id; public bool value; public CustomVariableType type; public int intValue; }
-        [Serializable] private sealed class SaveData { public List<Entry> entries = new List<Entry>(); }
+        [Serializable] internal sealed class Entry { public string id; public bool value; public CustomVariableType type; public int intValue; }
         private readonly Dictionary<string, Entry> values = new Dictionary<string, Entry>();
-        private readonly string saveKey;
-        public bool PersistProgress { get; }
+        private readonly GameSaveService save;
 
-        public CustomVariableStore(string saveKey = DefaultKey, bool persistProgress = true)
+        public CustomVariableStore(GameSaveService save)
         {
-            this.saveKey = saveKey;
-            PersistProgress = persistProgress;
-            if (!persistProgress) return;
-            if (!PlayerPrefs.HasKey(saveKey)) return;
-            try
-            {
-                SaveData data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(saveKey));
-                if (data?.entries != null)
-                    foreach (Entry entry in data.entries)
-                        if (entry != null && !string.IsNullOrEmpty(entry.id)) values[entry.id] = entry;
-            }
-            catch (ArgumentException) { Debug.LogWarning("Не удалось прочитать сохранение кастомных переменных."); }
+            this.save = save;
+            foreach (Entry entry in save.Variables) values.Add(entry.id, entry);
         }
 
         public bool HasSavedValue(CustomVariableBank bank, string id)
@@ -68,17 +54,19 @@ namespace Memories.Gameplay.Reactions
 
         private void Save(Entry entry)
         {
-            values[entry.id] = entry;
-            Persist();
-        }
-
-        private void Persist()
-        {
-            if (!PersistProgress) return;
-            SaveData data = new SaveData();
-            foreach (KeyValuePair<string, Entry> pair in values) data.entries.Add(pair.Value);
-            PlayerPrefs.SetString(saveKey, JsonUtility.ToJson(data));
-            PlayerPrefs.Save();
+            if (values.TryGetValue(entry.id, out Entry current))
+            {
+                if (current.type == entry.type && current.value == entry.value && current.intValue == entry.intValue) return;
+                current.type = entry.type;
+                current.value = entry.value;
+                current.intValue = entry.intValue;
+            }
+            else
+            {
+                values.Add(entry.id, entry);
+                save.Variables.Add(entry);
+            }
+            save.MarkDirty();
         }
 
         private static CustomVariableBank.Variable RequireVariable(CustomVariableBank bank, string id)
@@ -86,8 +74,5 @@ namespace Memories.Gameplay.Reactions
             CustomVariableBank.Variable variable = bank != null ? bank.Find(id) : null;
             return variable ?? throw new ArgumentException("Кастомная переменная не найдена в банке.");
         }
-
-        public static void Clear(string saveKey = DefaultKey)
-        { PlayerPrefs.DeleteKey(saveKey); PlayerPrefs.Save(); }
     }
 }

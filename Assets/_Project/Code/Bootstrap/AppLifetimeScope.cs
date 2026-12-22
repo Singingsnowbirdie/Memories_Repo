@@ -40,25 +40,8 @@ namespace Memories.Bootstrap
             TestLauncher.SelectedLocation == TestLocationLauncher.Location.Highway
                 ? new[] { TestLocationLauncher.HousePath } : System.Array.Empty<string>();
 
-        private static void ResetIncompatibleProgress()
-        {
-            const string versionKey = "Memories.Progress.FormatVersion";
-            const int currentVersion = 2;
-            if (PlayerPrefs.GetInt(versionKey, 0) >= currentVersion) return;
-
-            new LocationProgressStore().Reset();
-            StoryTextView.ClearProgress();
-            Memories.Gameplay.Interaction.QuestInventorySave.Clear();
-            Memories.Gameplay.Reactions.CustomVariableStore.Clear();
-            Memories.Gameplay.Memories.MemoryCollection.Clear();
-            new Memories.Gameplay.Reactions.ObjectStateStore().Reset();
-            PlayerPrefs.SetInt(versionKey, currentVersion);
-            PlayerPrefs.Save();
-        }
-
         protected override void Configure(IContainerBuilder builder)
         {
-            ResetIncompatibleProgress();
             builder.RegisterInstance(gameObject.AddComponent<FpsCounter>());
             Instantiate(Resources.Load<GameObject>("SharedSky"), transform);
             builder.Register<ApplicationContext>(Lifetime.Singleton);

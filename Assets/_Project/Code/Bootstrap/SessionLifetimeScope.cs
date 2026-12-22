@@ -1,3 +1,4 @@
+using Memories.Gameplay;
 using Memories.Gameplay.Reactions;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,14 +14,13 @@ namespace Memories.Bootstrap
     {
         protected override void Configure(IContainerBuilder builder)
         {
-            bool persistProgress = ((AppLifetimeScope)parentReference.Object).PersistProgress;
             builder.Register<SessionContext>(Lifetime.Singleton);
-            builder.Register<MemoryCollection>(_ => new MemoryCollection(MemoryCatalog.LoadEntries(), persistProgress), Lifetime.Singleton);
+            builder.Register<MemoryCollection>(container => new MemoryCollection(MemoryCatalog.LoadEntries(), container.Resolve<GameSaveService>()), Lifetime.Singleton);
             builder.Register<QuestInventory>(Lifetime.Singleton);
-            builder.Register<CustomVariableStore>(_ => new CustomVariableStore(persistProgress: persistProgress), Lifetime.Singleton);
-            builder.Register<ObjectStateStore>(_ => new ObjectStateStore(persistProgress), Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<CustomVariableStore>(container => new CustomVariableStore(container.Resolve<GameSaveService>()), Lifetime.Singleton);
+            builder.Register<ObjectStateStore>(container => new ObjectStateStore(container.Resolve<GameSaveService>()), Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<QuestInventorySave>(container => new QuestInventorySave(
-                container.Resolve<QuestInventory>(), QuestItemCatalog.LoadItems(), persistProgress: persistProgress), Lifetime.Singleton)
+                container.Resolve<QuestInventory>(), QuestItemCatalog.LoadItems(), container.Resolve<GameSaveService>()), Lifetime.Singleton)
                 .AsSelf().AsImplementedInterfaces();
             builder.RegisterBuildCallback(container =>
             {
