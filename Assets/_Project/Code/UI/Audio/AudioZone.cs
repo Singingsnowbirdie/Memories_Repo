@@ -70,6 +70,8 @@ namespace Memories.Gameplay.UI
         public AudioReverbPreset reverb = AudioReverbPreset.Off;
         public bool lowPass;
         [Range(10, 22000)] public float cutoff = 3200;
+        public bool highPass;
+        [Range(10, 22000)] public float highPassCutoff = 100;
 
         public Vector3 WorldCenter => transform.TransformPoint(center);
         public Vector3 WorldSize

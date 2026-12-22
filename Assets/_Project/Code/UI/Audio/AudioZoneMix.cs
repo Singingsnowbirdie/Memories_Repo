@@ -35,6 +35,7 @@ namespace Memories.Gameplay.UI
 #if !UNITY_WEBGL || UNITY_EDITOR
             private AudioEchoFilter echo;
             private AudioLowPassFilter lowPass;
+            private AudioHighPassFilter highPass;
             private AudioReverbFilter reverb;
 #endif
 
@@ -70,6 +71,12 @@ namespace Memories.Gameplay.UI
                 {
                     lowPass.enabled = zone.lowPass;
                     lowPass.cutoffFrequency = zone.cutoff;
+                }
+                if (zone.highPass && highPass == null) highPass = source.gameObject.AddComponent<AudioHighPassFilter>();
+                if (highPass != null)
+                {
+                    highPass.enabled = zone.highPass;
+                    highPass.cutoffFrequency = zone.highPassCutoff;
                 }
                 if (zone.reverb != AudioReverbPreset.Off && reverb == null)
                     reverb = source.gameObject.AddComponent<AudioReverbFilter>();

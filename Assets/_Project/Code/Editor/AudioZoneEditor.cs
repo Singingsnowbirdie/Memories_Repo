@@ -115,6 +115,7 @@ namespace Memories.Editor
                 }
                 Field("reverb", "Реверберация");
                 if (Field("lowPass", "Фильтр низких частот").boolValue) Field("cutoff", "Частота среза, Гц");
+                if (Field("highPass", "Фильтр высоких частот").boolValue) Field("highPassCutoff", "Частота среза, Гц");
                 EditorGUILayout.HelpBox("В WebGL эти фильтры отключены.", MessageType.Info);
             }
             if (serializedObject.ApplyModifiedProperties()) SceneView.RepaintAll();
