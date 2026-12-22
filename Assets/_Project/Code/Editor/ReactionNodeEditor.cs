@@ -231,9 +231,6 @@ namespace Memories.Editor
             EditorGUILayout.LabelField("Отметка просмотра (необязательно)");
             DrawVariableSettings(true);
             EditorGUILayout.Space(8);
-            EditorGUILayout.LabelField("Реакция при начале воспоминания");
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("memoryStartedReactionKey"), GUIContent.none);
-            EditorGUILayout.Space(8);
         }
 
         private void DrawSegmentSettings()
