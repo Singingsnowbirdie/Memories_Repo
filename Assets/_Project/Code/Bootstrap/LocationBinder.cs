@@ -37,6 +37,11 @@ namespace Memories.Bootstrap
                 GarageBindings garage = LocationBindings.For<GarageBindings>(scene);
                 scope.Container.Resolve<ReactionManager>().BindLocationHint(garage, garage.GarageHints);
             }
+            else if (scene.path == TestLocationLauncher.SchoolPath)
+            {
+                SchoolBindings school = LocationBindings.For<SchoolBindings>(scene);
+                scope.Container.Resolve<ReactionManager>().BindLocationHint(school, school.SchoolHints);
+            }
             LocationComponentBinder.BindInteractions(scene, scope);
             RestoreSavedState(scene, scope);
             if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);

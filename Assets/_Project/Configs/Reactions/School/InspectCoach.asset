@@ -275,76 +275,6 @@ MonoBehaviour:
   integerValue: 0
   ifPresent: {fileID: 0}
   ifAbsent: {fileID: 0}
---- !u!114 &-4916842061129799310
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd260b234eb14d4cbcafbe381aa00ee1, type: 3}
-  m_Name: "\u0420\u0435\u0430\u043A\u0446\u0438\u044F"
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionNode
-  graph: {fileID: 11400000}
-  position: {x: 4392, y: -120}
-  ports:
-    keys:
-    - previous
-    - next
-    values:
-    - _fieldName: previous
-      _node: {fileID: -4916842061129799310}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: branch_6
-        node: {fileID: -3645427885437384231}
-        reroutePoints: []
-      _direction: 0
-      _connectionType: 0
-      _typeConstraint: 0
-      _dynamic: 0
-    - _fieldName: next
-      _node: {fileID: -4916842061129799310}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections: []
-      _direction: 1
-      _connectionType: 1
-      _typeConstraint: 0
-      _dynamic: 0
-  previous: {fileID: 0}
-  next: {fileID: 0}
-  kind: 7
-  pauseDuration: 1
-  reactionGraph: {fileID: 0}
-  textGraph: {fileID: 0}
-  memoryGraph: {fileID: 0}
-  memoryId: 
-  firstCompletionText: {fileID: 0}
-  locationScenePath: 
-  arrivalMarker: 
-  variableBank: {fileID: 0}
-  variableId: 
-  variableValue: 1
-  variableIntValue: 0
-  addToIntValue: 0
-  objectKey: 
-  lightingBrightness: 1
-  lightingDuration: 4
-  waitForLighting: 0
-  waitForAnimation: 0
-  lookDuration: 1.2
-  lookMaxSpeed: 60
-  active: 1
-  revealDuration: 0
-  revealDelay: 0
-  revealShader: {fileID: 0}
-  interactionEnabled: 0
-  item: {fileID: 0}
-  hintId: school.call-ambulance
-  hintGraph: {fileID: 11400000, guid: c23d31f93ef4e6f4c8fdd91934b6eaeb, type: 2}
-  repeatHint: 1
 --- !u!114 &-3645427885437384231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,7 +298,6 @@ MonoBehaviour:
     - branch_3
     - branch_4
     - branch_5
-    - branch_6
     values:
     - _fieldName: previous
       _node: {fileID: -3645427885437384231}
@@ -447,17 +376,6 @@ MonoBehaviour:
       _connectionType: 1
       _typeConstraint: 0
       _dynamic: 1
-    - _fieldName: branch_6
-      _node: {fileID: -3645427885437384231}
-      _typeQualifiedName: XNode.Node, XNode, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      connections:
-      - fieldName: previous
-        node: {fileID: -4916842061129799310}
-        reroutePoints: []
-      _direction: 1
-      _connectionType: 1
-      _typeConstraint: 0
-      _dynamic: 1
   previous: {fileID: 0}
   branches:
   - branch_0
@@ -466,7 +384,6 @@ MonoBehaviour:
   - branch_3
   - branch_4
   - branch_5
-  - branch_6
   nextPortId: 7
 --- !u!114 &-3373752971905862835
 MonoBehaviour:
@@ -710,7 +627,6 @@ MonoBehaviour:
   - {fileID: -8350691625968592969}
   - {fileID: 1982353674295159195}
   - {fileID: 3584279657904955604}
-  - {fileID: -4916842061129799310}
   - {fileID: 990440001}
   - {fileID: 3009316781784763082}
   - {fileID: -3645427885437384231}
@@ -798,8 +714,8 @@ MonoBehaviour:
   revealShader: {fileID: 0}
   interactionEnabled: 0
   item: {fileID: 0}
-  hintId: school.call-ambulance
-  hintGraph: {fileID: 11400000, guid: c23d31f93ef4e6f4c8fdd91934b6eaeb, type: 2}
+  hintId: 
+  hintGraph: {fileID: 0}
   repeatHint: 1
 --- !u!114 &998070001
 MonoBehaviour:
@@ -871,8 +787,8 @@ MonoBehaviour:
   revealShader: {fileID: 0}
   interactionEnabled: 0
   item: {fileID: 0}
-  hintId: school.call-ambulance
-  hintGraph: {fileID: 11400000, guid: c23d31f93ef4e6f4c8fdd91934b6eaeb, type: 2}
+  hintId: 
+  hintGraph: {fileID: 0}
   repeatHint: 1
 --- !u!114 &998080010
 MonoBehaviour:

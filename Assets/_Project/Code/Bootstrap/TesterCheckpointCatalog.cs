@@ -59,8 +59,9 @@ namespace Memories.Bootstrap
             for (int i = 0; i < memoryIds.Length; i++) memories.Collect(memoryIds[i], garageMemories[i]);
             if (checkpoint != TesterCheckpoint.SchoolCourtyardOpen && checkpoint != TesterCheckpoint.ParkExitOpen) return;
             variables.Set(schoolVariables, "533df6a400b34918b24179ce48127816", true);
-            foreach (string id in new[] { "first_aid_kit_found", "ice_pack_found", "teacher_ruler_found", "tissue_box_found", "vending_coin_found",
-                "school_supplies_returned", "school_ambulance_called" })
+            foreach (string id in new[] { "school_commentator_interacted", "school_first_aid_requested",
+                "first_aid_kit_found", "ice_pack_found", "teacher_ruler_found", "tissue_box_found", "vending_coin_found",
+                "school_supplies_returned", "school_payphone_tried", "school_ambulance_called" })
                 variables.Set(schoolVariables, id, true);
             foreach (QuestItem item in schoolItems) inventory.RestoreConsumed(item.Id);
             string[] schoolIds = { "school_commentator_memory", "school_giles_second_memory", "school_coach_third_memory", "school_coach_fourth_memory", "school_call_ambulance" };

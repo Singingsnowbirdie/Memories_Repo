@@ -6,6 +6,9 @@ namespace Memories.Bootstrap
     [AddComponentMenu("Memories/Locations/School Bindings")]
     public sealed class SchoolBindings : LocationBindings
     {
+        [field: SerializeField, InspectorName("Подсказки по запросу")]
+        public ReactionGraph SchoolHints { get; private set; }
+
         [field: Header("ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ"), Space]
         [field: SerializeField]
         public ObjectStateTracker GymDoorClosed { get; private set; }
@@ -88,6 +91,7 @@ namespace Memories.Bootstrap
         protected override void ValidateBindings()
         {
             Require(ArrivalMarker, "соединение с гаражом");
+            Require(SchoolHints, "подсказки школы");
         }
     }
 }
