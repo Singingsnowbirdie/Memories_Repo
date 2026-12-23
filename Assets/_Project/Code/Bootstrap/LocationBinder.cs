@@ -42,6 +42,11 @@ namespace Memories.Bootstrap
                 SchoolBindings school = LocationBindings.For<SchoolBindings>(scene);
                 scope.Container.Resolve<ReactionManager>().BindLocationHint(school, school.SchoolHints);
             }
+            else if (scene.path == "Assets/_Project/Locations/Park.unity")
+            {
+                ParkBindings park = LocationBindings.For<ParkBindings>(scene);
+                scope.Container.Resolve<ReactionManager>().BindLocationHint(park, park.ParkHints);
+            }
             LocationComponentBinder.BindInteractions(scene, scope);
             RestoreSavedState(scene, scope);
             if (testerCheckpoint.HasValue) checkpointCatalog.ApplyScene(testerCheckpoint.Value, scene);

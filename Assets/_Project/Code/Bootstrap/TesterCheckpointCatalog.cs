@@ -70,6 +70,8 @@ namespace Memories.Bootstrap
             foreach (string id in new[] { "a8f963194df740f4b6015ef9d0b71c22", "cinema_tickets_bought", "cinema_completed", "paired_pendant_bought", "mimes_completed" })
                 variables.Set(parkVariables, id, true);
             variables.Set(parkVariables, "17ac1f87d5534776ac8743fb8e0aa992", true);
+            variables.Set(parkVariables, "bouquet_given_to_lily", true);
+            variables.Set(parkVariables, "cinema_purchase_unlocked", true);
             variables.Set(parkVariables, "mimes_purchase_unlocked", true);
             foreach (string id in new[] { "unlocked", "ordered", "completed" })
                 variables.Set(parkVariables, id, true);
