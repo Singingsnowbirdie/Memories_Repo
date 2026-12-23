@@ -8,7 +8,8 @@ namespace Memories.Gameplay.UI
     {
         public void SetLevel(float level)
         {
-            Color preview = (new Color(0.25f, 0.28f, 0.33f).linear * level).gamma;
+            (Color min, Color max) range = Resources.Load<AmbientLightingConfig>("AmbientLightingConfig").LinearRange("House");
+            Color preview = Color.Lerp(range.min, range.max, level).gamma;
             preview.a = 1f;
             color = preview;
         }

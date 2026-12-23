@@ -193,7 +193,7 @@ namespace Memories.Editor
             listeningView.audioPlay = true;
             if (selected == null)
             {
-                ambience.Start();
+                ambience.Start(zones);
                 foreach (AudioZone zone in Object.FindObjectsByType<AudioZone>(FindObjectsSortMode.None))
                     if (zone.gameObject.scene.IsValid()) zones.Add(zone);
             }

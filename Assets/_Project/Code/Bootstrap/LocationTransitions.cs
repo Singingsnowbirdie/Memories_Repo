@@ -135,10 +135,20 @@ namespace Memories.Bootstrap
             public readonly List<Renderer> Renderers = new List<Renderer>();
             public readonly List<Collider> Colliders = new List<Collider>();
             public readonly List<GameObject> TemporaryObjects = new List<GameObject>();
+            private Light hiddenLight;
+
+            public void HideLight(Light light)
+            {
+                if (light == null || !light.enabled) return;
+                hiddenLight = light;
+                light.enabled = false;
+            }
+
             public void Restore()
             {
                 foreach (Renderer renderer in Renderers) if (renderer != null) renderer.enabled = true;
                 foreach (Collider collider in Colliders) if (collider != null) collider.enabled = true;
+                if (hiddenLight != null) hiddenLight.enabled = true;
                 foreach (GameObject target in TemporaryObjects) if (target != null) target.SetActive(false);
             }
         }
@@ -519,6 +529,7 @@ namespace Memories.Bootstrap
                 if (path == TestLocationLauncher.BackyardPath)
                 {
                     BackyardBindings backyard = LocationBindings.For<BackyardBindings>(scene);
+                    cover.HideLight(backyard.IslandSixLight);
                     foreach (Transform t in backyard.ConnectionIslands)
                     {
                         foreach (Collider collider in t.GetComponentsInChildren<Collider>())

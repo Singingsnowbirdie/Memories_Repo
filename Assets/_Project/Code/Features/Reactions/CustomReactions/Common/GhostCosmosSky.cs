@@ -32,10 +32,17 @@ namespace Memories.Gameplay
         private float redIntensity;
         private AmbientLightingConfig ambientConfig;
         private string ambientLocation;
-        private Color ambientFrom;
-        private Color ambientTarget;
+        private (Color min, Color max) ambientFrom;
+        private (Color min, Color max) ambientTarget;
         private float ambientProgress = 1f;
-        private Color CurrentAmbient => Color.Lerp(ambientFrom, ambientTarget, Mathf.SmoothStep(0f, 1f, ambientProgress));
+        private (Color min, Color max) CurrentAmbient
+        {
+            get
+            {
+                float t = Mathf.SmoothStep(0f, 1f, ambientProgress);
+                return (Color.Lerp(ambientFrom.min, ambientTarget.min, t), Color.Lerp(ambientFrom.max, ambientTarget.max, t));
+            }
+        }
 
         private void Awake()
         {
@@ -62,7 +69,7 @@ namespace Memories.Gameplay
         {
             if (shared == null || (!immediate && shared.ambientLocation == location)) return;
             shared.ambientFrom = shared.CurrentAmbient;
-            shared.ambientTarget = shared.ambientConfig.LinearColor(location);
+            shared.ambientTarget = shared.ambientConfig.LinearRange(location);
             shared.ambientProgress = immediate || shared.ambientConfig.TransitionSeconds <= 0f ? 1f : 0f;
             shared.ambientLocation = location;
             shared.Apply();
@@ -126,7 +133,8 @@ namespace Memories.Gameplay
             instance.SetFloat("_RedIntensity", redIntensity * nebula);
             float ambient = !sequenceActive ? 1 : Mathf.SmoothStep(0, 1,
                 Mathf.Clamp01(revealElapsed / (starsDuration + Mathf.Max(0.1f, nebulaFadeDuration))));
-            Color linearAmbient = CurrentAmbient * (ambient * UI.BrightnessSettings.AmbientMultiplier);
+            (Color min, Color max) range = CurrentAmbient;
+            Color linearAmbient = Color.Lerp(range.min, range.max, UI.BrightnessSettings.AmbientLevel) * ambient;
             linearAmbient.a = 1f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientIntensity = 1;

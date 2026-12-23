@@ -13,6 +13,7 @@ namespace Memories.Gameplay.UI
             public bool Solo, Mute;
             public float Gain { get; internal set; }
             internal float Envelope;
+            internal bool Inside;
             internal readonly List<Voice> Voices = new List<Voice>();
             private readonly List<int> playableSets = new List<int>();
             private int previousSet;
@@ -83,13 +84,9 @@ namespace Memories.Gameplay.UI
             private float delay;
             private bool started, waiting;
             private AudioZone.Playback mode;
-#if !UNITY_WEBGL || UNITY_EDITOR
-            private AudioEchoFilter echo;
-            private AudioLowPassFilter lowPass;
-            private AudioHighPassFilter highPass;
-            private AudioChorusFilter chorus;
-            private AudioReverbFilter reverb;
-#endif
+            private readonly AudioZoneEffects effects;
+
+            public Voice(AudioZoneEffects effects) => this.effects = effects;
 
             public bool Playing => source != null && source.isPlaying;
             public bool Busy => Playing || (started && last != null && last.loadState == AudioDataLoadState.Loading);
@@ -123,46 +120,6 @@ namespace Memories.Gameplay.UI
                     source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, settings.curve);
                 Vector2 pitch = settings?.pitch ?? layer.pitch;
                 source.pitch = Mathf.Lerp(pitch.x, pitch.y, pitchSample);
-#if !UNITY_WEBGL || UNITY_EDITOR
-                if (zone.echo && echo == null) echo = source.gameObject.AddComponent<AudioEchoFilter>();
-                if (echo != null)
-                {
-                    echo.enabled = zone.echo;
-                    echo.delay = zone.echoDelay;
-                    echo.decayRatio = zone.echoDecay;
-                }
-                if (zone.lowPass && lowPass == null) lowPass = source.gameObject.AddComponent<AudioLowPassFilter>();
-                if (lowPass != null)
-                {
-                    lowPass.enabled = zone.lowPass;
-                    lowPass.cutoffFrequency = zone.cutoff;
-                }
-                if (zone.highPass && highPass == null) highPass = source.gameObject.AddComponent<AudioHighPassFilter>();
-                if (highPass != null)
-                {
-                    highPass.enabled = zone.highPass;
-                    highPass.cutoffFrequency = zone.highPassCutoff;
-                }
-                if (zone.chorus && chorus == null) chorus = source.gameObject.AddComponent<AudioChorusFilter>();
-                if (chorus != null)
-                {
-                    chorus.enabled = zone.chorus;
-                    chorus.dryMix = zone.chorusDryMix;
-                    chorus.wetMix1 = zone.chorusWetMix1;
-                    chorus.wetMix2 = zone.chorusWetMix2;
-                    chorus.wetMix3 = zone.chorusWetMix3;
-                    chorus.delay = zone.chorusDelay;
-                    chorus.rate = zone.chorusRate;
-                    chorus.depth = zone.chorusDepth;
-                }
-                if (zone.reverb != AudioReverbPreset.Off && reverb == null)
-                    reverb = source.gameObject.AddComponent<AudioReverbFilter>();
-                if (reverb != null)
-                {
-                    reverb.enabled = zone.reverb != AudioReverbPreset.Off;
-                    if (reverb.reverbPreset != zone.reverb) reverb.reverbPreset = zone.reverb;
-                }
-#endif
             }
 
             public void Tick(AudioZone zone, AudioZone.Layer layer, float gain, float dt, System.Random random, bool audition)
@@ -197,7 +154,8 @@ namespace Memories.Gameplay.UI
                 slot = layer.ChooseIndex(last, random);
                 if (slot < 0) { Stop(); return; }
                 last = layer.clips[slot];
-                if (source == null) Create(zone);
+                bool created = source == null;
+                if (created) Create(zone);
                 mode = layer.playback;
                 waiting = false;
                 source.clip = last;
@@ -206,6 +164,7 @@ namespace Memories.Gameplay.UI
                     volumeSample = (float)random.NextDouble();
                 AudioZone.ClipSettings settings = layer.SettingsAt(slot);
                 Configure(zone, layer, settings, audition);
+                if (created) effects.Register(source);
                 UpdatePositionAndVolume(zone, layer, settings, gain);
                 source.loop = mode == AudioZone.Playback.Loop;
                 source.Play();
@@ -234,6 +193,8 @@ namespace Memories.Gameplay.UI
         }
 
         private readonly System.Random random = new System.Random();
+        private readonly AudioZoneEffects effects = new AudioZoneEffects();
+        public void RegisterSource(AudioSource source) => effects.Register(source);
         private readonly List<Track> tracks = new List<Track>();
         public IReadOnlyList<Track> Tracks => tracks;
         public int PlayingCount { get; private set; }
@@ -259,14 +220,16 @@ namespace Memories.Gameplay.UI
                     tracks.RemoveAt(i);
                     continue;
                 }
-                if (!zone.isActiveAndEnabled) { track.Stop(); continue; }
+                if (!zone.isActiveAndEnabled) { track.Inside = false; track.Stop(); continue; }
                 if (track.Solo && !track.Mute) HasSolo = true;
                 float weight = auditionLayer >= 0 ? 1 : zone.Weight(listener);
+                track.Inside = weight >= 1;
                 float fade = weight > track.Envelope ? zone.fadeIn : zone.fadeOut;
                 track.Envelope = fade <= 0 || auditionLayer >= 0 ? weight :
                     Mathf.MoveTowards(track.Envelope, weight, dt / fade);
             }
 
+            effects.Update(tracks, HasSolo);
             foreach (Track track in tracks)
             {
                 AudioZone zone = track.Zone;
@@ -289,7 +252,7 @@ namespace Memories.Gameplay.UI
                 if (auditionLayer < 0) track.UpdateSet(dt, random);
                 for (int i = 0; i < zone.layers.Length; i++)
                 {
-                    if (i == track.Voices.Count) track.Voices.Add(new Voice());
+                    if (i == track.Voices.Count) track.Voices.Add(new Voice(effects));
                     Voice voice = track.Voices[i];
                     if (auditionLayer >= 0 && auditionLayer != i) { voice.Stop(); continue; }
                     AudioZone.Layer layer = zone.layers[i];
@@ -303,6 +266,7 @@ namespace Memories.Gameplay.UI
 
         public void StopPlayback()
         {
+            effects.Clear();
             foreach (Track track in tracks) track.Stop();
             PlayingCount = 0;
             HasSolo = false;

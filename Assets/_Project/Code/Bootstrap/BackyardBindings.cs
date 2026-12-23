@@ -54,6 +54,7 @@ namespace Memories.Bootstrap
         [field: Header("СОЕДИНЕНИЕ С ДОМОМ"), Space]
         [field: SerializeField] public Transform ArrivalMarker { get; private set; }
         [field: SerializeField] public Transform[] ConnectionIslands { get; private set; }
+        [field: SerializeField, InspectorName("Прожектор острова 6")] public Light IslandSixLight { get; private set; }
         [field: SerializeField] public Transform[] ConnectionHouses { get; private set; }
 
         protected override void ValidateBindings()
@@ -78,6 +79,7 @@ namespace Memories.Bootstrap
             Require(BackyardEntrance, "вход во двор");
             Require(BackyardEntranceLighting, "освещение входа во двор");
             Require(GarageAttachment, "соединение с гаражом");
+            Require(IslandSixLight, "прожектор острова 6");
         }
     }
 }

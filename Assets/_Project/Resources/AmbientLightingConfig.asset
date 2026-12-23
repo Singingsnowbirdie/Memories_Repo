@@ -14,23 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.AmbientLightingConfig
   transitionSeconds: 1.5
   highway:
+    minimum: 0
     percent: 0
     tint: {r: 0.72, g: 0.84, b: 1, a: 1}
   house:
+    minimum: 8
     percent: 40
     tint: {r: 1, g: 1, b: 1, a: 1}
   backyard:
+    minimum: 4
     percent: 20
     tint: {r: 0.75, g: 0.86, b: 1, a: 1}
   garage:
-    percent: 25
+    minimum: 0
+    percent: 0
     tint: {r: 0.87, g: 0.92, b: 1, a: 1}
   school:
+    minimum: 6
     percent: 30
     tint: {r: 0.81, g: 0.9, b: 1, a: 1}
   park:
+    minimum: 3
     percent: 15
     tint: {r: 0.82, g: 0.78, b: 1, a: 1}
   hangar:
+    minimum: 4
     percent: 20
     tint: {r: 0.78, g: 0.88, b: 1, a: 1}
