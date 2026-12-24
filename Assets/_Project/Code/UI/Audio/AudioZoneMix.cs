@@ -13,14 +13,58 @@ namespace Memories.Gameplay.UI
             public bool Solo, Mute;
             public float Gain { get; internal set; }
             internal float Envelope;
-            internal bool Inside;
             internal readonly List<Voice> Voices = new List<Voice>();
+            private readonly List<(AudioSource source, double end)> tails = new List<(AudioSource, double)>();
             private readonly List<int> playableSets = new List<int>();
             private int previousSet;
             private float pause;
             internal int ActiveSet { get; private set; }
 
-            internal Track(AudioZone zone) => Zone = zone;
+            private readonly AudioZoneMix mix;
+
+            internal Track(AudioZone zone, AudioZoneMix mix)
+            {
+                Zone = zone;
+                this.mix = mix;
+            }
+
+            internal void Finish(AudioSource source, float duration)
+            {
+                source.Stop();
+                if (duration <= 0 || Zone == null || mix.stopping)
+                {
+                    DestroyEmitter(source);
+                    return;
+                }
+
+                // Без входного потока Unity прекращает обработку фильтров.
+                // На том же источнике продолжаем подавать тишину до затухания.
+                source.clip = mix.Silence;
+                source.loop = true;
+                source.Play();
+                tails.Add((source, AudioSettings.dspTime + duration + 0.1));
+            }
+
+            internal void UpdateTails(bool muted, bool clear = false)
+            {
+                for (int i = tails.Count - 1; i >= 0; i--)
+                {
+                    (AudioSource source, double end) = tails[i];
+                    if (source != null && !clear && AudioSettings.dspTime < end)
+                    {
+                        if (source.mute != muted) source.mute = muted;
+                        continue;
+                    }
+                    if (source != null) DestroyEmitter(source);
+                    tails.RemoveAt(i);
+                }
+            }
+
+            private static void DestroyEmitter(AudioSource source)
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(source.gameObject);
+                else UnityEngine.Object.DestroyImmediate(source.gameObject);
+            }
 
             internal void UpdateSet(float dt, System.Random random)
             {
@@ -76,6 +120,8 @@ namespace Memories.Gameplay.UI
 
         internal sealed class Voice
         {
+            private readonly Track track;
+            private float tailDuration;
             private AudioSource source;
             private AudioClip last;
             private int slot = -1;
@@ -84,9 +130,8 @@ namespace Memories.Gameplay.UI
             private float delay;
             private bool started, waiting;
             private AudioZone.Playback mode;
-            private readonly AudioZoneEffects effects;
 
-            public Voice(AudioZoneEffects effects) => this.effects = effects;
+            public Voice(Track track) => this.track = track;
 
             public bool Playing => source != null && source.isPlaying;
             public bool Busy => Playing || (started && last != null && last.loadState == AudioDataLoadState.Loading);
@@ -96,7 +141,9 @@ namespace Memories.Gameplay.UI
             private void Create(AudioZone zone)
             {
                 GameObject emitter = new GameObject("Memories • звук зоны") { hideFlags = HideFlags.HideAndDontSave };
-                if (Application.isPlaying) emitter.transform.SetParent(zone.transform, false);
+                // Выключение объекта зоны не должно выключать уже звучащее эхо.
+                if (Application.isPlaying)
+                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(emitter, zone.gameObject.scene);
                 source = emitter.AddComponent<AudioSource>();
                 source.playOnAwake = false;
                 source.dopplerLevel = 0;
@@ -120,6 +167,7 @@ namespace Memories.Gameplay.UI
                     source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, settings.curve);
                 Vector2 pitch = settings?.pitch ?? layer.pitch;
                 source.pitch = Mathf.Lerp(pitch.x, pitch.y, pitchSample);
+                tailDuration = AudioZoneEffects.Apply(source.gameObject, zone);
             }
 
             public void Tick(AudioZone zone, AudioZone.Layer layer, float gain, float dt, System.Random random, bool audition)
@@ -132,6 +180,8 @@ namespace Memories.Gameplay.UI
 #if UNITY_EDITOR
                 if (source != null && (mode != layer.playback || last == null || slot >= layer.clips.Length || layer.clips[slot] != last)) Stop();
 #endif
+                // Освобождаем голос для следующего клипа, сохраняя паузу и состояние набора.
+                if (source != null && tailDuration > 0 && !Busy) Release();
                 if (source != null)
                 {
                     AudioZone.ClipSettings current = layer.SettingsAt(slot);
@@ -154,8 +204,7 @@ namespace Memories.Gameplay.UI
                 slot = layer.ChooseIndex(last, random);
                 if (slot < 0) { Stop(); return; }
                 last = layer.clips[slot];
-                bool created = source == null;
-                if (created) Create(zone);
+                if (source == null) Create(zone);
                 mode = layer.playback;
                 waiting = false;
                 source.clip = last;
@@ -164,7 +213,6 @@ namespace Memories.Gameplay.UI
                     volumeSample = (float)random.NextDouble();
                 AudioZone.ClipSettings settings = layer.SettingsAt(slot);
                 Configure(zone, layer, settings, audition);
-                if (created) effects.Register(source);
                 UpdatePositionAndVolume(zone, layer, settings, gain);
                 source.loop = mode == AudioZone.Playback.Loop;
                 source.Play();
@@ -184,17 +232,33 @@ namespace Memories.Gameplay.UI
             public void Stop()
             {
                 started = waiting = false;
+                Release();
+            }
+
+            private void Release()
+            {
                 if (source == null) return;
-                source.Stop();
-                if (Application.isPlaying) UnityEngine.Object.Destroy(source.gameObject);
-                else UnityEngine.Object.DestroyImmediate(source.gameObject);
+                track.Finish(source, tailDuration);
                 source = null;
+                tailDuration = 0;
             }
         }
 
         private readonly System.Random random = new System.Random();
-        private readonly AudioZoneEffects effects = new AudioZoneEffects();
-        public void RegisterSource(AudioSource source) => effects.Register(source);
+        private AudioClip silence;
+        private bool stopping;
+        private AudioClip Silence
+        {
+            get
+            {
+                if (silence == null)
+                {
+                    silence = AudioClip.Create("Memories • тишина для фильтров", 4096, 1, AudioSettings.outputSampleRate, false);
+                    silence.hideFlags = HideFlags.HideAndDontSave;
+                }
+                return silence;
+            }
+        }
         private readonly List<Track> tracks = new List<Track>();
         public IReadOnlyList<Track> Tracks => tracks;
         public int PlayingCount { get; private set; }
@@ -203,7 +267,7 @@ namespace Memories.Gameplay.UI
         public void Add(AudioZone zone)
         {
             foreach (Track track in tracks) if (track.Zone == zone) return;
-            tracks.Add(new Track(zone));
+            tracks.Add(new Track(zone, this));
         }
 
         public void Tick(Vector3 listener, float dt, float ambient, int auditionLayer = -1)
@@ -217,22 +281,22 @@ namespace Memories.Gameplay.UI
                 if (zone == null)
                 {
                     track.Stop();
+                    track.UpdateTails(false, true);
                     tracks.RemoveAt(i);
                     continue;
                 }
-                if (!zone.isActiveAndEnabled) { track.Inside = false; track.Stop(); continue; }
+                if (!zone.isActiveAndEnabled) { track.Stop(); continue; }
                 if (track.Solo && !track.Mute) HasSolo = true;
                 float weight = auditionLayer >= 0 ? 1 : zone.Weight(listener);
-                track.Inside = weight >= 1;
                 float fade = weight > track.Envelope ? zone.fadeIn : zone.fadeOut;
                 track.Envelope = fade <= 0 || auditionLayer >= 0 ? weight :
                     Mathf.MoveTowards(track.Envelope, weight, dt / fade);
             }
 
-            effects.Update(tracks, HasSolo);
             foreach (Track track in tracks)
             {
                 AudioZone zone = track.Zone;
+                track.UpdateTails(track.Mute || (HasSolo && !track.Solo) || ambient <= 0);
                 if (track.Envelope <= 0) { track.Stop(); continue; }
                 float gain = track.Mute || (HasSolo && !track.Solo) ? 0 : track.Envelope * zone.volume;
                 foreach (Track other in tracks)
@@ -252,7 +316,7 @@ namespace Memories.Gameplay.UI
                 if (auditionLayer < 0) track.UpdateSet(dt, random);
                 for (int i = 0; i < zone.layers.Length; i++)
                 {
-                    if (i == track.Voices.Count) track.Voices.Add(new Voice(effects));
+                    if (i == track.Voices.Count) track.Voices.Add(new Voice(track));
                     Voice voice = track.Voices[i];
                     if (auditionLayer >= 0 && auditionLayer != i) { voice.Stop(); continue; }
                     AudioZone.Layer layer = zone.layers[i];
@@ -266,8 +330,19 @@ namespace Memories.Gameplay.UI
 
         public void StopPlayback()
         {
-            effects.Clear();
-            foreach (Track track in tracks) track.Stop();
+            stopping = true;
+            foreach (Track track in tracks)
+            {
+                track.Stop();
+                track.UpdateTails(false, true);
+            }
+            stopping = false;
+            if (silence != null)
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(silence);
+                else UnityEngine.Object.DestroyImmediate(silence);
+                silence = null;
+            }
             PlayingCount = 0;
             HasSolo = false;
         }

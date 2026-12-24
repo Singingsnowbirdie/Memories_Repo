@@ -15,8 +15,6 @@ namespace Memories.Gameplay.UI
         private float entryGain;
         private readonly Subject<Unit> changed = new Subject<Unit>();
         public Observable<Unit> Changed => changed;
-        internal event Action<AudioSource> SoundCreated;
-        internal void RegisterSound(AudioSource source) => SoundCreated?.Invoke(source);
         public float Master { get; private set; }
         public float Music { get; private set; }
         public float Sounds { get; private set; }

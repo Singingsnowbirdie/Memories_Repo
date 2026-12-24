@@ -23,7 +23,7 @@ namespace Memories.Editor
         private readonly List<Voice> voices = new List<Voice>();
         public int Count => voices.Count;
 
-        public void Start(AudioZoneMix zones)
+        public void Start()
         {
             Stop();
             foreach (AudioSource original in Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
@@ -46,7 +46,6 @@ namespace Memories.Editor
                     Component filter = temporary.AddComponent(component.GetType());
                     EditorUtility.CopySerialized(component, filter);
                 }
-                zones.RegisterSource(copy);
                 voices.Add(new Voice { Original = original, Copy = copy, Randomizer = randomizer });
             }
         }

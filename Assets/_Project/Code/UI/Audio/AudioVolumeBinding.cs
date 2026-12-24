@@ -29,7 +29,6 @@ namespace Memories.Gameplay.UI
                 source.bypassReverbZones = true;
                 source.reverbZoneMix = 0f;
             }
-            else settings.RegisterSound(source);
             subscription = settings.Changed.Subscribe(_ => Apply());
             Apply();
         }
