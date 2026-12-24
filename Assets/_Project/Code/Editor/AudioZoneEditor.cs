@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Memories.Gameplay.UI;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
@@ -392,6 +393,56 @@ namespace Memories.Editor
             }
         }
 
+        private static readonly List<Rect> zoneLabels = new List<Rect>();
+
+        [InitializeOnLoadMethod]
+        private static void RegisterLabelLayout()
+        {
+            SceneView.beforeSceneGui += view => zoneLabels.Clear();
+        }
+
+        private static Rect PlaceLabel(Rect label, float viewHeight)
+        {
+            float start = label.y;
+            float above = start;
+            float below = start;
+            foreach (Rect other in zoneLabels)
+            {
+                if (label.xMax <= other.xMin || label.xMin >= other.xMax) continue;
+                if (below < other.yMax && below + label.height > other.yMin)
+                    below = other.yMax + 2;
+            }
+            for (int i = zoneLabels.Count - 1; i >= 0; i--)
+            {
+                Rect other = zoneLabels[i];
+                if (label.xMax <= other.xMin || label.xMin >= other.xMax) continue;
+                if (above < other.yMax && above + label.height > other.yMin)
+                    above = other.yMin - label.height - 2;
+            }
+            label.y = above >= 0 && (start - above < below - start || below + label.height > viewHeight)
+                ? above : below;
+
+            // Держим строки в порядке сверху вниз, чтобы учитывать цепочки пересечений.
+            int index = zoneLabels.Count;
+            while (index > 0 && zoneLabels[index - 1].y > label.y) index--;
+            zoneLabels.Insert(index, label);
+            return label;
+        }
+
+        private static void DrawZoneLabel(Vector3 position, string caption, GUIStyle style)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            Vector3 point = HandleUtility.WorldToGUIPointWithDepth(position);
+            if (point.z <= 0) return;
+            GUIContent text = new GUIContent(caption);
+            Rect label = new Rect((Vector2)point, style.CalcSize(text));
+            Vector2 size = Camera.current.pixelRect.size / EditorGUIUtility.pixelsPerPoint;
+            if (!label.Overlaps(new Rect(Vector2.zero, size))) return;
+            Handles.BeginGUI();
+            GUI.Label(PlaceLabel(label, size.y), text, style);
+            Handles.EndGUI();
+        }
+
         [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
         private static void DrawZone(AudioZone zone, GizmoType type)
         {
@@ -409,7 +460,8 @@ namespace Memories.Editor
             if (zone.transition > 0) Gizmos.DrawWireCube(Vector3.zero, zone.WorldSize + Vector3.one * (2 * zone.transition));
             Gizmos.matrix = oldMatrix;
             Gizmos.color = oldColor;
-            Handles.Label(zone.WorldCenter, zone.name + (gain >= 0 ? "   " + gain.ToString("P0") : ""), EditorStyles.whiteBoldLabel);
+            DrawZoneLabel(zone.WorldCenter, $"{zone.name} ({zone.priority})" + (gain >= 0 ? "   " + gain.ToString("P0") : ""),
+                EditorStyles.whiteBoldLabel);
             if ((type & GizmoType.Selected) == 0) return;
             using (new Handles.DrawingScope(color))
                 foreach (AudioZone.Layer layer in zone.layers)
@@ -424,13 +476,13 @@ namespace Memories.Editor
                             Vector3 origin = settings.anchor != null ? settings.anchor.position : zone.WorldCenter;
                             Handles.DrawWireDisc(origin, Vector3.up, settings.minDistance);
                             Handles.DrawWireDisc(origin, Vector3.up, settings.maxDistance);
-                            Handles.Label(origin + Vector3.up * 0.3f, layer.clips[i].name);
+                            DrawZoneLabel(origin + Vector3.up * 0.3f, layer.title, EditorStyles.whiteLabel);
                         }
                         if (useLayer && layer.spatial)
                         {
                             Vector3 point = layer.anchor != null ? layer.anchor.position : zone.WorldCenter;
                             Handles.DrawWireDisc(point, Vector3.up, layer.maxDistance);
-                            Handles.Label(point + Vector3.up * 0.3f, layer.title);
+                            DrawZoneLabel(point + Vector3.up * 0.3f, layer.title, EditorStyles.whiteLabel);
                         }
                     }
         }
