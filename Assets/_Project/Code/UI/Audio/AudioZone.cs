@@ -32,7 +32,7 @@ namespace Memories.Gameplay.UI
             public Transform anchor;
             [Range(0, 1)] public float spatialBlend;
             [Range(0, 1.1f)] public float reverbZoneMix = 1;
-            [Range(0, 5)] public float dopplerLevel;
+            [Range(0, 5)] public float dopplerLevel = 1;
             [Range(0, 360)] public float spread;
             public AudioRolloffMode rolloff = AudioRolloffMode.Linear;
             [Min(0.01f)] public float minDistance = 1;
