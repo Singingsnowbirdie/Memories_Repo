@@ -250,8 +250,8 @@ namespace Memories.Bootstrap
             cafe.lily.gameObject.SetActive(false);
             cafe.lily.SetInteractionEnabled(false);
             cafe.truck.SetInteractionEnabled(false);
-            cafe.table.SetInteractionEnabled(false);
-            cafe.table.gameObject.SetActive(false);
+            cafe.table.SetInteractionEnabled(true);
+            cafe.table.gameObject.SetActive(true);
             cafe.lighting.RestoreBrightness(0);
             if (cafe.lakeLighting != null) cafe.lakeLighting.RestoreBrightness(0);
             if (cafe.gazeboLighting != null) cafe.gazeboLighting.RestoreBrightness(0);
