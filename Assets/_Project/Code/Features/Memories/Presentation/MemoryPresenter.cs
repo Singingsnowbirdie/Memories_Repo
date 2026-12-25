@@ -167,6 +167,21 @@ namespace Memories.Gameplay.Memories
                 TraceMemory("Exit ready");
                 completed = true;
             }
+#if UNITY_EDITOR
+            // При обычной отмене Cancel уже отвязал playback. Esc пропускает только показ.
+            catch (OperationCanceledException) when (playback == source && source.IsCancellationRequested)
+            {
+                showingFrame = false;
+                await UniTask.NextFrame();
+                if (playback == source)
+                {
+                    // Даже до первого кадра нужно дать графу запустить действия за комиксом.
+                    visible.TrySetResult();
+                    while (playback == source && exitHolds > 0) await UniTask.NextFrame();
+                    completed = playback == source;
+                }
+            }
+#endif
             catch (OperationCanceledException) { }
             catch (Exception exception) { Debug.LogException(exception); }
             finally
@@ -192,6 +207,13 @@ namespace Memories.Gameplay.Memories
 
         private void OnEscape()
         {
+#if UNITY_EDITOR
+            if (Application.isPlaying && IsPlaying)
+            {
+                playback.Cancel();
+                return;
+            }
+#endif
             if (IsPlaying && exitHolds == 0 && collection.Contains(currentId)) Close();
         }
 
