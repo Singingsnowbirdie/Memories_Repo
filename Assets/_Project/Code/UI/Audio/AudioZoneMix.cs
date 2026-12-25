@@ -125,6 +125,8 @@ namespace Memories.Gameplay.UI
             private AudioSource source;
             private AudioClip last;
             private int slot = -1;
+            private int pendingSlot = -1;
+            private float elapsedBeforeClip;
             private float pitchSample;
             private float volumeSample;
             private float delay;
@@ -201,8 +203,25 @@ namespace Memories.Gameplay.UI
                     delay -= dt;
                     if (delay > 0) return;
                 }
-                slot = layer.ChooseIndex(last, random);
+                if (layer.playback == AudioZone.Playback.Sequential)
+                {
+                    int next = layer.NextIndex(started && mode == layer.playback ? slot : -1);
+                    // Сохраняем последний слот до выхода из зоны или включения повтора.
+                    if (next < 0) { pendingSlot = -1; Release(); return; }
+                    if (pendingSlot != next)
+                    {
+                        pendingSlot = next;
+                        elapsedBeforeClip = 0;
+                    }
+                    else elapsedBeforeClip += dt;
+                    // Пауза действует и для клипов с общими настройками звука слоя.
+                    if (next < layer.clipSettings.Length &&
+                        elapsedBeforeClip < (layer.clipSettings[next]?.sequenceDelay ?? 0f)) return;
+                    slot = next;
+                }
+                else slot = layer.ChooseIndex(last, random);
                 if (slot < 0) { Stop(); return; }
+                pendingSlot = -1;
                 last = layer.clips[slot];
                 if (source == null) Create(zone);
                 mode = layer.playback;
@@ -231,6 +250,7 @@ namespace Memories.Gameplay.UI
 
             public void Stop()
             {
+                pendingSlot = -1;
                 started = waiting = false;
                 Release();
             }

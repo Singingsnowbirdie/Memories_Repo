@@ -36,6 +36,24 @@ namespace Memories.Gameplay.UI
             if (SetEnabled(emitter, zone.reverb != AudioReverbPreset.Off, out AudioReverbFilter reverb))
             {
                 if (reverb.reverbPreset != zone.reverb) reverb.reverbPreset = zone.reverb;
+                if (zone.reverb == AudioReverbPreset.User)
+                {
+                    AudioZone.ReverbSettings settings = zone.customReverb;
+                    reverb.dryLevel = settings.dryLevel;
+                    reverb.room = settings.room;
+                    reverb.roomHF = settings.roomHF;
+                    reverb.roomLF = settings.roomLF;
+                    reverb.decayTime = settings.decayTime;
+                    reverb.decayHFRatio = settings.decayHFRatio;
+                    reverb.reflectionsLevel = settings.reflectionsLevel;
+                    reverb.reflectionsDelay = settings.reflectionsDelay;
+                    reverb.reverbLevel = settings.reverbLevel;
+                    reverb.reverbDelay = settings.reverbDelay;
+                    reverb.hfReference = settings.hfReference;
+                    reverb.lfReference = settings.lfReference;
+                    reverb.diffusion = settings.diffusion;
+                    reverb.density = settings.density;
+                }
                 // Реверберация обрабатывает и последний повтор эха.
                 tail += reverb.reflectionsDelay + reverb.reverbDelay + reverb.decayTime * Mathf.Max(1, reverb.decayHFRatio);
             }

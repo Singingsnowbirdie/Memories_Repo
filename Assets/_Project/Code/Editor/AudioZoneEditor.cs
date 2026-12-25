@@ -137,7 +137,7 @@ namespace Memories.Editor
                     Field("echoDelay", "Задержка, мс");
                     Field("echoDecay", "Повтор");
                 }
-                Field("reverb", "Реверберация");
+                DrawReverb();
                 if (Field("lowPass", "Фильтр низких частот").boolValue) Field("cutoff", "Частота среза, Гц");
                 if (Field("highPass", "Фильтр высоких частот").boolValue) Field("highPassCutoff", "Частота среза, Гц");
                 if (Field("chorus", "Хорус").boolValue)
@@ -153,6 +153,78 @@ namespace Memories.Editor
                 EditorGUILayout.HelpBox("В WebGL эти фильтры отключены.", MessageType.Info);
             }
             if (serializedObject.ApplyModifiedProperties()) SceneView.RepaintAll();
+        }
+
+        private void DrawReverb()
+        {
+            SerializedProperty preset = Field("reverb", "Реверберация");
+            AudioReverbPreset selected = (AudioReverbPreset)preset.intValue;
+            if (selected == AudioReverbPreset.Off) return;
+
+            SerializedProperty settings = serializedObject.FindProperty("customReverb");
+            using (new EditorGUI.IndentLevelScope())
+            {
+                if (selected != AudioReverbPreset.User)
+                {
+                    if (GUILayout.Button(new GUIContent("Взять за основу",
+                        "Скопировать пресет в User, заменив ручные настройки этой зоны.")))
+                    {
+                        settings.boxedValue = ReadPreset(selected);
+                        preset.intValue = (int)AudioReverbPreset.User;
+                    }
+                    return;
+                }
+
+                void Slider(string key, string label) =>
+                    EditorGUILayout.PropertyField(settings.FindPropertyRelative(key), new GUIContent(label));
+
+                Slider("dryLevel", "Прямой сигнал, мБ");
+                Slider("room", "Уровень комнаты, мБ");
+                Slider("roomHF", "Высокие частоты, мБ");
+                Slider("roomLF", "Низкие частоты, мБ");
+                Slider("decayTime", "Время затухания, с");
+                Slider("decayHFRatio", "Затухание ВЧ / НЧ");
+                Slider("reflectionsLevel", "Ранние отражения, мБ");
+                Slider("reflectionsDelay", "Задержка отражений, с");
+                Slider("reverbLevel", "Поздний отклик, мБ");
+                Slider("reverbDelay", "Задержка отклика, с");
+                Slider("hfReference", "Опорная частота ВЧ, Гц");
+                Slider("lfReference", "Опорная частота НЧ, Гц");
+                Slider("diffusion", "Диффузия, %");
+                Slider("density", "Плотность, %");
+            }
+        }
+
+        private static AudioZone.ReverbSettings ReadPreset(AudioReverbPreset preset)
+        {
+            GameObject temporary = new GameObject("AudioZone Reverb") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                temporary.AddComponent<AudioSource>().playOnAwake = false;
+                AudioReverbFilter filter = temporary.AddComponent<AudioReverbFilter>();
+                filter.reverbPreset = preset;
+                return new AudioZone.ReverbSettings
+                {
+                    dryLevel = filter.dryLevel,
+                    room = filter.room,
+                    roomHF = filter.roomHF,
+                    roomLF = filter.roomLF,
+                    decayTime = filter.decayTime,
+                    decayHFRatio = filter.decayHFRatio,
+                    reflectionsLevel = filter.reflectionsLevel,
+                    reflectionsDelay = filter.reflectionsDelay,
+                    reverbLevel = filter.reverbLevel,
+                    reverbDelay = filter.reverbDelay,
+                    hfReference = filter.hfReference,
+                    lfReference = filter.lfReference,
+                    diffusion = filter.diffusion,
+                    density = filter.density
+                };
+            }
+            finally
+            {
+                Object.DestroyImmediate(temporary);
+            }
         }
 
         private static void DuplicateLayer(SerializedProperty layers, int index)
@@ -172,6 +244,8 @@ namespace Memories.Editor
         {
             SerializedProperty mode = layer.FindPropertyRelative("playback");
             EditorGUILayout.PropertyField(mode, new GUIContent("Режим"));
+            if (mode.enumValueIndex == (int)AudioZone.Playback.Sequential)
+                EditorGUILayout.PropertyField(layer.FindPropertyRelative("repeatSequence"), new GUIContent("Повторять"));
             if (mode.enumValueIndex == (int)AudioZone.Playback.RandomSet)
                 EditorGUILayout.PropertyField(layer.FindPropertyRelative("setNumber"), new GUIContent("Номер набора"));
             if (mode.enumValueIndex == (int)AudioZone.Playback.Random)
@@ -223,6 +297,21 @@ namespace Memories.Editor
                             clips.DeleteArrayElementAtIndex(i);
                             if (entry != null) settings.DeleteArrayElementAtIndex(i);
                             break;
+                        }
+                    }
+                    if (mode.enumValueIndex == (int)AudioZone.Playback.Sequential)
+                    {
+                        SerializedProperty delay = entry?.FindPropertyRelative("sequenceDelay");
+                        GUIContent label = new GUIContent("Задержка, с", "Пауза перед каждым воспроизведением этого клипа.");
+                        if (delay != null) EditorGUILayout.PropertyField(delay, label);
+                        else
+                        {
+                            float seconds = EditorGUILayout.FloatField(label, 0f);
+                            if (seconds > 0)
+                            {
+                                EnsureSlots(layer, settings, i + 1);
+                                settings.GetArrayElementAtIndex(i).FindPropertyRelative("sequenceDelay").floatValue = seconds;
+                            }
                         }
                     }
                     bool active = individual != null && individual.boolValue;

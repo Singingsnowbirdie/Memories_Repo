@@ -19,12 +19,14 @@ namespace Memories.Gameplay.UI
             [InspectorName("Зациклить")] Loop,
             [InspectorName("Случайные звуки")] Random,
             [InspectorName("Один раз при входе")] OnEnter,
-            [InspectorName("В случайном наборе")] RandomSet
+            [InspectorName("В случайном наборе")] RandomSet,
+            [InspectorName("Последовательное воспроизведение")] Sequential
         }
 
         [Serializable]
         public sealed class ClipSettings
         {
+            [Min(0)] public float sequenceDelay;
             public bool individual;
             [Range(0, 1)] public float volume = 1;
             [Range(-1, 1)] public float panStereo;
@@ -46,6 +48,7 @@ namespace Memories.Gameplay.UI
             public string title = "Новый слой";
             public bool enabled = true;
             public Playback playback;
+            public bool repeatSequence;
             public AudioClip[] clips = Array.Empty<AudioClip>();
             // Слоты, а не ссылки на ассеты: один клип может звучать из разных точек.
             public ClipSettings[] clipSettings = Array.Empty<ClipSettings>();
@@ -69,6 +72,17 @@ namespace Memories.Gameplay.UI
                 return settings != null && settings.individual ? settings : null;
             }
 
+            public int NextIndex(int previousSlot)
+            {
+                int count = repeatSequence ? clips.Length : clips.Length - previousSlot - 1;
+                for (int step = 1; step <= count; step++)
+                {
+                    int index = (previousSlot + step) % clips.Length;
+                    if (clips[index] != null) return index;
+                }
+                return -1;
+            }
+
             public int ChooseIndex(AudioClip previous, System.Random random)
             {
                 int selected = -1;
@@ -83,6 +97,25 @@ namespace Memories.Gameplay.UI
                 }
                 return selected >= 0 ? selected : fallback;
             }
+        }
+
+        [Serializable]
+        public sealed class ReverbSettings
+        {
+            [Range(-10000f, 0f)] public float dryLevel = 0f;
+            [Range(-10000f, 0f)] public float room = 0f;
+            [Range(-10000f, 0f)] public float roomHF = 0f;
+            [Range(-10000f, 0f)] public float roomLF = 0f;
+            [Range(0.1f, 20f)] public float decayTime = 1f;
+            [Range(0.1f, 2f)] public float decayHFRatio = 0.5f;
+            [Range(-10000f, 1000f)] public float reflectionsLevel = -10000f;
+            [Range(0f, 0.3f)] public float reflectionsDelay = 0f;
+            [Range(-10000f, 2000f)] public float reverbLevel = 0f;
+            [Range(0f, 0.1f)] public float reverbDelay = 0.04f;
+            [Range(1000f, 20000f)] public float hfReference = 5000f;
+            [Range(20f, 1000f)] public float lfReference = 250f;
+            [Range(0f, 100f)] public float diffusion = 100f;
+            [Range(0f, 100f)] public float density = 100f;
         }
 
         public Vector3 center;
@@ -104,6 +137,7 @@ namespace Memories.Gameplay.UI
         [Range(10, 5000)] public float echoDelay = 350;
         [Range(0, 1)] public float echoDecay = 0.3f;
         public AudioReverbPreset reverb = AudioReverbPreset.Off;
+        public ReverbSettings customReverb = new ReverbSettings();
         public bool lowPass;
         [Range(10, 22000)] public float cutoff = 3200;
         public bool highPass;
