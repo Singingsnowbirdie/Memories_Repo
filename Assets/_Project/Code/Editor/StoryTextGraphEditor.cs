@@ -121,6 +121,8 @@ namespace Memories.Editor
             NodeEditorGUILayout.PortField(new GUIContent("Вход"), target.GetInputPort("previous"));
             NodeEditorGUILayout.PortField(new GUIContent("Далее"), target.GetOutputPort("next"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("text"), new GUIContent("Текст"));
+            EditorGUILayout.LabelField("Ключ локализации");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("localizationKey"), GUIContent.none);
             EditorGUILayout.PropertyField(serializedObject.FindProperty("duration"), new GUIContent("Показ, сек.", "Время чтения после появления текста. Следующий фрагмент сменит его через фейд."));
             serializedObject.ApplyModifiedProperties();
             StoryTextNode node = (StoryTextNode)target;
