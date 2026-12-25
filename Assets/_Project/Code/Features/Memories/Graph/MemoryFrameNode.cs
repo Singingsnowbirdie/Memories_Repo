@@ -19,12 +19,14 @@ namespace Memories.Gameplay.Memories
         private Node next;
         [SerializeField] private Texture2D image;
         [SerializeField, TextArea(3, 8)] private string text;
+        [SerializeField] private string localizationKey;
         [SerializeField] private MemoryFrameTransition transition = MemoryFrameTransition.FadeThroughBlack;
         [SerializeField, Min(0)] private float transitionDuration = .5f;
         [SerializeField, Min(.1f)] private float displayDuration = 4f;
 
         public Texture2D Image => image;
         public string Text => text;
+        public string LocalizationKey => localizationKey;
         public MemoryFrameTransition Transition => transition;
         public float TransitionDuration => transition == MemoryFrameTransition.Instant ? 0 : transitionDuration;
         // Время полного отображения после завершения входного перехода. Продолжение всегда автоматическое.

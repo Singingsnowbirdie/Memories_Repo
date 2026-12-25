@@ -67,7 +67,7 @@ namespace Memories.Gameplay.UI
                 int slot = i % MemoriesPerPage;
                 Button card = cards[slot];
                 card.gameObject.SetActive(true);
-                cardTitles[slot].text = memory.Title;
+                cardTitles[slot].text = StoryLanguage.ResolveMemory(memory.Graph.TitleLocalizationKey, memory.Title);
                 RawImage image = cardCovers[slot];
                 image.texture = memory.Cover;
                 RectTransform cover = image.rectTransform;

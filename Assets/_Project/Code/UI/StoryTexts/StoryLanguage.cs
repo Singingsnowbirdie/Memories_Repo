@@ -7,7 +7,7 @@ namespace Memories.Gameplay.UI
     internal static class StoryLanguage
     {
         private const string Preference = "Memories.Language";
-        private static Dictionary<string, Entry> entries;
+        private static Dictionary<string, Entry> entries, memoryEntries;
         internal static event Action Changed;
         private static readonly (string Code, string Name, Func<Entry, string> Read)[] Languages =
         {
@@ -44,6 +44,7 @@ namespace Memories.Gameplay.UI
         private static void ResetCache()
         {
             entries = null;
+            memoryEntries = null;
             Changed = null;
         }
 
@@ -55,19 +56,25 @@ namespace Memories.Gameplay.UI
             Changed?.Invoke();
         }
 
-        internal static string Resolve(string key, string fallback)
+        internal static string Resolve(string key, string fallback) =>
+            ResolveFrom(key, fallback, "StoryTexts", ref entries);
+
+        internal static string ResolveMemory(string key, string fallback) =>
+            ResolveFrom(key, fallback, "Memories", ref memoryEntries);
+
+        private static string ResolveFrom(string key, string fallback, string resource, ref Dictionary<string, Entry> table)
         {
             if (string.IsNullOrEmpty(key)) return fallback;
-            entries ??= Load();
-            if (!entries.TryGetValue(key, out Entry entry)) return fallback;
+            table ??= Load(resource);
+            if (!table.TryGetValue(key, out Entry entry)) return fallback;
             string translated = Languages[SelectedIndex].Read(entry);
             return string.IsNullOrWhiteSpace(translated) ? fallback : translated;
         }
 
-        private static Dictionary<string, Entry> Load()
+        private static Dictionary<string, Entry> Load(string resource)
         {
             Dictionary<string, Entry> result = new Dictionary<string, Entry>(StringComparer.Ordinal);
-            TextAsset asset = Resources.Load<TextAsset>("StoryTexts");
+            TextAsset asset = Resources.Load<TextAsset>(resource);
             if (asset == null) return result;
             try
             {
@@ -78,7 +85,7 @@ namespace Memories.Gameplay.UI
             }
             catch (ArgumentException error)
             {
-                Debug.LogError("StoryTexts.json: " + error.Message);
+                Debug.LogError(resource + ".json: " + error.Message);
             }
             return result;
         }

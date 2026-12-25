@@ -30,6 +30,8 @@ namespace Memories.Editor
 
             EditorGUILayout.PropertyField(serializedObject.FindProperty("text"),
                 new GUIContent("Текст", "Необязательная подпись под изображением. Появляется и исчезает вместе с кадром."));
+            EditorGUILayout.LabelField("Ключ локализации");
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("localizationKey"), GUIContent.none);
             SerializedProperty transition = serializedObject.FindProperty("transition");
             transition.enumValueIndex = EditorGUILayout.Popup("Переход", transition.enumValueIndex, Transitions);
             using (new EditorGUI.DisabledScope(transition.enumValueIndex == (int)MemoryFrameTransition.Instant))

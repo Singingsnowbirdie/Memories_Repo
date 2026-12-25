@@ -87,7 +87,7 @@ namespace Memories.Gameplay.UI
             image.texture = frame.Image;
             float scale = Mathf.Min(1760f / frame.Image.width, 800f / frame.Image.height);
             image.rectTransform.sizeDelta = new Vector2(frame.Image.width * scale, frame.Image.height * scale);
-            caption.text = frame.Text;
+            caption.text = StoryLanguage.ResolveMemory(frame.LocalizationKey, frame.Text);
             caption.gameObject.SetActive(!string.IsNullOrEmpty(frame.Text));
             caption.color = Color.white;
         }

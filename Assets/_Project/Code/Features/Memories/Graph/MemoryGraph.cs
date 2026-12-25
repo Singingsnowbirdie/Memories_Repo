@@ -9,6 +9,8 @@ namespace Memories.Gameplay.Memories
     [NodeGraph.RequireNode(typeof(MemoryStartNode))]
     public sealed class MemoryGraph : NodeGraph
     {
+        [SerializeField, InspectorName("Ключ локализации названия")] private string titleLocalizationKey;
+        public string TitleLocalizationKey => titleLocalizationKey;
         [SerializeField, InspectorName("Название в копилке")] private string displayTitle;
         public string DisplayTitle => string.IsNullOrWhiteSpace(displayTitle) ? name : displayTitle;
 
