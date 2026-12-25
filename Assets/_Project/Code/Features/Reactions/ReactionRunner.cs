@@ -31,6 +31,7 @@ namespace Memories.Gameplay.Reactions
         private ReactionHints hintOwner;
         private string currentHintId;
         private bool isManualHint;
+        private ReactionGraph runningGraph;
         internal bool ShowedHintText { get; private set; }
         public string CaptureHints() => hints.CaptureHints();
         public void RestoreHints(ReactionGraph graph, string state) => hints.RestoreHints(graph, state);
@@ -70,7 +71,8 @@ namespace Memories.Gameplay.Reactions
             Action onCompleted = null)
         {
             if (!CanRun(graph, allowDuringMemory)) return false;
-            if (!validator.Validate(graph, hintOwner != null, currentHintId)) return false;
+            if (!validator.Validate(graph)) return false;
+            runningGraph = graph;
             isManualHint = manualHint;
             ShowedHintText = false;
             playback = CancellationTokenSource.CreateLinkedTokenSource(sessionToken);
@@ -101,6 +103,7 @@ namespace Memories.Gameplay.Reactions
                 onCompleted?.Invoke();
             }
             catch (OperationCanceledException) { }
+            catch (ReactionNodeException) { } // Ошибка уже записана в месте выполнения узла.
             catch (Exception exception) { Debug.LogException(exception, owner); }
             finally
             {
@@ -130,103 +133,126 @@ namespace Memories.Gameplay.Reactions
             string memoryId = null)
         {
             Stack<XNode.Node> returns = continuationReturns ?? new Stack<XNode.Node>();
-            while (true)
+            try
             {
-                source.Token.ThrowIfCancellationRequested();
-                if (node == null)
+                while (true)
                 {
-                    if (returns.Count == 0) break;
-                    node = returns.Pop();
-                    continue;
-                }
-                if (node is ReactionHubNode hub)
-                {
-                    await RunHubAsync(hub, source, checkedCustomCondition);
-                    if (returns.Count == 0) return;
-                    node = returns.Pop();
-                    continue;
-                }
-                if (node is ReactionRandomNode random)
-                {
-                    node = ReactionGraph.Next(random, random.SelectOutput(UnityEngine.Random.value));
-                    continue;
-                }
-                if (node is ReactionConditionNode condition)
-                {
-                    if (condition.Kind == ReactionConditionKind.CustomVariable) checkedCustomCondition = true;
-                    node = ReactionGraph.Next(condition, condition.SelectOutput(variables));
-                    continue;
-                }
-                ReactionNode action = (ReactionNode)node;
-                if (action.Kind == ReactionKind.RunBoundGraph)
-                {
-                    if (!manager.TryRunGraph(action.ReactionGraph, isManualHint))
-                        throw new InvalidOperationException("Не удалось вызвать граф с собственными привязками: " + action.ReactionGraph.name);
-                    node = ReactionGraph.Next(node);
-                    continue;
-                }
-                if (action.Kind == ReactionKind.ReleaseControls)
-                {
-                    if (controlsHeld) gameplayMode.ReleaseControls(this);
-                    controlsHeld = false;
-                    node = ReactionGraph.Next(node);
-                    continue;
-                }
-                if (action.Kind == ReactionKind.RunGraph)
-                {
-                    if (action.ReactionGraph.nodes.OfType<ReactionStartNode>().Single().BlockControls && !controlsHeld)
+                    source.Token.ThrowIfCancellationRequested();
+                    if (node == null)
                     {
-                        gameplayMode.BlockControls(this);
-                        controlsHeld = true;
+                        if (returns.Count == 0) break;
+                        node = returns.Pop();
+                        continue;
                     }
-                    // Вложенное выполнение использует привязки и отмену текущего запуска.
-                    returns.Push(ReactionGraph.Next(node));
-                    node = ReactionGraph.Next(action.ReactionGraph.nodes.OfType<ReactionStartNode>().Single());
-                    continue;
-                }
-                if (await actions.TryExecuteAsync(action, source.Token, isManualHint))
-                {
-                    if (isManualHint && action.Kind == ReactionKind.StoryText) ShowedHintText = true;
+                    if (node is ReactionHubNode hub)
+                    {
+                        await RunHubAsync(hub, source, checkedCustomCondition);
+                        if (returns.Count == 0) return;
+                        node = returns.Pop();
+                        continue;
+                    }
+                    if (node is ReactionRandomNode random)
+                    {
+                        node = ReactionGraph.Next(random, random.SelectOutput(UnityEngine.Random.value));
+                        continue;
+                    }
+                    if (node is ReactionConditionNode condition)
+                    {
+                        if (condition.Kind == ReactionConditionKind.CustomVariable)
+                        {
+                            if (variables == null) throw new InvalidOperationException("Нет хранилища переменных.");
+                            checkedCustomCondition = true;
+                        }
+                        node = ReactionGraph.Next(condition, condition.SelectOutput(variables));
+                        continue;
+                    }
+                    ReactionNode action = (ReactionNode)node;
+                    validator.RequireAvailable(action);
+                    if (action.Kind == ReactionKind.RunBoundGraph)
+                    {
+                        if (!manager.TryRunGraph(action.ReactionGraph, isManualHint))
+                            throw new InvalidOperationException("Не удалось вызвать граф с собственными привязками: " + action.ReactionGraph.name);
+                        node = ReactionGraph.Next(node);
+                        continue;
+                    }
+                    if (action.Kind == ReactionKind.ReleaseControls)
+                    {
+                        if (controlsHeld) gameplayMode.ReleaseControls(this);
+                        controlsHeld = false;
+                        node = ReactionGraph.Next(node);
+                        continue;
+                    }
+                    if (action.Kind == ReactionKind.RunGraph)
+                    {
+                        if (action.ReactionGraph.nodes.OfType<ReactionStartNode>().Single().BlockControls && !controlsHeld)
+                        {
+                            gameplayMode.BlockControls(this);
+                            controlsHeld = true;
+                        }
+                        // Вложенное выполнение использует привязки и отмену текущего запуска.
+                        returns.Push(ReactionGraph.Next(node));
+                        node = ReactionGraph.Next(action.ReactionGraph.nodes.OfType<ReactionStartNode>().Single());
+                        continue;
+                    }
+                    if (await actions.TryExecuteAsync(action, source.Token, isManualHint))
+                    {
+                        if (isManualHint && action.Kind == ReactionKind.StoryText) ShowedHintText = true;
+                        node = ReactionGraph.Next(node);
+                        continue;
+                    }
+                    if (action.Kind == ReactionKind.WaitForMemoryEnd)
+                    {
+                        await memories.WaitForCompletionAsync(source.Token);
+                        if (memoryId != null && !memories.HasCollected(memoryId)) throw new OperationCanceledException();
+                    }
+                    else if (action.Kind == ReactionKind.SwitchEnvironment)
+                    {
+                        if (!locations.CanSwitchEnvironment(action.LocationScenePath))
+                            throw new InvalidOperationException("Окружение не загружено или переход недоступен: " + action.LocationScenePath);
+                        await locations.SwitchEnvironmentAsync(action.LocationScenePath);
+                    }
+                    else if (action.Kind == ReactionKind.StartHints)
+                        (hintOwner ?? hints).Start(action);
+                    else if (action.Kind == ReactionKind.StopHints)
+                    {
+                        StopHint(action, checkedCustomCondition);
+                    }
+                    else if (action.Kind == ReactionKind.PreloadSegment)
+                        locations.PreloadSegment(action.LocationScenePath);
+                    else if (action.Kind == ReactionKind.LoadSegment)
+                    {
+                        await LoadSegmentAsync(action, source.Token);
+                    }
+                    else if (action.Kind == ReactionKind.ChangeLocation)
+                    {
+                        await locations.ChangeLocationAsync(action.LocationScenePath);
+                        return;
+                    }
+                    else if (action.Kind == ReactionKind.Memory)
+                    {
+                        await RunMemoryAsync(action, source, checkedCustomCondition, returns);
+                        return;
+                    }
+                    else
+                        throw new InvalidOperationException("Неподдержанный тип действия реакции: " + action.Kind);
                     node = ReactionGraph.Next(node);
-                    continue;
                 }
-                if (action.Kind == ReactionKind.WaitForMemoryEnd)
-                {
-                    await memories.WaitForCompletionAsync(source.Token);
-                    if (memoryId != null && !memories.HasCollected(memoryId)) throw new OperationCanceledException();
-                }
-                else if (action.Kind == ReactionKind.SwitchEnvironment)
-                {
-                    if (!locations.CanSwitchEnvironment(action.LocationScenePath))
-                        throw new InvalidOperationException("Окружение не загружено или переход недоступен: " + action.LocationScenePath);
-                    await locations.SwitchEnvironmentAsync(action.LocationScenePath);
-                }
-                else if (action.Kind == ReactionKind.StartHints)
-                    (hintOwner ?? hints).Start(action);
-                else if (action.Kind == ReactionKind.StopHints)
-                {
-                    StopHint(action, checkedCustomCondition);
-                }
-                else if (action.Kind == ReactionKind.PreloadSegment)
-                    locations.PreloadSegment(action.LocationScenePath);
-                else if (action.Kind == ReactionKind.LoadSegment)
-                {
-                    await LoadSegmentAsync(action, source.Token);
-                }
-                else if (action.Kind == ReactionKind.ChangeLocation)
-                {
-                    await locations.ChangeLocationAsync(action.LocationScenePath);
-                    return;
-                }
-                else if (action.Kind == ReactionKind.Memory)
-                {
-                    await RunMemoryAsync(action, source, checkedCustomCondition, returns);
-                    return;
-                }
-                else
-                    throw new InvalidOperationException("Неподдержанный тип действия реакции: " + action.Kind);
-                node = ReactionGraph.Next(node);
             }
+            catch (Exception error) when (!(error is OperationCanceledException) && !(error is ReactionNodeException))
+            {
+                string kind = node is ReactionNode action ? action.Kind.ToString() : node.GetType().Name;
+                string key = node is ReactionNode target && !string.IsNullOrEmpty(target.ObjectKey)
+                    ? $" ({target.ObjectKey})" : "";
+                ReactionNodeException failure = new ReactionNodeException(
+                    $"Граф «{node.graph.name}», узел {node.graph.nodes.IndexOf(node) + 1} {kind}{key}: {error.Message}", error);
+                Debug.LogException(failure, owner);
+                throw failure;
+            }
+        }
+
+        private sealed class ReactionNodeException : InvalidOperationException
+        {
+            public ReactionNodeException(string message, Exception cause) : base(message, cause) { }
         }
 
         // Запускает все ветки хаба и передаёт ошибку после их завершения.
@@ -244,7 +270,7 @@ namespace Memories.Gameplay.Reactions
         // Проверяет право текущей подсказки на завершение и останавливает её.
         private void StopHint(ReactionNode action, bool checkedCustomCondition)
         {
-            if (!checkedCustomCondition || hintOwner == null || action.HintId != currentHintId)
+            if (!checkedCustomCondition || hintOwner == null || action.graph != runningGraph || action.HintId != currentHintId)
                 throw new InvalidOperationException("Завершение подсказки требует проверки кастомной переменной в её графе.");
             hintOwner.Stop(currentHintId);
         }
@@ -254,7 +280,7 @@ namespace Memories.Gameplay.Reactions
         {
             if (!ReactionObjectBinding.TryResolve(objectBindings, action.ObjectKey, out GameObject connection))
                 throw new InvalidOperationException("Точка соединения недоступна: " + action.ObjectKey);
-            using IDisposable exitHold = memories.IsPlaying ? memories.HoldExit() : null;
+            using IDisposable exitHold = memories != null && memories.IsPlaying ? memories.HoldExit() : null;
             await locations.LoadSegmentAsync(action.LocationScenePath, connection.transform, action.ArrivalMarker)
                 .AttachExternalCancellation(token);
         }
@@ -275,20 +301,37 @@ namespace Memories.Gameplay.Reactions
                 ownsMemory = true;
                 UniTask memoryFinished = memories.WaitForCompletionAsync(source.Token);
                 await memories.WaitForFirstFrameAsync(source.Token);
-                // Continue the explicit graph behind the comic; navigation remains independent.
+                // Ошибка продолжения не должна закрывать уже запущенный комикс.
+                // Отмена сессии по-прежнему прерывает обе задачи.
+                using CancellationTokenSource branch = CancellationTokenSource.CreateLinkedTokenSource(source.Token);
+                ReactionNodeException failure = null;
+                async UniTask ContinueAsync()
+                {
+                    try
+                    {
+                        await RunPathAsync(ReactionGraph.Next(action), branch, checkedCustomCondition, returns, action.MemoryId);
+                    }
+                    catch (ReactionNodeException error) { failure = error; }
+                }
                 async UniTask ReleaseMemoryAsync()
                 {
                     await memoryFinished;
                     ownsMemory = false;
                     if (action.MarkMemoryViewed && memories.HasCollected(action.MemoryId))
+                    {
+                        if (variables == null) throw new InvalidOperationException("Нет хранилища переменных.");
                         variables.Set(action.VariableBank, action.VariableId, true);
+                    }
                 }
-                await UniTask.WhenAll(ReleaseMemoryAsync(),
-                    RunPathAsync(ReactionGraph.Next(action), source, checkedCustomCondition, returns, action.MemoryId));
+                await UniTask.WhenAll(ReleaseMemoryAsync(), ContinueAsync());
                 // Прерванный первый просмотр тоже завершает ожидание, но не добавляет воспоминание.
                 if (!memories.HasCollected(action.MemoryId)) throw new OperationCanceledException();
                 if (!alreadyCollected && action.FirstCompletionText != null)
+                {
+                    if (texts == null) throw new InvalidOperationException("Недоступен показ текста после воспоминания.");
                     await texts.ShowAsync(action.FirstCompletionText, source.Token);
+                }
+                if (failure != null) throw failure;
                 return;
             }
             finally

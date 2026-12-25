@@ -101,8 +101,10 @@ namespace Memories.Gameplay.Memories
             exitHolds = 0;
             firstFrame = new UniTaskCompletionSource();
             finished = new UniTaskCompletionSource();
-            // Общий фон добавляем только в список воспроизведения, сохраняя обложку графа.
-            MemoryFrameNode background = Resources.Load<MemoryFrameNode>("MemoryFrameZero");
+            // Нулевой кадр нужен только комиксу у телевизора, в том числе при повторном просмотре.
+            MemoryFrameNode background = id == "house-tv-baseball"
+                ? Resources.Load<MemoryFrameNode>("MemoryFrameZero")
+                : null;
             diagnosticFrame = 0;
             if (background != null && background.Image != null)
             {

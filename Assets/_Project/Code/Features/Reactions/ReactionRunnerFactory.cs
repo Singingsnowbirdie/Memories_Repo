@@ -41,7 +41,7 @@ namespace Memories.Gameplay.Reactions
             ReactionActionExecutor actions = new ReactionActionExecutor(texts, owner, inventory, variables,
                 objectBindings, customReactions, playerLook);
             ReactionRunValidator validator = new ReactionRunValidator(texts, memories, owner, locations, inventory,
-                variables, objectBindings, customReactions, playerLook, gameplayMode);
+                variables, playerLook, gameplayMode);
             return new ReactionRunner(manager, sessionToken, texts, memories, owner, locations,
                 variables, objectBindings, customReactions, gameplayMode, actions, validator);
         }
