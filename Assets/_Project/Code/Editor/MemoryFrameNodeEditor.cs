@@ -8,7 +8,7 @@ namespace Memories.Editor
     [CustomNodeEditor(typeof(MemoryFrameNode))]
     public sealed class MemoryFrameNodeEditor : NodeEditor
     {
-        private static readonly string[] Transitions = { "Мгновенно", "Через затемнение", "Перекрёстный фейд" };
+        private static readonly string[] Transitions = { "Мгновенно", "Через затемнение", "Перекрёстный фейд", "Фейд поверх предыдущего кадра", "Сменить рисунок через фон" };
 
         public override void OnHeaderGUI()
             => GUILayout.Label("Кадр", NodeEditorResources.styles.nodeHeader, GUILayout.Height(30));

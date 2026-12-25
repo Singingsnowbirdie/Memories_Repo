@@ -101,7 +101,14 @@ namespace Memories.Gameplay.Memories
             exitHolds = 0;
             firstFrame = new UniTaskCompletionSource();
             finished = new UniTaskCompletionSource();
+            // Общий фон добавляем только в список воспроизведения, сохраняя обложку графа.
+            MemoryFrameNode background = Resources.Load<MemoryFrameNode>("MemoryFrameZero");
             diagnosticFrame = 0;
+            if (background != null && background.Image != null)
+            {
+                frames.Insert(0, background);
+                diagnosticFrame = -1;
+            }
             TraceMemory($"Start graph={graph.name} advanceInput={input is IAdvanceInput}");
             PlayAsync(frames, playback).Forget();
             return true;

@@ -3,7 +3,7 @@ using XNode;
 
 namespace Memories.Gameplay.Memories
 {
-    public enum MemoryFrameTransition { Instant, FadeThroughBlack, CrossFade }
+    public enum MemoryFrameTransition { Instant, FadeThroughBlack, CrossFade, FadeOverPrevious, FadeThroughBackground }
 
     [Node.CreateNodeMenu("Кадр")]
     [Node.NodeTint("#284C53")]
