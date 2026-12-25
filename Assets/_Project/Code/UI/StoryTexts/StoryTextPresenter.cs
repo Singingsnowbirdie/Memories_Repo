@@ -68,7 +68,7 @@ namespace Memories.Gameplay.UI
             {
                 StoryTextFragment fragment = fragments[i] ?? throw new ArgumentException("A fragment cannot be null.", nameof(fragments));
                 fragment.Validate();
-                snapshot[i] = new StoryTextFragment(fragment.Text, fragment.Duration);
+                snapshot[i] = new StoryTextFragment(fragment.Text, fragment.Duration, fragment.LocalizationKey);
             }
             token.ThrowIfCancellationRequested();
             view.LifetimeToken.ThrowIfCancellationRequested();
@@ -116,8 +116,8 @@ namespace Memories.Gameplay.UI
                 token.ThrowIfCancellationRequested();
                 for (int i = 0; i < request.Fragments.Length; i++)
                 {
-                    if (panelVisible) await view.ChangeTextAsync(request.Fragments[i].Text, token);
-                    else await view.ShowAsync(request.Fragments[i].Text, token);
+                    if (panelVisible) await view.ChangeTextAsync(request.Fragments[i].Text, token, request.Fragments[i].LocalizationKey);
+                    else await view.ShowAsync(request.Fragments[i].Text, token, request.Fragments[i].LocalizationKey);
                     panelVisible = true;
                     float elapsed = 0;
                     while (elapsed < request.Fragments[i].Duration)

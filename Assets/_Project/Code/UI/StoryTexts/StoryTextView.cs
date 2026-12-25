@@ -50,31 +50,38 @@ namespace Memories.Gameplay.UI
             HideImmediately();
         }
 
-        private void OnEnable() => enabledLifetime = new CancellationTokenSource();
+        private string currentKey, originalText;
+
+        private void OnEnable()
+        {
+            enabledLifetime = new CancellationTokenSource();
+            StoryLanguage.Changed += RefreshCaption;
+        }
 
         private void OnDisable()
         {
+            StoryLanguage.Changed -= RefreshCaption;
             enabledLifetime?.Cancel();
             enabledLifetime?.Dispose();
             enabledLifetime = null;
             HideImmediately();
         }
 
-        public async UniTask ShowAsync(string text, CancellationToken token)
+        public async UniTask ShowAsync(string text, CancellationToken token, string localizationKey = null)
         {
             using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
             token = linked.Token;
             token.ThrowIfCancellationRequested();
             if (hasAppeared)
             {
-                await ChangeTextAsync(text, token);
+                await ChangeTextAsync(text, token, localizationKey);
                 return;
             }
             hasAppeared = shownThisSession = true;
             save?.MarkStoryPanelShown();
             int version = ++animationVersion;
             canvas.enabled = true;
-            SetText(text);
+            SetText(text, localizationKey);
             textGroup.alpha = 0;
             Vector2 hidden = HiddenPosition;
             panel.anchoredPosition = hidden;
@@ -83,7 +90,7 @@ namespace Memories.Gameplay.UI
             await Animate(textFadeDuration, t => textGroup.alpha = t, version, token);
         }
 
-        public async UniTask ChangeTextAsync(string text, CancellationToken token)
+        public async UniTask ChangeTextAsync(string text, CancellationToken token, string localizationKey = null)
         {
             using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
             token = linked.Token;
@@ -92,16 +99,23 @@ namespace Memories.Gameplay.UI
             float from = textGroup.alpha;
             if (from > 0)
                 await Animate(textFadeDuration, t => textGroup.alpha = Mathf.Lerp(from, 0, t), version, token);
-            SetText(text);
+            SetText(text, localizationKey);
             if (!string.IsNullOrEmpty(text))
                 await Animate(textFadeDuration, t => textGroup.alpha = t, version, token);
         }
 
         public UniTask HideAsync(CancellationToken token) => ChangeTextAsync(string.Empty, token);
 
-        private void SetText(string text)
+        private void SetText(string text, string localizationKey = null)
         {
-            caption.text = text;
+            originalText = text;
+            currentKey = localizationKey;
+            RefreshCaption();
+        }
+
+        private void RefreshCaption()
+        {
+            caption.text = StoryLanguage.Resolve(currentKey, originalText);
             Canvas.ForceUpdateCanvases();
         }
 
@@ -126,6 +140,8 @@ namespace Memories.Gameplay.UI
             animationVersion++;
             if (canvas == null) return;
             canvas.enabled = hasAppeared;
+            currentKey = null;
+            originalText = string.Empty;
             caption.text = string.Empty;
             textGroup.alpha = 0;
             panel.anchoredPosition = hasAppeared ? visiblePosition : HiddenPosition;

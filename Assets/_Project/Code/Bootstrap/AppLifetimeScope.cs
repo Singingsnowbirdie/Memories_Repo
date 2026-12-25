@@ -56,7 +56,6 @@ namespace Memories.Bootstrap
                 music.Initialize(config, container.Resolve<AudioVolumeSettings>());
                 return music;
             }, Lifetime.Singleton);
-            builder.Register<HintFrequencySettings>(Lifetime.Singleton);
             builder.Register<DisplaySettings>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<BrightnessSettings>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<BrightnessCalibrationView>(container =>

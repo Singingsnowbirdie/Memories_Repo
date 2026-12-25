@@ -60,7 +60,7 @@ namespace Memories.Gameplay.Reactions
             this.gameplayMode = gameplayMode;
             this.actions = actions;
             this.validator = validator;
-            hints = new ReactionHints(this, manager, sessionToken, texts, memories, owner,
+            hints = new ReactionHints(this, manager, sessionToken, memories, owner,
                 objectBindings, customReactions);
         }
 

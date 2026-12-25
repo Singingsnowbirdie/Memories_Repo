@@ -20,8 +20,6 @@ namespace Memories.Gameplay.UI
         public Observable<float> AmbientChanged => ambientChanged;
         private readonly Subject<float> soundsChanged = new Subject<float>();
         public Observable<float> SoundsChanged => soundsChanged;
-        private readonly Subject<float> hintIntervalChanged = new Subject<float>();
-        public Observable<float> HintIntervalChanged => hintIntervalChanged;
         private readonly Subject<float> sensitivityChanged = new Subject<float>();
         public Observable<float> SensitivityChanged => sensitivityChanged;
         private readonly Subject<bool> invertXChanged = new Subject<bool>();
@@ -56,7 +54,7 @@ namespace Memories.Gameplay.UI
 
         [SerializeField] private GameObject panel;
         [SerializeField] private Slider masterSlider, musicSlider, soundsSlider, ambientSlider;
-        [SerializeField] private Slider hintIntervalSlider;
+        [SerializeField] private TMP_Dropdown languageDropdown;
         [SerializeField] private Slider sensitivitySlider;
         [SerializeField] private Button invertXButton, invertYButton, settingsAccept, settingsCancel;
         [SerializeField] private TMP_Dropdown geometryDropdown;
@@ -68,6 +66,8 @@ namespace Memories.Gameplay.UI
         [SerializeField] private TMP_Dropdown frameLimitDropdown, vSyncDropdown, fpsCounterDropdown;
         [SerializeField] private Button soundTabButton, controlsTabButton, gameTabButton, graphicsTabButton;
         [SerializeField] private GameObject soundPanel, controlsPanel, gamePanel, graphicsPanel;
+        internal int SelectedLanguage => languageDropdown.value;
+
         private bool invertXValue, invertYValue;
 
         private enum SettingsTab { Sound, Controls, Game, Graphics }
@@ -75,11 +75,13 @@ namespace Memories.Gameplay.UI
         // Подключает обработчики к готовым элементам панели.
         private void Awake()
         {
+            languageDropdown.ClearOptions();
+            languageDropdown.AddOptions(new List<string>(StoryLanguage.Names));
+
             masterChanged.AddTo(this);
             musicChanged.AddTo(this);
             soundsChanged.AddTo(this);
             ambientChanged.AddTo(this);
-            hintIntervalChanged.AddTo(this);
             sensitivityChanged.AddTo(this);
             invertXChanged.AddTo(this);
             invertYChanged.AddTo(this);
@@ -91,7 +93,6 @@ namespace Memories.Gameplay.UI
             musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, "Музыка"); musicChanged.OnNext(value); }).AddTo(this);
             soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
             ambientSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(ambientSlider, value, "Окружение"); ambientChanged.OnNext(value); }).AddTo(this);
-            hintIntervalSlider.onValueChanged.AsObservable().Subscribe(value => { SetHintInterval(value); hintIntervalChanged.OnNext(value); }).AddTo(this);
             sensitivitySlider.onValueChanged.AsObservable().Subscribe(value =>
             {
                 SetSlider(sensitivitySlider, value, "Чувствительность мыши");
@@ -163,18 +164,12 @@ namespace Memories.Gameplay.UI
             renderScaleDropdown.SetValueWithoutNotify((display.RenderScalePercent - 50) / DisplaySettings.RenderScaleStep);
         }
 
-        private void SetHintInterval(float seconds)
-        {
-            hintIntervalSlider.SetValueWithoutNotify(seconds);
-            hintIntervalSlider.transform.parent.GetChild(hintIntervalSlider.transform.GetSiblingIndex() - 1)
-                .GetComponent<TextMeshProUGUI>().text = "Подсказки: каждые " + Mathf.RoundToInt(seconds) + " с";
-        }
-
         public void Show(float master, float music, float sounds, float ambient, bool invertX = false, bool invertY = false,
-            int hintInterval = HintFrequencySettings.DefaultSeconds, bool fullScreen = false,
+            bool fullScreen = false,
             float sensitivity = CursorSettings.DefaultSensitivity)
         {
             panel.SetActive(true);
+            languageDropdown.SetValueWithoutNotify(StoryLanguage.SelectedIndex);
             invertXValue = invertX;
             invertYValue = invertY;
             fullScreenDropdown.SetValueWithoutNotify(fullScreen ? 1 : 0);
@@ -184,7 +179,6 @@ namespace Memories.Gameplay.UI
             SetSlider(musicSlider, music, "Музыка");
             SetSlider(soundsSlider, sounds, "Другие звуки");
             SetSlider(ambientSlider, ambient, "Окружение");
-            SetHintInterval(hintInterval);
             SetSlider(sensitivitySlider, sensitivity, "Чувствительность мыши");
             ShowTab(SettingsTab.Sound);
         }
@@ -204,7 +198,7 @@ namespace Memories.Gameplay.UI
                 GameObject firstControl = tab == SettingsTab.Sound ? masterSlider.gameObject :
                     tab == SettingsTab.Controls ? invertXButton.gameObject :
                     tab == SettingsTab.Graphics ? (presetDropdown.interactable ? presetDropdown.gameObject :
-                        fpsCounterDropdown.gameObject) : hintIntervalSlider.gameObject;
+                        fpsCounterDropdown.gameObject) : languageDropdown.gameObject;
                 EventSystem.current.SetSelectedGameObject(firstControl);
             }
         }

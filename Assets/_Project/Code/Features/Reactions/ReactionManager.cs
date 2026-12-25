@@ -27,19 +27,15 @@ namespace Memories.Gameplay.Reactions
         private readonly ReactionRunnerFactory runnerFactory;
         private readonly List<(ReactionHints Source, ReactionNode Action)> manualHints = new();
         private readonly Func<string> currentHintScene;
-        internal string ManualHintScene { get; }
         private bool disposed;
 
         public int ActiveExecutionCount => executions.Count;
-        internal HintFrequencySettings HintSettings { get; }
 
         public ReactionManager(StoryTextPresenter texts, MemoryPresenter memories, ILocationTransition locations,
             QuestInventory inventory, CustomVariableStore variables, PlayerLookAction playerLook, GameplayModeState gameplayMode,
-            HintFrequencySettings hintSettings, string manualHintScene, Func<string> currentHintScene)
+            Func<string> currentHintScene)
         {
-            ManualHintScene = manualHintScene;
             this.currentHintScene = currentHintScene;
-            HintSettings = hintSettings;
             sessionToken = shutdown.Token;
             runnerFactory = new ReactionRunnerFactory(this, sessionToken, texts, memories, locations,
                 inventory, variables, playerLook, gameplayMode);
@@ -72,14 +68,15 @@ namespace Memories.Gameplay.Reactions
             {
                 if (disposed) return false;
                 string path = currentHintScene();
-                return HasLocationHint(path) || (path == ManualHintScene && manualHints.Count > 0);
+                return HasLocationHint(path) || (path != null && manualHints.Exists(entry => entry.Source.BelongsTo(path)));
             }
         }
 
         internal void RequestHint()
         {
             if (!CanRequestHint) return;
-            if (locationHints.TryGetValue(currentHintScene(), out Component locationHint) && locationHint != null)
+            string path = currentHintScene();
+            if (locationHints.TryGetValue(path, out Component locationHint) && locationHint != null)
             {
                 TryRun(locationHint, manualHint: true);
                 return;
@@ -88,7 +85,7 @@ namespace Memories.Gameplay.Reactions
             for (int i = manualHints.Count - 1; i >= 0; i--)
             {
                 (ReactionHints source, ReactionNode action) = manualHints[i];
-                if (source.TryShowHint(action)) return;
+                if (source.BelongsTo(path) && source.TryShowHint(action)) return;
             }
         }
 

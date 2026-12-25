@@ -38,7 +38,7 @@ namespace Memories.Gameplay.Story
                     if (string.IsNullOrWhiteSpace(text.Text) || float.IsNaN(text.Duration) ||
                         float.IsInfinity(text.Duration) || text.Duration <= 0)
                     { error = "У текстовой ноды отсутствует текст или некорректно время показа."; return false; }
-                    fragments.Add(new StoryTextFragment(text.Text, text.Duration));
+                    fragments.Add(new StoryTextFragment(text.Text, text.Duration, text.LocalizationKey));
                 }
                 else if (!(node is StoryTextStartNode))
                 { error = "В графе текста обнаружена неподдерживаемая нода."; return false; }

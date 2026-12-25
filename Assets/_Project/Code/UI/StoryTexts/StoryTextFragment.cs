@@ -11,10 +11,12 @@ namespace Memories.Gameplay.UI
 
         public string Text => text;
         public float Duration => duration;
+        public string LocalizationKey { get; }
 
-        public StoryTextFragment(string text, float duration = 3f)
+        public StoryTextFragment(string text, float duration = 3f, string localizationKey = null)
         {
             this.text = text;
+            LocalizationKey = localizationKey;
             this.duration = duration;
         }
 
