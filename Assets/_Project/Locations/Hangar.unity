@@ -5528,6 +5528,8 @@ GameObject:
   - component: {fileID: 259835699}
   - component: {fileID: 259835701}
   - component: {fileID: 259835700}
+  - component: {fileID: 259835703}
+  - component: {fileID: 259835702}
   m_Layer: 0
   m_Name: Office Ceiling Light
   m_TagString: Untagged
@@ -5575,7 +5577,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 428633a4ce754cf4ebd874f21e5b9a6e, type: 2}
+  - {fileID: 2100000, guid: c6a4a7749a7e5064cb48cfab9278aa8c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5607,6 +5609,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 259835698}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &259835702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259835698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: hangar.lighting.evans_third
+  initiallyActive: 1
+--- !u!114 &259835703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259835698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f84c55c5be4065a0d5e10248eb25da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.LightingGroup
+  lights:
+  - {fileID: 915948420}
+  glowingRenderers:
+  - {fileID: 259835700}
+  sourceIntensities:
+  - 13
+  initialBrightness: 0
+  affectBaseColor: 0
+  glowMaterial: {fileID: 0}
+  overrideEmission: 0
+  emission: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1001 &262302184
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20442,7 +20481,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 915948418}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0.7362944, y: 0.1891222, z: 0.16163184, w: 0.6292683}
   m_LocalPosition: {x: -8, y: 5.9, z: 9.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -20460,10 +20499,10 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.915, b: 0.8, a: 1}
-  m_Intensity: 16
+  m_Intensity: 13
   m_Range: 9
-  m_SpotAngle: 125
-  m_InnerSpotAngle: 18
+  m_SpotAngle: 145
+  m_InnerSpotAngle: 55
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -47733,6 +47772,9 @@ MonoBehaviour:
     target: {fileID: 1961746832}
   - key: EvansThird
     target: {fileID: 48778854}
+  - key: "\u0421\u0432\u0435\u0442 \u0443 \u0442\u0440\u0435\u0442\u044C\u0435\u0433\u043E
+      \u042D\u0432\u0430\u043D\u0441\u0430"
+    target: {fileID: 259835698}
   customReactions: []
 --- !u!4 &1961746836 stripped
 Transform:
