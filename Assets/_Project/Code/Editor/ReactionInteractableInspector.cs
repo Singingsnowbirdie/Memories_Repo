@@ -14,6 +14,7 @@ namespace Memories.Editor
             serializedObject.Update();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("initiallyInteractable"), new GUIContent("Доступен изначально"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("prompt"), new GUIContent("Подсказка"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("promptLocalizationKey"), new GUIContent("Ключ локализации"));
             SerializedProperty graph = serializedObject.FindProperty("graph");
             EditorGUILayout.PropertyField(graph, new GUIContent("Граф реакций"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("objectBindings"), new GUIContent("Объекты графа"), true);

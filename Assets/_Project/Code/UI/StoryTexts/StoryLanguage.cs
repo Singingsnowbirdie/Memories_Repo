@@ -7,7 +7,8 @@ namespace Memories.Gameplay.UI
     internal static class StoryLanguage
     {
         private const string Preference = "Memories.Language";
-        private static Dictionary<string, Entry> entries, memoryEntries;
+        private static Dictionary<string, Entry> entries, memoryEntries, interactionEntries, uiEntries;
+        private static int selectedIndex = -1;
         internal static event Action Changed;
         private static readonly (string Code, string Name, Func<Entry, string> Read)[] Languages =
         {
@@ -20,9 +21,11 @@ namespace Memories.Gameplay.UI
         {
             get
             {
+                if (selectedIndex >= 0) return selectedIndex;
                 string code = PlayerPrefs.GetString(Preference, Languages[0].Code);
                 int index = Array.FindIndex(Languages, language => language.Code == code);
-                return index < 0 ? 0 : index;
+                selectedIndex = index < 0 ? 0 : index;
+                return selectedIndex;
             }
         }
 
@@ -45,12 +48,16 @@ namespace Memories.Gameplay.UI
         {
             entries = null;
             memoryEntries = null;
+            interactionEntries = null;
+            uiEntries = null;
+            selectedIndex = -1;
             Changed = null;
         }
 
         internal static void Apply(int index)
         {
             if (index < 0 || index >= Languages.Length || index == SelectedIndex) return;
+            selectedIndex = index;
             PlayerPrefs.SetString(Preference, Languages[index].Code);
             PlayerPrefs.Save();
             Changed?.Invoke();
@@ -61,6 +68,12 @@ namespace Memories.Gameplay.UI
 
         internal static string ResolveMemory(string key, string fallback) =>
             ResolveFrom(key, fallback, "Memories", ref memoryEntries);
+
+        internal static string ResolveInteraction(string key, string fallback) =>
+            ResolveFrom(key, fallback, "Interactions", ref interactionEntries);
+
+        internal static string ResolveUI(string key, string fallback) =>
+            ResolveFrom(key, fallback, "UI", ref uiEntries);
 
         private static string ResolveFrom(string key, string fallback, string resource, ref Dictionary<string, Entry> table)
         {

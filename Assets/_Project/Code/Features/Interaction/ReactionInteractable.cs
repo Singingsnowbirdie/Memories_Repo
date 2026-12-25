@@ -11,6 +11,7 @@ namespace Memories.Gameplay.Interaction
         [SerializeField] private bool initiallyInteractable = true;
         [SerializeField] private bool initiallyVisible = true;
         [SerializeField] private string prompt = "Взаимодействовать";
+        [SerializeField] private string promptLocalizationKey;
         [SerializeField, InspectorName("Объекты графа")] private ReactionObjectBinding[] objectBindings = new ReactionObjectBinding[0];
         [SerializeField, InspectorName("Кастомные реакции")] private CustomReactionBinding[] customReactions = new CustomReactionBinding[0];
         private bool interactionEnabled = true;
@@ -43,12 +44,14 @@ namespace Memories.Gameplay.Interaction
         public string CaptureState() => reactions?.CaptureHints(this) ?? "";
         public void RestoreState(string state) => reactions?.RestoreHints(this, state);
         public string Prompt => prompt;
+        public string PromptLocalizationKey => promptLocalizationKey;
         public bool CanInteract => isActiveAndEnabled && interactionEnabled && reactions != null && reactions.CanRun(this);
         public bool IsRunning => reactions != null && reactions.IsRunning(this);
 
         public void Configure(ReactionGraph reactionGraph, string interactionPrompt)
         {
             graph = reactionGraph;
+            if (prompt != interactionPrompt) promptLocalizationKey = null;
             prompt = interactionPrompt;
         }
 

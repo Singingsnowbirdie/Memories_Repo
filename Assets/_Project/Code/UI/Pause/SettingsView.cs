@@ -89,13 +89,13 @@ namespace Memories.Gameplay.UI
             controlsTabButton.OnClickAsObservable().Subscribe(_ => ShowTab(SettingsTab.Controls)).AddTo(this);
             gameTabButton.OnClickAsObservable().Subscribe(_ => ShowTab(SettingsTab.Game)).AddTo(this);
             graphicsTabButton.OnClickAsObservable().Subscribe(_ => ShowTab(SettingsTab.Graphics)).AddTo(this);
-            masterSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(masterSlider, value, "Общая громкость"); masterChanged.OnNext(value); }).AddTo(this);
-            musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, "Музыка"); musicChanged.OnNext(value); }).AddTo(this);
-            soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, "Другие звуки"); soundsChanged.OnNext(value); }).AddTo(this);
-            ambientSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(ambientSlider, value, "Окружение"); ambientChanged.OnNext(value); }).AddTo(this);
+            masterSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(masterSlider, value, StoryLanguage.ResolveUI("UI.Audio.Master", "Общая громкость")); masterChanged.OnNext(value); }).AddTo(this);
+            musicSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(musicSlider, value, StoryLanguage.ResolveUI("UI.Audio.Music", "Музыка")); musicChanged.OnNext(value); }).AddTo(this);
+            soundsSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(soundsSlider, value, StoryLanguage.ResolveUI("UI.Audio.Sounds", "Другие звуки")); soundsChanged.OnNext(value); }).AddTo(this);
+            ambientSlider.onValueChanged.AsObservable().Subscribe(value => { SetSlider(ambientSlider, value, StoryLanguage.ResolveUI("UI.Audio.Ambient", "Окружение")); ambientChanged.OnNext(value); }).AddTo(this);
             sensitivitySlider.onValueChanged.AsObservable().Subscribe(value =>
             {
-                SetSlider(sensitivitySlider, value, "Чувствительность мыши");
+                SetSlider(sensitivitySlider, value, StoryLanguage.ResolveUI("UI.Controls.Sensitivity", "Чувствительность мыши"));
                 sensitivityChanged.OnNext(value);
             }).AddTo(this);
             invertXButton.OnClickAsObservable().Subscribe(_ => { invertXValue = !invertXValue; SetInversionCaption(invertXButton, "X", invertXValue); invertXChanged.OnNext(invertXValue); }).AddTo(this);
@@ -112,7 +112,10 @@ namespace Memories.Gameplay.UI
 
         private static void SetInversionCaption(Button button, string axis, bool enabled)
         {
-            button.GetComponentInChildren<TextMeshProUGUI>(true).text = "Инверсия " + axis + ": " + (enabled ? "вкл." : "выкл.");
+            string format = enabled
+                ? StoryLanguage.ResolveUI("UI.Controls.InvertOn", "Инверсия {0}: вкл.")
+                : StoryLanguage.ResolveUI("UI.Controls.InvertOff", "Инверсия {0}: выкл.");
+            button.GetComponentInChildren<TextMeshProUGUI>(true).text = format.Replace("{0}", axis);
         }
 
         public void SetFpsCounter(bool visible) => fpsCounterDropdown.SetValueWithoutNotify(visible ? 1 : 0);
@@ -135,16 +138,19 @@ namespace Memories.Gameplay.UI
             if (vSync)
             {
                 frameLimitDropdown.ClearOptions();
-                frameLimitDropdown.AddOptions(new List<string> { "По частоте монитора" });
+                frameLimitDropdown.AddOptions(new List<string> { StoryLanguage.ResolveUI("UI.Option.RefreshRate", "По частоте монитора") });
                 return;
             }
             if (frameLimitDropdown.options.Count != FrameLimits.Length)
             {
                 frameLimitDropdown.ClearOptions();
                 frameLimitDropdown.AddOptions(new List<string>(Array.ConvertAll(FrameLimits,
-                    value => value < 0 ? "Без ограничений" : value.ToString())));
+                    value => value < 0 ? string.Empty : value.ToString())));
             }
+            frameLimitDropdown.options[Array.IndexOf(FrameLimits, -1)].text =
+                StoryLanguage.ResolveUI("UI.Option.Unlimited", "Без ограничений");
             frameLimitDropdown.SetValueWithoutNotify(Array.IndexOf(FrameLimits, limit));
+            frameLimitDropdown.RefreshShownValue();
         }
 
         public void SetQuality(DisplaySettings display, bool shadowsSupported, bool contactSupported)
@@ -175,11 +181,11 @@ namespace Memories.Gameplay.UI
             fullScreenDropdown.SetValueWithoutNotify(fullScreen ? 1 : 0);
             SetInversionCaption(invertXButton, "X", invertX);
             SetInversionCaption(invertYButton, "Y", invertY);
-            SetSlider(masterSlider, master, "Общая громкость");
-            SetSlider(musicSlider, music, "Музыка");
-            SetSlider(soundsSlider, sounds, "Другие звуки");
-            SetSlider(ambientSlider, ambient, "Окружение");
-            SetSlider(sensitivitySlider, sensitivity, "Чувствительность мыши");
+            SetSlider(masterSlider, master, StoryLanguage.ResolveUI("UI.Audio.Master", "Общая громкость"));
+            SetSlider(musicSlider, music, StoryLanguage.ResolveUI("UI.Audio.Music", "Музыка"));
+            SetSlider(soundsSlider, sounds, StoryLanguage.ResolveUI("UI.Audio.Sounds", "Другие звуки"));
+            SetSlider(ambientSlider, ambient, StoryLanguage.ResolveUI("UI.Audio.Ambient", "Окружение"));
+            SetSlider(sensitivitySlider, sensitivity, StoryLanguage.ResolveUI("UI.Controls.Sensitivity", "Чувствительность мыши"));
             ShowTab(SettingsTab.Sound);
         }
 

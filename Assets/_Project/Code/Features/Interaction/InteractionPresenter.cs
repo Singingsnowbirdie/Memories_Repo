@@ -43,7 +43,9 @@ namespace Memories.Gameplay.Interaction
                 // Взаимодействие может уничтожить, отключить или переместить цель.
                 target = probe.FindTarget();
             }
-            string prompt = target != null ? "[E] " + target.Prompt : "";
+            string prompt = target != null
+                ? "[E] " + UI.StoryLanguage.ResolveInteraction(target.PromptLocalizationKey, target.Prompt)
+                : "";
             if (!input.InteractPressed && gameplayState?.Mode == UI.GameplayMode.Playing &&
                 Time.timeScale > 0 && input.HintPressed && reactions.CanRequestHint)
             {

@@ -8,6 +8,7 @@ namespace Memories.Gameplay.UI
 {
     public sealed class BrightnessCalibrationView : MonoBehaviour
     {
+        [SerializeField] private UiLocalization localization = new UiLocalization();
         [SerializeField] private Slider slider;
         [SerializeField] private TextMeshProUGUI valueLabel;
         [SerializeField] private Button confirmButton, resetButton;
@@ -22,6 +23,7 @@ namespace Memories.Gameplay.UI
 
         public void Show(float value, bool previewLocation)
         {
+            localization.Refresh();
             calibrationCamera.enabled = !previewLocation;
             calibrationCanvas.renderMode = previewLocation ? RenderMode.ScreenSpaceOverlay : RenderMode.ScreenSpaceCamera;
             calibrationCanvas.worldCamera = previewLocation ? null : calibrationCamera;
@@ -37,7 +39,7 @@ namespace Memories.Gameplay.UI
         public void SetValue(float value)
         {
             slider.SetValueWithoutNotify(value);
-            valueLabel.text = "Уровень освещённости: " + Mathf.RoundToInt(value * 100) + "%";
+            valueLabel.text = StoryLanguage.ResolveUI("UI.Brightness.Value", "Уровень освещённости: {0}%").Replace("{0}", Mathf.RoundToInt(value * 100).ToString());
             if (house.gameObject.activeSelf) house.SetLevel(value);
         }
 
