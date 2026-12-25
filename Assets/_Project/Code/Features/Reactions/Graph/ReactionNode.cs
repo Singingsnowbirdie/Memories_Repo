@@ -6,7 +6,7 @@ using XNode;
 
 namespace Memories.Gameplay.Reactions
 {
-    public enum ReactionKind { StoryText, Memory, ChangeLocation, CustomReaction, SetCustomVariable, ObjectActivity, AddInventoryItem, StartHints, StopHints, ConsumeInventoryItem, ObjectInteractivity, RunGraph, LookAtObject, ChangeLighting, LoadSegment, Pause, StopAnimation, SwitchEnvironment, ReleaseControls, RunBoundGraph, PlayAnimation, PreloadSegment }
+    public enum ReactionKind { StoryText, Memory, ChangeLocation, CustomReaction, SetCustomVariable, ObjectActivity, AddInventoryItem, StartHints, StopHints, ConsumeInventoryItem, ObjectInteractivity, RunGraph, LookAtObject, ChangeLighting, LoadSegment, Pause, StopAnimation, SwitchEnvironment, ReleaseControls, RunBoundGraph, PlayAnimation, PreloadSegment, WaitForMemoryEnd }
 
     [Node.CreateNodeMenu("Реакция"), Node.NodeWidth(320), Node.NodeTint("#284C53")]
     [MovedFrom(true, sourceNamespace: "Memories.Gameplay.Triggers", sourceAssembly: "Memories.Gameplay", sourceClassName: "TriggerActionNode")]
@@ -87,7 +87,7 @@ namespace Memories.Gameplay.Reactions
                 error = "Назначьте сцену для фоновой подгрузки.";
                 return false;
             }
-            if (kind == ReactionKind.ReleaseControls) return true;
+            if (kind == ReactionKind.ReleaseControls || kind == ReactionKind.WaitForMemoryEnd) return true;
             if (kind == ReactionKind.RunBoundGraph)
             {
                 if (reactionGraph != null) return true;

@@ -16,6 +16,7 @@ namespace Memories.Editor
             (ReactionKind.PreloadSegment, "Начать фоновую подгрузку сегмента"),
             (ReactionKind.StoryText, "Показать текст"),
             (ReactionKind.Memory, "Показать воспоминание"),
+            (ReactionKind.WaitForMemoryEnd, "Дождаться окончания воспоминания"),
             (ReactionKind.ChangeLocation, "Сменить сцену локации"),
             (ReactionKind.CustomReaction, "Запустить реакцию объекта"),
             (ReactionKind.SetCustomVariable, "Установить кастомную переменную"),
@@ -379,6 +380,8 @@ namespace Memories.Editor
         {
             if (kind.intValue == (int)ReactionKind.ReleaseControls)
                 EditorGUILayout.HelpBox("Снимает блокировку текущего выполнения графа. При завершении, отмене или ошибке она снимается автоматически.", MessageType.Info);
+            else if (kind.intValue == (int)ReactionKind.WaitForMemoryEnd)
+                EditorGUILayout.HelpBox("Продолжает граф после закрытия комикса.", MessageType.Info);
             else if (kind.intValue == (int)ReactionKind.Pause)
                 DrawPauseSettings();
             else if (kind.intValue == (int)ReactionKind.RunBoundGraph)

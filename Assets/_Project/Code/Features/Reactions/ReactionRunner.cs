@@ -126,7 +126,8 @@ namespace Memories.Gameplay.Reactions
             }
         }
 
-        private async UniTask RunPathAsync(XNode.Node node, CancellationTokenSource source, bool checkedCustomCondition = false, Stack<XNode.Node> continuationReturns = null)
+        private async UniTask RunPathAsync(XNode.Node node, CancellationTokenSource source, bool checkedCustomCondition = false, Stack<XNode.Node> continuationReturns = null,
+            string memoryId = null)
         {
             Stack<XNode.Node> returns = continuationReturns ?? new Stack<XNode.Node>();
             while (true)
@@ -189,7 +190,12 @@ namespace Memories.Gameplay.Reactions
                     node = ReactionGraph.Next(node);
                     continue;
                 }
-                if (action.Kind == ReactionKind.SwitchEnvironment)
+                if (action.Kind == ReactionKind.WaitForMemoryEnd)
+                {
+                    await memories.WaitForCompletionAsync(source.Token);
+                    if (memoryId != null && !memories.HasCollected(memoryId)) throw new OperationCanceledException();
+                }
+                else if (action.Kind == ReactionKind.SwitchEnvironment)
                 {
                     if (!locations.CanSwitchEnvironment(action.LocationScenePath))
                         throw new InvalidOperationException("Окружение не загружено или переход недоступен: " + action.LocationScenePath);
@@ -278,7 +284,7 @@ namespace Memories.Gameplay.Reactions
                         variables.Set(action.VariableBank, action.VariableId, true);
                 }
                 await UniTask.WhenAll(ReleaseMemoryAsync(),
-                    RunPathAsync(ReactionGraph.Next(action), source, checkedCustomCondition, returns));
+                    RunPathAsync(ReactionGraph.Next(action), source, checkedCustomCondition, returns, action.MemoryId));
                 // Прерванный первый просмотр тоже завершает ожидание, но не добавляет воспоминание.
                 if (!memories.HasCollected(action.MemoryId)) throw new OperationCanceledException();
                 if (!alreadyCollected && action.FirstCompletionText != null)
