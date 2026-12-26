@@ -1153,10 +1153,12 @@ MonoBehaviour:
   - title: "\u0412\u0435\u0442\u0435\u0440"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 076f0f245c684754baacd74222c8574e, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.3
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -1211,6 +1213,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 0
   cutoff: 1941
   highPass: 1
@@ -11899,7 +11916,7 @@ PrefabInstance:
       objectReference: {fileID: 1936533961}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.78198
+      value: 1.7644597
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalScale.y
@@ -11907,11 +11924,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3.3363473
+      value: 0.88650084
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.35
+      value: 7.62
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11919,7 +11936,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.316
+      value: 8.67
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -65019,6 +65036,208 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: d24876b0961e4a31a3f655fee88b3204, type: 3}
   m_PrefabInstance: {fileID: 164653281}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &164721144
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 164721145}
+  - component: {fileID: 164721146}
+  m_Layer: 0
+  m_Name: "\u0410\u0443\u0434\u0438\u043E\u0437\u043E\u043D\u0430"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &164721145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164721144}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.47, y: 0, z: 0.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1936533963}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &164721146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164721144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
+  center: {x: 1.0709734, y: 0.7741847, z: -0.4641242}
+  size: {x: 11.633104, y: 5.5483694, z: 8.9282465}
+  color: {r: 0.18, g: 0.8, b: 0.65, a: 1}
+  transition: 2
+  fadeIn: 1
+  fadeOut: 1.5
+  volume: 1
+  priority: 6
+  blend: 1
+  lowerVolume: 0.25
+  output: {fileID: -6818710755768515543, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
+  layers:
+  - title: "\u0448\u0430\u0433\u0438"
+    enabled: 1
+    playback: 4
+    repeatSequence: 0
+    clips:
+    - {fileID: 8300000, guid: e42e24875f2a982479c1cd1e50b87db9, type: 3}
+    - {fileID: 8300000, guid: 57f6cdfad938ca74796a1606efd8418c, type: 3}
+    clipSettings:
+    - sequenceDelay: 0
+      individual: 1
+      volume: 1
+      panStereo: 0
+      pitch: {x: 1, y: 1}
+      anchor: {fileID: 2014215853}
+      spatialBlend: 1
+      reverbZoneMix: 0.5
+      dopplerLevel: 1
+      spread: 0
+      rolloff: 0
+      minDistance: 5
+      maxDistance: 24
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -1.5960299
+          outSlope: -1.5960299
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.40671623
+          value: 0.35086876
+          inSlope: -1.0978225
+          outSlope: -1.0978225
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.99871826
+          value: -0.0041046143
+          inSlope: -0.38847128
+          outSlope: -0.38847128
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.12622912
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    - sequenceDelay: 1
+      individual: 1
+      volume: 1
+      panStereo: 0
+      pitch: {x: 1, y: 1}
+      anchor: {fileID: 389179094}
+      spatialBlend: 1
+      reverbZoneMix: 0.3
+      dopplerLevel: 1
+      spread: 5
+      rolloff: 2
+      minDistance: 2
+      maxDistance: 10
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: -1.5960299
+          outSlope: -1.5960299
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.40671623
+          value: 0.35086876
+          inSlope: -1.0978225
+          outSlope: -1.0978225
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.99871826
+          value: -0.0041046143
+          inSlope: -0.38847128
+          outSlope: -0.38847128
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.12622912
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    volume: 0.8
+    panStereo: 0
+    pitch: {x: 1, y: 1}
+    interval: {x: 5, y: 15}
+    withoutPause: 0
+    volumeRange: {x: 1, y: 1}
+    setNumber: 1
+    avoidRepeat: 1
+    spatial: 0
+    anchor: {fileID: 0}
+    minDistance: 1
+    maxDistance: 20
+  setInterval: {x: 5, y: 15}
+  setsWithoutPause: 0
+  avoidRepeatSet: 1
+  echo: 0
+  echoDelay: 350
+  echoDecay: 0.3
+  reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
+  lowPass: 1
+  cutoff: 2200
+  highPass: 1
+  highPassCutoff: 160
+  chorus: 0
+  chorusDryMix: 0.5
+  chorusWetMix1: 0.5
+  chorusWetMix2: 0.5
+  chorusWetMix3: 0.5
+  chorusDelay: 40
+  chorusRate: 0.8
+  chorusDepth: 0.03
 --- !u!1001 &164731178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -150081,6 +150300,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: d24876b0961e4a31a3f655fee88b3204, type: 3}
   m_PrefabInstance: {fileID: 389079375}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &389179093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 389179094}
+  m_Layer: 0
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &389179094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389179093}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.49, y: 0, z: 2.56}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1936533963}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &389610055
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -189611,6 +189861,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1309284619361159318, guid: 2f80b576a92323141b1af9fd88106b4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1631042429}
+    - targetCorrespondingSourceObject: {fileID: 1309284619361159318, guid: 2f80b576a92323141b1af9fd88106b4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1671906474}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1828553533823636012, guid: 2f80b576a92323141b1af9fd88106b4c, type: 3}
       insertIndex: -1
@@ -210071,6 +210324,161 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: d24876b0961e4a31a3f655fee88b3204, type: 3}
   m_PrefabInstance: {fileID: 541198306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &541651264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 541651265}
+  - component: {fileID: 541651266}
+  m_Layer: 0
+  m_Name: "\u041F\u0440\u043E\u043F\u0435\u043B\u043B\u0435\u0440 _\u0430\u0443\u0434\u0438\u043E"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &541651265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 541651264}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.37706754, y: 0.35533255, z: 0.19075105, w: 0.83377033}
+  m_LocalPosition: {x: 0, y: 0.06183972, z: -0.12500098}
+  m_LocalScale: {x: 1, y: 1, z: 0.12985}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1885583382}
+  m_LocalEulerAnglesHint: {x: -49.848, y: 44.093, z: 4.458}
+--- !u!114 &541651266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 541651264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
+  center: {x: 0.8224884, y: -0.01882124, z: 2.2608857}
+  size: {x: 3.3970344, y: 2.2547464, z: 27.101345}
+  color: {r: 0, g: 0.08923626, b: 1, a: 1}
+  transition: 1
+  fadeIn: 1
+  fadeOut: 1.5
+  volume: 1
+  priority: 6
+  blend: 1
+  lowerVolume: 0.25
+  output: {fileID: -6818710755768515543, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
+  layers:
+  - title: "\u041F\u0440\u043E\u043F\u0435\u043B\u043B\u0435\u0440"
+    enabled: 1
+    playback: 0
+    repeatSequence: 0
+    clips:
+    - {fileID: 8300000, guid: c8c3d653de44691429d3aaf9b761d59f, type: 3}
+    clipSettings:
+    - sequenceDelay: 0
+      individual: 1
+      volume: 0.4
+      panStereo: 0
+      pitch: {x: 1, y: 1}
+      anchor: {fileID: 1885583382}
+      spatialBlend: 1
+      reverbZoneMix: 0
+      dopplerLevel: 1
+      spread: 5
+      rolloff: 2
+      minDistance: 1
+      maxDistance: 7
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0.0015525818
+          value: 0.60648346
+          inSlope: -1.4419702
+          outSlope: -1.4419702
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.2556237
+          value: 0.24012047
+          inSlope: -0.8853149
+          outSlope: -0.8853149
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.99871826
+          value: -0.0041046143
+          inSlope: -0.38847128
+          outSlope: -0.38847128
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.12622912
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    volume: 0.8
+    panStereo: 0
+    pitch: {x: 1, y: 1}
+    interval: {x: 5, y: 15}
+    withoutPause: 0
+    volumeRange: {x: 1, y: 1}
+    setNumber: 1
+    avoidRepeat: 1
+    spatial: 0
+    anchor: {fileID: 0}
+    minDistance: 1
+    maxDistance: 20
+  setInterval: {x: 5, y: 15}
+  setsWithoutPause: 0
+  avoidRepeatSet: 1
+  echo: 0
+  echoDelay: 350
+  echoDecay: 0.3
+  reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
+  lowPass: 0
+  cutoff: 3200
+  highPass: 0
+  highPassCutoff: 100
+  chorus: 0
+  chorusDryMix: 0.5
+  chorusWetMix1: 0.5
+  chorusWetMix2: 0.5
+  chorusWetMix3: 0.5
+  chorusDelay: 40
+  chorusRate: 0.8
+  chorusDepth: 0.03
 --- !u!1001 &541693686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -305565,10 +305973,12 @@ MonoBehaviour:
   - title: "\u041F\u0442\u0438\u0446\u044B"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: f981e6f776c32e54eb0d8d283fcfacab, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.106
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -305623,6 +306033,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.1
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 1
   cutoff: 2091
   highPass: 0
@@ -315475,7 +315900,7 @@ Transform:
   m_GameObject: {fileID: 815328779}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.2, y: 0, z: -2.68}
+  m_LocalPosition: {x: 0, y: 0, z: -1.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -348590,7 +349015,7 @@ Transform:
   m_GameObject: {fileID: 906130267}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.72, y: 0, z: 5.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -429100,8 +429525,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
-  center: {x: -0.17558551, y: 0, z: 0}
-  size: {x: 8.3511715, y: 4, z: 8}
+  center: {x: -0.17558575, y: 5.618713, z: 0}
+  size: {x: 8.3511715, y: 15.237426, z: 8}
   color: {r: 0, g: 0.31012654, b: 1, a: 1}
   transition: 2
   fadeIn: 1
@@ -429115,11 +429540,13 @@ MonoBehaviour:
   - title: "\u0414\u0435\u0442\u0438"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 30afe12e494682a498c95e65cf49cb21, type: 3}
     - {fileID: 8300000, guid: 8f8c61500d5cefc4f8c5a38d8252168a, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -429164,7 +429591,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -429228,6 +429656,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 0
   cutoff: 3200
   highPass: 0
@@ -459387,8 +459830,8 @@ Transform:
   m_GameObject: {fileID: 1187403994}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.0015, y: 0.0045, z: 0.0071}
+  m_LocalScale: {x: 1, y: 1, z: 0.22446957}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 488296830}
@@ -479493,10 +479936,12 @@ MonoBehaviour:
   - title: "\u0441\u0432\u0435\u0440\u0447\u0435\u043A"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 9a4046e60cef28d48820a9ee154361b9, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 1
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -479560,6 +480005,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 0
   cutoff: 22000
   highPass: 1
@@ -504913,8 +505373,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
-  center: {x: 0, y: 0, z: 0.42099428}
-  size: {x: 8, y: 4, z: 7.1580114}
+  center: {x: -0.32851386, y: 0, z: 0.15240669}
+  size: {x: 6.5601516, y: 4, z: 6.6208363}
   color: {r: 0.028630018, g: 1, b: 0, a: 1}
   transition: 3
   fadeIn: 1
@@ -504928,10 +505388,12 @@ MonoBehaviour:
   - title: "\u0413\u043E\u043B\u043E\u0441"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 59f879e427e53b643bdd9edf156b0f5a, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.07
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -504982,18 +505444,20 @@ MonoBehaviour:
   - title: "\u0424\u043E\u043D\u043E\u0432\u044B\u0439 \u0448\u0443\u043C"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: ace99a40e38e8f5468e6a15de7461905, type: 3}
     clipSettings:
-    - individual: 1
-      volume: 0.06
+    - sequenceDelay: 0
+      individual: 1
+      volume: 0.03
       panStereo: 0
       pitch: {x: 1, y: 1}
       anchor: {fileID: 0}
       spatialBlend: 0
       reverbZoneMix: 0
       dopplerLevel: 1
-      spread: 0
+      spread: 24
       rolloff: 1
       minDistance: 1
       maxDistance: 20
@@ -505040,6 +505504,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 1
   cutoff: 7645
   highPass: 1
@@ -514231,7 +514710,7 @@ Transform:
   m_GameObject: {fileID: 1325766623}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.48, y: 0, z: 2.78}
+  m_LocalPosition: {x: -0.46, y: 0, z: 11.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -525878,10 +526357,12 @@ MonoBehaviour:
   - title: "\u0441\u0430\u0440\u0430\u043D\u0447\u0430_1"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 654bfd3de31065e45bb3a8b0d8f8e404, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.55
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -525941,10 +526422,12 @@ MonoBehaviour:
   - title: "\u0441\u0430\u0440\u0430\u043D\u0447\u0430_2"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 654bfd3de31065e45bb3a8b0d8f8e404, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.55
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -526004,13 +526487,15 @@ MonoBehaviour:
   - title: "\u0421\u0432\u0435\u0440\u0447\u0435\u043A_\u0440\u0430\u043D\u0434\u043E\u043C"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 022ce1ed70dd7004099b7a82e1d29ea7, type: 3}
     - {fileID: 8300000, guid: 4e9e45595c95b7549ac6d0d239f7b698, type: 3}
     - {fileID: 8300000, guid: 16666ee390765a744af6232012826f96, type: 3}
     - {fileID: 8300000, guid: 2073ebbf9050eab478fb5f8b291eb8fb, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.3
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -526046,7 +526531,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.3
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -526082,7 +526568,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.25
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -526118,7 +526605,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.25
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -526169,10 +526657,12 @@ MonoBehaviour:
   - title: "\u0441\u0430\u0440\u0430\u043D\u0447\u0430"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 7f4449f3b2432624fa4b9ac5a29dc288, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.643
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -526223,10 +526713,12 @@ MonoBehaviour:
   - title: "\u041D\u0430\u0441\u0435\u043A\u043E\u043C\u044B\u0435"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 9a4046e60cef28d48820a9ee154361b9, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.562
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -526281,6 +526773,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 0
   cutoff: 22000
   highPass: 1
@@ -578507,7 +579014,7 @@ GameObject:
   - component: {fileID: 1494010000}
   - component: {fileID: 1494010001}
   m_Layer: 0
-  m_Name: "\u0410\u0443\u0434\u0438\u043E\u0437\u043E\u043D\u0430"
+  m_Name: "\u0433\u0440\u043E\u0437\u0430"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -578543,8 +579050,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
-  center: {x: -0.1330818, y: 0, z: 0.59135866}
-  size: {x: 7.733836, y: 4, z: 6.8172827}
+  center: {x: 1.2787614, y: -0.59439015, z: 6.212426}
+  size: {x: 4.9101496, y: 1.6878784, z: 18.059423}
   color: {r: 0.18, g: 0.8, b: 0.65, a: 1}
   transition: 2
   fadeIn: 1
@@ -578558,6 +579065,7 @@ MonoBehaviour:
   - title: "\u0413\u0440\u043E\u0437\u0430"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: b91a639aacd2fa84599cbe99d70ebe60, type: 3}
     - {fileID: 8300000, guid: 7e063b45c1424b34e86dc2afa8b1ccae, type: 3}
@@ -578565,7 +579073,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 816200375e27a0f4ea2eb6e17bec1114, type: 3}
     - {fileID: 8300000, guid: 009e4cca81d58ad4ab9a0d1700d7d8c1, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -578601,7 +579110,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -578637,7 +579147,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -578673,7 +579184,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -578709,7 +579221,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -578760,10 +579273,25 @@ MonoBehaviour:
   setInterval: {x: 5, y: 15}
   setsWithoutPause: 0
   avoidRepeatSet: 1
-  echo: 1
+  echo: 0
   echoDelay: 350
   echoDecay: 0.1
-  reverb: 16
+  reverb: 27
+  customReverb:
+    dryLevel: 0
+    room: -2800
+    roomHF: -6500
+    roomLF: -1200
+    decayTime: 4.5
+    decayHFRatio: 0.35
+    reflectionsLevel: -4500
+    reflectionsDelay: 0.08
+    reverbLevel: -2200
+    reverbDelay: 0.1
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 90
+    density: 95
   lowPass: 1
   cutoff: 2700
   highPass: 1
@@ -593500,8 +594028,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
-  center: {x: 0, y: 0, z: 0}
-  size: {x: 8, y: 4, z: 8}
+  center: {x: 0, y: -1.4024009, z: 0}
+  size: {x: 8, y: 1.1951983, z: 8}
   color: {r: 0.9811321, g: 0.032395888, b: 0.11271685, a: 1}
   transition: 2
   fadeIn: 1
@@ -593515,10 +594043,12 @@ MonoBehaviour:
   - title: "\u043F\u0442\u0438\u0446\u044B_\u044D\u043C\u0431\u0438\u0435\u043D\u0442"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: f981e6f776c32e54eb0d8d283fcfacab, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.134
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -593573,6 +594103,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 1
   cutoff: 1350
   highPass: 0
@@ -595498,7 +596043,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.48
+      value: 10.65
       objectReference: {fileID: 0}
     - target: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -602311,11 +602856,13 @@ MonoBehaviour:
   - title: "\u041C\u0443\u0445\u0430"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: d8c2761c0da37a840bb67169e6157d04, type: 3}
     - {fileID: 8300000, guid: e207747f56467e94288160329029303c, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.7
       panStereo: 0
       pitch: {x: 0.95, y: 1.02}
@@ -602351,7 +602898,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.7
       panStereo: 0
       pitch: {x: 0.96, y: 1.03}
@@ -602402,11 +602950,13 @@ MonoBehaviour:
   - title: "\u041C\u0443\u0445\u0430 (\u043A\u043E\u043F\u0438\u044F)"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: e207747f56467e94288160329029303c, type: 3}
     - {fileID: 8300000, guid: d8c2761c0da37a840bb67169e6157d04, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 0.9, y: 1.02}
@@ -602442,7 +602992,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 0.93, y: 1.07}
@@ -602497,6 +603048,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 1
   cutoff: 4855
   highPass: 1
@@ -645907,6 +646473,170 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 44bd7e456aebd4e44b6088a3b509b0be, type: 3}
   m_PrefabInstance: {fileID: 1671481397}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1671906473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1671906474}
+  - component: {fileID: 1671906475}
+  m_Layer: 0
+  m_Name: "\u0427\u0430\u0441\u044B"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1671906474
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671906473}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.16743658, y: 0.12577948, z: -0.1011878, w: 0.97257674}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 488296830}
+  m_LocalEulerAnglesHint: {x: -17.472, y: 16.979, z: -14.507}
+--- !u!114 &1671906475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1671906473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
+  center: {x: -1.0250816, y: 0, z: 1.366583}
+  size: {x: 5.9498367, y: 4, z: 2.7164767}
+  color: {r: 0.18, g: 0.8, b: 0.65, a: 1}
+  transition: 2
+  fadeIn: 1
+  fadeOut: 1.5
+  volume: 0.4
+  priority: 6
+  blend: 1
+  lowerVolume: 0.25
+  output: {fileID: -5428857773765315375, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
+  layers:
+  - title: "\u0427\u0430\u0441\u044B"
+    enabled: 1
+    playback: 0
+    repeatSequence: 0
+    clips:
+    - {fileID: 8300000, guid: c45853a40f05dc64cac4a700b0b9d122, type: 3}
+    clipSettings:
+    - sequenceDelay: 0
+      individual: 1
+      volume: 0.7
+      panStereo: 0
+      pitch: {x: 1, y: 1}
+      anchor: {fileID: 488296830}
+      spatialBlend: 1
+      reverbZoneMix: 0.5
+      dopplerLevel: 1
+      spread: 5
+      rolloff: 2
+      minDistance: 0.5
+      maxDistance: 6
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0.097351074
+          value: 1.0055885
+          inSlope: -2.759163
+          outSlope: -2.759163
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.29690164
+          value: 0.45499596
+          inSlope: -2.0723584
+          outSlope: -2.0723584
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.18806812
+          outWeight: 0.10727051
+        - serializedVersion: 3
+          time: 0.6023002
+          value: 0.12552953
+          inSlope: -0.3608932
+          outSlope: -0.3608932
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.19217102
+          outWeight: 0.11550584
+        - serializedVersion: 3
+          time: 0.99871826
+          value: -0.0041046143
+          inSlope: -0.21602078
+          outSlope: -0.21602078
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.105986536
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    volume: 0.8
+    panStereo: 0
+    pitch: {x: 1, y: 1}
+    interval: {x: 5, y: 15}
+    withoutPause: 0
+    volumeRange: {x: 1, y: 1}
+    setNumber: 1
+    avoidRepeat: 1
+    spatial: 0
+    anchor: {fileID: 0}
+    minDistance: 1
+    maxDistance: 20
+  setInterval: {x: 5, y: 15}
+  setsWithoutPause: 0
+  avoidRepeatSet: 1
+  echo: 0
+  echoDelay: 300
+  echoDecay: 0.126
+  reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
+  lowPass: 1
+  cutoff: 5000
+  highPass: 0
+  highPassCutoff: 100
+  chorus: 0
+  chorusDryMix: 0.5
+  chorusWetMix1: 0.5
+  chorusWetMix2: 0.5
+  chorusWetMix3: 0.5
+  chorusDelay: 40
+  chorusRate: 0.8
+  chorusDepth: 0.03
 --- !u!1001 &1671978923
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -685220,10 +685950,12 @@ MonoBehaviour:
   - title: "\u0431\u0435\u043B\u044B\u0439 \u0448\u0443\u043C"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: a6e31227468fc4a4186ed9b438947ed5, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.1
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -685287,6 +686019,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 1
   cutoff: 7798
   highPass: 1
@@ -721149,7 +721896,7 @@ Transform:
   m_GameObject: {fileID: 1857932730}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.7, y: 11.6, z: 318.9}
+  m_LocalPosition: {x: -4.7, y: 4.2, z: 318.9}
   m_LocalScale: {x: 54.759003, y: 39.34763, z: 54.759003}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -721184,7 +721931,7 @@ AudioReverbZone:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1857932730}
   m_Enabled: 1
-  m_MinDistance: 29
+  m_MinDistance: 30
   m_MaxDistance: 37
   m_ReverbPreset: 27
   m_Room: -563
@@ -730561,6 +731308,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 38880730377714195, guid: 76a00c86ade17a84f906e15376fcd200, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1275222869}
+    - targetCorrespondingSourceObject: {fileID: 38880730377714195, guid: 76a00c86ade17a84f906e15376fcd200, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 541651265}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8062689656816638925, guid: 76a00c86ade17a84f906e15376fcd200, type: 3}
       insertIndex: -1
@@ -730645,8 +731395,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3303439, y: 0.09532157, z: 0.2760716}
-  m_Center: {x: 0, y: 0.045409013, z: 0.007603012}
+  m_Size: {x: 0.38034335, y: 0.13915093, z: 0.31502292}
+  m_Center: {x: -0.0014784741, y: 0.034198765, z: 0.009792702}
 --- !u!114 &1885583387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -748789,8 +749539,8 @@ Transform:
   m_GameObject: {fileID: 1932009793}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.0026, y: 0.0042, z: 0.005}
+  m_LocalScale: {x: 1, y: 1, z: 0.20040818}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 488296830}
@@ -750628,10 +751378,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1936533963}
-  - component: {fileID: 1936533962}
-  - component: {fileID: 1936533964}
-  - component: {fileID: 1936533965}
-  - component: {fileID: 1936533966}
   m_Layer: 0
   m_Name: "\u0428\u0430\u0433\u0438"
   m_TagString: Untagged
@@ -750639,103 +751385,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!82 &1936533962
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1936533961}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -6818710755768515543, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 57f6cdfad938ca74796a1606efd8418c, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.4
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1.4192505
-  MaxDistance: 14
-  Pan2D: 0
-  rolloffMode: 2
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0.071428575
-      value: 1
-      inSlope: -1.3056582
-      outSlope: -1.3056582
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.20956607
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: -0.07145703
-      outSlope: -0.07145703
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.055555556
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.5
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!4 &1936533963
 Transform:
   m_ObjectHideFlags: 0
@@ -750744,61 +751393,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1936533961}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.57, y: 2.24, z: 323.17}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0.0031490372, z: -0, w: 0.99999505}
+  m_LocalPosition: {x: 7.34, y: 0.84, z: 318.06}
+  m_LocalScale: {x: 1.2828513, y: 1, z: 1.7993}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 164721145}
+  - {fileID: 2014215853}
+  - {fileID: 389179094}
   m_Father: {fileID: 1565676464}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!165 &1936533964
-AudioHighPassFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1936533961}
-  m_Enabled: 1
-  m_CutoffFrequency: 180
-  m_HighpassResonanceQ: 1
---- !u!168 &1936533965
-AudioEchoFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1936533961}
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Delay: 300
-  m_DecayRatio: 0.3
-  m_WetMix: 0.5
-  m_DryMix: 0.8
---- !u!169 &1936533966
-AudioLowPassFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1936533961}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_LowpassResonanceQ: 1
-  lowpassLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.12687585
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: -0.361, z: 0}
 --- !u!1001 &1936733621
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -772369,12 +772973,14 @@ MonoBehaviour:
   - title: "\u043F\u0442\u0438\u0446\u044B_\u0440\u0430\u043D\u0434\u043E\u043C"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 5f53887af883e4e4cb0f4ce68d793d92, type: 3}
     - {fileID: 8300000, guid: 299ad689f70d2664b9212923c811e52d, type: 3}
     - {fileID: 8300000, guid: 6ed467218fc66504d833ad5579b8ff34, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772410,7 +773016,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -772446,7 +773053,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -772497,12 +773105,14 @@ MonoBehaviour:
   - title: "\u043F\u0442\u0438\u0446\u044B_\u0440\u0430\u043D\u0434\u043E\u043C 2"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 5f53887af883e4e4cb0f4ce68d793d92, type: 3}
     - {fileID: 8300000, guid: 299ad689f70d2664b9212923c811e52d, type: 3}
     - {fileID: 8300000, guid: 6ed467218fc66504d833ad5579b8ff34, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772538,7 +773148,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -772574,7 +773185,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -772625,6 +773237,7 @@ MonoBehaviour:
   - title: "\u041F\u0442\u0438\u0446\u044B_\u0440\u0430\u043D\u0434\u043E\u043C 3"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 89cf7a0f76527be4e8ee201fbb0dd6ca, type: 3}
     - {fileID: 8300000, guid: de17b235250cb4b499818c333d881ec1, type: 3}
@@ -772632,7 +773245,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: c197d3093ad532240a7752c0880fc8c9, type: 3}
     - {fileID: 8300000, guid: b42cfec62a8a609478900404da697d72, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772668,7 +773282,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772704,7 +773319,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772740,7 +773356,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772776,7 +773393,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 0.95, y: 1.05}
@@ -772827,6 +773445,7 @@ MonoBehaviour:
   - title: "\u041F\u0442\u0438\u0446\u044B \u0440\u0430\u043D\u0434\u043E\u043C_4"
     enabled: 1
     playback: 1
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: 2ee749fde988ed04bb893d941de4d6ce, type: 3}
     - {fileID: 8300000, guid: deb75afac7cc4354cb63a33a51939ff7, type: 3}
@@ -772838,7 +773457,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 11a5dff557310344a83742cae5d2486e, type: 3}
     - {fileID: 8300000, guid: 0fae52d85df65e14a9b69f4ed95e4c40, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.03}
@@ -772874,7 +773494,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.03}
@@ -772910,7 +773531,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -772946,7 +773568,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.98, y: 1.04}
@@ -772982,7 +773605,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.97, y: 1.05}
@@ -773018,7 +773642,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.96, y: 1.07}
@@ -773054,7 +773679,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 1, y: 1}
@@ -773090,7 +773716,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.95, y: 1.03}
@@ -773126,7 +773753,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.6
       panStereo: 0
       pitch: {x: 0.98, y: 1.02}
@@ -773181,6 +773809,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.014
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 0
   cutoff: 14531
   highPass: 1
@@ -779896,6 +780539,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: d24876b0961e4a31a3f655fee88b3204, type: 3}
   m_PrefabInstance: {fileID: 2014111131}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2014215852
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2014215853}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2014215853
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014215852}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.02, y: 0.578, z: -2.93}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1936533963}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2015041229
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -803905,11 +804579,13 @@ MonoBehaviour:
   - title: "\u041C\u0443\u0445\u0430"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: d8c2761c0da37a840bb67169e6157d04, type: 3}
     - {fileID: 8300000, guid: e207747f56467e94288160329029303c, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.7
       panStereo: 0
       pitch: {x: 0.95, y: 1.02}
@@ -803945,7 +804621,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.7
       panStereo: 0
       pitch: {x: 0.96, y: 1.03}
@@ -803996,11 +804673,13 @@ MonoBehaviour:
   - title: "\u041C\u0443\u0445\u0430 (\u043A\u043E\u043F\u0438\u044F)"
     enabled: 1
     playback: 0
+    repeatSequence: 0
     clips:
     - {fileID: 8300000, guid: e207747f56467e94288160329029303c, type: 3}
     - {fileID: 8300000, guid: d8c2761c0da37a840bb67169e6157d04, type: 3}
     clipSettings:
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 0.9, y: 1.02}
@@ -804036,7 +804715,8 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    - individual: 1
+    - sequenceDelay: 0
+      individual: 1
       volume: 0.8
       panStereo: 0
       pitch: {x: 0.93, y: 1.07}
@@ -804091,6 +804771,21 @@ MonoBehaviour:
   echoDelay: 350
   echoDecay: 0.3
   reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
   lowPass: 1
   cutoff: 4855
   highPass: 1
