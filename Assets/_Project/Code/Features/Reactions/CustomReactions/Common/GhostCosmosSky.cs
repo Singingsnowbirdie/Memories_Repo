@@ -32,6 +32,7 @@ namespace Memories.Gameplay
         private float redIntensity;
         private AmbientLightingConfig ambientConfig;
         private string ambientLocation;
+        private bool ambientMinimumOnly;
         private (Color min, Color max) ambientFrom;
         private (Color min, Color max) ambientTarget;
         private float ambientProgress = 1f;
@@ -65,11 +66,14 @@ namespace Memories.Gameplay
             Apply();
         }
 
-        public static void SetAmbientLocation(string location, bool immediate = false)
+        public static void SetAmbientLocation(string location, bool immediate = false, bool minimumOnly = false)
         {
-            if (shared == null || (!immediate && shared.ambientLocation == location)) return;
+            if (shared == null || (!immediate && shared.ambientLocation == location &&
+                shared.ambientMinimumOnly == minimumOnly)) return;
             shared.ambientFrom = shared.CurrentAmbient;
-            shared.ambientTarget = shared.ambientConfig.LinearRange(location);
+            (Color min, Color max) range = shared.ambientConfig.LinearRange(location);
+            shared.ambientTarget = minimumOnly ? (range.min, range.min) : range;
+            shared.ambientMinimumOnly = minimumOnly;
             shared.ambientProgress = immediate || shared.ambientConfig.TransitionSeconds <= 0f ? 1f : 0f;
             shared.ambientLocation = location;
             shared.Apply();

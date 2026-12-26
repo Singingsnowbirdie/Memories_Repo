@@ -97,8 +97,15 @@ namespace Memories.Bootstrap
             Transform entrance = LocationBindings.For<HouseBindings>(house).EntranceFrame;
             if (entrance == null) return;
             PlayerMotor player = LocationScope.Container.Resolve<PlayerMotor>();
-            insideHouseFromHighway = entrance.InverseTransformPoint(player.transform.position).z > 0;
-            Gameplay.GhostCosmosSky.SetAmbientLocation(insideHouseFromHighway ? house.name : locationScene.name);
+            Vector3 position = player.transform.position;
+            insideHouseFromHighway = entrance.InverseTransformPoint(position).z > 0;
+            // Start the ambient fade before the last streetlights, about 25 m from the door.
+            const float approachRadius = 35f;
+            bool approachingHouse = !insideHouseFromHighway &&
+                (position - entrance.position).sqrMagnitude <= approachRadius * approachRadius;
+            Gameplay.GhostCosmosSky.SetAmbientLocation(
+                insideHouseFromHighway || approachingHouse ? house.name : locationScene.name,
+                minimumOnly: approachingHouse);
             music.SetLocation(insideHouseFromHighway ? TestLocationLauncher.HousePath : TestLocationLauncher.HighwayPath);
         }
 

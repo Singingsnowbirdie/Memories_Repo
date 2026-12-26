@@ -16372,8 +16372,52 @@ PrefabInstance:
     - {fileID: 1697076300632462580, guid: 20e8cb92cce7c38459f8d3257a9993ec, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4888072193939200019, guid: 20e8cb92cce7c38459f8d3257a9993ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030132}
+    - targetCorrespondingSourceObject: {fileID: 4888072193939200019, guid: 20e8cb92cce7c38459f8d3257a9993ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130131}
   m_SourcePrefab: {fileID: 100100000, guid: 20e8cb92cce7c38459f8d3257a9993ec, type: 3}
+--- !u!114 &782016130131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.washing_machine
+  initiallyActive: 1
+--- !u!1 &782016030131 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4888072193939200019, guid: 20e8cb92cce7c38459f8d3257a9993ec, type: 3}
+  m_PrefabInstance: {fileID: 48311578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 356cf0c80c064343be74d68cc08d29cb, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0421\u0442\u0438\u0440\u0430\u043B\u044C\u043D\u0430\u044F \u043C\u0430\u0448\u0438\u043D\u0430"
+  promptLocalizationKey: Interaction.WashingMachine
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &48485420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39701,8 +39745,76 @@ PrefabInstance:
     - {fileID: 64940156659793680, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1432254121047128, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030042}
+    - targetCorrespondingSourceObject: {fileID: 1432254121047128, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030043}
+    - targetCorrespondingSourceObject: {fileID: 1432254121047128, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130041}
   m_SourcePrefab: {fileID: 100100000, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
+--- !u!114 &782016130041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.blueberry_cheesecake
+  initiallyActive: 1
+--- !u!1 &782016030041 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1432254121047128, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
+  m_PrefabInstance: {fileID: 104457013}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 280164304924488f847c5eb932045f7f, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0427\u0435\u0440\u043D\u0438\u0447\u043D\u044B\u0439 \u0447\u0438\u0437\u043A\u0435\u0439\u043A"
+  promptLocalizationKey: Interaction.BlueberryCheesecake
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030043
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030041}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.56, y: 0.245, z: 0.56}
+  m_Center: {x: 0.016, y: 0.065, z: 0.04}
 --- !u!4 &104457018 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4240706120199012, guid: 3543dbd2cbef54b4395a83d1e32f7419, type: 3}
@@ -57416,8 +57528,52 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1354801933006758048, guid: 1054fb16f1ee4104ca711b702ac76af8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030102}
+    - targetCorrespondingSourceObject: {fileID: 1354801933006758048, guid: 1054fb16f1ee4104ca711b702ac76af8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130101}
   m_SourcePrefab: {fileID: 100100000, guid: 1054fb16f1ee4104ca711b702ac76af8, type: 3}
+--- !u!114 &782016130101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.mirror
+  initiallyActive: 1
+--- !u!1 &782016030101 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1354801933006758048, guid: 1054fb16f1ee4104ca711b702ac76af8, type: 3}
+  m_PrefabInstance: {fileID: 145321493}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: d66e21c4a346425cab2d1838d514bee3, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0417\u0435\u0440\u043A\u0430\u043B\u043E"
+  promptLocalizationKey: Interaction.Mirror
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &145449121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -172287,8 +172443,76 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: be13b8002265cbf4a9b10290d2cb8ba3, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be13b8002265cbf4a9b10290d2cb8ba3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030002}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be13b8002265cbf4a9b10290d2cb8ba3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030003}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be13b8002265cbf4a9b10290d2cb8ba3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130001}
   m_SourcePrefab: {fileID: 100100000, guid: be13b8002265cbf4a9b10290d2cb8ba3, type: 3}
+--- !u!114 &782016130001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.toy_truck
+  initiallyActive: 1
+--- !u!1 &782016030001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: be13b8002265cbf4a9b10290d2cb8ba3, type: 3}
+  m_PrefabInstance: {fileID: 441098863}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 254177ab88c4475a80aaecf834c27b65, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0418\u0433\u0440\u0443\u0448\u0435\u0447\u043D\u044B\u0439 \u0433\u0440\u0443\u0437\u043E\u0432\u0438\u043A"
+  promptLocalizationKey: Interaction.ToyTruck
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030003
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16, y: 0.174, z: 0.378}
+  m_Center: {x: 0, y: 0.087, z: -0.015}
 --- !u!1001 &441148462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -176537,8 +176761,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7419862513768463991, guid: bce6788f99e5fad47a51b543326e26f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030032}
+    - targetCorrespondingSourceObject: {fileID: 7419862513768463991, guid: bce6788f99e5fad47a51b543326e26f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030033}
+    - targetCorrespondingSourceObject: {fileID: 7419862513768463991, guid: bce6788f99e5fad47a51b543326e26f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130031}
   m_SourcePrefab: {fileID: 100100000, guid: bce6788f99e5fad47a51b543326e26f3, type: 3}
+--- !u!114 &782016130031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.cookie_plate
+  initiallyActive: 1
+--- !u!1 &782016030031 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7419862513768463991, guid: bce6788f99e5fad47a51b543326e26f3, type: 3}
+  m_PrefabInstance: {fileID: 452971282}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: b08199dcf96e4f5691b0d1692ba6ae93, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0422\u0430\u0440\u0435\u043B\u043A\u0430 \u0441 \u043F\u0435\u0447\u0435\u043D\u044C\u0435\u043C"
+  promptLocalizationKey: Interaction.CookiePlate
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030033
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030031}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.202, y: 0.047, z: 0.202}
+  m_Center: {x: 0, y: 0.019, z: 0}
 --- !u!4 &452971283 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7312109660802473957, guid: bce6788f99e5fad47a51b543326e26f3, type: 3}
@@ -226277,14 +226569,45 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 84
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9094876752154233958, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3217929734787982010, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 709077814}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6389171696233406503, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030025}
   m_SourcePrefab: {fileID: 100100000, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
+--- !u!1 &782016030024 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6389171696233406503, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
+  m_PrefabInstance: {fileID: 581265849}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &782016030025
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030024}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4966726626653955866, guid: 6b91d8ef45459e948aac73a56830a8a5, type: 3}
 --- !u!4 &581265850 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3217929734787982010, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
@@ -385194,8 +385517,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5679905684179556603, guid: 4f53e2d283ae76a45b3b2b5b105db34e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030052}
+    - targetCorrespondingSourceObject: {fileID: 5679905684179556603, guid: 4f53e2d283ae76a45b3b2b5b105db34e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030053}
+    - targetCorrespondingSourceObject: {fileID: 5679905684179556603, guid: 4f53e2d283ae76a45b3b2b5b105db34e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130051}
   m_SourcePrefab: {fileID: 100100000, guid: 4f53e2d283ae76a45b3b2b5b105db34e, type: 3}
+--- !u!114 &782016130051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.cutting_board
+  initiallyActive: 1
+--- !u!1 &782016030051 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5679905684179556603, guid: 4f53e2d283ae76a45b3b2b5b105db34e, type: 3}
+  m_PrefabInstance: {fileID: 996483603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 892ba2fb445d43c18ce8d44bb2605ea0, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0420\u0430\u0437\u0434\u0435\u043B\u043E\u0447\u043D\u0430\u044F \u0434\u043E\u0441\u043A\u0430 \u0441 \u043A\u043E\u043B\u0431\u0430\u0441\u043E\u0439 \u0438 \u0445\u043B\u0435\u0431\u043E\u043C"
+  promptLocalizationKey: Interaction.CuttingBoard
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030053
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030051}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35, y: 0.224, z: 0.595}
+  m_Center: {x: -0.055, y: 0.107, z: 0.19}
 --- !u!1 &996496727
 GameObject:
   m_ObjectHideFlags: 0
@@ -443567,8 +443958,71 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4578042636938174919, guid: d4fdfc3edbb494f46a4b2a12f18b3d5b, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 782016030112}
+    - targetCorrespondingSourceObject: {fileID: 4578042636938174919, guid: d4fdfc3edbb494f46a4b2a12f18b3d5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030113}
+    - targetCorrespondingSourceObject: {fileID: 4578042636938174919, guid: d4fdfc3edbb494f46a4b2a12f18b3d5b, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 452232618}
+    - targetCorrespondingSourceObject: {fileID: 4578042636938174919, guid: d4fdfc3edbb494f46a4b2a12f18b3d5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130111}
   m_SourcePrefab: {fileID: 100100000, guid: d4fdfc3edbb494f46a4b2a12f18b3d5b, type: 3}
+--- !u!114 &782016130111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452232615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.towels
+  initiallyActive: 1
+--- !u!114 &782016030112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452232615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 2b6c1b6512d946ee9985d766b038dd86, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u041F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0430"
+  promptLocalizationKey: Interaction.Towels
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030113
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452232615}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.44, y: 0.218, z: 0.436}
+  m_Center: {x: 0.01, y: 0.105, z: 0.027}
 --- !u!1001 &1146789919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -444051,14 +444505,45 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 84
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9094876752154233958, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3217929734787982010, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 222563598}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6389171696233406503, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030035}
   m_SourcePrefab: {fileID: 100100000, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
+--- !u!1 &782016030034 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6389171696233406503, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
+  m_PrefabInstance: {fileID: 1147414979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &782016030035
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030034}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4966726626653955866, guid: 6b91d8ef45459e948aac73a56830a8a5, type: 3}
 --- !u!4 &1147414980 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3217929734787982010, guid: 79caa1863b1bec144988725004cb47a5, type: 3}
@@ -445814,8 +446299,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4291351749138141088, guid: 9494d599f1ec23242b391742ee6c067f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030082}
+    - targetCorrespondingSourceObject: {fileID: 4291351749138141088, guid: 9494d599f1ec23242b391742ee6c067f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030083}
+    - targetCorrespondingSourceObject: {fileID: 4291351749138141088, guid: 9494d599f1ec23242b391742ee6c067f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130081}
   m_SourcePrefab: {fileID: 100100000, guid: 9494d599f1ec23242b391742ee6c067f, type: 3}
+--- !u!114 &782016130081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.hair_dryer
+  initiallyActive: 1
+--- !u!1 &782016030081 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4291351749138141088, guid: 9494d599f1ec23242b391742ee6c067f, type: 3}
+  m_PrefabInstance: {fileID: 1153225130}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 2b241c7a907f467f84f09c552666abc7, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0424\u0435\u043D"
+  promptLocalizationKey: Interaction.HairDryer
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030083
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030081}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.2, y: 0.228, z: 0.098}
+  m_Center: {x: 0.005, y: -0.038, z: 0}
 --- !u!1001 &1153321986
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -508841,8 +509394,71 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1419652180660263470, guid: 990d222e83d13d247aee1566fd8cac7b, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 782016030092}
+    - targetCorrespondingSourceObject: {fileID: 1419652180660263470, guid: 990d222e83d13d247aee1566fd8cac7b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030093}
+    - targetCorrespondingSourceObject: {fileID: 1419652180660263470, guid: 990d222e83d13d247aee1566fd8cac7b, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1632481469}
+    - targetCorrespondingSourceObject: {fileID: 1419652180660263470, guid: 990d222e83d13d247aee1566fd8cac7b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130091}
   m_SourcePrefab: {fileID: 100100000, guid: 990d222e83d13d247aee1566fd8cac7b, type: 3}
+--- !u!114 &782016130091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590625845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.perfume
+  initiallyActive: 1
+--- !u!114 &782016030092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590625845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 83688c14cad140d0a4c70a3219f4d696, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0424\u043B\u0430\u043A\u043E\u043D \u0434\u0443\u0445\u043E\u0432"
+  promptLocalizationKey: Interaction.Perfume
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030093
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590625845}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.108, y: 0.258, z: 0.108}
+  m_Center: {x: 0, y: 0.125, z: 0}
 --- !u!1001 &1309041710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -561548,8 +562164,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6978208063335586186, guid: 88b1a45f4ca0c9f46bf7e7637b2831ab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1450307658}
+    - targetCorrespondingSourceObject: {fileID: 6978208063335586186, guid: 88b1a45f4ca0c9f46bf7e7637b2831ab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1450307659}
+    - targetCorrespondingSourceObject: {fileID: 6978208063335586186, guid: 88b1a45f4ca0c9f46bf7e7637b2831ab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130002}
   m_SourcePrefab: {fileID: 100100000, guid: 88b1a45f4ca0c9f46bf7e7637b2831ab, type: 3}
+--- !u!114 &782016130002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450307657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.coffee_maker
+  initiallyActive: 1
+--- !u!1 &1450307657 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6978208063335586186, guid: 88b1a45f4ca0c9f46bf7e7637b2831ab, type: 3}
+  m_PrefabInstance: {fileID: 1450307656}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1450307658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450307657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: b2cd518bda60454db8dfeace70b4f6a3, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u041A\u043E\u0444\u0435\u0432\u0430\u0440\u043A\u0430"
+  promptLocalizationKey: Interaction.CoffeeMaker
+  objectBindings: []
+  customReactions: []
+--- !u!65 &1450307659
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450307657}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.18, y: 0.34, z: 0.27}
+  m_Center: {x: -0.086, y: 0.17, z: 0.134}
 --- !u!1001 &1450711116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -685601,8 +686285,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4127852888419127981, guid: a975bf77993c0fa42812af43d354f8c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030022}
+    - targetCorrespondingSourceObject: {fileID: 4127852888419127981, guid: a975bf77993c0fa42812af43d354f8c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030023}
+    - targetCorrespondingSourceObject: {fileID: 4127852888419127981, guid: a975bf77993c0fa42812af43d354f8c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130021}
   m_SourcePrefab: {fileID: 100100000, guid: a975bf77993c0fa42812af43d354f8c0, type: 3}
+--- !u!114 &782016130021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.home_phone
+  initiallyActive: 1
+--- !u!1 &782016030021 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4127852888419127981, guid: a975bf77993c0fa42812af43d354f8c0, type: 3}
+  m_PrefabInstance: {fileID: 1767128382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 7a0f5df66802448b9c895cdd02afa8dc, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0414\u043E\u043C\u0430\u0448\u043D\u0438\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D"
+  promptLocalizationKey: Interaction.HomePhone
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030023
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030021}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.19, y: 0.62, z: 0.22}
+  m_Center: {x: 0, y: 0.08, z: 0.007}
 --- !u!4 &1767128383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1052818971083881542, guid: a975bf77993c0fa42812af43d354f8c0, type: 3}
@@ -838339,8 +839091,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3783339790580182791, guid: ddaf01f4b92343f419c25ce6e4df89da, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030062}
+    - targetCorrespondingSourceObject: {fileID: 3783339790580182791, guid: ddaf01f4b92343f419c25ce6e4df89da, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030063}
+    - targetCorrespondingSourceObject: {fileID: 3783339790580182791, guid: ddaf01f4b92343f419c25ce6e4df89da, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130061}
   m_SourcePrefab: {fileID: 100100000, guid: ddaf01f4b92343f419c25ce6e4df89da, type: 3}
+--- !u!114 &782016130061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.open_book
+  initiallyActive: 1
+--- !u!1 &782016030061 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3783339790580182791, guid: ddaf01f4b92343f419c25ce6e4df89da, type: 3}
+  m_PrefabInstance: {fileID: 4925716103084228951}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 441ee2855b3d46d2af794608c31542d6, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u041E\u0442\u043A\u0440\u044B\u0442\u0430\u044F \u043A\u043D\u0438\u0433\u0430"
+  promptLocalizationKey: Interaction.OpenBook
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030063
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030061}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.57, y: 0.065, z: 0.338}
+  m_Center: {x: 0, y: -0.005, z: 0.0007}
 --- !u!23 &4975104607502251076
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -839635,8 +840455,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2047506449276898536, guid: 5c8c7ca7dceb0a741828d99422038859, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030012}
+    - targetCorrespondingSourceObject: {fileID: 2047506449276898536, guid: 5c8c7ca7dceb0a741828d99422038859, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030013}
+    - targetCorrespondingSourceObject: {fileID: 2047506449276898536, guid: 5c8c7ca7dceb0a741828d99422038859, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130011}
   m_SourcePrefab: {fileID: 100100000, guid: 5c8c7ca7dceb0a741828d99422038859, type: 3}
+--- !u!114 &782016130011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.teddy_bear
+  initiallyActive: 1
+--- !u!1 &782016030011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2047506449276898536, guid: 5c8c7ca7dceb0a741828d99422038859, type: 3}
+  m_PrefabInstance: {fileID: 6416936895340072110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 129aed570dfa4868b19d6047fb4c0128, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u041F\u043B\u044E\u0448\u0435\u0432\u044B\u0439 \u0437\u0430\u044F\u0446"
+  promptLocalizationKey: Interaction.TeddyBear
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030013
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030011}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.62, y: 0.84, z: 0.2}
+  m_Center: {x: 0.2, y: 0.16, z: 0.71}
 --- !u!4 &6416936895340072111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1666865025992152658, guid: 5c8c7ca7dceb0a741828d99422038859, type: 3}
@@ -839940,8 +840828,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5312235095817008196, guid: 40f7c93fed58e2240868fcc9d81787fe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030072}
+    - targetCorrespondingSourceObject: {fileID: 5312235095817008196, guid: 40f7c93fed58e2240868fcc9d81787fe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030073}
+    - targetCorrespondingSourceObject: {fileID: 5312235095817008196, guid: 40f7c93fed58e2240868fcc9d81787fe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130071}
   m_SourcePrefab: {fileID: 100100000, guid: 40f7c93fed58e2240868fcc9d81787fe, type: 3}
+--- !u!114 &782016130071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.vinyl_player
+  initiallyActive: 1
+--- !u!1 &782016030071 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5312235095817008196, guid: 40f7c93fed58e2240868fcc9d81787fe, type: 3}
+  m_PrefabInstance: {fileID: 7123689719197738091}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: a05291d3f5b749778c189cec925c5408, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u041F\u0440\u043E\u0438\u0433\u0440\u044B\u0432\u0430\u0442\u0435\u043B\u044C \u0432\u0438\u043D\u0438\u043B\u0430"
+  promptLocalizationKey: Interaction.VinylPlayer
+  objectBindings: []
+  customReactions: []
+--- !u!65 &782016030073
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030071}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.59, y: 0.375, z: 0.61}
+  m_Center: {x: 0, y: 0.1875, z: 0}
 --- !u!4 &7123689719197738092 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4824209521502678782, guid: 40f7c93fed58e2240868fcc9d81787fe, type: 3}
@@ -840666,10 +841622,54 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7018149740049990884, guid: 237effadf9f55f9479eb16ec1ad4be99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016030122}
     - targetCorrespondingSourceObject: {fileID: 6250538336083816765, guid: 237effadf9f55f9479eb16ec1ad4be99, type: 3}
       insertIndex: -1
       addedObject: {fileID: 411514274}
+    - targetCorrespondingSourceObject: {fileID: 7018149740049990884, guid: 237effadf9f55f9479eb16ec1ad4be99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 782016130121}
   m_SourcePrefab: {fileID: 100100000, guid: 237effadf9f55f9479eb16ec1ad4be99, type: 3}
+--- !u!114 &782016130121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: house.bathtub
+  initiallyActive: 1
+--- !u!1 &782016030121 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7018149740049990884, guid: 237effadf9f55f9479eb16ec1ad4be99, type: 3}
+  m_PrefabInstance: {fileID: 7791041754250782235}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782016030122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016030121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: e1cb58390a314b30a89b1264920e081b, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0412\u0430\u043D\u043D\u0430"
+  promptLocalizationKey: Interaction.Bathtub
+  objectBindings: []
+  customReactions: []
 --- !u!1 &7843896885710381984
 GameObject:
   m_ObjectHideFlags: 0
