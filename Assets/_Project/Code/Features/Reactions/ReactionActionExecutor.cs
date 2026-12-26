@@ -133,10 +133,10 @@ namespace Memories.Gameplay.Reactions
                 case ReactionKind.SetCustomVariable:
                 {
                     if (action.VariableBank.Find(action.VariableId).Type == CustomVariableType.Integer)
-                        variables.Set(action.VariableBank, action.VariableId, action.AddToIntValue
+                        variables.SetFromGraph(action.VariableBank, action.VariableId, action.AddToIntValue
                             ? checked(variables.GetInt(action.VariableBank, action.VariableId) + action.VariableIntValue)
                             : action.VariableIntValue);
-                    else variables.Set(action.VariableBank, action.VariableId, action.VariableValue);
+                    else variables.SetFromGraph(action.VariableBank, action.VariableId, action.VariableValue);
                     return true;
                 }
                 case ReactionKind.StoryText:

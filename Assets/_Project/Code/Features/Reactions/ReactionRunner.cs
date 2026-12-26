@@ -320,7 +320,7 @@ namespace Memories.Gameplay.Reactions
                     if (action.MarkMemoryViewed && memories.HasCollected(action.MemoryId))
                     {
                         if (variables == null) throw new InvalidOperationException("Нет хранилища переменных.");
-                        variables.Set(action.VariableBank, action.VariableId, true);
+                        variables.SetFromGraph(action.VariableBank, action.VariableId, true);
                     }
                 }
                 await UniTask.WhenAll(ReleaseMemoryAsync(), ContinueAsync());

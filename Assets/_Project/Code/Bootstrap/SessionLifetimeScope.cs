@@ -17,7 +17,10 @@ namespace Memories.Bootstrap
             builder.Register<SessionContext>(Lifetime.Singleton);
             builder.Register<MemoryCollection>(container => new MemoryCollection(MemoryCatalog.LoadEntries(), container.Resolve<GameSaveService>()), Lifetime.Singleton);
             builder.Register<QuestInventory>(Lifetime.Singleton);
-            builder.Register<CustomVariableStore>(container => new CustomVariableStore(container.Resolve<GameSaveService>()), Lifetime.Singleton);
+            builder.Register<AchievementManager>(_ => new AchievementManager(
+                Resources.LoadAll<AchievementConfig>("Achievements"), AchievementManager.DefaultPath), Lifetime.Singleton);
+            builder.Register<CustomVariableStore>(container => new CustomVariableStore(
+                container.Resolve<GameSaveService>(), container.Resolve<AchievementManager>()), Lifetime.Singleton);
             builder.Register<ObjectStateStore>(container => new ObjectStateStore(container.Resolve<GameSaveService>()), Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<QuestInventorySave>(container => new QuestInventorySave(
                 container.Resolve<QuestInventory>(), QuestItemCatalog.LoadItems(), container.Resolve<GameSaveService>()), Lifetime.Singleton)

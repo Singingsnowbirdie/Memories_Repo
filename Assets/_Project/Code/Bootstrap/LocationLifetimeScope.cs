@@ -90,7 +90,9 @@ namespace Memories.Bootstrap
             builder.RegisterBuildCallback(container =>
             {
                 // Регистрируем обработку Escape после паузы: режим чтения перехватывает клавишу, закрывая своё окно.
-                container.Resolve<PausePresenter>();
+                PausePresenter pause = container.Resolve<PausePresenter>();
+                ((PauseMenuView)container.Resolve<IPauseView>()).GetComponent<StatisticsView>()
+                    .Bind(pause, container.Resolve<Memories.Gameplay.AchievementManager>());
                 MemoryPresenter presenter = container.Resolve<MemoryPresenter>();
                 container.Resolve<MemoryLibraryPresenter>();
                 container.Resolve<SettingsPresenter>();

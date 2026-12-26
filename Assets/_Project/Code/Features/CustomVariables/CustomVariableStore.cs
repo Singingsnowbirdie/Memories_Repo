@@ -9,10 +9,25 @@ namespace Memories.Gameplay.Reactions
         private readonly Dictionary<string, Entry> values = new Dictionary<string, Entry>();
         private readonly GameSaveService save;
 
-        public CustomVariableStore(GameSaveService save)
+        private readonly AchievementManager achievements;
+
+        public CustomVariableStore(GameSaveService save, AchievementManager achievements = null)
         {
             this.save = save;
+            this.achievements = achievements;
             foreach (Entry entry in save.Variables) values.Add(entry.id, entry);
+        }
+
+        internal void SetFromGraph(CustomVariableBank bank, string id, bool value)
+        {
+            Set(bank, id, value);
+            achievements?.Record(bank, id, value ? 1 : 0);
+        }
+
+        internal void SetFromGraph(CustomVariableBank bank, string id, int value)
+        {
+            Set(bank, id, value);
+            achievements?.Record(bank, id, value);
         }
 
         public bool HasSavedValue(CustomVariableBank bank, string id)
