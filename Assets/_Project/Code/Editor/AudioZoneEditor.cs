@@ -136,6 +136,8 @@ namespace Memories.Editor
                 {
                     Field("echoDelay", "Задержка, мс");
                     Field("echoDecay", "Повтор");
+                    Field("echoDryMix", "Dry Mix");
+                    Field("echoWetMix", "Wet Mix");
                 }
                 DrawReverb();
                 if (Field("lowPass", "Фильтр низких частот").boolValue) Field("cutoff", "Частота среза, Гц");

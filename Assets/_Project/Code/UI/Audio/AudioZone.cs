@@ -136,6 +136,8 @@ namespace Memories.Gameplay.UI
         public bool echo;
         [Range(10, 5000)] public float echoDelay = 350;
         [Range(0, 1)] public float echoDecay = 0.3f;
+        [Range(0, 1)] public float echoDryMix = 1f;
+        [Range(0, 1)] public float echoWetMix = 1f;
         public AudioReverbPreset reverb = AudioReverbPreset.Off;
         public ReverbSettings customReverb = new ReverbSettings();
         public bool lowPass;

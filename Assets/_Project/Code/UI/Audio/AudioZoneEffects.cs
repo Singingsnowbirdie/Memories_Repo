@@ -13,6 +13,8 @@ namespace Memories.Gameplay.UI
             {
                 echo.delay = zone.echoDelay;
                 echo.decayRatio = zone.echoDecay;
+                echo.dryMix = zone.echoDryMix;
+                echo.wetMix = zone.echoWetMix;
                 // Первый повтор слышен даже при нулевой обратной связи.
                 // Считаем повторы до -60 дБ, ограничивая незатухающее эхо.
                 float repeats = echo.decayRatio >= 1 ? float.PositiveInfinity :
