@@ -12,6 +12,8 @@ namespace Memories.Gameplay.Interaction
         [SerializeField] private bool initiallyVisible = true;
         [SerializeField] private string prompt = "Взаимодействовать";
         [SerializeField] private string promptLocalizationKey;
+        [SerializeField, InspectorName("Корень обводки")] private Transform outlineRoot;
+        internal Transform OutlineRoot => outlineRoot;
         [SerializeField, InspectorName("Объекты графа")] private ReactionObjectBinding[] objectBindings = new ReactionObjectBinding[0];
         [SerializeField, InspectorName("Кастомные реакции")] private CustomReactionBinding[] customReactions = new CustomReactionBinding[0];
         private bool interactionEnabled = true;

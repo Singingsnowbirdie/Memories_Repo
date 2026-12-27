@@ -6,6 +6,7 @@ namespace Memories.Gameplay.Interaction
     {
         public const float Reach = 3f;
         private readonly Camera camera;
+        internal Camera PlayerCamera => camera;
         private readonly Transform playerRoot;
         private RaycastHit[] hits = new RaycastHit[16];
         public InteractionProbe(Camera camera)

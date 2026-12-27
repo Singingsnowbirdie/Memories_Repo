@@ -8,6 +8,7 @@ namespace Memories.Gameplay.Interaction
     {
         private readonly IInteractionInput input;
         private readonly InteractionProbe probe;
+        private readonly InteractionOutline outline;
         private readonly IInteractionView view;
         private readonly UI.StoryTextPresenter texts;
         private readonly UI.GameplayModeState gameplayState;
@@ -19,6 +20,8 @@ namespace Memories.Gameplay.Interaction
             this.input = input;
             this.reactions = reactions;
             this.probe = probe;
+            if (probe.PlayerCamera != null)
+                outline = probe.PlayerCamera.gameObject.AddComponent<InteractionOutline>();
             this.view = view;
             this.texts = texts;
             this.gameplayState = gameplayState;
@@ -28,6 +31,7 @@ namespace Memories.Gameplay.Interaction
         {
             if (!input.InteractionEnabled || texts?.BlocksInteractions == true || gameplayState?.ControlsBlocked == true)
             {
+                outline?.Show(null);
                 view.Show(false, false, "");
                 return;
             }
@@ -37,6 +41,7 @@ namespace Memories.Gameplay.Interaction
                 target.Interact();
                 if (texts?.BlocksInteractions == true || gameplayState?.ControlsBlocked == true)
                 {
+                    outline?.Show(null);
                     view.Show(false, false, "");
                     return;
                 }
@@ -51,6 +56,7 @@ namespace Memories.Gameplay.Interaction
             {
                 reactions.RequestHint();
             }
+            outline?.Show(target);
             view.Show(true, target != null, prompt);
         }
     }
