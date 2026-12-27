@@ -25,6 +25,7 @@ namespace Memories.Bootstrap
         [field: SerializeField] public CustomVariableBank BackyardVariables { get; private set; }
 
         [field: Header("НАДПИСЬ НА ЗАБОРЕ"), Space]
+        [field: SerializeField] public Memories.Gameplay.Interaction.ReactionInteractable FenceInscription { get; private set; }
         [field: SerializeField] public LightingGroup FenceInscriptionLighting { get; private set; }
         [field: SerializeField] public LightingGroup BenHomeLighting { get; private set; }
         [field: SerializeField] public LightingGroup FishingRodsLighting { get; private set; }
@@ -62,6 +63,7 @@ namespace Memories.Bootstrap
             Require(BenPitcher, "Бен-питчер");
             Require(SeatedBen, "сидящий Бен");
             Require(BackyardVariables, "переменные двора");
+            Require(FenceInscription, "надпись на заборе");
             Require(FenceInscriptionLighting, "освещение надписи на заборе");
             Require(BenHomeLighting, "освещение Бена у дома");
             Require(FishingRodsLighting, "освещение удочек");

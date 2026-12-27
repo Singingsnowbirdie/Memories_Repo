@@ -169,6 +169,7 @@ namespace Memories.Bootstrap
                         !scope.Container.Resolve<MemoryCollection>().Contains("backyard_friendship_bonus_memory") ? 1 : 0);
                 if (variables.Get(bindings.BackyardVariables, "ben_alex_inscription_read"))
                 {
+                    bindings.FenceInscription.SetInteractionEnabled(false);
                     bindings.FenceInscriptionLighting.RestoreBrightness(
                         variables.Get(bindings.BackyardVariables, "baseball_cap_found") &&
                         variables.Get(bindings.BackyardVariables, "baseball_set_found") &&
