@@ -797920,6 +797920,7 @@ GameObject:
   - component: {fileID: 1592545637}
   - component: {fileID: 1592545636}
   - component: {fileID: 1592545639}
+  - component: {fileID: 1592545640}
   m_Layer: 0
   m_Name: "\u0442\u043E\u0440\u043C\u043E\u0437\u0430"
   m_TagString: Untagged
@@ -798083,6 +798084,20 @@ AudioHighPassFilter:
   m_Enabled: 1
   m_CutoffFrequency: 220
   m_HighpassResonanceQ: 1
+--- !u!114 &1592545640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592545634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: trigger.12da6f0ed1474bb5a559efc0f30670e5
+  initiallyActive: 1
 --- !u!1001 &1592641441
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -844852,6 +844867,10 @@ PrefabInstance:
       value: "\u0422\u043E\u0440\u043C\u043E\u0437\u0430"
       objectReference: {fileID: 0}
     - target: {fileID: 4766107810013785711, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
+      propertyPath: enterOnce
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4766107810013785711, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
       propertyPath: enableOnEnter.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -844910,13 +844929,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3785156448235816267, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1689756925}
   m_SourcePrefab: {fileID: 100100000, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
 --- !u!4 &1689756923 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5878489922189413491, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
   m_PrefabInstance: {fileID: 1689756922}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1689756924 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3785156448235816267, guid: 453b73278b3c2a74da71bc96460ec9b0, type: 3}
+  m_PrefabInstance: {fileID: 1689756922}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1689756925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689756924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: trigger.9fbfaf4d97bc45308410adbd1c603daf
+  initiallyActive: 1
 --- !u!1001 &1690089656
 PrefabInstance:
   m_ObjectHideFlags: 0
