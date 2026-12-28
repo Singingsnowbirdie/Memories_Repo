@@ -9,17 +9,24 @@ namespace Memories.Gameplay.Reactions
     public sealed class ToyPlanePropellerAnimation : MonoBehaviour, IStoppableAnimation, IObjectStateParticipant
     {
         [SerializeField] private Transform propeller;
+        [SerializeField] private UI.AudioZone propellerZone;
         [SerializeField] private float degreesPerSecond = 720f;
         public bool IsSpinning { get; private set; } = true;
 
         public string StateKey => "toy_plane.propeller";
         public string CaptureState() => IsSpinning ? "spinning" : "stopped";
-        public void RestoreState(string state) => IsSpinning = state != "stopped";
+        public void RestoreState(string state) => SetSpinning(state != "stopped");
 
         public void StopAnimation()
         {
-            IsSpinning = false;
+            SetSpinning(false);
             GetComponent<ObjectStateTracker>()?.Capture();
+        }
+
+        private void SetSpinning(bool spinning)
+        {
+            IsSpinning = spinning;
+            if (propellerZone != null) propellerZone.enabled = spinning;
         }
 
         private void Update()
