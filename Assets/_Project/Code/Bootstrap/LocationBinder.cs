@@ -112,7 +112,9 @@ namespace Memories.Bootstrap
             if (scene.path == TestLocationLauncher.HousePath)
             {
                 HouseBindings house = LocationBindings.For<HouseBindings>(scene);
-                if (scope.Container.Resolve<MemoryCollection>().Contains("house-tv-baseball"))
+                bool memoryViewed = scope.Container.Resolve<MemoryCollection>().Contains("house-tv-baseball");
+                house.RestoreOptionalInspections(scope.Container.Resolve<CustomVariableStore>(), memoryViewed);
+                if (memoryViewed)
                     house.TvBaseballScreen.GetComponent<ReactionInteractable>().SetInteractionEnabled(false);
                 ObjectStateTracker remote = null;
                 LightingGroup remoteLighting = null;

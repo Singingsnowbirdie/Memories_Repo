@@ -1,3 +1,4 @@
+using Memories.Gameplay.Interaction;
 using Memories.Gameplay.Reactions;
 using UnityEngine;
 
@@ -8,6 +9,22 @@ namespace Memories.Bootstrap
     {
         [field: SerializeField, InspectorName("Подсказки по запросу")]
         public ReactionGraph HouseHints { get; private set; }
+
+        [System.Serializable]
+        private struct OptionalInspection
+        {
+            public ReactionInteractable target;
+            public string variableId;
+        }
+
+        [SerializeField] private CustomVariableBank houseVariables;
+        [SerializeField] private OptionalInspection[] optionalInspections;
+
+        public void RestoreOptionalInspections(CustomVariableStore variables, bool memoryViewed)
+        {
+            foreach (OptionalInspection inspection in optionalInspections)
+                inspection.target.SetInteractionEnabled(memoryViewed && !variables.Get(houseVariables, inspection.variableId));
+        }
 
         [field: Header("ПЕРЕХОД ВО ДВОР"), Space]
         [field: SerializeField, InspectorName("Дом: загрузка двора")]

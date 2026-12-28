@@ -16412,7 +16412,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 356cf0c80c064343be74d68cc08d29cb, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0421\u0442\u0438\u0440\u0430\u043B\u044C\u043D\u0430\u044F \u043C\u0430\u0448\u0438\u043D\u0430"
   promptLocalizationKey: Interaction.WashingMachine
@@ -39788,7 +39788,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 280164304924488f847c5eb932045f7f, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0427\u0435\u0440\u043D\u0438\u0447\u043D\u044B\u0439 \u0447\u0438\u0437\u043A\u0435\u0439\u043A"
   promptLocalizationKey: Interaction.BlueberryCheesecake
@@ -57568,7 +57568,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: d66e21c4a346425cab2d1838d514bee3, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0417\u0435\u0440\u043A\u0430\u043B\u043E"
   promptLocalizationKey: Interaction.Mirror
@@ -172486,7 +172486,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 254177ab88c4475a80aaecf834c27b65, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0418\u0433\u0440\u0443\u0448\u0435\u0447\u043D\u044B\u0439 \u0433\u0440\u0443\u0437\u043E\u0432\u0438\u043A"
   promptLocalizationKey: Interaction.ToyTruck
@@ -176804,7 +176804,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: b08199dcf96e4f5691b0d1692ba6ae93, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0422\u0430\u0440\u0435\u043B\u043A\u0430 \u0441 \u043F\u0435\u0447\u0435\u043D\u044C\u0435\u043C"
   promptLocalizationKey: Interaction.CookiePlate
@@ -339622,6 +339622,36 @@ MonoBehaviour:
     target: {fileID: 7273530}
   - key: "\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0434\u0432\u043E\u0440\u043E\u043C"
     target: {fileID: 1911400793}
+  - key: inspect_bathtub
+    target: {fileID: 782016030121}
+  - key: inspect_blueberrycheesecake
+    target: {fileID: 782016030041}
+  - key: inspect_coffeemaker
+    target: {fileID: 1450307657}
+  - key: inspect_cookieplate
+    target: {fileID: 782016030031}
+  - key: inspect_cuttingboard
+    target: {fileID: 782016030051}
+  - key: inspect_hairdryer
+    target: {fileID: 782016030081}
+  - key: inspect_homephone
+    target: {fileID: 782016030021}
+  - key: inspect_mirror
+    target: {fileID: 782016030101}
+  - key: inspect_openbook
+    target: {fileID: 782016030061}
+  - key: inspect_perfume
+    target: {fileID: 1590625845}
+  - key: inspect_bunny
+    target: {fileID: 782016030011}
+  - key: inspect_towels
+    target: {fileID: 452232615}
+  - key: inspect_toytruck
+    target: {fileID: 782016030001}
+  - key: inspect_vinylplayer
+    target: {fileID: 782016030071}
+  - key: inspect_washingmachine
+    target: {fileID: 782016030131}
   customReactions: []
 --- !u!65 &880001207
 BoxCollider:
@@ -382824,6 +382854,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7587b11ee5d440db859ecbf667a95b25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Bootstrap::Memories.Bootstrap.HouseBindings
+  houseVariables: {fileID: 11400000, guid: 1e3cd4cc4f3341b080b5d2fd69506a3f, type: 2}
+  optionalInspections:
+  - target: {fileID: 782016030122}
+    variableId: inspect_bathtub
+  - target: {fileID: 782016030042}
+    variableId: inspect_blueberrycheesecake
+  - target: {fileID: 1450307658}
+    variableId: inspect_coffeemaker
+  - target: {fileID: 782016030032}
+    variableId: inspect_cookieplate
+  - target: {fileID: 782016030052}
+    variableId: inspect_cuttingboard
+  - target: {fileID: 782016030082}
+    variableId: inspect_hairdryer
+  - target: {fileID: 782016030022}
+    variableId: inspect_homephone
+  - target: {fileID: 782016030102}
+    variableId: inspect_mirror
+  - target: {fileID: 782016030062}
+    variableId: inspect_openbook
+  - target: {fileID: 782016030092}
+    variableId: inspect_perfume
+  - target: {fileID: 782016030012}
+    variableId: inspect_bunny
+  - target: {fileID: 782016030112}
+    variableId: inspect_towels
+  - target: {fileID: 782016030002}
+    variableId: inspect_toytruck
+  - target: {fileID: 782016030072}
+    variableId: inspect_vinylplayer
+  - target: {fileID: 782016030132}
+    variableId: inspect_washingmachine
   <HouseHints>k__BackingField: {fileID: 11400000, guid: 53eb836b1c6c418288c5bf161a9c4250, type: 2}
   <CourtyardConnection>k__BackingField: {fileID: 1911400794}
   <EntranceOpen>k__BackingField: {fileID: 1993246560}
@@ -385561,7 +385623,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 892ba2fb445d43c18ce8d44bb2605ea0, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0420\u0430\u0437\u0434\u0435\u043B\u043E\u0447\u043D\u0430\u044F \u0434\u043E\u0441\u043A\u0430"
   promptLocalizationKey: Interaction.CuttingBoard
@@ -443997,7 +444059,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 2b6c1b6512d946ee9985d766b038dd86, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041F\u043E\u043B\u043E\u0442\u0435\u043D\u0446\u0430"
   promptLocalizationKey: Interaction.Towels
@@ -446343,7 +446405,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 2b241c7a907f467f84f09c552666abc7, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0424\u0435\u043D"
   promptLocalizationKey: Interaction.HairDryer
@@ -509433,7 +509495,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 83688c14cad140d0a4c70a3219f4d696, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0424\u043B\u0430\u043A\u043E\u043D \u0434\u0443\u0445\u043E\u0432"
   promptLocalizationKey: Interaction.Perfume
@@ -562208,7 +562270,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: b2cd518bda60454db8dfeace70b4f6a3, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041A\u043E\u0444\u0435\u0432\u0430\u0440\u043A\u0430"
   promptLocalizationKey: Interaction.CoffeeMaker
@@ -686329,7 +686391,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 7a0f5df66802448b9c895cdd02afa8dc, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0414\u043E\u043C\u0430\u0448\u043D\u0438\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D"
   promptLocalizationKey: Interaction.HomePhone
@@ -839137,7 +839199,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 441ee2855b3d46d2af794608c31542d6, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041E\u0442\u043A\u0440\u044B\u0442\u0430\u044F \u043A\u043D\u0438\u0433\u0430"
   promptLocalizationKey: Interaction.OpenBook
@@ -840501,7 +840563,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 129aed570dfa4868b19d6047fb4c0128, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041F\u043B\u044E\u0448\u0435\u0432\u044B\u0439 \u0437\u0430\u044F\u0446"
   promptLocalizationKey: Interaction.TeddyBear
@@ -840874,7 +840936,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: a05291d3f5b749778c189cec925c5408, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041F\u0440\u043E\u0438\u0433\u0440\u044B\u0432\u0430\u0442\u0435\u043B\u044C \u0432\u0438\u043D\u0438\u043B\u0430"
   promptLocalizationKey: Interaction.VinylPlayer
@@ -841667,7 +841729,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: e1cb58390a314b30a89b1264920e081b, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0412\u0430\u043D\u043D\u0430"
   promptLocalizationKey: Interaction.Bathtub
