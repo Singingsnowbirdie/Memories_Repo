@@ -1115,7 +1115,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 63e8118322fe48ddaa91b4832d6437cb, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041C\u0443\u0441\u043E\u0440\u043D\u044B\u0439 \u0431\u0430\u043A \u0443 \u0437\u0430\u0431\u043E\u0440\u0430"
   promptLocalizationKey: Interaction.TrashCan
@@ -18598,7 +18598,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: e15ff1aee10e43dca41bec128d4f3d90, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0421\u0443\u043D\u0434\u0443\u043A \u043D\u0430 \u0441\u043A\u0430\u043C\u0435\u0439\u043A\u0435"
   promptLocalizationKey: Interaction.Chest
@@ -30589,7 +30589,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 50ea5d717e9e4d1a9c3751d045a1284b, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041E\u0433\u043D\u0435\u0442\u0443\u0448\u0438\u0442\u0435\u043B\u044C"
   promptLocalizationKey: Interaction.FireExtinguisher
@@ -30785,7 +30785,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 4045bbd2895a457fa38de15ef39d7831, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441\u043D\u043E\u0439 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A"
   promptLocalizationKey: Interaction.Cooler
@@ -48907,7 +48907,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 7536da396d384355b3954e8a15213417, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041F\u0435\u0441\u043E\u0447\u043D\u0438\u0446\u0430"
   promptLocalizationKey: Interaction.Sandbox
@@ -62515,7 +62515,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 8b75de8e367e47a98caf0136ef7f1392, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0421\u0430\u0434\u043E\u0432\u043E\u0435 \u043A\u0440\u0435\u0441\u043B\u043E"
   promptLocalizationKey: Interaction.GardenChair
@@ -162024,7 +162024,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: c4481cc4613649eca6d8b8f04d6e4656, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0421\u0442\u0430\u0440\u043E\u0435 \u0432\u0435\u0434\u0440\u043E"
   promptLocalizationKey: Interaction.OldBucket
@@ -165921,6 +165921,8 @@ GameObject:
   m_Component:
   - component: {fileID: 990900001}
   - component: {fileID: 990900002}
+  - component: {fileID: 990900003}
+  - component: {fileID: 990900004}
   m_Layer: 0
   m_Name: LocationBindings
   m_TagString: Untagged
@@ -165940,9 +165942,112 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 990900011}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990900010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990900011}
+  - component: {fileID: 990900012}
+  m_Layer: 0
+  m_Name: After Baseball Inspections
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990900011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 990900001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &990900012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: 2c15e954ef77403093fc45e8b3c23ce4, type: 2}
+  objectBindings:
+  - key: inspect_chest
+    target: {fileID: 2118930000}
+  - key: inspect_cooler
+    target: {fileID: 174475328}
+  - key: inspect_fire_extinguisher
+    target: {fileID: 2118930040}
+  - key: inspect_garden_chair
+    target: {fileID: 378257612}
+  - key: inspect_grill
+    target: {fileID: 1167287138}
+  - key: inspect_old_bucket
+    target: {fileID: 2118930010}
+  - key: inspect_sandbox
+    target: {fileID: 300116847}
+  - key: inspect_shovel
+    target: {fileID: 1061032084}
+  - key: inspect_stepladder
+    target: {fileID: 2118930050}
+  - key: inspect_swing
+    target: {fileID: 1762357941}
+  - key: inspect_trash_can
+    target: {fileID: 6938153}
+  customReactions: []
+--- !u!114 &990900003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: f024ea3daf544cb6baacf0f969869e4c, type: 2}
+  objectBindings:
+  - key: seated_ben
+    target: {fileID: 2071776372}
+  - key: seated_light
+    target: {fileID: 2045758096}
+  customReactions:
+  - key: check_bonus
+    reaction: {fileID: 990900004}
+--- !u!114 &990900004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8240d14c8bb4028b0af6c64ce5bd114, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.CheckBackyardBonusReaction
 --- !u!114 &990900002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165955,6 +166060,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df576e281aad4175aa6b97758b2b95cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Memories.Bootstrap::Memories.Bootstrap.BackyardBindings
+  optionalInspections:
+  - target: {fileID: 2118930002}
+    variableId: inspect_chest
+  - target: {fileID: 174475330}
+    variableId: inspect_cooler
+  - target: {fileID: 2118930042}
+    variableId: inspect_fire_extinguisher
+  - target: {fileID: 378257614}
+    variableId: inspect_garden_chair
+  - target: {fileID: 1167287140}
+    variableId: inspect_grill
+  - target: {fileID: 2118930012}
+    variableId: inspect_old_bucket
+  - target: {fileID: 381866203}
+    variableId: inspect_sandbox
+  - target: {fileID: 2118930022}
+    variableId: inspect_shovel
+  - target: {fileID: 2118930052}
+    variableId: inspect_stepladder
+  - target: {fileID: 1762357943}
+    variableId: inspect_swing
+  - target: {fileID: 2118930032}
+    variableId: inspect_trash_can
   <BackyardHints>k__BackingField: {fileID: 11400000, guid: a643235b3e41410ea708becf1b1bb8a6, type: 2}
   <BackyardEntrance>k__BackingField: {fileID: 990800004}
   <BackyardEntranceLighting>k__BackingField: {fileID: 1127370108}
@@ -178903,7 +179031,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 64f5e803caf846df87bf587d73354e69, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041B\u043E\u043F\u0430\u0442\u0430"
   promptLocalizationKey: Interaction.Shovel
@@ -194542,7 +194670,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 9320b38b435342aa9f988c63bea63404, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0413\u0440\u0438\u043B\u044C"
   promptLocalizationKey: Interaction.Grill
@@ -264869,7 +264997,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1610406744}
   - component: {fileID: 2118930081}
-  - component: {fileID: 2118930082}
   m_Layer: 0
   m_Name: "\u041A\u0443\u0441\u0442\u044B"
   m_TagString: Untagged
@@ -264891,25 +265018,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.hydrangeas
   initiallyActive: 1
---- !u!114 &2118930082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1610406743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 250aa4aa81874436935d2a80a9d9d919, type: 2}
-  initiallyInteractable: 1
-  initiallyVisible: 1
-  prompt: "\u0413\u043E\u0440\u0442\u0435\u043D\u0437\u0438\u0438"
-  promptLocalizationKey: Interaction.Hydrangeas
-  objectBindings: []
-  customReactions: []
 --- !u!4 &1610406744
 Transform:
   m_ObjectHideFlags: 0
@@ -274846,9 +274954,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7296054959696050501, guid: 367ab66e2689a8345a8fb8fd14a4f90c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2118930071}
-    - targetCorrespondingSourceObject: {fileID: 7296054959696050501, guid: 367ab66e2689a8345a8fb8fd14a4f90c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2118930072}
   m_SourcePrefab: {fileID: 100100000, guid: 367ab66e2689a8345a8fb8fd14a4f90c, type: 3}
 --- !u!1 &2118930070 stripped
 GameObject:
@@ -274869,25 +274974,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.plum_tree
   initiallyActive: 1
---- !u!114 &2118930072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: c3052f63d1654e4fa8b5cbd89dfa8f78, type: 2}
-  initiallyInteractable: 1
-  initiallyVisible: 1
-  prompt: "\u0421\u043B\u0438\u0432\u0430"
-  promptLocalizationKey: Interaction.PlumTree
-  objectBindings: []
-  customReactions: []
 --- !u!1001 &1674384875
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -289721,7 +289807,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: c05eb0fea4864a7ab89cf413fbf905b7, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041A\u0430\u0447\u0435\u043B\u0438"
   promptLocalizationKey: Interaction.Swing
@@ -340770,9 +340856,6 @@ PrefabInstance:
       addedObject: {fileID: 2118930061}
     - targetCorrespondingSourceObject: {fileID: 7441440908871300343, guid: 052f0d9a551166b458c44593c6566808, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2118930062}
-    - targetCorrespondingSourceObject: {fileID: 7441440908871300343, guid: 052f0d9a551166b458c44593c6566808, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2118930063}
   m_SourcePrefab: {fileID: 100100000, guid: 052f0d9a551166b458c44593c6566808, type: 3}
 --- !u!1 &2118930060 stripped
@@ -340794,25 +340877,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.basketball
   initiallyActive: 1
---- !u!114 &2118930062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: a72841da655c49c38d45a9d2cc410f1f, type: 2}
-  initiallyInteractable: 1
-  initiallyVisible: 1
-  prompt: "\u0411\u0430\u0441\u043A\u0435\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0439 \u043C\u044F\u0447"
-  promptLocalizationKey: Interaction.Basketball
-  objectBindings: []
-  customReactions: []
 --- !u!135 &2118930063
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -345344,7 +345408,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: e1ca1e89b5ca4edc8ad5480f024963d5, type: 2}
-  initiallyInteractable: 1
+  initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0421\u0442\u0440\u0435\u043C\u044F\u043D\u043A\u0430"
   promptLocalizationKey: Interaction.Stepladder

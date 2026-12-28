@@ -30,6 +30,9 @@ namespace Memories.Bootstrap
             else if (scene.path == TestLocationLauncher.BackyardPath)
             {
                 BackyardBindings yard = LocationBindings.For<BackyardBindings>(scene);
+                yard.GetComponent<CheckBackyardBonusReaction>().Initialize(
+                    scope.Container.Resolve<Gameplay.AchievementManager>(), scope.Container.Resolve<MemoryCollection>(),
+                    scope.Container.Resolve<CustomVariableStore>(), yard.BackyardVariables, yard.SeatedBen);
                 scope.Container.Resolve<ReactionManager>().BindLocationHint(yard, yard.BackyardHints);
             }
             else if (scene.path == TestLocationLauncher.GaragePath)
@@ -165,10 +168,12 @@ namespace Memories.Bootstrap
                     variables.Get(bindings.BackyardVariables, "ben_home_first_interaction") &&
                     !variables.Get(bindings.BackyardVariables, "waterguns_inspected") &&
                     !variables.Get(bindings.BackyardVariables, "optional_interactives_memory_started") ? 1 : 0);
-                if (!bindings.SeatedBenLighting.GetComponent<ObjectStateTracker>().HasRestoredState)
-                    bindings.SeatedBenLighting.RestoreBrightness(
-                        variables.Get(bindings.BackyardVariables, "baseball_game_completed") &&
-                        !scope.Container.Resolve<MemoryCollection>().Contains("backyard_friendship_bonus_memory") ? 1 : 0);
+                MemoryCollection memories = scope.Container.Resolve<MemoryCollection>();
+                bindings.RestoreOptionalInspections(variables, memories.Contains("backyard_baseball_second_memory"));
+                bool showBen = bindings.GetComponent<CheckBackyardBonusReaction>().IsAvailable();
+                bindings.SeatedBen.SetActive(showBen);
+                bindings.SeatedBenLighting.RestoreBrightness(
+                    showBen && !memories.Contains("backyard_friendship_bonus_memory") ? 1 : 0);
                 if (variables.Get(bindings.BackyardVariables, "ben_alex_inscription_read"))
                 {
                     bindings.FenceInscription.SetInteractionEnabled(false);

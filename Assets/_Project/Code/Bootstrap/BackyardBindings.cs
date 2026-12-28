@@ -24,6 +24,21 @@ namespace Memories.Bootstrap
         [field: Header("ПЕРЕМЕННЫЕ"), Space]
         [field: SerializeField] public CustomVariableBank BackyardVariables { get; private set; }
 
+        [System.Serializable]
+        private struct OptionalInspection
+        {
+            public Memories.Gameplay.Interaction.ReactionInteractable target;
+            public string variableId;
+        }
+
+        [SerializeField] private OptionalInspection[] optionalInspections;
+
+        public void RestoreOptionalInspections(CustomVariableStore variables, bool memoryViewed)
+        {
+            foreach (OptionalInspection inspection in optionalInspections)
+                inspection.target.SetInteractionEnabled(memoryViewed && !variables.Get(BackyardVariables, inspection.variableId));
+        }
+
         [field: Header("НАДПИСЬ НА ЗАБОРЕ"), Space]
         [field: SerializeField] public Memories.Gameplay.Interaction.ReactionInteractable FenceInscription { get; private set; }
         [field: SerializeField] public LightingGroup FenceInscriptionLighting { get; private set; }
