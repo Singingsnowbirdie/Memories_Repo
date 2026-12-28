@@ -60,6 +60,14 @@ namespace Memories.Gameplay.UI
             if (currentHint >= 0) RefreshHint();
         }
 
+        internal void ShowMainMenuDialog(bool credits)
+        {
+            panel.SetActive(true);
+            hint.gameObject.SetActive(false);
+            if (credits) ShowCredits(true);
+            else ShowRestartConfirmation(true);
+        }
+
         private void RefreshHint()
         {
             (string key, string text) = Hints[currentHint];

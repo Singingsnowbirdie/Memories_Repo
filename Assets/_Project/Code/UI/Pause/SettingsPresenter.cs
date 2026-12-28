@@ -11,8 +11,8 @@ namespace Memories.Gameplay.UI
     {
         private readonly CompositeDisposable subscriptions = new CompositeDisposable();
         private readonly SettingsView view;
-        private readonly IPauseView menu;
-        private readonly PausePresenter pause;
+        private readonly Func<Action, bool> openPage;
+        private readonly Action closePage;
         private readonly AudioVolumeSettings audio;
         private readonly CursorSettings cursor;
         private readonly DisplaySettings display;
@@ -34,17 +34,25 @@ namespace Memories.Gameplay.UI
         public SettingsPresenter(SettingsView view, IPauseView menu, PausePresenter pause,
             AudioVolumeSettings audio, CursorSettings cursor, DisplaySettings display,
             BrightnessCalibration calibration, PlayerMotor player, FpsCounter fpsCounter, BrightnessSettings brightness)
+            : this(view, (pause.OpenPage, pause.ClosePage), audio, cursor, display, calibration,
+                player.GetComponentInChildren<Camera>(true), fpsCounter, brightness)
+        {
+            menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
+        }
+
+        internal SettingsPresenter(SettingsView view, (Func<Action, bool> Open, Action Close) pages,
+            AudioVolumeSettings audio, CursorSettings cursor, DisplaySettings display,
+            BrightnessCalibration calibration, Camera camera, FpsCounter fpsCounter, BrightnessSettings brightness)
         {
             this.view = view;
-            this.menu = menu;
-            this.pause = pause;
+            openPage = pages.Open;
+            closePage = pages.Close;
             this.audio = audio;
             this.cursor = cursor;
             this.display = display;
             this.calibration = calibration;
             this.brightness = brightness;
             this.fpsCounter = fpsCounter;
-            menu.SettingsRequested.Subscribe(_ => Open()).AddTo(subscriptions);
             view.AcceptRequested.Subscribe(_ => Close(true)).AddTo(subscriptions);
             view.CancelRequested.Subscribe(_ => Close(false)).AddTo(subscriptions);
             view.MasterChanged.Subscribe(audio.SetMaster).AddTo(subscriptions);
@@ -64,7 +72,7 @@ namespace Memories.Gameplay.UI
             }).AddTo(subscriptions);
             view.FpsCounterChanged.Subscribe(value => showFps = value).AddTo(subscriptions);
 
-            camera = player.GetComponentInChildren<Camera>(true);
+            this.camera = camera;
             shadowsSupported = display.ApplyGraphics(camera);
             contactSupported = display.ApplyContactShadows(camera);
 
@@ -95,9 +103,9 @@ namespace Memories.Gameplay.UI
             view.SetResolutions(display.Resolutions, display.SelectedResolution, display.CanChangeResolution);
 
         // Открывает настройки с актуальными значениями.
-        private void Open()
+        internal void Open()
         {
-            if (disposed || open || !pause.OpenPage(() => Close(false))) return;
+            if (disposed || open || !openPage(() => Close(false))) return;
             open = true;
             display.RefreshResolutions();
             ShowResolution();
@@ -144,7 +152,7 @@ namespace Memories.Gameplay.UI
             }
             else DiscardPreview();
             view.Hide();
-            pause.ClosePage();
+            closePage();
         }
 
         private async UniTask CalibrateBrightnessAsync()
