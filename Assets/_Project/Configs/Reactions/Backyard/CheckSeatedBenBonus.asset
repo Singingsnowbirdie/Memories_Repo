@@ -32,28 +32,6 @@ MonoBehaviour:
   runOnce: 0
   next: {fileID: 0}
   blockControls: 0
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7d56b4c55d746e4b55417c18fee0cf0, type: 3}
-  m_Name: CheckSeatedBenBonus
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraph
-  nodes:
-  - {fileID: 701000}
-  - {fileID: 701001}
-  - {fileID: 701002}
-  - {fileID: 701003}
-  - {fileID: 701004}
-  objectKeys:
-  - check_bonus
-  - seated_ben
-  - seated_light
 --- !u!114 &701001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102,12 +80,12 @@ MonoBehaviour:
   reactionGraph: {fileID: 0}
   textGraph: {fileID: 0}
   memoryGraph: {fileID: 0}
-  memoryId:
+  memoryId: 
   firstCompletionText: {fileID: 0}
-  locationScenePath:
-  arrivalMarker:
+  locationScenePath: 
+  arrivalMarker: 
   variableBank: {fileID: 0}
-  variableId:
+  variableId: 
   variableValue: 1
   variableIntValue: 0
   addToIntValue: 0
@@ -124,7 +102,7 @@ MonoBehaviour:
   revealShader: {fileID: 0}
   interactionEnabled: 1
   item: {fileID: 0}
-  hintId:
+  hintId: 
   hintGraph: {fileID: 0}
   repeatHint: 1
 --- !u!114 &701002
@@ -234,12 +212,12 @@ MonoBehaviour:
   reactionGraph: {fileID: 0}
   textGraph: {fileID: 0}
   memoryGraph: {fileID: 0}
-  memoryId:
+  memoryId: 
   firstCompletionText: {fileID: 0}
-  locationScenePath:
-  arrivalMarker:
+  locationScenePath: 
+  arrivalMarker: 
   variableBank: {fileID: 0}
-  variableId:
+  variableId: 
   variableValue: 1
   variableIntValue: 0
   addToIntValue: 0
@@ -256,7 +234,7 @@ MonoBehaviour:
   revealShader: {fileID: 0}
   interactionEnabled: 1
   item: {fileID: 0}
-  hintId:
+  hintId: 
   hintGraph: {fileID: 0}
   repeatHint: 1
 --- !u!114 &701004
@@ -304,12 +282,12 @@ MonoBehaviour:
   reactionGraph: {fileID: 0}
   textGraph: {fileID: 0}
   memoryGraph: {fileID: 0}
-  memoryId:
+  memoryId: 
   firstCompletionText: {fileID: 0}
-  locationScenePath:
-  arrivalMarker:
+  locationScenePath: 
+  arrivalMarker: 
   variableBank: {fileID: 0}
-  variableId:
+  variableId: 
   variableValue: 1
   variableIntValue: 0
   addToIntValue: 0
@@ -326,6 +304,28 @@ MonoBehaviour:
   revealShader: {fileID: 0}
   interactionEnabled: 1
   item: {fileID: 0}
-  hintId:
+  hintId: 
   hintGraph: {fileID: 0}
   repeatHint: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d56b4c55d746e4b55417c18fee0cf0, type: 3}
+  m_Name: CheckSeatedBenBonus
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraph
+  nodes:
+  - {fileID: 701000}
+  - {fileID: 701001}
+  - {fileID: 701002}
+  - {fileID: 701003}
+  - {fileID: 701004}
+  objectKeys:
+  - check_bonus
+  - seated_ben
+  - seated_light

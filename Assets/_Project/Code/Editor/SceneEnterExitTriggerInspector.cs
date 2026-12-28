@@ -11,11 +11,20 @@ namespace Memories.Editor
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
-            DrawBinding("enterBinding", "При входе", "Граф входа");
+            EditorGUILayout.LabelField("При входе", EditorStyles.boldLabel);
             DrawOptions("enterOnce", "enableOnEnter", "disableOnEnter");
-            DrawBinding("exitBinding", "При выходе", "Граф выхода");
+            EditorGUILayout.LabelField("При выходе", EditorStyles.boldLabel);
             DrawOptions("exitOnce", "enableOnExit", "disableOnExit");
-            serializedObject.ApplyModifiedProperties();
+            if (serializedObject.ApplyModifiedProperties() && ((SceneEnterExitTrigger)target).RequiresPersistence)
+            {
+                EnsureTracker(((SceneEnterExitTrigger)target).gameObject);
+                foreach (string key in new[] { "enableOnEnter", "disableOnEnter", "enableOnExit", "disableOnExit" })
+                {
+                    SerializedProperty list = serializedObject.FindProperty(key);
+                    for (int i = 0; i < list.arraySize; i++)
+                        EnsureTracker(list.GetArrayElementAtIndex(i).objectReferenceValue as GameObject);
+                }
+            }
         }
 
         private void DrawOptions(string onceProperty, string enableProperty, string disableProperty)
@@ -25,29 +34,16 @@ namespace Memories.Editor
             EditorGUILayout.PropertyField(serializedObject.FindProperty(disableProperty), new GUIContent("Выключить"), true);
             EditorGUILayout.Space();
         }
-        private void DrawBinding(string propertyName, string label, string childName)
-        {
-            SerializedProperty property = serializedObject.FindProperty(propertyName);
-            EditorGUILayout.LabelField(label, EditorStyles.boldLabel);
-            ReactionGraphBinding binding = property.objectReferenceValue as ReactionGraphBinding;
-            if (binding == null)
-            {
-                if (GUILayout.Button("Создать привязку: " + label))
-                {
-                    GameObject child = new GameObject(childName);
-                    Undo.RegisterCreatedObjectUndo(child, "Создать привязку графа триггера");
-                    child.transform.SetParent(((SceneEnterExitTrigger)target).transform, false);
-                    property.objectReferenceValue = Undo.AddComponent<ReactionGraphBinding>(child);
-                }
-                return;
-            }
-            SerializedObject data = new SerializedObject(binding);
-            data.Update();
 
-            data.ApplyModifiedProperties();
-            if (binding.Graph != null && !binding.Graph.TryGetSequence(out _, out string error))
-                EditorGUILayout.HelpBox(error, MessageType.Warning);
-            EditorGUILayout.Space();
+        private static void EnsureTracker(GameObject obj)
+        {
+            if (obj == null || EditorUtility.IsPersistent(obj)) return;
+            if (!obj.TryGetComponent(out ObjectStateTracker tracker))
+                tracker = Undo.AddComponent<ObjectStateTracker>(obj);
+            if (!string.IsNullOrWhiteSpace(tracker.PersistentId)) return;
+            using SerializedObject identity = new SerializedObject(tracker);
+            identity.FindProperty("persistentId").stringValue = "trigger." + System.Guid.NewGuid().ToString("N");
+            identity.ApplyModifiedProperties();
         }
     }
 }

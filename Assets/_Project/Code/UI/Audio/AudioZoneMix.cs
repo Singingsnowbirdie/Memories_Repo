@@ -14,6 +14,30 @@ namespace Memories.Gameplay.UI
             public float Gain { get; internal set; }
             internal float Envelope;
             internal readonly List<Voice> Voices = new List<Voice>();
+            // Первый клип расходует всю одноразовую последовательность, даже если игрок уйдёт.
+            private readonly HashSet<AudioZone.Layer> played = new HashSet<AudioZone.Layer>();
+
+            private static bool IsOneShot(AudioZone.Layer layer) =>
+                layer.playback == AudioZone.Playback.OnEnter ||
+                (layer.playback == AudioZone.Playback.Sequential && !layer.repeatSequence);
+
+            internal bool AlreadyPlayed(AudioZone.Layer layer) => IsOneShot(layer) && played.Contains(layer);
+
+            internal void RecordStart(AudioZone.Layer layer)
+            {
+                if (IsOneShot(layer)) played.Add(layer);
+            }
+
+            internal bool HasRemainingAudio()
+            {
+                if (played.Count == 0) return true;
+                foreach (AudioZone.Layer layer in Zone.layers)
+                {
+                    if (layer != null && layer.enabled && !AlreadyPlayed(layer)) return true;
+                }
+                return false;
+            }
+
             private readonly List<(AudioSource source, double end)> tails = new List<(AudioSource, double)>();
             private readonly List<int> playableSets = new List<int>();
             private int previousSet;
@@ -203,10 +227,10 @@ namespace Memories.Gameplay.UI
                     delay -= dt;
                     if (delay > 0) return;
                 }
+                if (!started && track.AlreadyPlayed(layer)) return;
                 if (layer.playback == AudioZone.Playback.Sequential)
                 {
                     int next = layer.NextIndex(started && mode == layer.playback ? slot : -1);
-                    // Сохраняем последний слот до выхода из зоны или включения повтора.
                     if (next < 0) { pendingSlot = -1; Release(); return; }
                     if (pendingSlot != next)
                     {
@@ -235,6 +259,7 @@ namespace Memories.Gameplay.UI
                 UpdatePositionAndVolume(zone, layer, settings, gain);
                 source.loop = mode == AudioZone.Playback.Loop;
                 source.Play();
+                if (!started) track.RecordStart(layer);
                 started = true;
             }
 
@@ -308,6 +333,8 @@ namespace Memories.Gameplay.UI
                 if (!zone.isActiveAndEnabled) { track.Stop(); continue; }
                 if (track.Solo && !track.Mute) HasSolo = true;
                 float weight = auditionLayer >= 0 ? 1 : zone.Weight(listener);
+                // Завершённая зона при повторном входе не должна приглушать фон.
+                if (weight > 0 && track.Envelope <= 0 && !track.HasRemainingAudio()) continue;
                 float fade = weight > track.Envelope ? zone.fadeIn : zone.fadeOut;
                 track.Envelope = fade <= 0 || auditionLayer >= 0 ? weight :
                     Mathf.MoveTowards(track.Envelope, weight, dt / fade);

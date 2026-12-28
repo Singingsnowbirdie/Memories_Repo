@@ -65,11 +65,6 @@ namespace Memories.Gameplay.Reactions
         {
             bool changed = active ? activeHints.Add(id) : activeHints.Remove(id);
             if (!changed || !(owner is Component component) || component == null) return;
-            if (component is ReactionGraphBinding binding)
-            {
-                Triggers.SceneEnterExitTrigger trigger = binding.GetComponentInParent<Triggers.SceneEnterExitTrigger>(true);
-                if (trigger != null && trigger.OwnsBinding(binding)) component = trigger;
-            }
             component.GetComponent<ObjectStateTracker>()?.Capture();
         }
 

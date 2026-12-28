@@ -10,17 +10,13 @@ namespace Memories.Gameplay.Triggers
     [AddComponentMenu("Memories/Triggers/Scene Enter Exit Trigger")]
     public sealed class SceneEnterExitTrigger : MonoBehaviour, IConditionalObjectStateParticipant
     {
-        [SerializeField, InspectorName("При входе")] private ReactionGraphBinding enterBinding;
-        [SerializeField, InspectorName("При выходе")] private ReactionGraphBinding exitBinding;
         [SerializeField] private bool enterOnce;
         [SerializeField] private bool exitOnce;
         [SerializeField] private GameObject[] enableOnEnter = new GameObject[0];
         [SerializeField] private GameObject[] disableOnEnter = new GameObject[0];
         [SerializeField] private GameObject[] enableOnExit = new GameObject[0];
         [SerializeField] private GameObject[] disableOnExit = new GameObject[0];
-        public bool OwnsBinding(ReactionGraphBinding binding) => binding != null && (binding == enterBinding || binding == exitBinding);
         private readonly HashSet<Collider> occupants = new HashSet<Collider>();
-        private ReactionManager reactions;
         private bool entered;
         private bool exited;
 
@@ -29,41 +25,12 @@ namespace Memories.Gameplay.Triggers
         {
             public bool entered;
             public bool exited;
-            public string enterHints;
-            public string exitHints;
         }
 
         public string StateKey => "enter-exit-reactions";
-        public bool RequiresPersistence => NeedsPersistence(enterBinding, enterOnce) || NeedsPersistence(exitBinding, exitOnce);
+        public bool RequiresPersistence => enterOnce || exitOnce;
 
-        private static bool NeedsPersistence(ReactionGraphBinding binding, bool once) => binding != null && binding.Graph != null &&
-            (once || binding.Graph.RunOnce || binding.Graph.nodes.Exists(node =>
-                node is ReactionNode action && action.Kind == ReactionKind.StartHints));
-
-        public void Initialize(ReactionManager manager)
-        {
-            reactions = manager;
-            Bind(enterBinding, enableOnEnter, disableOnEnter);
-            Bind(exitBinding, enableOnExit, disableOnExit);
-        }
-
-        private void Bind(ReactionGraphBinding binding, GameObject[] enable, GameObject[] disable)
-        {
-            if (binding == null || binding.Graph == null) return;
-            binding.BindSource(reactions, binding, new[]
-            {
-                ReactionObjectBinding.ForArray("objects_to_enable", enable),
-                ReactionObjectBinding.ForArray("objects_to_disable", disable)
-            });
-        }
-
-        public string CaptureState() => JsonUtility.ToJson(new SavedState
-        {
-            entered = entered,
-            exited = exited,
-            enterHints = enterBinding != null ? reactions?.CaptureHints(enterBinding) : null,
-            exitHints = exitBinding != null ? reactions?.CaptureHints(exitBinding) : null
-        });
+        public string CaptureState() => JsonUtility.ToJson(new SavedState { entered = entered, exited = exited });
 
         public void RestoreState(string state)
         {
@@ -72,32 +39,30 @@ namespace Memories.Gameplay.Triggers
             if (saved == null) return;
             entered = saved.entered;
             exited = saved.exited;
-            if (enterBinding != null) reactions?.RestoreHints(enterBinding, saved.enterHints);
-            if (exitBinding != null) reactions?.RestoreHints(exitBinding, saved.exitHints);
         }
 
-        public bool TryActivateEnter() => TryActivate(enterBinding, enterOnce, entered, MarkEntered);
-        public bool TryActivateExit() => TryActivate(exitBinding, exitOnce, exited, MarkExited);
+        public bool TryActivateEnter() => TryActivate(enterOnce, ref entered, enableOnEnter, disableOnEnter);
+        public bool TryActivateExit() => TryActivate(exitOnce, ref exited, enableOnExit, disableOnExit);
 
-        private bool TryActivate(ReactionGraphBinding binding, bool once, bool fired, System.Action onCompleted)
+        private bool TryActivate(bool once, ref bool fired, GameObject[] enable, GameObject[] disable)
         {
-            if (!isActiveAndEnabled || reactions == null || binding == null || !binding.isActiveAndEnabled ||
-                binding.Graph == null || (fired && (once || binding.Graph.RunOnce))) return false;
-            return reactions.TryRun(binding, onCompleted: onCompleted);
+            if (!isActiveAndEnabled || (once && fired)) return false;
+            if (once) fired = true;
+            SetObjects(enable, true);
+            SetObjects(disable, false);
+            if (once) GetComponent<ObjectStateTracker>()?.Capture();
+            return true;
         }
 
-        private void MarkEntered()
+        private static void SetObjects(GameObject[] targets, bool active)
         {
-            if (this == null) return;
-            entered = true;
-            GetComponent<ObjectStateTracker>()?.Capture();
-        }
-
-        private void MarkExited()
-        {
-            if (this == null) return;
-            exited = true;
-            GetComponent<ObjectStateTracker>()?.Capture();
+            foreach (GameObject target in targets)
+            {
+                if (target == null || target.activeSelf == active) continue;
+                target.SetActive(active);
+                if (target != null && target.TryGetComponent(out ObjectStateTracker tracker))
+                    tracker.CaptureActivityChange();
+            }
         }
 
         private void Awake()
@@ -109,8 +74,6 @@ namespace Memories.Gameplay.Triggers
             Collider volume = GetComponent<Collider>();
             if (volume == null || !volume.isTrigger)
                 Debug.LogWarning("Scene Enter Exit Trigger requires a Collider with Is Trigger enabled.", this);
-            if (enterBinding != null && enterBinding == exitBinding)
-                Debug.LogWarning("Назначьте отдельные привязки графов для входа и выхода.", this);
         }
 
         private void OnTriggerEnter(Collider other)
