@@ -1088,39 +1088,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2118930032}
   m_SourcePrefab: {fileID: 100100000, guid: 45358a775a161e24ea8d8a3a4dac449e, type: 3}
---- !u!114 &2118930031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6938153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.trash_can
-  initiallyActive: 1
---- !u!114 &2118930032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6938153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 63e8118322fe48ddaa91b4832d6437cb, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u041C\u0443\u0441\u043E\u0440\u043D\u044B\u0439 \u0431\u0430\u043A \u0443 \u0437\u0430\u0431\u043E\u0440\u0430"
-  promptLocalizationKey: Interaction.TrashCan
-  objectBindings: []
-  customReactions: []
 --- !u!4 &6938152 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 475764, guid: 45358a775a161e24ea8d8a3a4dac449e, type: 3}
@@ -18566,44 +18533,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2118930002}
   m_SourcePrefab: {fileID: 100100000, guid: 8055111d261e730409fd149f04475ce1, type: 3}
---- !u!1 &2118930000 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7733459185497637162, guid: 8055111d261e730409fd149f04475ce1, type: 3}
-  m_PrefabInstance: {fileID: 96918288}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2118930001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.chest
-  initiallyActive: 1
---- !u!114 &2118930002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: e15ff1aee10e43dca41bec128d4f3d90, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u0421\u0443\u043D\u0434\u0443\u043A \u043D\u0430 \u0441\u043A\u0430\u043C\u0435\u0439\u043A\u0435"
-  promptLocalizationKey: Interaction.Chest
-  objectBindings: []
-  customReactions: []
 --- !u!1001 &97579611
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27326,11 +27255,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: e536609101f475a4a8107011e34e19fa, type: 2}
     - target: {fileID: 8112659182978606806, guid: 2eda731e63c8ba744a4dadaca1803b11, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.06629
+      value: 11.161
       objectReference: {fileID: 0}
     - target: {fileID: 8112659182978606806, guid: 2eda731e63c8ba744a4dadaca1803b11, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.045
       objectReference: {fileID: 0}
     - target: {fileID: 8112659182978606806, guid: 2eda731e63c8ba744a4dadaca1803b11, type: 3}
       propertyPath: m_LocalPosition.z
@@ -30557,65 +30486,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2118930043}
   m_SourcePrefab: {fileID: 100100000, guid: 9627b17e3fb0c8a4c9460ebe8df16269, type: 3}
---- !u!1 &2118930040 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5606430296507595779, guid: 9627b17e3fb0c8a4c9460ebe8df16269, type: 3}
-  m_PrefabInstance: {fileID: 174228429}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2118930041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.fire_extinguisher
-  initiallyActive: 1
---- !u!114 &2118930042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 50ea5d717e9e4d1a9c3751d045a1284b, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u041E\u0433\u043D\u0435\u0442\u0443\u0448\u0438\u0442\u0435\u043B\u044C"
-  promptLocalizationKey: Interaction.FireExtinguisher
-  objectBindings: []
-  customReactions: []
---- !u!65 &2118930043
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930040}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.238, y: 0.492, z: 0.137}
-  m_Center: {x: 0.008, y: 0.245, z: 0.076}
 --- !u!1 &174242518 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3527919270657827498, guid: 23f31d065789fef46939174133491b96, type: 3}
@@ -30753,6 +30623,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 174475331}
   m_SourcePrefab: {fileID: 100100000, guid: 027a26145882fb942b57ee4e9549a06d, type: 3}
+--- !u!4 &174475327 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3654541500073407424, guid: 027a26145882fb942b57ee4e9549a06d, type: 3}
+  m_PrefabInstance: {fileID: 174475326}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &174475328 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4178314116508428666, guid: 027a26145882fb942b57ee4e9549a06d, type: 3}
@@ -30768,7 +30643,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.cooler
   initiallyActive: 1
@@ -30782,13 +30657,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 4045bbd2895a457fa38de15ef39d7831, type: 2}
   initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441\u043D\u043E\u0439 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A"
   promptLocalizationKey: Interaction.Cooler
+  outlineRoot: {fileID: 0}
   objectBindings: []
   customReactions: []
 --- !u!65 &174475331
@@ -30812,11 +30688,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0935, y: 0.8845, z: 0.703}
   m_Center: {x: 0, y: 0.4422, z: 0}
---- !u!4 &174475327 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3654541500073407424, guid: 027a26145882fb942b57ee4e9549a06d, type: 3}
-  m_PrefabInstance: {fileID: 174475326}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &175268233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48880,39 +48751,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 381866203}
   m_SourcePrefab: {fileID: 100100000, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
---- !u!114 &381866202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300116847}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.sandbox
-  initiallyActive: 1
---- !u!114 &381866203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300116847}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 7536da396d384355b3954e8a15213417, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u041F\u0435\u0441\u043E\u0447\u043D\u0438\u0446\u0430"
-  promptLocalizationKey: Interaction.Sandbox
-  objectBindings: []
-  customReactions: []
 --- !u!1 &300116847 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2504401158219947764, guid: 95fdbb384eef1814783f965c7ff76235, type: 3}
@@ -58141,60 +57979,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &356775220
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 356775216}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.1016151, y: 0.10161505, z: 1.393585}
-  m_Center: {x: 0.00000030260634, y: 0.000000023920188, z: -0.45504296}
---- !u!114 &356775221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 356775216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.tree_bat
-  initiallyActive: 1
---- !u!114 &356775222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 356775216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 16aae784dd1f429c860dbdc867d323d4, type: 2}
-  initiallyInteractable: 1
-  initiallyVisible: 1
-  prompt: "\u0411\u0435\u0439\u0441\u0431\u043E\u043B\u044C\u043D\u0430\u044F \u0431\u0438\u0442\u0430"
-  promptLocalizationKey: Interaction.TreeBat
-  objectBindings: []
-  customReactions: []
 --- !u!4 &356775217
 Transform:
   m_ObjectHideFlags: 0
@@ -58267,6 +58051,61 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356775216}
   m_Mesh: {fileID: 4300000, guid: f3b9a278815bae34280c1974a8630a14, type: 2}
+--- !u!65 &356775220
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356775216}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1016151, y: 0.10161505, z: 1.393585}
+  m_Center: {x: 0.00000030260634, y: 0.000000023920188, z: -0.45504296}
+--- !u!114 &356775221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356775216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.tree_bat
+  initiallyActive: 1
+--- !u!114 &356775222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356775216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 16aae784dd1f429c860dbdc867d323d4, type: 2}
+  initiallyInteractable: 1
+  initiallyVisible: 1
+  prompt: "\u0411\u0435\u0439\u0441\u0431\u043E\u043B\u044C\u043D\u0430\u044F \u0431\u0438\u0442\u0430"
+  promptLocalizationKey: Interaction.TreeBat
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &358022731
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62483,6 +62322,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 378257614}
   m_SourcePrefab: {fileID: 100100000, guid: 7e2071426076d6d46a6578fcbda11801, type: 3}
+--- !u!4 &378257611 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3230516765244159187, guid: 7e2071426076d6d46a6578fcbda11801, type: 3}
+  m_PrefabInstance: {fileID: 378257610}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &378257612 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1489226151320799616, guid: 7e2071426076d6d46a6578fcbda11801, type: 3}
@@ -62498,7 +62342,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.garden_chair
   initiallyActive: 1
@@ -62512,20 +62356,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 8b75de8e367e47a98caf0136ef7f1392, type: 2}
   initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0421\u0430\u0434\u043E\u0432\u043E\u0435 \u043A\u0440\u0435\u0441\u043B\u043E"
   promptLocalizationKey: Interaction.GardenChair
+  outlineRoot: {fileID: 0}
   objectBindings: []
   customReactions: []
---- !u!4 &378257611 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3230516765244159187, guid: 7e2071426076d6d46a6578fcbda11801, type: 3}
-  m_PrefabInstance: {fileID: 378257610}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &378446479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63126,6 +62966,40 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 186831943979827866, guid: 7554eb49fb8e0ec4fb86be540dcc9aa0, type: 3}
+--- !u!114 &381866202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300116847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.sandbox
+  initiallyActive: 1
+--- !u!114 &381866203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300116847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 7536da396d384355b3954e8a15213417, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u041F\u0435\u0441\u043E\u0447\u043D\u0438\u0446\u0430"
+  promptLocalizationKey: Interaction.Sandbox
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &381868558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63259,14 +63133,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: CS_Plant_Pot_02
       objectReference: {fileID: 0}
-    - target: {fileID: 1351921207188135402, guid: 9389626750fe3374b862120a13a25feb, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value:
-      objectReference: {fileID: 2100000, guid: 1fb2feeaad75e8c4e9378523017619c7, type: 2}
     - target: {fileID: 703125990236994623, guid: 9389626750fe3374b862120a13a25feb, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
       objectReference: {fileID: 0}
+    - target: {fileID: 1351921207188135402, guid: 9389626750fe3374b862120a13a25feb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1fb2feeaad75e8c4e9378523017619c7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -74614,6 +74488,27 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0443\u0434\u043E\u0447\u0435\u043A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u043E\u0434\u044F\u043D\u044B\u0445
+        \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u043E\u0432"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -74650,44 +74545,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь удочек"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1474235402}
     - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь шланга"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 1898932458}
     - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь велосипеда"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 1106035954}
     - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь водяных пистолетов"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6059915231055605252, guid: 72c3880aa9165ab4da9cb0656012807f, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 1877278375}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -106932,6 +106807,7 @@ MonoBehaviour:
   initiallyVisible: 1
   prompt: "\u041D\u0430\u0434\u043F\u0438\u0441\u044C \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
   promptLocalizationKey: Interaction.FenceInscription
+  outlineRoot: {fileID: 0}
   objectBindings:
   - key: ben
     target: {fileID: 59154257}
@@ -109296,9 +109172,10 @@ MonoBehaviour:
   prompt: "\u0411\u0435\u0439\u0441\u0431\u043E\u043B\u044C\u043D\u0430\u044F \u043A\u0435\u043F\u043A\u0430
     \u0411\u0435\u043D\u0430"
   promptLocalizationKey: Interaction.BensCap
+  outlineRoot: {fileID: 0}
   objectBindings:
   - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043D\u0430\u0434\u043F\u0438\u0441\u0438
-    \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
+      \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
     target: {fileID: 563319368}
   - key: "\u0411\u0435\u0439\u0441\u0431\u043E\u043B\u043A\u0430"
     target: {fileID: 653190901}
@@ -139650,14 +139527,6 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[14].key
-      value: paired_item
-      objectReference: {fileID: 0}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[14].target
-      value:
-      objectReference: {fileID: 174242518}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[0].key
       value: baseball_bat
       objectReference: {fileID: 0}
@@ -139696,6 +139565,31 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u043E\u0434\u044F\u043D\u044B\u0445
+        \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u043E\u0432"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[14].key
+      value: paired_item
+      objectReference: {fileID: 0}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -139732,45 +139626,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь шланга"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1898932458}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь велосипеда"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 1106035954}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь тачки"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 653186054}
     - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь водяных пистолетов"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 1877278375}
+    - target: {fileID: 4357581090067756727, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
+      propertyPath: objectBindings.Array.data[14].target
+      value: 
+      objectReference: {fileID: 174242518}
     - target: {fileID: 8613954126185663617, guid: f2cfc7cd690e6fe4f9678427228e5322, type: 3}
       propertyPath: m_Name
       value: Fishing_Rod
@@ -150843,7 +150721,7 @@ Transform:
   m_GameObject: {fileID: 911931652}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 329.800}
+  m_LocalPosition: {x: 0, y: 0, z: 329.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -157970,14 +157848,6 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[14].key
-      value: paired_item
-      objectReference: {fileID: 0}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[14].target
-      value:
-      objectReference: {fileID: 255719925}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[0].key
       value: baseball_bat
       objectReference: {fileID: 0}
@@ -158016,6 +157886,31 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u043E\u0434\u044F\u043D\u044B\u0445
+        \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u043E\u0432"
+      objectReference: {fileID: 0}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[14].key
+      value: paired_item
+      objectReference: {fileID: 0}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -158052,45 +157947,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь шланга"
-      objectReference: {fileID: 0}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1898932458}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь велосипеда"
-      objectReference: {fileID: 0}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 1106035954}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь тачки"
-      objectReference: {fileID: 0}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 653186054}
     - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь водяных пистолетов"
-      objectReference: {fileID: 0}
-    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 1877278375}
+    - target: {fileID: 915919572122750968, guid: 23f31d065789fef46939174133491b96, type: 3}
+      propertyPath: objectBindings.Array.data[14].target
+      value: 
+      objectReference: {fileID: 255719925}
     - target: {fileID: 3527919270657827498, guid: 23f31d065789fef46939174133491b96, type: 3}
       propertyPath: m_Name
       value: Fishing_Rod_Variant_2
@@ -161992,65 +161871,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2118930013}
   m_SourcePrefab: {fileID: 100100000, guid: cc574592e634cac4cad33c7484441874, type: 3}
---- !u!1 &2118930010 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 174732, guid: cc574592e634cac4cad33c7484441874, type: 3}
-  m_PrefabInstance: {fileID: 971014224}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2118930011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.old_bucket
-  initiallyActive: 1
---- !u!114 &2118930012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: c4481cc4613649eca6d8b8f04d6e4656, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u0421\u0442\u0430\u0440\u043E\u0435 \u0432\u0435\u0434\u0440\u043E"
-  promptLocalizationKey: Interaction.OldBucket
-  objectBindings: []
-  customReactions: []
---- !u!65 &2118930013
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930010}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.163, y: 7.075, z: 6.268}
-  m_Center: {x: 0, y: 3.538, z: 0.043}
 --- !u!4 &971014225 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 435182, guid: cc574592e634cac4cad33c7484441874, type: 3}
@@ -165723,6 +165543,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Triggers.SceneTrigger
   activateOnExit: 0
+  runOnce: 0
   triggerEvent: {fileID: 0}
   triggerOnce: 1
 --- !u!65 &990800005
@@ -165946,6 +165767,109 @@ Transform:
   - {fileID: 990900011}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &990900002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df576e281aad4175aa6b97758b2b95cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Bootstrap::Memories.Bootstrap.BackyardBindings
+  <BackyardHints>k__BackingField: {fileID: 11400000, guid: a643235b3e41410ea708becf1b1bb8a6, type: 2}
+  <BackyardEntrance>k__BackingField: {fileID: 990800004}
+  <BackyardEntranceLighting>k__BackingField: {fileID: 1127370108}
+  <GarageAttachment>k__BackingField: {fileID: 342514628}
+  <GarageFenceSections>k__BackingField:
+  - {fileID: 1697630376}
+  - {fileID: 1731664384}
+  - {fileID: 1152939405}
+  - {fileID: 1374426130}
+  <BackyardVariables>k__BackingField: {fileID: 11400000, guid: 83af6fcb806c087438f339fcbcc76145, type: 2}
+  optionalInspections:
+  - target: {fileID: 2118930002}
+    variableId: inspect_chest
+  - target: {fileID: 174475330}
+    variableId: inspect_cooler
+  - target: {fileID: 2118930042}
+    variableId: inspect_fire_extinguisher
+  - target: {fileID: 378257614}
+    variableId: inspect_garden_chair
+  - target: {fileID: 1167287140}
+    variableId: inspect_grill
+  - target: {fileID: 2118930012}
+    variableId: inspect_old_bucket
+  - target: {fileID: 381866203}
+    variableId: inspect_sandbox
+  - target: {fileID: 2118930022}
+    variableId: inspect_shovel
+  - target: {fileID: 2118930052}
+    variableId: inspect_stepladder
+  - target: {fileID: 1762357943}
+    variableId: inspect_swing
+  - target: {fileID: 2118930032}
+    variableId: inspect_trash_can
+  <FenceInscription>k__BackingField: {fileID: 640603808}
+  <FenceInscriptionLighting>k__BackingField: {fileID: 563319371}
+  <BenHomeLighting>k__BackingField: {fileID: 1023080499}
+  <FishingRodsLighting>k__BackingField: {fileID: 1474235407}
+  <BaseballEquipmentLighting>k__BackingField: {fileID: 563537982}
+  <HoseLighting>k__BackingField: {fileID: 1898932463}
+  <BriefcaseLighting>k__BackingField: {fileID: 958486580}
+  <BicycleLighting>k__BackingField: {fileID: 1106035959}
+  <SeatedBenLighting>k__BackingField: {fileID: 2045758101}
+  <WheelbarrowLighting>k__BackingField: {fileID: 653186059}
+  <WatergunsLighting>k__BackingField: {fileID: 1877278380}
+  <BaseballCapLighting>k__BackingField: {fileID: 809358001}
+  <BaseballBat>k__BackingField: {fileID: 11400000, guid: 45b3a15aab17b7846a70e34d18147536, type: 2}
+  <IntactBaseballWindow>k__BackingField: {fileID: 1948161214}
+  <BrokenBaseballWindow>k__BackingField: {fileID: 2025464472}
+  <BenPitcher>k__BackingField: {fileID: 1844888136}
+  <SeatedBen>k__BackingField: {fileID: 2071776372}
+  <ArrivalMarker>k__BackingField: {fileID: 582786484}
+  <ConnectionIslands>k__BackingField:
+  - {fileID: 1027818138}
+  - {fileID: 53033246}
+  - {fileID: 1654895496}
+  <IslandSixLight>k__BackingField: {fileID: 832110641}
+  <ConnectionHouses>k__BackingField:
+  - {fileID: 594799893}
+--- !u!114 &990900003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
+  graph: {fileID: 11400000, guid: f024ea3daf544cb6baacf0f969869e4c, type: 2}
+  objectBindings:
+  - key: seated_ben
+    target: {fileID: 2071776372}
+  - key: seated_light
+    target: {fileID: 2045758096}
+  customReactions:
+  - key: check_bonus
+    reaction: {fileID: 990900004}
+--- !u!114 &990900004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990900000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8240d14c8bb4028b0af6c64ce5bd114, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.CheckBackyardBonusReaction
 --- !u!1 &990900010
 GameObject:
   m_ObjectHideFlags: 0
@@ -165988,7 +165912,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
   graph: {fileID: 11400000, guid: 2c15e954ef77403093fc45e8b3c23ce4, type: 2}
   objectBindings:
@@ -166015,111 +165939,6 @@ MonoBehaviour:
   - key: inspect_trash_can
     target: {fileID: 6938153}
   customReactions: []
---- !u!114 &990900003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 990900000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1ff5020df3c4ff090347df6f8038a20, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ReactionGraphBinding
-  graph: {fileID: 11400000, guid: f024ea3daf544cb6baacf0f969869e4c, type: 2}
-  objectBindings:
-  - key: seated_ben
-    target: {fileID: 2071776372}
-  - key: seated_light
-    target: {fileID: 2045758096}
-  customReactions:
-  - key: check_bonus
-    reaction: {fileID: 990900004}
---- !u!114 &990900004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 990900000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8240d14c8bb4028b0af6c64ce5bd114, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.CheckBackyardBonusReaction
---- !u!114 &990900002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 990900000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df576e281aad4175aa6b97758b2b95cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Memories.Bootstrap::Memories.Bootstrap.BackyardBindings
-  optionalInspections:
-  - target: {fileID: 2118930002}
-    variableId: inspect_chest
-  - target: {fileID: 174475330}
-    variableId: inspect_cooler
-  - target: {fileID: 2118930042}
-    variableId: inspect_fire_extinguisher
-  - target: {fileID: 378257614}
-    variableId: inspect_garden_chair
-  - target: {fileID: 1167287140}
-    variableId: inspect_grill
-  - target: {fileID: 2118930012}
-    variableId: inspect_old_bucket
-  - target: {fileID: 381866203}
-    variableId: inspect_sandbox
-  - target: {fileID: 2118930022}
-    variableId: inspect_shovel
-  - target: {fileID: 2118930052}
-    variableId: inspect_stepladder
-  - target: {fileID: 1762357943}
-    variableId: inspect_swing
-  - target: {fileID: 2118930032}
-    variableId: inspect_trash_can
-  <BackyardHints>k__BackingField: {fileID: 11400000, guid: a643235b3e41410ea708becf1b1bb8a6, type: 2}
-  <BackyardEntrance>k__BackingField: {fileID: 990800004}
-  <BackyardEntranceLighting>k__BackingField: {fileID: 1127370108}
-  <GarageAttachment>k__BackingField: {fileID: 342514628}
-  <GarageFenceSections>k__BackingField:
-  - {fileID: 1697630376}
-  - {fileID: 1731664384}
-  - {fileID: 1152939405}
-  - {fileID: 1374426130}
-  <BackyardVariables>k__BackingField: {fileID: 11400000, guid: 83af6fcb806c087438f339fcbcc76145, type: 2}
-  <FenceInscription>k__BackingField: {fileID: 640603808}
-  <FenceInscriptionLighting>k__BackingField: {fileID: 563319371}
-  <BenHomeLighting>k__BackingField: {fileID: 1023080499}
-  <FishingRodsLighting>k__BackingField: {fileID: 1474235407}
-  <BaseballEquipmentLighting>k__BackingField: {fileID: 563537982}
-  <HoseLighting>k__BackingField: {fileID: 1898932463}
-  <BriefcaseLighting>k__BackingField: {fileID: 958486580}
-  <BicycleLighting>k__BackingField: {fileID: 1106035959}
-  <SeatedBenLighting>k__BackingField: {fileID: 2045758101}
-  <WheelbarrowLighting>k__BackingField: {fileID: 653186059}
-  <WatergunsLighting>k__BackingField: {fileID: 1877278380}
-  <BaseballCapLighting>k__BackingField: {fileID: 809358001}
-  <BaseballBat>k__BackingField: {fileID: 11400000, guid: 45b3a15aab17b7846a70e34d18147536, type: 2}
-  <BaseballAreaNormal>k__BackingField: {fileID: 990820100}
-  <BaseballAreaReady>k__BackingField: {fileID: 0}
-  <IntactBaseballWindow>k__BackingField: {fileID: 1948161214}
-  <BrokenBaseballWindow>k__BackingField: {fileID: 2025464472}
-  <BenPitcher>k__BackingField: {fileID: 1844888136}
-  <SeatedBen>k__BackingField: {fileID: 2071776372}
-  <ArrivalMarker>k__BackingField: {fileID: 582786484}
-  <ConnectionIslands>k__BackingField:
-  - {fileID: 1027818138}
-  - {fileID: 53033246}
-  - {fileID: 1654895496}
-  <IslandSixLight>k__BackingField: {fileID: 832110641}
-  <ConnectionHouses>k__BackingField:
-  - {fileID: 594799893}
 --- !u!1001 &991308686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -168615,7 +168434,7 @@ Transform:
   m_GameObject: {fileID: 1003858872}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 329.800}
+  m_LocalPosition: {x: 0, y: 0, z: 329.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -177309,43 +177128,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.057
+      value: 11.006738
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.861
+      value: 1.9609804
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.322
+      value: 14.344727
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6636494
+      value: 0.5542018
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7265554
+      value: -0.77892053
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.17038819
+      value: 0.27586728
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.05152305
+      value: 0.10020301
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -71.226
+      value: -66.729
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 110.714
+      value: 157.739
       objectReference: {fileID: 0}
     - target: {fileID: 1025722252340493610, guid: ba7d9e65788b91a4b8782442783cafa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -100.94
+      value: -126.231
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -179004,39 +178823,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2118930022}
   m_SourcePrefab: {fileID: 100100000, guid: 6b30f59df335b6543afa70edc9687614, type: 3}
---- !u!114 &2118930021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1061032084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.shovel
-  initiallyActive: 1
---- !u!114 &2118930022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1061032084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: 64f5e803caf846df87bf587d73354e69, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u041B\u043E\u043F\u0430\u0442\u0430"
-  promptLocalizationKey: Interaction.Shovel
-  objectBindings: []
-  customReactions: []
 --- !u!4 &1061032083 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4000012020745332, guid: 6b30f59df335b6543afa70edc9687614, type: 3}
@@ -189033,7 +188819,7 @@ Transform:
   m_GameObject: {fileID: 1127370106}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 329.800}
+  m_LocalPosition: {x: 0, y: 0, z: 329.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -193156,6 +192942,27 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0443\u0434\u043E\u0447\u0435\u043A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u043E\u0434\u044F\u043D\u044B\u0445
+        \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u043E\u0432"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -193192,44 +192999,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь удочек"
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1474235402}
     - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь велосипеда"
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 1106035954}
     - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь тачки"
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 653186054}
     - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь водяных пистолетов"
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367376389742754363, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 1877278375}
     - target: {fileID: 7227380613782700299, guid: 44aa9d7738e2750459b0b10bad9c6e30, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -194638,6 +194425,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1167287140}
   m_SourcePrefab: {fileID: 100100000, guid: 8f233bb653c30bb4295d0d5dd595b22d, type: 3}
+--- !u!4 &1167287137 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 108398472057696270, guid: 8f233bb653c30bb4295d0d5dd595b22d, type: 3}
+  m_PrefabInstance: {fileID: 1167287136}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1167287138 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 777657613197372084, guid: 8f233bb653c30bb4295d0d5dd595b22d, type: 3}
@@ -194653,7 +194445,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.grill
   initiallyActive: 1
@@ -194667,20 +194459,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: 9320b38b435342aa9f988c63bea63404, type: 2}
   initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u0413\u0440\u0438\u043B\u044C"
   promptLocalizationKey: Interaction.Grill
+  outlineRoot: {fileID: 0}
   objectBindings: []
   customReactions: []
---- !u!4 &1167287137 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 108398472057696270, guid: 8f233bb653c30bb4295d0d5dd595b22d, type: 3}
-  m_PrefabInstance: {fileID: 1167287136}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1167419524
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -234164,7 +233952,7 @@ Transform:
   m_GameObject: {fileID: 1417123085}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.8081867, z: 0, w: 0.58892643}
-  m_LocalPosition: {x: 0, y: 0.05, z: 340.800}
+  m_LocalPosition: {x: 0, y: 0.05, z: 340.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -236218,6 +236006,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1724385564}
     m_Modifications:
+    - target: {fileID: 7467038678094984678, guid: 617bf927bd526ca47a863add0dd7941f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1fb2feeaad75e8c4e9378523017619c7, type: 2}
     - target: {fileID: 8641119887163117193, guid: 617bf927bd526ca47a863add0dd7941f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.0468013
@@ -236274,10 +236066,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: CS_Plant_Pot_01
       objectReference: {fileID: 0}
-    - target: {fileID: 7467038678094984678, guid: 617bf927bd526ca47a863add0dd7941f, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value:
-      objectReference: {fileID: 2100000, guid: 1fb2feeaad75e8c4e9378523017619c7, type: 2}
     - target: {fileID: 8980384836222686259, guid: 617bf927bd526ca47a863add0dd7941f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
@@ -250610,6 +250398,27 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0443\u0434\u043E\u0447\u0435\u043A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u043E\u0434\u044F\u043D\u044B\u0445
+        \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u043E\u0432"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -250646,44 +250455,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь удочек"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1474235402}
     - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь шланга"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 1898932458}
     - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь тачки"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 653186054}
     - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь водяных пистолетов"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2738130911393421982, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 1877278375}
     - target: {fileID: 2779073015522754645, guid: bd12404ca3be7ad4f917ded3f0542c97, type: 3}
       propertyPath: m_Name
@@ -255386,9 +255175,10 @@ MonoBehaviour:
   initiallyVisible: 0
   prompt: "\u0411\u0438\u0442\u0430 \u0438 \u043C\u044F\u0447"
   promptLocalizationKey: Interaction.BatAndBall
+  outlineRoot: {fileID: 0}
   objectBindings:
   - key: "\u0424\u043E\u043D\u0430\u0440\u0438 \u043D\u0430\u0434\u043F\u0438\u0441\u0438
-    \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
+      \u043D\u0430 \u0437\u0430\u0431\u043E\u0440\u0435"
     target: {fileID: 563319368}
   - key: "\u0411\u0438\u0442\u0430 \u0438 \u043C\u044F\u0447"
     target: {fileID: 1550144588}
@@ -289738,6 +289528,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1762357943}
   m_SourcePrefab: {fileID: 100100000, guid: 49479ae373a68a34f8933272ecbe5b74, type: 3}
+--- !u!4 &1762357940 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3653428719797178002, guid: 49479ae373a68a34f8933272ecbe5b74, type: 3}
+  m_PrefabInstance: {fileID: 1762357939}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1762357941 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8314665504960957146, guid: 49479ae373a68a34f8933272ecbe5b74, type: 3}
@@ -289753,7 +289548,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
   persistentId: backyard.swing
   initiallyActive: 1
@@ -289767,20 +289562,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
   graph: {fileID: 11400000, guid: c05eb0fea4864a7ab89cf413fbf905b7, type: 2}
   initiallyInteractable: 0
   initiallyVisible: 1
   prompt: "\u041A\u0430\u0447\u0435\u043B\u0438"
   promptLocalizationKey: Interaction.Swing
+  outlineRoot: {fileID: 0}
   objectBindings: []
   customReactions: []
---- !u!4 &1762357940 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3653428719797178002, guid: 49479ae373a68a34f8933272ecbe5b74, type: 3}
-  m_PrefabInstance: {fileID: 1762357939}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1763945141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -336459,96 +336250,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6b4f2d2f6b544cf2ac96f4ce4179654d, type: 3}
   m_PrefabInstance: {fileID: 2024813241}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8225051901
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8225051902}
-  - component: {fileID: 8225051903}
-  - component: {fileID: 8225051904}
-  m_Layer: 0
-  m_Name: Стена за занавесками
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8225051902
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8225051901}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2.62}
-  m_LocalScale: {x: 5, y: 5, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2025464473}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &8225051904
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8225051901}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 712103b25a93c884d900b54698b7d8f4, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &8225051903
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8225051901}
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &2025464472
 GameObject:
   m_ObjectHideFlags: 0
@@ -344471,6 +344172,7 @@ MonoBehaviour:
   initiallyVisible: 1
   prompt: "\u0411\u0435\u043D"
   promptLocalizationKey: Interaction.Ben
+  outlineRoot: {fileID: 0}
   objectBindings:
   - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u0411\u0435\u043D\u0430 \u043F\u043E\u0434
       \u0434\u0435\u0440\u0435\u0432\u043E\u043C"
@@ -345293,44 +344995,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2118930052}
   m_SourcePrefab: {fileID: 100100000, guid: 9b4d86fc80d2c79498b1add1abe37b64, type: 3}
---- !u!1 &2118930050 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1620958526926489796, guid: 9b4d86fc80d2c79498b1add1abe37b64, type: 3}
-  m_PrefabInstance: {fileID: 2076767606}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2118930051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
-  persistentId: backyard.stepladder
-  initiallyActive: 1
---- !u!114 &2118930052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2118930050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
-  graph: {fileID: 11400000, guid: e1ca1e89b5ca4edc8ad5480f024963d5, type: 2}
-  initiallyInteractable: 0
-  initiallyVisible: 1
-  prompt: "\u0421\u0442\u0440\u0435\u043C\u044F\u043D\u043A\u0430"
-  promptLocalizationKey: Interaction.Stepladder
-  objectBindings: []
-  customReactions: []
 --- !u!4 &2076767607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2104620964026798718, guid: 9b4d86fc80d2c79498b1add1abe37b64, type: 3}
@@ -351873,6 +351537,273 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 30529c86a03e4aabbe4834ce391dcdc1, type: 3}
   m_PrefabInstance: {fileID: 2118865526}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2118930000 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7733459185497637162, guid: 8055111d261e730409fd149f04475ce1, type: 3}
+  m_PrefabInstance: {fileID: 96918288}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2118930001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.chest
+  initiallyActive: 1
+--- !u!114 &2118930002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: e15ff1aee10e43dca41bec128d4f3d90, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u0421\u0443\u043D\u0434\u0443\u043A \u043D\u0430 \u0441\u043A\u0430\u043C\u0435\u0439\u043A\u0435"
+  promptLocalizationKey: Interaction.Chest
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
+--- !u!1 &2118930010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 174732, guid: cc574592e634cac4cad33c7484441874, type: 3}
+  m_PrefabInstance: {fileID: 971014224}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2118930011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.old_bucket
+  initiallyActive: 1
+--- !u!114 &2118930012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: c4481cc4613649eca6d8b8f04d6e4656, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u0421\u0442\u0430\u0440\u043E\u0435 \u0432\u0435\u0434\u0440\u043E"
+  promptLocalizationKey: Interaction.OldBucket
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
+--- !u!65 &2118930013
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930010}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.163, y: 7.075, z: 6.268}
+  m_Center: {x: 0, y: 3.538, z: 0.043}
+--- !u!114 &2118930021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061032084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.shovel
+  initiallyActive: 1
+--- !u!114 &2118930022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061032084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 64f5e803caf846df87bf587d73354e69, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u041B\u043E\u043F\u0430\u0442\u0430"
+  promptLocalizationKey: Interaction.Shovel
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
+--- !u!114 &2118930031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6938153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.trash_can
+  initiallyActive: 1
+--- !u!114 &2118930032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6938153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 63e8118322fe48ddaa91b4832d6437cb, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u041C\u0443\u0441\u043E\u0440\u043D\u044B\u0439 \u0431\u0430\u043A \u0443
+    \u0437\u0430\u0431\u043E\u0440\u0430"
+  promptLocalizationKey: Interaction.TrashCan
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
+--- !u!1 &2118930040 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5606430296507595779, guid: 9627b17e3fb0c8a4c9460ebe8df16269, type: 3}
+  m_PrefabInstance: {fileID: 174228429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2118930041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.fire_extinguisher
+  initiallyActive: 1
+--- !u!114 &2118930042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: 50ea5d717e9e4d1a9c3751d045a1284b, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u041E\u0433\u043D\u0435\u0442\u0443\u0448\u0438\u0442\u0435\u043B\u044C"
+  promptLocalizationKey: Interaction.FireExtinguisher
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
+--- !u!65 &2118930043
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930040}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.238, y: 0.492, z: 0.137}
+  m_Center: {x: 0.008, y: 0.245, z: 0.076}
+--- !u!1 &2118930050 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1620958526926489796, guid: 9b4d86fc80d2c79498b1add1abe37b64, type: 3}
+  m_PrefabInstance: {fileID: 2076767606}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2118930051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848401c0fc8e52f46a3b19690f7d200a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Reactions.ObjectStateTracker
+  persistentId: backyard.stepladder
+  initiallyActive: 1
+--- !u!114 &2118930052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118930050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba68190f9594ee8b2fc0603419ed015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.Interaction.ReactionInteractable
+  graph: {fileID: 11400000, guid: e1ca1e89b5ca4edc8ad5480f024963d5, type: 2}
+  initiallyInteractable: 0
+  initiallyVisible: 1
+  prompt: "\u0421\u0442\u0440\u0435\u043C\u044F\u043D\u043A\u0430"
+  promptLocalizationKey: Interaction.Stepladder
+  outlineRoot: {fileID: 0}
+  objectBindings: []
+  customReactions: []
 --- !u!1001 &2119691182
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -356341,6 +356272,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6b4f2d2f6b544cf2ac96f4ce4179654d, type: 3}
   m_PrefabInstance: {fileID: 2147009105}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8225051901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8225051902}
+  - component: {fileID: 8225051903}
+  - component: {fileID: 8225051904}
+  m_Layer: 0
+  m_Name: "\u0421\u0442\u0435\u043D\u0430 \u0437\u0430 \u0437\u0430\u043D\u0430\u0432\u0435\u0441\u043A\u0430\u043C\u0438"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8225051902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8225051901}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.62}
+  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2025464473}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &8225051903
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8225051901}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &8225051904
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8225051901}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 712103b25a93c884d900b54698b7d8f4, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8809000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -356555,6 +356576,7 @@ MonoBehaviour:
   initiallyVisible: 1
   prompt: "\u041F\u043E\u0440\u0442\u0444\u0435\u043B\u044C"
   promptLocalizationKey: Interaction.Schoolbag
+  outlineRoot: {fileID: 0}
   objectBindings:
   - key: baseball_bat
     target: {fileID: 1550144588}
@@ -356575,15 +356597,16 @@ MonoBehaviour:
     target: {fileID: 563319368}
   - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
     target: {fileID: 809357996}
-  - key: "Фонарь удочек"
+  - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u0443\u0434\u043E\u0447\u0435\u043A"
     target: {fileID: 1474235402}
-  - key: "Фонарь шланга"
+  - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
     target: {fileID: 1898932458}
-  - key: "Фонарь велосипеда"
+  - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
     target: {fileID: 1106035954}
-  - key: "Фонарь тачки"
+  - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
     target: {fileID: 653186054}
-  - key: "Фонарь водяных пистолетов"
+  - key: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u043E\u0434\u044F\u043D\u044B\u0445
+      \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u043E\u0432"
     target: {fileID: 1877278375}
   customReactions: []
 --- !u!1001 &2346968320440341699
@@ -356671,14 +356694,6 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[14].key
-      value: paired_item
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[14].target
-      value:
-      objectReference: {fileID: 2722140591818603991}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[0].key
       value: baseball_bat
       objectReference: {fileID: 0}
@@ -356718,6 +356733,30 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0443\u0434\u043E\u0447\u0435\u043A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[14].key
+      value: paired_item
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -356754,45 +356793,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь удочек"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1474235402}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь шланга"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 1898932458}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь велосипеда"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 1106035954}
     - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь тачки"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 653186054}
+    - target: {fileID: 4866640955273576298, guid: 787a31f2409a3f64c987faeb2a72ab86, type: 3}
+      propertyPath: objectBindings.Array.data[14].target
+      value: 
+      objectReference: {fileID: 2722140591818603991}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -357024,14 +357047,6 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[14].key
-      value: paired_item
-      objectReference: {fileID: 0}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[14].target
-      value:
-      objectReference: {fileID: 2346968320440341700}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[0].key
       value: baseball_bat
       objectReference: {fileID: 0}
@@ -357071,6 +357086,30 @@ PrefabInstance:
       value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043A\u0435\u043F\u043A\u0438"
       objectReference: {fileID: 0}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[9].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0443\u0434\u043E\u0447\u0435\u043A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[10].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0448\u043B\u0430\u043D\u0433\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[11].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u043F\u043E\u0440\u0442\u0444\u0435\u043B\u044F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[12].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0432\u0435\u043B\u043E\u0441\u0438\u043F\u0435\u0434\u0430"
+      objectReference: {fileID: 0}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[13].key
+      value: "\u0424\u043E\u043D\u0430\u0440\u044C \u0442\u0430\u0447\u043A\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[14].key
+      value: paired_item
+      objectReference: {fileID: 0}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[0].target
       value: 
       objectReference: {fileID: 1550144588}
@@ -357107,45 +357146,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 809357996}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[9].key
-      value: "Фонарь удочек"
-      objectReference: {fileID: 0}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[9].target
-      value:
+      value: 
       objectReference: {fileID: 1474235402}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[10].key
-      value: "Фонарь шланга"
-      objectReference: {fileID: 0}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[10].target
-      value:
+      value: 
       objectReference: {fileID: 1898932458}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[11].key
-      value: "Фонарь портфеля"
-      objectReference: {fileID: 0}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[11].target
-      value:
+      value: 
       objectReference: {fileID: 958486575}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[12].key
-      value: "Фонарь велосипеда"
-      objectReference: {fileID: 0}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[12].target
-      value:
+      value: 
       objectReference: {fileID: 1106035954}
     - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
-      propertyPath: objectBindings.Array.data[13].key
-      value: "Фонарь тачки"
-      objectReference: {fileID: 0}
-    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
       propertyPath: objectBindings.Array.data[13].target
-      value:
+      value: 
       objectReference: {fileID: 653186054}
+    - target: {fileID: 629327729964455127, guid: f528363d2aaa5d748ab9fcd16b601236, type: 3}
+      propertyPath: objectBindings.Array.data[14].target
+      value: 
+      objectReference: {fileID: 2346968320440341700}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
