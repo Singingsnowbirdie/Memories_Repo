@@ -70057,6 +70057,154 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 30529c86a03e4aabbe4834ce391dcdc1, type: 3}
   m_PrefabInstance: {fileID: 422166633}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &422887755
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 422887756}
+  - component: {fileID: 422887757}
+  m_Layer: 0
+  m_Name: "\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u0439 \u0448\u0443\u043C"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &422887756
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422887755}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.87367, y: 3.28614, z: -5.4470215}
+  m_LocalScale: {x: 2.9765, y: 1.8641, z: 3.0743222}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 483553418}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &422887757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422887755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
+  center: {x: 0, y: 0, z: 0}
+  size: {x: 8, y: 4, z: 8}
+  color: {r: 0.18, g: 0.8, b: 0.65, a: 1}
+  transition: 2
+  fadeIn: 1
+  fadeOut: 1.5
+  volume: 0.5
+  priority: 8
+  blend: 2
+  lowerVolume: 0.35
+  output: {fileID: -5428857773765315375, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
+  layers:
+  - title: "\u044D\u043C\u0431\u0438\u0435\u043D\u0442 "
+    enabled: 1
+    playback: 0
+    repeatSequence: 0
+    clips:
+    - {fileID: 8300000, guid: 5fa7e7edc8f79804896dbbf1a6be9afd, type: 3}
+    clipSettings:
+    - sequenceDelay: 0
+      individual: 1
+      volume: 0.2
+      panStereo: 0
+      pitch: {x: 1, y: 1}
+      anchor: {fileID: 0}
+      spatialBlend: 0
+      reverbZoneMix: 0
+      dopplerLevel: 1
+      spread: 90
+      rolloff: 1
+      minDistance: 1
+      maxDistance: 20
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: -1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    volume: 1
+    panStereo: 0
+    pitch: {x: 1, y: 1}
+    interval: {x: 5, y: 15}
+    withoutPause: 0
+    volumeRange: {x: 1, y: 1}
+    setNumber: 1
+    avoidRepeat: 1
+    spatial: 0
+    anchor: {fileID: 0}
+    minDistance: 1
+    maxDistance: 20
+  setInterval: {x: 5, y: 15}
+  setsWithoutPause: 0
+  avoidRepeatSet: 1
+  echo: 0
+  echoDelay: 350
+  echoDecay: 0.3
+  echoDryMix: 1
+  echoWetMix: 1
+  reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
+  lowPass: 0
+  cutoff: 3200
+  highPass: 1
+  highPassCutoff: 130
+  chorus: 0
+  chorusDryMix: 0.5
+  chorusWetMix1: 0.5
+  chorusWetMix2: 0.5
+  chorusWetMix3: 0.5
+  chorusDelay: 40
+  chorusRate: 0.8
+  chorusDepth: 0.03
 --- !u!1001 &423148738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80492,6 +80640,41 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 380c131da968d424ab4902f967bc23d5, type: 3}
+--- !u!1 &483553417
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 483553418}
+  m_Layer: 0
+  m_Name: "\u0417\u0432\u0443\u043A"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &483553418
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483553417}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.93367, y: 0.07386, z: 345.38702}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 422887756}
+  - {fileID: 943469775}
+  - {fileID: 1823337237}
+  - {fileID: 897400999}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &484910484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -148769,6 +148952,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6b4f2d2f6b544cf2ac96f4ce4179654d, type: 3}
   m_PrefabInstance: {fileID: 897113808}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &897400998
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 897400999}
+  - component: {fileID: 897401000}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &897400999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897400998}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.56325173, z: -0, w: 0.82628536}
+  m_LocalPosition: {x: 5.65, y: 2.44, z: -4.100006}
+  m_LocalScale: {x: 42.388664, y: 20.429266, z: 34.98416}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 483553418}
+  m_LocalEulerAnglesHint: {x: 0, y: 68.562, z: 0}
+--- !u!182 &897401000
+WindZone:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897400998}
+  m_Enabled: 1
+  m_Mode: 0
+  m_Radius: 20
+  m_WindMain: 12
+  m_WindTurbulence: 2
+  m_WindPulseMagnitude: 2.5
+  m_WindPulseFrequency: 0.3
 --- !u!1001 &898089424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -155801,6 +156030,116 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6b4f2d2f6b544cf2ac96f4ce4179654d, type: 3}
   m_PrefabInstance: {fileID: 942924974}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &943469774
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 943469775}
+  - component: {fileID: 943469776}
+  m_Layer: 0
+  m_Name: "\u0414\u0435\u0440\u0435\u0432\u044C\u044F"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &943469775
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943469774}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.87367, y: 3.28614, z: -5.4470215}
+  m_LocalScale: {x: 2.9765, y: 1.8641, z: 3.0743222}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 483553418}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &943469776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943469774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb3c7d6847405985e2a756f0719516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.UI.AudioZone
+  center: {x: 0, y: 0, z: 0}
+  size: {x: 8, y: 4, z: 8}
+  color: {r: 0.31050324, g: 1, b: 0, a: 1}
+  transition: 2
+  fadeIn: 1
+  fadeOut: 1.5
+  volume: 0.5
+  priority: 8
+  blend: 2
+  lowerVolume: 0.35
+  output: {fileID: -6818710755768515543, guid: 21bab9ef1a7fb9f4e8536085386b0751, type: 2}
+  layers:
+  - title: "\u041D\u043E\u0432\u044B\u0439 \u0441\u043B\u043E\u0439"
+    enabled: 1
+    playback: 0
+    repeatSequence: 0
+    clips: []
+    clipSettings: []
+    volume: 0.8
+    panStereo: 0
+    pitch: {x: 1, y: 1}
+    interval: {x: 5, y: 15}
+    withoutPause: 0
+    volumeRange: {x: 1, y: 1}
+    setNumber: 1
+    avoidRepeat: 1
+    spatial: 0
+    anchor: {fileID: 0}
+    minDistance: 1
+    maxDistance: 20
+  setInterval: {x: 5, y: 15}
+  setsWithoutPause: 0
+  avoidRepeatSet: 1
+  echo: 0
+  echoDelay: 350
+  echoDecay: 0.3
+  echoDryMix: 1
+  echoWetMix: 1
+  reverb: 0
+  customReverb:
+    dryLevel: 0
+    room: 0
+    roomHF: 0
+    roomLF: 0
+    decayTime: 1
+    decayHFRatio: 0.5
+    reflectionsLevel: -10000
+    reflectionsDelay: 0
+    reverbLevel: 0
+    reverbDelay: 0.04
+    hfReference: 5000
+    lfReference: 250
+    diffusion: 100
+    density: 100
+  lowPass: 0
+  cutoff: 3200
+  highPass: 1
+  highPassCutoff: 604
+  chorus: 0
+  chorusDryMix: 0.5
+  chorusWetMix1: 0.5
+  chorusWetMix2: 0.5
+  chorusWetMix3: 0.5
+  chorusDelay: 40
+  chorusRate: 0.8
+  chorusDepth: 0.03
 --- !u!1001 &943764093
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -298768,6 +299107,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: f60a7aee0fe4458fb2014cdf8bbb5efc, type: 3}
   m_PrefabInstance: {fileID: 1821819692}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1823337236
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1823337237}
+  - component: {fileID: 1823337238}
+  m_Layer: 0
+  m_Name: "\u0420\u0435\u0432\u0435\u0440\u0435\u0431\u0435\u0440\u043D\u0430\u0442\u043E\u0440"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1823337237
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823337236}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.85, y: 0, z: -4.49}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 483553418}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!167 &1823337238
+AudioReverbZone:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823337236}
+  m_Enabled: 1
+  m_MinDistance: 16
+  m_MaxDistance: 20
+  m_ReverbPreset: 27
+  m_Room: -2000
+  m_RoomHF: -3500
+  m_DecayTime: 0.6
+  m_DecayHFRatio: 0.45
+  m_Reflections: -2600
+  m_ReflectionsDelay: 0.04
+  m_Reverb: -3000
+  m_ReverbDelay: 0.05
+  m_HFReference: 5000
+  m_Diffusion: 80
+  m_Density: 90
+  m_LFReference: 195
+  m_RoomLF: -2000
 --- !u!1001 &1823964437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -357667,3 +358062,4 @@ SceneRoots:
   - {fileID: 1135903283}
   - {fileID: 538281557}
   - {fileID: 832110642}
+  - {fileID: 483553418}
