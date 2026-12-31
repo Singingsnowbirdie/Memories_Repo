@@ -21,13 +21,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Backyard_Hydrangea_Leaves_Wind
-  m_Shader: {fileID: -6465566751694194690, guid: 9920c1f1781549a46ba081a2a15a16ec, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9ed0a41ba6c4bf240b2e8fbed3da9e95, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - BACKFACE_NORMAL_MODE_MIRROR
+  - _NEUTRALTEXTURE_ON
+  - _WINDENABLED_ON
   - _WINDQUALITY_BETTER
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 1
@@ -152,9 +154,9 @@ Material:
     - _TextureLuminanceScale: 9.462381
     - _UseGradient: 0
     - _WINDQUALITY: 3
-    - _WindDensity: 0.8
+    - _WindDensity: 0.7
     - _WindEnabled: 1
-    - _WindMask: 0.2
+    - _WindMask: 0.1
     - _WindMovement: 2.8
     - _WindQuality: 1
     - _WindStrength: 0.8
