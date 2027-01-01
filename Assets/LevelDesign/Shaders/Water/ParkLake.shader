@@ -2,6 +2,7 @@ Shader "Memories/Park Lake"
 {
     Properties
     {
+        [Toggle(_RECTANGULAR_POOL)] _Pool ("Rectangular pool", Float) = 0
         _Deep ("Deep water", Color) = (0.055,0.20,0.245,1)
         _Shallow ("Shallows", Color) = (0.17,0.42,0.39,1)
         _Foam ("Waterline", Color) = (0.53,0.74,0.67,1)
@@ -30,6 +31,7 @@ Shader "Memories/Park Lake"
             #pragma multi_compile_fog
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma shader_feature_local_fragment _SCREEN_OFF
+            #pragma shader_feature_local _RECTANGULAR_POOL
             #pragma multi_compile_fragment _ MEMORIES_WATER_MEDIUM MEMORIES_WATER_LOW
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -42,7 +44,7 @@ Shader "Memories/Park Lake"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Deep, _Shallow, _Foam;
                 float _ShoreWidth, _Ripple, _Speed, _Scale, _FoamAmount, _Glints;
-                float _Screen, _Reflection, _Refraction;
+                float _Screen, _Reflection, _Refraction, _Pool;
             CBUFFER_END
 
             struct Varyings
@@ -51,6 +53,9 @@ Shader "Memories/Park Lake"
                 float3 world : TEXCOORD0;
                 float3 lake : TEXCOORD1;
                 half fog : TEXCOORD2;
+                #if defined(_RECTANGULAR_POOL)
+                    float2 halfSize : TEXCOORD3;
+                #endif
             };
 
             Varyings Vert(float3 pos : POSITION)
@@ -58,10 +63,17 @@ Shader "Memories/Park Lake"
                 Varyings o;
                 o.world = TransformObjectToWorld(pos);
                 o.clipPos = TransformWorldToHClip(o.world);
-                // ParkLakeSurface is a triangle fan. Its shared centre has UV (-0.1,-0.4).
-                // Interpolation gives a continuous shore mask even without a lake bed.
-                float centre = 1.0 - step(0.01, length(pos.xz - float2(-1,-4)));
-                o.lake = float3(pos.xz, centre * 11.0);
+                #if defined(_RECTANGULAR_POOL)
+                    // The pool is a scaled unit cube. Keep ripple spacing in metres.
+                    float2 size = float2(length(TransformObjectToWorldDir(float3(1,0,0),false)),
+                                         length(TransformObjectToWorldDir(float3(0,0,1),false)));
+                    o.halfSize = size * 0.5;
+                    o.lake = float3(pos.xz * size, 0);
+                #else
+                    // ParkLakeSurface is a triangle fan with a shared centre.
+                    float centre = 1.0 - step(0.01, length(pos.xz - float2(-1,-4)));
+                    o.lake = float3(pos.xz, centre * 11.0);
+                #endif
                 o.fog = ComputeFogFactor(o.clipPos.z);
                 return o;
             }
@@ -134,10 +146,18 @@ Shader "Memories/Park Lake"
                 float2 f = frac(grid);
                 float2 tri = cell + lerp(float2(0.333,0.333),float2(0.667,0.667),step(1,f.x+f.y));
                 float2 slope = lerp(Slope(p,t),Slope(p+(tri-grid)/4.5,t),0.65);
-                half3 normal = TransformObjectToWorldNormal(float3(slope.x*_Ripple,1,slope.y*_Ripple));
+                #if defined(_RECTANGULAR_POOL)
+                    float2 edge = input.halfSize - abs(input.lake.xy);
+                    float shore = min(edge.x,edge.y);
+                    half3 normal = normalize(TransformObjectToWorldDir(float3(0,1,0)) +
+                        _Ripple * (slope.x * TransformObjectToWorldDir(float3(1,0,0)) +
+                                   slope.y * TransformObjectToWorldDir(float3(0,0,1))));
+                #else
+                    float shore = input.lake.z;
+                    half3 normal = TransformObjectToWorldNormal(float3(slope.x*_Ripple,1,slope.y*_Ripple));
+                #endif
                 half3 view = GetWorldSpaceNormalizeViewDir(input.world);
                 half fresnel = pow(1-saturate(dot(normal,view)), 3.0);
-                float shore = input.lake.z;
                 float depth = shore;
                 half alpha = 1;
                 #ifdef LAKE_SCREEN
@@ -150,7 +170,13 @@ Shader "Memories/Park Lake"
                 float wash = slope.x * 0.055 + slope.y * 0.035;
                 half shallow = 1 - smoothstep(0,_ShoreWidth,depth + wash);
                 half3 tint = lerp(_Deep.rgb,_Shallow.rgb,shallow);
-                half3 ambient = SampleSH(normal) * 0.18;
+                #if defined(_RECTANGULAR_POOL)
+                    half3 ambient = SampleSH(normal) * 0.65;
+                    half clarity = 0.33 + 0.14 * shallow;
+                #else
+                    half3 ambient = SampleSH(normal) * 0.18;
+                    half clarity = shallow * 0.44;
+                #endif
                 half3 water = tint * ambient * (1.22 + 0.18*slope.y + 0.13*slope.x);
                 water += ambient * half3(0.035,0.075,0.11) * fresnel;
                 water += Illuminate(GetMainLight(),normal,view,tint);
@@ -160,16 +186,20 @@ Shader "Memories/Park Lake"
                         water += Illuminate(GetAdditionalLight(j,input.world),normal,view,tint);
                 #endif
                 #ifdef LAKE_SCREEN
-                    if (hasBed && shallow > 0)
+                    if (hasBed && clarity > 0)
                     {
                         float2 bent = saturate(uv + slope * _Refraction * saturate(gap));
                         if (EyeDepth(bent) <= eye) bent = uv;
-                        water = lerp(water, SampleSceneColor(bent), shallow * 0.44 * (1-fresnel));
+                        water = lerp(water, SampleSceneColor(bent), clarity * (1-fresnel));
                     }
                     if (_Reflection > 0 && gap > 0)
                         water = ReflectScene(input.world,reflect(-view,normal),water,_Reflection*(0.46+0.54*fresnel));
                 #else
-                    alpha = 1 - 0.21 * shallow;
+                    #if defined(_RECTANGULAR_POOL)
+                        alpha = 1 - clarity * (1-fresnel);
+                    #else
+                        alpha = 1 - 0.21 * shallow;
+                    #endif
                 #endif
                 half rim = 1 - smoothstep(0.025,0.14,abs(depth - 0.08 + wash));
                 half foam = rim * smoothstep(-0.45,0.72,slope.y+0.35*slope.x) * _FoamAmount;
