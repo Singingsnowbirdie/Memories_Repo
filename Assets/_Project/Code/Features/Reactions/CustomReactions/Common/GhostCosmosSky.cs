@@ -21,6 +21,7 @@ namespace Memories.Gameplay
         [SerializeField, Range(16, 400)] private int asteroidCount = 180;
         private AsteroidBelt asteroidBelt;
         private static GhostCosmosSky shared;
+        private static readonly int SkyBlackout = Shader.PropertyToID("_MemoriesSkyBlackout");
         private readonly List<Camera> cameras = new List<Camera>();
         private Material instance;
         private Color tint;
@@ -131,6 +132,8 @@ namespace Memories.Gameplay
                 Mathf.Clamp01(revealElapsed / starsDuration));
             float nebula = !sequenceActive ? 1 : Mathf.SmoothStep(0, 1,
                 Mathf.Clamp01((revealElapsed - starsDuration) / Mathf.Max(0.1f, nebulaFadeDuration)));
+            // Zero outside the intro so editor previews and restored locations show full mist.
+            Shader.SetGlobalFloat(SkyBlackout, 1f - stars);
             instance.SetColor("_Color", tint * pulse);
             instance.SetFloat("_D2I", starIntensity * stars);
             instance.SetFloat("_BlueIntensity", blueIntensity * nebula);
@@ -171,7 +174,11 @@ namespace Memories.Gameplay
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
-            if (shared == this) shared = null;
+            if (shared == this)
+            {
+                Shader.SetGlobalFloat(SkyBlackout, 0f);
+                shared = null;
+            }
             if (RenderSettings.skybox == instance) RenderSettings.skybox = null;
             if (instance != null)
             {

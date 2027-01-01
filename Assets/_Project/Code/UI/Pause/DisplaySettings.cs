@@ -10,6 +10,7 @@ namespace Memories.Gameplay.UI
     public enum RealtimeShadowQuality { Off, Low, Medium, High }
 
     public enum GraphicsPreset { Custom, Low, Medium, High }
+    public enum FogQuality { Off, Low, Medium, High }
     public enum WaterQuality { Low, Medium, High }
 
     public sealed class DisplaySettings : System.IDisposable
@@ -65,6 +66,9 @@ namespace Memories.Gameplay.UI
         public int RenderScalePercent { get; private set; } = 100;
         internal GrassDensitySettings GrassDensity { get; }
         private const string PresetKey = "Memories.Options.GraphicsPreset";
+        private const string FogKey = "Memories.Options.FogQuality";
+        private static readonly int MistReduction = Shader.PropertyToID("_MemoriesMistReduction");
+        public FogQuality Fog { get; private set; }
         private const string WaterKey = "Memories.Options.WaterQuality";
         private static readonly GlobalKeyword LowWater = GlobalKeyword.Create("MEMORIES_WATER_LOW");
         private static readonly GlobalKeyword MediumWater = GlobalKeyword.Create("MEMORIES_WATER_MEDIUM");
@@ -105,6 +109,13 @@ namespace Memories.Gameplay.UI
         // Fixed presets leave the individual preferences intact for the return to Custom.
         private int LoadQuality(GraphicsPreset preset)
         {
+            ApplyFog(preset switch
+            {
+                GraphicsPreset.Low => FogQuality.Low,
+                GraphicsPreset.Medium => FogQuality.Medium,
+                GraphicsPreset.High => FogQuality.High,
+                _ => (FogQuality)Mathf.Clamp(PlayerPrefs.GetInt(FogKey, (int)FogQuality.High), 0, 3)
+            });
             ApplyWater(preset switch
             {
                 GraphicsPreset.Low => WaterQuality.Low,
@@ -165,6 +176,19 @@ namespace Memories.Gameplay.UI
             Preset = GraphicsPreset.Custom;
         }
 
+        private void ApplyFog(FogQuality quality)
+        {
+            Fog = quality;
+            Shader.SetGlobalFloat(MistReduction, (int)FogQuality.High - (int)quality);
+        }
+
+        public void SetFogQuality(FogQuality quality)
+        {
+            if (Fog == quality) return;
+            ApplyFog(quality);
+            Preset = GraphicsPreset.Custom;
+        }
+
         private void ApplyWater(WaterQuality quality)
         {
             Water = quality;
@@ -206,6 +230,7 @@ namespace Memories.Gameplay.UI
             PlayerPrefs.SetInt(GeometryKey, SimpleGeometry ? 1 : 0);
             PlayerPrefs.SetInt(GlobalIlluminationKey, GlobalIllumination ? 1 : 0);
             PlayerPrefs.SetInt(GrassDensitySettings.Key, GrassDensity.Percent);
+            PlayerPrefs.SetInt(FogKey, (int)Fog);
             PlayerPrefs.SetInt(WaterKey, (int)Water);
             PlayerPrefs.SetInt(RealtimeShadowsKey, (int)RealtimeShadows);
             PlayerPrefs.SetInt(ShadowDistanceKey, ShadowDistance);
@@ -340,6 +365,7 @@ namespace Memories.Gameplay.UI
             QualitySettings.vSyncCount = originalVSync;
             Application.targetFrameRate = originalFrameRate;
             GrassDensity.Dispose();
+            ApplyFog(FogQuality.High);
             ApplyWater(WaterQuality.High);
             RestorePipeline();
         }

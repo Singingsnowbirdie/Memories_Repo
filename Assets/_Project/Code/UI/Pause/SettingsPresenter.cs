@@ -91,6 +91,7 @@ namespace Memories.Gameplay.UI
             BindQuality(view.SimpleGeometryChanged, display.SetSimpleGeometry);
             BindQuality(view.GrassDensityChanged, display.SetGrassDensity);
             BindQuality(view.WaterQualityChanged, display.SetWaterQuality);
+            BindQuality(view.FogQualityChanged, display.SetFogQuality);
             BindQuality(view.AntiAliasingChanged, mode => display.SetAntiAliasing(camera, mode));
             BindQuality(view.RenderScaleChanged, percent => display.SetRenderScale(camera, percent));
             BindQuality(view.ShadowDistanceChanged, meters => display.SetShadowDistance(camera, meters));
