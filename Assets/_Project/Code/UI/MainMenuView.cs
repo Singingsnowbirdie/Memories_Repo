@@ -43,9 +43,10 @@ namespace Memories.Gameplay.UI
             BrightnessCalibration calibration = new BrightnessCalibration(brightness,
                 Instantiate(Resources.Load<BrightnessCalibrationView>("BrightnessCalibrationView")));
             calibration.AddTo(lifetime);
+            Camera menuCamera = Camera.main;
             options = new SettingsPresenter(dialogs.GetComponent<SettingsView>(),
                 (OpenPage, () => ReturnHome(settings)), audio, new CursorSettings(), display, calibration,
-                Camera.main, gameObject.AddComponent<FpsCounter>(), brightness);
+                menuCamera, menuCamera.gameObject.AddComponent<FpsCounter>(), brightness);
             dialogs.BackRequested.Subscribe(_ => ReturnHome(credits)).AddTo(lifetime);
             dialogs.RestartCancelled.Subscribe(_ => ReturnHome(newGame)).AddTo(lifetime);
             dialogs.RestartConfirmed.Subscribe(_ => StartGame(true)).AddTo(lifetime);
