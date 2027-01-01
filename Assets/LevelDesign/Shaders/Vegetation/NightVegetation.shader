@@ -21,7 +21,7 @@ Shader "Memories/Night Vegetation"
  }
  SubShader
  {
-  Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="TransparentCutout" "Queue"="AlphaTest"}
+  Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="TransparentCutout" "Queue"="AlphaTest" "DisableBatching"="True"}
   Cull [_Cull]
   HLSLINCLUDE
   #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -33,9 +33,13 @@ Shader "Memories/Night Vegetation"
   float _WindEnabled,_WindMovement,_WindDensity,_WindStrength,_WindMask;
   CBUFFER_END
   float _MemoriesVegetationWindPaused;
+  UNITY_INSTANCING_BUFFER_START(LocationWeather)
+   UNITY_DEFINE_INSTANCED_PROP(float4, _LocationWind)
+   UNITY_DEFINE_INSTANCED_PROP(float4, _LocationGusts)
+  UNITY_INSTANCING_BUFFER_END(LocationWeather)
   struct Attributes {float4 positionOS:POSITION;float3 normalOS:NORMAL;float2 uv:TEXCOORD0;UNITY_VERTEX_INPUT_INSTANCE_ID};
   struct Varyings {float4 positionCS:SV_POSITION;float3 positionWS:TEXCOORD0;half3 normalWS:TEXCOORD1;float2 uv:TEXCOORD2;float height:TEXCOORD3;half fog:TEXCOORD4;UNITY_VERTEX_INPUT_INSTANCE_ID UNITY_VERTEX_OUTPUT_STEREO};
-  // Same simplex noise and displacement used by the source vegetation shader.
+  // Fine movement within the shared wind front.
   float3 Mod289(float3 x){return x-floor(x/289.0)*289.0;}
   float2 Mod289(float2 x){return x-floor(x/289.0)*289.0;}
   float3 Permute(float3 x){return Mod289((x*34.0+1.0)*x);}
@@ -48,14 +52,49 @@ Shader "Memories/Night Vegetation"
    float3 x=2*frac(p*C.www)-1;float3 h=abs(x)-.5;float3 a=x-floor(x+.5);m*=1.79284291400159-.85373472095314*(a*a+h*h);
    float3 g;g.x=a.x*x0.x+h.x*x0.y;g.yz=a.yz*x12.xz+h.yz*x12.yw;return 130*dot(m,g);
   }
+  float WindRandom(float index)
+  {
+   float h=frac(index*.1031);
+   h*=h+33.33;
+   return frac(h*(h+h));
+  }
+  float Gust(float t,float4 ranges)
+  {
+   if(ranges.w<=0 || ranges.y<=0) return 0;
+   float shortest=1/ranges.w;
+   float longest=1/(ranges.z>0 ? ranges.z : min(.01,ranges.w));
+   float period=(shortest+longest)*.5;
+   // Jitter shared boundaries so each interval stays within the requested limits.
+   float jitter=(longest-shortest)*.5;
+   float index=floor(t/period);
+   float start=index*period+(WindRandom(index)-.5)*jitter;
+   if(t<start) index-=1;
+   else if(t>=(index+1)*period+(WindRandom(index+1)-.5)*jitter) index+=1;
+   start=index*period+(WindRandom(index)-.5)*jitter;
+   float endTime=(index+1)*period+(WindRandom(index+1)-.5)*jitter;
+   float phase=saturate((t-start)/(endTime-start));
+   float envelope=4*phase*(1-phase);
+   return envelope*envelope*lerp(ranges.x,ranges.y,WindRandom(index+71.7));
+  }
   float3 Position(Attributes v)
   {
    float3 p=v.positionOS.xyz;
    [branch] if (!(_MemoriesVegetationWindPaused > 0.5 || _WindEnabled < 0.5))
    {
     float mask=lerp(p.y,(1-v.uv.y)*5,_WindMask);
-    float displacement=Noise((p.xy+_Time.y*_WindMovement)*_WindDensity)*.05*_WindStrength*mask*_WindEnabled;
-    p.x+=displacement;
+    float4 wind=UNITY_ACCESS_INSTANCED_PROP(LocationWeather,_LocationWind);
+    if(dot(wind.xy,wind.xy)<.5)
+    {
+     // Scenes without a wind controller retain their original motion.
+     p.x+=Noise((p.xy+_Time.y*_WindMovement)*_WindDensity)*.05*_WindStrength*mask*_WindEnabled;
+     return p;
+    }
+    float2 world=TransformObjectToWorld(p).xz;
+    float travel=dot(world,wind.xy);
+    float gust=wind.w>0 ? Gust(_Time.y-travel/max(wind.w,.001),UNITY_ACCESS_INSTANCED_PROP(LocationWeather,_LocationGusts)) : 0;
+    float ripple=Noise((world-wind.xy*(_Time.y*wind.w*_WindMovement))*_WindDensity);
+    float displacement=(.45+.35*ripple+gust)*wind.z*.05*_WindStrength*max(mask,0)*_WindEnabled;
+    p+=TransformWorldToObjectDir(float3(wind.x,0,wind.y)*displacement,false);
    }
    return p;
   }
