@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa92ab47c92d5ff4586df689caba6dc5, type: 3}
+  m_Name: GARAGE_100
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.AchievementConfig
+  achievementId: GARAGE_100
+  title: Под капотом с папой
+  bank: {fileID: 11400000, guid: 481b44f16de901f4d9a22606581568cb, type: 2}
+  conditions:
+  - variableId: father_first_memory_viewed
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: father_compressor_requested
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: compressor_found
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: father_compressor_delivered
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: father_hood_items_requested
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: headlamp_found
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: toolbox_found
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: father_hood_items_delivered
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: father_final_items_requested
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: vacuum_hose_found
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: silicone_spray_found
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: paper_wipes_found
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: father_final_items_delivered
+    requiredValue: 1
+    requiredInt: 0

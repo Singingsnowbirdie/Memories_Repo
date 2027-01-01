@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa92ab47c92d5ff4586df689caba6dc5, type: 3}
+  m_Name: BACKYARD_FRIENDSHIP
+  m_EditorClassIdentifier: Memories.Gameplay::Memories.Gameplay.AchievementConfig
+  achievementId: BACKYARD_FRIENDSHIP
+  title: Дружба с Беном
+  bank: {fileID: 11400000, guid: 83af6fcb806c087438f339fcbcc76145, type: 2}
+  conditions:
+  - variableId: inspect_tree_bat
+    requiredValue: 1
+    requiredInt: 0
+  - variableId: friendship_bonus_memory_viewed
+    requiredValue: 1
+    requiredInt: 0
