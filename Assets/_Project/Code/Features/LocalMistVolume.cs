@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Memories.Gameplay
 {
-    [ExecuteAlways, DisallowMultipleComponent, AddComponentMenu("Memories/Объёмный туман")]
+    [ExecuteAlways, DisallowMultipleComponent, AddComponentMenu("Memories/LocalMistVolume")]
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class LocalMistVolume : MonoBehaviour
     {
