@@ -46,6 +46,7 @@ namespace Memories.Gameplay.UI
         public Observable<bool> SimpleGeometryChanged => geometryDropdown.onValueChanged.AsObservable().Select(i => i == 1);
         public Observable<bool> GlobalIlluminationChanged => globalIlluminationDropdown.onValueChanged.AsObservable().Select(i => i == 1);
         public Observable<int> GrassDensityChanged => grassDensityDropdown.onValueChanged.AsObservable().Select(i => (i + 1) * 25);
+        public Observable<WaterQuality> WaterQualityChanged => waterQualityDropdown.onValueChanged.AsObservable().Select(i => (WaterQuality)i);
         public Observable<AntialiasingMode> AntiAliasingChanged => antiAliasingDropdown.onValueChanged.AsObservable().Select(i => AntiAliasingModes[i]);
         public Observable<int> RenderScaleChanged => renderScaleDropdown.onValueChanged.AsObservable().Select(i => 50 + i * DisplaySettings.RenderScaleStep);
         public Observable<int> FrameLimitChanged => frameLimitDropdown.onValueChanged.AsObservable().Select(i => FrameLimits[i]);
@@ -63,6 +64,7 @@ namespace Memories.Gameplay.UI
         [SerializeField] private TMP_Dropdown presetDropdown, fullScreenDropdown, resolutionDropdown;
         [SerializeField] private TMP_Dropdown realtimeShadowsDropdown, shadowDistanceDropdown, contactShadowsDropdown;
         [SerializeField] private TMP_Dropdown grassDensityDropdown, antiAliasingDropdown, renderScaleDropdown;
+        [SerializeField] private TMP_Dropdown waterQualityDropdown;
         [SerializeField] private TMP_Dropdown frameLimitDropdown, vSyncDropdown, fpsCounterDropdown;
         [SerializeField] private Button soundTabButton, controlsTabButton, gameTabButton, graphicsTabButton;
         [SerializeField] private GameObject soundPanel, controlsPanel, gamePanel, graphicsPanel;
@@ -166,6 +168,7 @@ namespace Memories.Gameplay.UI
             geometryDropdown.SetValueWithoutNotify(display.SimpleGeometry ? 1 : 0);
             globalIlluminationDropdown.SetValueWithoutNotify(display.GlobalIllumination ? 1 : 0);
             grassDensityDropdown.SetValueWithoutNotify(display.GrassDensity.Percent / 25 - 1);
+            waterQualityDropdown.SetValueWithoutNotify((int)display.Water);
             antiAliasingDropdown.SetValueWithoutNotify(Array.IndexOf(AntiAliasingModes, display.AntiAliasing));
             renderScaleDropdown.SetValueWithoutNotify((display.RenderScalePercent - 50) / DisplaySettings.RenderScaleStep);
         }

@@ -10,6 +10,7 @@ namespace Memories.Gameplay.UI
     public enum RealtimeShadowQuality { Off, Low, Medium, High }
 
     public enum GraphicsPreset { Custom, Low, Medium, High }
+    public enum WaterQuality { Low, Medium, High }
 
     public sealed class DisplaySettings : System.IDisposable
     {
@@ -64,6 +65,10 @@ namespace Memories.Gameplay.UI
         public int RenderScalePercent { get; private set; } = 100;
         internal GrassDensitySettings GrassDensity { get; }
         private const string PresetKey = "Memories.Options.GraphicsPreset";
+        private const string WaterKey = "Memories.Options.WaterQuality";
+        private static readonly GlobalKeyword LowWater = GlobalKeyword.Create("MEMORIES_WATER_LOW");
+        private static readonly GlobalKeyword MediumWater = GlobalKeyword.Create("MEMORIES_WATER_MEDIUM");
+        public WaterQuality Water { get; private set; }
         private const string GlobalIlluminationKey = "Memories.Options.GlobalIllumination";
         public bool GlobalIllumination
         {
@@ -100,6 +105,13 @@ namespace Memories.Gameplay.UI
         // Fixed presets leave the individual preferences intact for the return to Custom.
         private int LoadQuality(GraphicsPreset preset)
         {
+            ApplyWater(preset switch
+            {
+                GraphicsPreset.Low => WaterQuality.Low,
+                GraphicsPreset.Medium => WaterQuality.Medium,
+                GraphicsPreset.High => WaterQuality.High,
+                _ => (WaterQuality)Mathf.Clamp(PlayerPrefs.GetInt(WaterKey, (int)WaterQuality.High), 0, (int)WaterQuality.High)
+            });
             GlobalIllumination = preset == GraphicsPreset.High ||
                 (preset == GraphicsPreset.Custom && PlayerPrefs.GetInt(GlobalIlluminationKey, 0) == 1);
             SimpleGeometry = ReadGeometry(preset);
@@ -153,6 +165,20 @@ namespace Memories.Gameplay.UI
             Preset = GraphicsPreset.Custom;
         }
 
+        private void ApplyWater(WaterQuality quality)
+        {
+            Water = quality;
+            Shader.SetKeyword(LowWater, quality == WaterQuality.Low);
+            Shader.SetKeyword(MediumWater, quality == WaterQuality.Medium);
+        }
+
+        public void SetWaterQuality(WaterQuality quality)
+        {
+            if (Water == quality) return;
+            ApplyWater(quality);
+            Preset = GraphicsPreset.Custom;
+        }
+
         public void SetGrassDensity(int percent)
         {
             if (percent < 25 || percent > 100 || percent % 25 != 0 || percent == GrassDensity.Percent) return;
@@ -180,6 +206,7 @@ namespace Memories.Gameplay.UI
             PlayerPrefs.SetInt(GeometryKey, SimpleGeometry ? 1 : 0);
             PlayerPrefs.SetInt(GlobalIlluminationKey, GlobalIllumination ? 1 : 0);
             PlayerPrefs.SetInt(GrassDensitySettings.Key, GrassDensity.Percent);
+            PlayerPrefs.SetInt(WaterKey, (int)Water);
             PlayerPrefs.SetInt(RealtimeShadowsKey, (int)RealtimeShadows);
             PlayerPrefs.SetInt(ShadowDistanceKey, ShadowDistance);
             PlayerPrefs.SetInt(ShadowsKey, (int)ContactShadows);
@@ -313,6 +340,7 @@ namespace Memories.Gameplay.UI
             QualitySettings.vSyncCount = originalVSync;
             Application.targetFrameRate = originalFrameRate;
             GrassDensity.Dispose();
+            ApplyWater(WaterQuality.High);
             RestorePipeline();
         }
 
