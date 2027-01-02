@@ -2,6 +2,8 @@
 
 - Игра называется **Confabula**. Использовать это название в общении и материалах об игре. Memories — имя папки проекта (`E:\Memories`).
 
+- Перед перепеканием или оптимизацией островов в Blender прочитай [Docs/IslandBaking.md](Docs/IslandBaking.md). Для игровых и декоративных островов применяй разные процедуры. В меш включай только основание и скалы, деревья оставляй отдельными. Проверяй отрисовку в Unity после замены.
+
 - Do not implement migrations, including migration of saves, quest variables, inventory IDs, or legacy gameplay state. Do not add compatibility conversions when changing data formats. Resetting incompatible saves requires explicit user authorization; never silently migrate or erase progress.
 
 - Перед каждой сборкой обязательно сбрасывать сохранения игры. Пользователь явно разрешил этот сброс перед сборками; повторное подтверждение не требуется. Это разрешение не распространяется на миграции сохранений.
