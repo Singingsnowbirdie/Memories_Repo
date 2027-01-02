@@ -39,7 +39,7 @@ namespace Memories.Gameplay.UI
             GameObject text = new GameObject("Value", typeof(RectTransform), typeof(TextMeshProUGUI));
             text.transform.SetParent(panel.transform, false);
             label = text.GetComponent<TextMeshProUGUI>();
-            label.font = Resources.Load<TMP_FontAsset>("CormorantSC");
+            label.font = Resources.Load<TMP_FontAsset>("InteractionHudFont");
             label.fontSize = 22;
             label.color = Color.white;
             label.alignment = TextAlignmentOptions.MidlineLeft;

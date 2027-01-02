@@ -96,7 +96,7 @@ namespace Memories.Gameplay.UI
             string id = config.achievementId;
             (int done, int total) = manager.GetProgress(id);
             float progress = (float)done / total;
-            UiLocalization.SetHeading(title, StoryLanguage.ResolveUI("UI.Statistics." + id, config.title));
+            title.text = StoryLanguage.ResolveUI("UI.Statistics." + id, config.title);
             status.text = manager.IsUnlocked(id)
                 ? StoryLanguage.ResolveUI("UI.Statistics.Unlocked", "Получено")
                 : StoryLanguage.ResolveUI("UI.Statistics.Active", "В процессе");

@@ -12,7 +12,6 @@ namespace Memories.Gameplay.UI
         {
             public TMP_Text target = null;
             public string key = null;
-            public bool heading = false;
             [NonSerialized] public string original;
         }
 
@@ -27,30 +26,12 @@ namespace Memories.Gameplay.UI
         [SerializeField] private Label[] labels = Array.Empty<Label>();
         [SerializeField] private OptionList[] lists = Array.Empty<OptionList>();
 
-        internal static void SetHeading(TMP_Text target, string text)
-        {
-            bool cyrillic = false;
-            foreach (char character in text ?? string.Empty)
-            {
-                if (character >= '\u0400' && character <= '\u04FF')
-                {
-                    cyrillic = true;
-                    break;
-                }
-            }
-
-            target.font = Resources.Load<TMP_FontAsset>(cyrillic ? "CormorantSC" : "Cinzel");
-            target.text = text;
-        }
-
         internal void Refresh()
         {
             foreach (Label label in labels)
             {
                 label.original ??= label.target.text;
-                string text = StoryLanguage.ResolveUI(label.key, label.original);
-                if (label.heading) SetHeading(label.target, text);
-                else label.target.text = text;
+                label.target.text = StoryLanguage.ResolveUI(label.key, label.original);
             }
 
             foreach (OptionList list in lists)
