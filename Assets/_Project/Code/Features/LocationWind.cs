@@ -71,7 +71,9 @@ namespace Memories.Gameplay
                     target.GetSharedMaterials(materials);
                     foreach (Material material in materials)
                     {
-                        if (material == null || material.shader.name != "Memories/Night Vegetation") continue;
+                        if (material == null) continue;
+                        string shaderName = material.shader.name;
+                        if (shaderName != "Memories/Night Vegetation" && shaderName != "Memories/MistParticles") continue;
                         targets.Add(target);
                         break;
                     }
