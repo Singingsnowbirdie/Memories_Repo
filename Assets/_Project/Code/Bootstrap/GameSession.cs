@@ -19,6 +19,7 @@ namespace Memories.Bootstrap
         private readonly ApplicationContext application;
         private readonly Memories.Gameplay.UI.LocationMusicManager music;
         private readonly Memories.Gameplay.UI.AudioVolumeSettings audio;
+        private Memories.Gameplay.UI.AudioZoneListener zoneListener;
         private readonly CancellationTokenSource shutdown = new CancellationTokenSource();
         private readonly LocationTransitions transitions;
         private readonly LocationBinder binder;
@@ -107,6 +108,13 @@ namespace Memories.Bootstrap
                 insideHouseFromHighway || approachingHouse ? house.name : locationScene.name,
                 minimumOnly: approachingHouse);
             music.SetLocation(insideHouseFromHighway ? TestLocationLauncher.HousePath : TestLocationLauncher.HighwayPath);
+            zoneListener.SetLocation(insideHouseFromHighway ? house : locationScene);
+        }
+
+        private void SelectLocationAudio(string path)
+        {
+            music.SetLocation(path);
+            zoneListener.SetLocation(locationScene);
         }
 
         public SessionLifetimeScope SessionScope { get; private set; }
@@ -194,7 +202,7 @@ namespace Memories.Bootstrap
             this.audio = audio;
             transitions = new LocationTransitions(application.Token, shutdown.Token,
                 () => disposed, () => lifecycleBusy, () => LocationScope, () => SessionScope,
-                BindLocation, CleanupAsync, music.SetLocation);
+                BindLocation, CleanupAsync, SelectLocationAudio);
             binder = new LocationBinder(transitions);
             checkpoints = new TesterCheckpointRunner(() => LocationScope, () => locationScene,
                 () => !disposed && !busy, PrepareTesterSessionAsync, path => StartAsync(path, new LocationProgressStore(true, newCheckpoint: true)), shutdown.Token);
@@ -251,6 +259,9 @@ namespace Memories.Bootstrap
                 root.SetActive(true);
                 foreach (ReactionGraphBinding graphBinding in applicationScope.GetComponentsInChildren<ReactionGraphBinding>(true))
                     graphBinding.Initialize(LocationScope.Container.Resolve<ReactionManager>());
+                Transform camera = LocationScope.Container.Resolve<PlayerMotor>().CameraTransform;
+                if (!camera.TryGetComponent(out zoneListener))
+                    zoneListener = camera.gameObject.AddComponent<Memories.Gameplay.UI.AudioZoneListener>();
                 BindLocation(locationScene, LocationScope);
                 foreach (Scene additional in transitions.AdditionalScenes) BindLocation(additional, LocationScope);
                 transitions.ActivateCurrentScene(immediateLighting: true);

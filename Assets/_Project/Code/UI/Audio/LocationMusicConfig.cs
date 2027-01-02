@@ -18,6 +18,7 @@ namespace Memories.Gameplay.UI
 
         [InspectorName("Группа микшера")] public AudioMixerGroup outputGroup;
         [Min(0), InspectorName("Кроссфейд, секунд")] public float crossfadeDuration = 2;
+        [Min(0), InspectorName("Кроссфейд аудиозон, секунд")] public float zoneCrossfadeDuration = 2f;
         [Range(0, 1), InspectorName("Громкость в паузе")] public float pauseGain = .3f;
         [Range(0, 1), InspectorName("Громкость во воспоминании")] public float memoryGain = .85f;
         [Min(0), InspectorName("Приглушение, секунд")] public float duckDuration = .5f;

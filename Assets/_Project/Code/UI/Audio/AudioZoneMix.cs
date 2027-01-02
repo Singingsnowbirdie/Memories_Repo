@@ -133,6 +133,15 @@ namespace Memories.Gameplay.UI
                 }
             }
 
+            internal void DetachSources(Action<AudioSource> detach)
+            {
+                foreach (Voice voice in Voices) voice.DetachSource(detach);
+                foreach ((AudioSource source, double end) in tails)
+                    if (source != null) detach(source);
+                tails.Clear();
+                Stop();
+            }
+
             internal void Stop()
             {
                 foreach (Voice voice in Voices) voice.Stop();
@@ -279,6 +288,12 @@ namespace Memories.Gameplay.UI
                 pendingSlot = -1;
                 started = waiting = false;
                 Release();
+            }
+
+            internal void DetachSource(Action<AudioSource> detach)
+            {
+                if (source != null) detach(source);
+                source = null;
             }
 
             private void Release()
