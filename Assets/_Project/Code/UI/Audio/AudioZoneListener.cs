@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Memories.Gameplay.UI
 {
@@ -17,7 +18,8 @@ namespace Memories.Gameplay.UI
         private void LateUpdate()
         {
             if (AudioListener.pause || mix.Tracks.Count == 0) return;
-            mix.Tick(transform.position, Time.unscaledDeltaTime, settings.Ambient);
+            mix.Tick(transform.position, Time.unscaledDeltaTime, settings.Ambient,
+                activeLocation: SceneManager.GetActiveScene());
         }
 
         private void OnDisable() => mix.StopPlayback();

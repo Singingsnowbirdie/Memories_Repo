@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Memories.Gameplay.UI
 {
@@ -315,7 +316,8 @@ namespace Memories.Gameplay.UI
             tracks.Add(new Track(zone, this));
         }
 
-        public void Tick(Vector3 listener, float dt, float ambient, int auditionLayer = -1)
+        public void Tick(Vector3 listener, float dt, float ambient, int auditionLayer = -1,
+            Scene? activeLocation = null)
         {
             HasSolo = false;
             PlayingCount = 0;
@@ -328,6 +330,13 @@ namespace Memories.Gameplay.UI
                     track.Stop();
                     track.UpdateTails(false, true);
                     tracks.RemoveAt(i);
+                    continue;
+                }
+                // Предзагруженные зоны не участвуют в сведении до перехода игрока.
+                if (activeLocation.HasValue && zone.gameObject.scene != activeLocation.Value)
+                {
+                    track.Stop();
+                    track.UpdateTails(false, true);
                     continue;
                 }
                 if (!zone.isActiveAndEnabled) { track.Stop(); continue; }
