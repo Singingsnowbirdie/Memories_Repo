@@ -9,44 +9,32 @@ namespace Memories.Gameplay.UI
     [RequireComponent(typeof(RectTransform))]
     public sealed class StoryTextView : MonoBehaviour, IStoryTextView
     {
-        [SerializeField, Min(0)] private float slideDuration = 1.5f;
-        [SerializeField, Min(0)] private float initialTextDelay = .7f;
         [SerializeField, Min(0)] private float textFadeDuration = .15f;
         [SerializeField] private Canvas canvas;
         [SerializeField] private RectTransform panel;
         [SerializeField] private TextMeshProUGUI caption;
         [SerializeField] private CanvasGroup textGroup;
+        private CanvasGroup panelGroup;
         private CancellationTokenSource enabledLifetime;
         private int animationVersion;
-        private Vector2 visiblePosition;
-        private static bool shownThisSession;
-        private bool hasAppeared;
-        private static bool immediateReticle;
-        private static GameSaveService save;
-        public static bool ReticleUnlocked => shownThisSession || immediateReticle;
+        public static bool ReticleUnlocked { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void ResetSession()
         {
-            save = null;
-            shownThisSession = false;
-            immediateReticle = false;
+            ReticleUnlocked = false;
         }
 
-        public static void BeginSession(bool directLocationStart, GameSaveService progress)
+        public static void BeginSession(bool directLocationStart)
         {
-            ResetSession();
-            save = progress;
-            shownThisSession = directLocationStart || progress.StoryPanelShown;
-            immediateReticle = directLocationStart;
+            ReticleUnlocked = directLocationStart;
         }
 
         public CancellationToken LifetimeToken => enabledLifetime?.Token ?? new CancellationToken(true);
 
         private void Awake()
         {
-            visiblePosition = panel.anchoredPosition;
-            hasAppeared = shownThisSession;
+            panelGroup = panel.GetComponent<CanvasGroup>();
             HideImmediately();
         }
 
@@ -72,22 +60,12 @@ namespace Memories.Gameplay.UI
             using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
             token = linked.Token;
             token.ThrowIfCancellationRequested();
-            if (hasAppeared)
-            {
-                await ChangeTextAsync(text, token, localizationKey);
-                return;
-            }
-            hasAppeared = shownThisSession = true;
-            save?.MarkStoryPanelShown();
             int version = ++animationVersion;
             canvas.enabled = true;
             SetText(text, localizationKey);
-            textGroup.alpha = 0;
-            Vector2 hidden = HiddenPosition;
-            panel.anchoredPosition = hidden;
-            await Animate(slideDuration, t => panel.anchoredPosition = Vector2.Lerp(hidden, visiblePosition, t), version, token);
-            await Animate(initialTextDelay, _ => { }, version, token);
-            await Animate(textFadeDuration, t => textGroup.alpha = t, version, token);
+            ReticleUnlocked = true;
+            textGroup.alpha = 1;
+            await Animate(textFadeDuration, t => panelGroup.alpha = t, version, token);
         }
 
         public async UniTask ChangeTextAsync(string text, CancellationToken token, string localizationKey = null)
@@ -104,7 +82,14 @@ namespace Memories.Gameplay.UI
                 await Animate(textFadeDuration, t => textGroup.alpha = t, version, token);
         }
 
-        public UniTask HideAsync(CancellationToken token) => ChangeTextAsync(string.Empty, token);
+        public async UniTask HideAsync(CancellationToken token)
+        {
+            using CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(token, LifetimeToken);
+            int version = ++animationVersion;
+            float from = panelGroup.alpha;
+            await Animate(textFadeDuration, t => panelGroup.alpha = Mathf.Lerp(from, 0, t), version, linked.Token);
+            HideImmediately();
+        }
 
         private void SetText(string text, string localizationKey = null)
         {
@@ -139,17 +124,12 @@ namespace Memories.Gameplay.UI
         {
             animationVersion++;
             if (canvas == null) return;
-            canvas.enabled = hasAppeared;
+            canvas.enabled = false;
+            panelGroup.alpha = 0;
             currentKey = null;
             originalText = string.Empty;
             caption.text = string.Empty;
             textGroup.alpha = 0;
-            panel.anchoredPosition = hasAppeared ? visiblePosition : HiddenPosition;
         }
-
-        // Верхний край панели уходит за нижнюю границу родителя.
-        private Vector2 HiddenPosition => new Vector2(visiblePosition.x,
-            -((RectTransform)panel.parent).rect.height * Mathf.Lerp(panel.anchorMin.y, panel.anchorMax.y, panel.pivot.y)
-            - panel.rect.height * (1 - panel.pivot.y));
     }
 }

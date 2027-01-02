@@ -17,7 +17,6 @@ namespace Memories.Gameplay
         {
             public string location = "";
             public int checkpoint = -1;
-            public bool storyPanelShown;
             public QuestInventorySave.SavedInventory inventory = new QuestInventorySave.SavedInventory();
             public List<CustomVariableStore.Entry> variables = new List<CustomVariableStore.Entry>();
             public ObjectStateSaveData objects = new ObjectStateSaveData();
@@ -33,7 +32,6 @@ namespace Memories.Gameplay
         public static string DefaultDirectory => Path.Combine(Application.persistentDataPath, "Saves");
         public string Location => data.location;
         public int Checkpoint => data.checkpoint;
-        public bool StoryPanelShown => data.storyPanelShown;
         internal QuestInventorySave.SavedInventory Inventory => data.inventory;
         internal List<CustomVariableStore.Entry> Variables => data.variables;
         internal List<ObjectStateSaveEntry> Objects => data.objects.entries;
@@ -132,13 +130,6 @@ namespace Memories.Gameplay
             if (stopped || directory == null) return;
             dirty = true;
             writeFailed = false;
-        }
-
-        public void MarkStoryPanelShown()
-        {
-            if (data.storyPanelShown) return;
-            data.storyPanelShown = true;
-            MarkDirty();
         }
 
         public void SetLocation(string scenePath, int checkpoint = -1)

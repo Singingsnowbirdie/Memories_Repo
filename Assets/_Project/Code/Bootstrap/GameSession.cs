@@ -222,8 +222,7 @@ namespace Memories.Bootstrap
                 progress = loaded;
                 // Контрольные точки обходят вступление: прицел доступен сразу, без ожидания сюжетного текста.
                 Memories.Gameplay.UI.StoryTextView.BeginSession(
-                    checkpoints.HasSelection || resumeLocation || scenePath != TestLocationLauncher.HighwayPath,
-                    progress.Save);
+                    checkpoints.HasSelection || resumeLocation || scenePath != TestLocationLauncher.HighwayPath);
                 SessionScope = applicationScope.CreateChild<SessionLifetimeScope>(
                     builder => builder.RegisterInstance(progress.Save), childScopeName: "SessionLifetimeScope");
                 checkpoints.Seed(SessionScope);
