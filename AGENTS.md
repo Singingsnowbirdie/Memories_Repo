@@ -1,5 +1,7 @@
 # Project rules
 
+- Игра называется **Confabula**. Использовать это название в общении и материалах об игре. Memories — имя папки проекта (`E:\Memories`).
+
 - Do not implement migrations, including migration of saves, quest variables, inventory IDs, or legacy gameplay state. Do not add compatibility conversions when changing data formats. Resetting incompatible saves requires explicit user authorization; never silently migrate or erase progress.
 
 - Перед каждой сборкой обязательно сбрасывать сохранения игры. Пользователь явно разрешил этот сброс перед сборками; повторное подтверждение не требуется. Это разрешение не распространяется на миграции сохранений.
